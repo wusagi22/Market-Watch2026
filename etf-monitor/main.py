@@ -79,10 +79,46 @@ def print_report(results: list[dict]) -> None:
     print(f"\n{separator}\n")
 
 
+def write_readme(results: list[dict]) -> None:
+    """將風險報告寫入 README.md"""
+    now = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
+    lines = [
+        "# ETF 風險簡報系統",
+        f"最後更新時間：{now}",
+        "",
+        "---",
+        "",
+        "## 系統快訊",
+        "",
+    ]
+
+    for r in results:
+        vol_str = f"{r['volatility']:.1%}" if r["volatility"] == r["volatility"] else "N/A"
+        dd_str  = f"{r['drawdown']:.1%}"   if r["drawdown"]  == r["drawdown"]   else "N/A"
+        lines += [
+            f"### {r['symbol']}",
+            f"- 最新收盤：**{r['latest_price']}**",
+            f"- 趨勢：{r['trend']}",
+            f"- 年化波動率：{vol_str}",
+            f"- 近期回撤：{dd_str}",
+            f"- 風險評估：{r['risk']}",
+            "",
+        ]
+
+    lines += ["---", "*由 AI 自動監控生成的風險邊界。*", ""]
+
+    with open("README.md", "w", encoding="utf-8") as f:
+        f.write("\n".join(lines))
+
+    print("📄 README.md 已更新")
+
+
 def main():
     print("正在抓取市場資料，請稍候...")
     results = [analyze(sym) for sym in ETF_SYMBOLS]
     print_report(results)
+    write_readme(results)
 
 
 if __name__ == "__main__":
