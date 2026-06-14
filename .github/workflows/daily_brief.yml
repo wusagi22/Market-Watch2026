@@ -5,22 +5,23 @@ on:
     - cron: '0 0 * * *'
   workflow_dispatch: 
 
+permissions:
+  contents: write  # 重要：賦予 Actions 寫入權限
+
 jobs:
   build:
     runs-on: ubuntu-latest
-    # 加入這個環境變數，直接解決 Node.js 24 的警告問題
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true 
     steps:
-      - uses: actions/checkout@v4  # 升級至 v4
+      - uses: actions/checkout@v4
       - name: Set up Python
-        uses: actions/setup-python@v5  # 升級至 v5
+        uses: actions/setup-python@v5
         with:
           python-version: '3.9'
       - name: Install dependencies
         run: pip install yfinance
       - name: Run script
-        # 假設你的主程式在 etf-monitor 資料夾內，請確認路徑
         run: python etf-monitor/main.py
       - name: Commit report
         run: |
