@@ -34,26 +34,28 @@ def analyze(symbol: str) -> dict:
     prices = fetch_prices(symbol, DATA_PERIOD_DAYS)
     if prices.empty:
         return {
-            "symbol": symbol,
+            "symbol":       symbol,
             "latest_price": "N/A",
-            "volatility": float("nan"),
-            "drawdown": float("nan"),
-            "trend": "無法取得資料",
-            "risk": "⚠️  無法取得資料",
+            "volatility":   float("nan"),
+            "drawdown":     float("nan"),
+            "trend_short":  "無法取得資料",
+            "trend_long":   "無法取得資料",
+            "risk":         "⚠️  無法取得資料",
         }
 
     volatility = calc_annualized_volatility(prices)
     drawdown   = calc_drawdown(prices)
-    trend      = check_trend(prices)
+    trends     = check_trend(prices)
     risk       = assess_risk(volatility, drawdown)
 
     return {
-        "symbol":        symbol,
-        "latest_price":  round(prices.iloc[-1], 2),
-        "volatility":    volatility,
-        "drawdown":      drawdown,
-        "trend":         trend,
-        "risk":          risk,
+        "symbol":       symbol,
+        "latest_price": round(prices.iloc[-1], 2),
+        "volatility":   volatility,
+        "drawdown":     drawdown,
+        "trend_short":  trends["short"],
+        "trend_long":   trends["long"],
+        "risk":         risk,
     }
 
 
@@ -71,7 +73,8 @@ def print_report(results: list[dict]) -> None:
         dd_str  = f"{r['drawdown']:.1%}"   if r["drawdown"]  == r["drawdown"]   else "N/A"
 
         print(f"\n  [{r['symbol']}]  最新收盤：{r['latest_price']}")
-        print(f"    趨勢       : {r['trend']}")
+        print(f"    短線趨勢   : 10日 vs 30日  {r['trend_short']}")
+        print(f"    長線趨勢   : 30日 vs 90日  {r['trend_long']}")
         print(f"    年化波動率 : {vol_str}")
         print(f"    近期回撤   : {dd_str}")
         print(f"    風險評估   : {r['risk']}")
@@ -99,7 +102,8 @@ def write_readme(results: list[dict]) -> None:
         lines += [
             f"### {r['symbol']}",
             f"- 最新收盤：**{r['latest_price']}**",
-            f"- 趨勢：{r['trend']}",
+            f"- 短線趨勢（10日 vs 30日）：{r['trend_short']}",
+            f"- 長線趨勢（30日 vs 90日）：{r['trend_long']}",
             f"- 年化波動率：{vol_str}",
             f"- 近期回撤：{dd_str}",
             f"- 風險評估：{r['risk']}",

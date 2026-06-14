@@ -18,7 +18,7 @@ ETF_SYMBOLS = [
 # ------------------------------------------------------------------
 # 資料範圍：用來計算指標的歷史天數
 # ------------------------------------------------------------------
-DATA_PERIOD_DAYS = 90   # 抓取最近幾天的日線資料
+DATA_PERIOD_DAYS = 180  # 抓取最近幾天的日線資料（需涵蓋長期均線 90 日，故設 180）
 
 # ------------------------------------------------------------------
 # 波動率參數
@@ -30,9 +30,11 @@ VOLATILITY_MED_THRESHOLD  = 0.15  # 年化波動率 > 此值 → 中風險（15%
 # ------------------------------------------------------------------
 # 趨勢判定參數（移動平均線）
 # ------------------------------------------------------------------
-MA_SHORT = 10   # 短期均線（交易日）
-MA_LONG  = 30   # 長期均線（交易日）
-# 當短均 > 長均 → 上升趨勢；短均 < 長均 → 下降趨勢
+MA_SHORT     = 10   # 短期均線（交易日）— 短線趨勢用
+MA_LONG      = 30   # 中期均線（交易日）— 短線趨勢用 & 長線趨勢基準
+MA_LONG_TERM = 90   # 長期均線（交易日）— 長線趨勢用
+# 短線趨勢：MA_SHORT(10日) vs MA_LONG(30日)
+# 長線趨勢：MA_LONG(30日) vs MA_LONG_TERM(90日)
 
 # ------------------------------------------------------------------
 # 回撤參數
@@ -68,18 +70,33 @@ def calc_drawdown(prices: "pd.Series") -> float:
     return (current - peak) / peak
 
 
-def check_trend(prices: "pd.Series") -> str:
-    """根據短/長均線判定趨勢"""
-    if len(prices) < MA_LONG:
-        return "資料不足"
-    ma_short = prices.rolling(MA_SHORT).mean().iloc[-1]
-    ma_long  = prices.rolling(MA_LONG).mean().iloc[-1]
-    if ma_short > ma_long:
+def _trend_label(fast: float, slow: float) -> str:
+    """比較兩條均線，回傳趨勢標籤"""
+    if fast > slow:
         return "上升趨勢 ↑"
-    elif ma_short < ma_long:
+    elif fast < slow:
         return "下降趨勢 ↓"
     else:
         return "盤整 →"
+
+
+def check_trend(prices: "pd.Series") -> dict:
+    """
+    同時判定短線與長線趨勢，回傳 dict。
+      short: 10日 vs 30日（短線動能）
+      long:  30日 vs 90日（長線方向）
+    """
+    ma_short     = prices.rolling(MA_SHORT).mean().iloc[-1]
+    ma_mid       = prices.rolling(MA_LONG).mean().iloc[-1]
+    ma_long_term = prices.rolling(MA_LONG_TERM).mean().iloc[-1]
+
+    short_ok = len(prices) >= MA_LONG
+    long_ok  = len(prices) >= MA_LONG_TERM
+
+    return {
+        "short": _trend_label(ma_short, ma_mid)      if short_ok else "資料不足",
+        "long":  _trend_label(ma_mid, ma_long_term)  if long_ok  else "資料不足",
+    }
 
 
 def assess_risk(volatility: float, drawdown: float) -> str:
