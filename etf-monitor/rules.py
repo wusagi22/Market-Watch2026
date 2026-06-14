@@ -17,7 +17,13 @@ ETF_SYMBOLS = [
     # 新加坡標的 (注意代號後方需加上 .SI)
     "D05.SI", "CLR.SI", "HST.SI",
     # Invesco Nasdaq-100 ETF
-    "QQQ","TQQQ"
+    "QQQ","TQQQ",
+    #VGH 偏向穩定收息與防禦
+    "VGH",
+    #SMH 則是進攻型的半導體產業聚焦
+    "SMH"
+
+
 ]
 
 
