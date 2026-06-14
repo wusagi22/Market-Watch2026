@@ -20,8 +20,8 @@ jobs:
         with:
           python-version: '3.9'
       - name: Install dependencies
-        run: pip install yfinance feedparser vaderSentiment
-      
+        run: pip install yfinance feedparser vaderSentiment requests pandas numpy
+       
       - name: Run Market Buzz Analysis
         run: python etf-monitor/market_buzz.py
       
@@ -32,6 +32,9 @@ jobs:
         run: |
           git config --global user.name 'github-actions'
           git config --global user.email 'github-actions@github.com'
-          git add README.md
-          git commit -m "Update market buzz and risk report"
+          git add etf-monitor/README.md etf-monitor/MARKET_BUZZ.md
+          git diff --cached --quiet && echo "No changes, skipping commit." || (
+          git commit -m "chore: daily ETF risk brief $(date +'%Y-%m-%d')" &&
+          git push
+          )
           git push
