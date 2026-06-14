@@ -17,6 +17,7 @@ from rules import (
     assess_risk,
     calc_buy_score,
 )
+from sentiment import calc_sentiment
 
 
 def fetch_prices(symbol: str, days: int) -> pd.Series:
@@ -31,7 +32,7 @@ def fetch_prices(symbol: str, days: int) -> pd.Series:
 
 
 def analyze(symbol: str) -> dict:
-    """對單一 ETF 執行所有風險計算"""
+    """對單一 ETF 執行所有風險計算（含情緒分析）"""
     prices = fetch_prices(symbol, DATA_PERIOD_DAYS)
     if prices.empty:
         return {
@@ -43,6 +44,7 @@ def analyze(symbol: str) -> dict:
             "trend_long":   "無法取得資料",
             "risk":         "⚠️  無法取得資料",
             "score":        None,
+            "sentiment":    None,
         }
 
     volatility = calc_annualized_volatility(prices)
@@ -50,6 +52,7 @@ def analyze(symbol: str) -> dict:
     trends     = check_trend(prices)
     risk       = assess_risk(volatility, drawdown)
     score      = calc_buy_score(prices)
+    sentiment  = calc_sentiment(symbol)
 
     return {
         "symbol":       symbol,
@@ -60,6 +63,7 @@ def analyze(symbol: str) -> dict:
         "trend_long":   trends["long"],
         "risk":         risk,
         "score":        score,
+        "sentiment":    sentiment,
     }
 
 
@@ -76,6 +80,7 @@ def print_report(results: list[dict]) -> None:
         vol_str = f"{r['volatility']:.1%}" if r["volatility"] == r["volatility"] else "N/A"
         dd_str  = f"{r['drawdown']:.1%}"   if r["drawdown"]  == r["drawdown"]   else "N/A"
         sc      = r["score"]
+        sent    = r["sentiment"]
 
         print(f"\n  [{r['symbol']}]  最新收盤：{r['latest_price']}")
         print(f"    短線趨勢   : 10日 vs 30日  {r['trend_short']}")
@@ -91,11 +96,20 @@ def print_report(results: list[dict]) -> None:
             print(f"    4.2 MACD     ({sc['layer_4_2']['score']}/2) : {sc['layer_4_2']['detail']}")
             print(f"    總分 {sc['total']}/{sc['max']}  →  {sc['verdict']}")
 
+        if sent:
+            tw = sent["twits"]
+            bull_bear = f"多{tw['bullish']}/空{tw['bearish']}" if tw["count"] > 0 else "N/A"
+            print(f"    ── 情緒分析師 ────────────────────────────")
+            print(f"    新聞       : {sent['news']['count']} 則  分數 {sent['news']['avg_score']:+.3f}")
+            print(f"    StockTwits : {tw['count']} 則  {bull_bear}  分數 {tw['avg_score']:+.3f}")
+            print(f"    Reddit     : {sent['reddit']['count']} 則  分數 {sent['reddit']['avg_score']:+.3f}")
+            print(f"    市場情緒   : {sent['label']}  (綜合分數 {sent['score']:+.3f})")
+
     print(f"\n{separator}\n")
 
 
 def write_readme(results: list[dict]) -> None:
-    """將風險報告寫入 README.md（含五層框架摘要表格）"""
+    """將風險報告寫入 README.md（含五層框架 + 情緒總覽表格）"""
     now = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
     lines = [
@@ -104,10 +118,33 @@ def write_readme(results: list[dict]) -> None:
         "",
         "---",
         "",
-        "## 五層框架買入評分總覽",
+        "## 綜合評估總覽",
         "",
-        "| ETF | 收盤 | 1.3 大盤趨勢 | 4.1 均線排列 | 4.2 MACD | 總分 | 建議 |",
-        "|-----|------|:---:|:---:|:---:|:---:|------|",
+        "| ETF | 收盤 | 風險 | 五層評分 | 買入建議 | 市場情緒 |",
+        "|-----|------|:----:|:--------:|----------|----------|",
+    ]
+
+    for r in results:
+        sc   = r["score"]
+        sent = r["sentiment"]
+
+        score_str   = f"{sc['total']}/{sc['max']}"  if sc   else "N/A"
+        verdict_str = sc["verdict"]                  if sc   else "N/A"
+        sent_str    = sent["label"]                  if sent else "⚠️ 無資料"
+
+        lines.append(
+            f"| {r['symbol']} | {r['latest_price']} | {r['risk']} "
+            f"| {score_str} | {verdict_str} | {sent_str} |"
+        )
+
+    lines += [
+        "",
+        "---",
+        "",
+        "## 五層框架買入評分",
+        "",
+        "| ETF | 1.3 大盤趨勢 | 4.1 均線排列 | 4.2 MACD | 總分 | 建議 |",
+        "|-----|:---:|:---:|:---:|:---:|------|",
     ]
 
     for r in results:
@@ -116,20 +153,45 @@ def write_readme(results: list[dict]) -> None:
             s13 = f"{sc['layer_1_3']['score']}/1 {'✅' if sc['layer_1_3']['pass'] else '❌'}"
             s41 = f"{sc['layer_4_1']['score']}/2 {'✅' if sc['layer_4_1']['pass'] else '❌'}"
             s42 = f"{sc['layer_4_2']['score']}/2 {'✅' if sc['layer_4_2']['pass'] else '❌'}"
-            total_str = f"**{sc['total']}/{sc['max']}**"
-            verdict   = sc["verdict"]
+            lines.append(
+                f"| {r['symbol']} | {s13} | {s41} | {s42} "
+                f"| **{sc['total']}/{sc['max']}** | {sc['verdict']} |"
+            )
         else:
-            s13 = s41 = s42 = total_str = "N/A"
-            verdict = "⚠️ 無資料"
-
-        lines.append(
-            f"| {r['symbol']} | {r['latest_price']} | {s13} | {s41} | {s42} | {total_str} | {verdict} |"
-        )
+            lines.append(f"| {r['symbol']} | N/A | N/A | N/A | N/A | N/A |")
 
     lines += [
         "",
-        "> 評分說明：1.3=1分（MA20趨勢）、4.1=2分（均線多頭排列）、4.2=2分（MACD金叉）",
+        "> 評分：1.3=1分（MA20趨勢）、4.1=2分（均線多頭排列）、4.2=2分（MACD金叉）",
         "> 4–5分：積極買入 ／ 2–3分：觀望等待 ／ 0–1分：謹慎迴避",
+        "",
+        "---",
+        "",
+        "## 情緒分析師",
+        "",
+        "| ETF | 新聞分數 | StockTwits 多/空 | Reddit分數 | 綜合情緒 |",
+        "|-----|:--------:|:----------------:|:----------:|----------|",
+    ]
+
+    for r in results:
+        sent = r["sentiment"]
+        if sent:
+            tw = sent["twits"]
+            bull_bear = f"{tw['bullish']}/{tw['bearish']}" if tw["count"] > 0 else "—"
+            lines.append(
+                f"| {r['symbol']} "
+                f"| {sent['news']['avg_score']:+.3f} ({sent['news']['count']}則) "
+                f"| {bull_bear} ({tw['count']}則) "
+                f"| {sent['reddit']['avg_score']:+.3f} ({sent['reddit']['count']}則) "
+                f"| **{sent['label']}** ({sent['score']:+.3f}) |"
+            )
+        else:
+            lines.append(f"| {r['symbol']} | N/A | N/A | N/A | ⚠️ 無資料 |")
+
+    lines += [
+        "",
+        "> 情緒分數範圍 -1（極度看空）~ +1（極度看多）",
+        "> 來源：yfinance新聞(40%) + StockTwits(40%) + Reddit(20%)",
         "",
         "---",
         "",
@@ -141,6 +203,7 @@ def write_readme(results: list[dict]) -> None:
         vol_str = f"{r['volatility']:.1%}" if r["volatility"] == r["volatility"] else "N/A"
         dd_str  = f"{r['drawdown']:.1%}"   if r["drawdown"]  == r["drawdown"]   else "N/A"
         sc      = r["score"]
+        sent    = r["sentiment"]
 
         lines += [
             f"### {r['symbol']}",
@@ -160,6 +223,14 @@ def write_readme(results: list[dict]) -> None:
                 f"  - 4.2 MACD（{sc['layer_4_2']['score']}/2）：{sc['layer_4_2']['detail']}",
             ]
 
+        if sent:
+            lines += [
+                f"- **市場情緒：{sent['label']} ({sent['score']:+.3f})**",
+                f"  - 新聞 {sent['news']['count']} 則，分數 {sent['news']['avg_score']:+.3f}",
+                f"  - StockTwits {sent['twits']['count']} 則，多{sent['twits']['bullish']}/空{sent['twits']['bearish']}",
+                f"  - Reddit {sent['reddit']['count']} 則，分數 {sent['reddit']['avg_score']:+.3f}",
+            ]
+
         lines.append("")
 
     lines += ["---", "*由 AI 自動監控生成的風險邊界。*", ""]
@@ -171,7 +242,7 @@ def write_readme(results: list[dict]) -> None:
 
 
 def main():
-    print("正在抓取市場資料，請稍候...")
+    print("正在抓取市場資料與情緒數據，請稍候...")
     results = [analyze(sym) for sym in ETF_SYMBOLS]
     print_report(results)
     write_readme(results)
