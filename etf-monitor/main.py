@@ -235,7 +235,7 @@ def write_readme(results: list[dict]) -> None:
 
     lines += ["---", "*由 AI 自動監控生成的風險邊界。*", ""]
 
-    with open("README.md", "w", encoding="utf-8") as f:
+     with open("etf-monitor/README.md", "w", encoding="utf-8") as f:
         f.write("\n".join(lines))
 
     print("📄 README.md 已更新")
