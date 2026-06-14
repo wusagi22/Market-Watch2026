@@ -23,7 +23,7 @@ DATA_PERIOD_DAYS = 180  # 抓取最近幾天的日線資料（需涵蓋長期均
 # ------------------------------------------------------------------
 # 波動率參數
 # ------------------------------------------------------------------
-VOLATILITY_WINDOW = 20          # 計算滾動波動率的視窗（交易日）
+VOLATILITY_WINDOW = 20            # 計算滾動波動率的視窗（交易日）
 VOLATILITY_HIGH_THRESHOLD = 0.25  # 年化波動率 > 此值 → 高風險（25%）
 VOLATILITY_MED_THRESHOLD  = 0.15  # 年化波動率 > 此值 → 中風險（15%）
 
@@ -39,9 +39,30 @@ MA_LONG_TERM = 90   # 長期均線（交易日）— 長線趨勢用
 # ------------------------------------------------------------------
 # 回撤參數
 # ------------------------------------------------------------------
-DRAWDOWN_WINDOW = 20           # 計算回撤的滾動高點視窗（交易日）
+DRAWDOWN_WINDOW = 20            # 計算回撤的滾動高點視窗（交易日）
 DRAWDOWN_HIGH_THRESHOLD = -0.10  # 回撤 < 此值 → 高風險（-10%）
 DRAWDOWN_MED_THRESHOLD  = -0.05  # 回撤 < 此值 → 中風險（-5%）
+
+# ------------------------------------------------------------------
+# 五層框架評分參數
+# ------------------------------------------------------------------
+# 層 1.3 — 大盤趨勢：MA20
+MA20_WINDOW       = 20   # MA20 視窗（交易日）
+MA20_SLOPE_WINDOW = 5    # 用最近幾日的 MA20 值判斷斜率方向
+
+# 層 4.1 — 均線多頭排列：使用 MA10 / MA30 / MA90
+# （沿用上方的 MA_SHORT / MA_LONG / MA_LONG_TERM）
+
+# 層 4.2 — MACD：標準參數
+MACD_FAST   = 12  # 快線 EMA 天數
+MACD_SLOW   = 26  # 慢線 EMA 天數
+MACD_SIGNAL = 9   # 訊號線 EMA 天數
+
+# 評分 → 買入建議對照表
+# 總分 5 分（1.3=1分, 4.1=2分, 4.2=2分）
+SCORE_BUY_THRESHOLD  = 4   # >= 4 → 積極買入
+SCORE_HOLD_THRESHOLD = 2   # >= 2 → 觀望等待
+                            # <  2 → 謹慎迴避
 
 
 # ============================================================
@@ -115,3 +136,124 @@ def assess_risk(volatility: float, drawdown: float) -> str:
         return "🟡 中風險"
     else:
         return "🟢 低風險"
+
+
+# ============================================================
+# 五層框架評分函式
+# ============================================================
+
+def check_1_3_ma20_trend(prices: "pd.Series") -> dict:
+    """
+    層 1.3 — 大盤趨勢（1分）
+    條件：收盤 > MA20，且 MA20 斜率向上（近 MA20_SLOPE_WINDOW 日均值上升）
+    全過：+1分；僅收盤 > MA20 但斜率持平/向下：+0分
+    """
+    if len(prices) < MA20_WINDOW + MA20_SLOPE_WINDOW:
+        return {"score": 0, "detail": "資料不足", "pass": False}
+
+    ma20 = prices.rolling(MA20_WINDOW).mean()
+    current_price = prices.iloc[-1]
+    ma20_now  = ma20.iloc[-1]
+    ma20_prev = ma20.iloc[-MA20_SLOPE_WINDOW]
+
+    above_ma20    = current_price > ma20_now
+    ma20_rising   = ma20_now > ma20_prev
+
+    if above_ma20 and ma20_rising:
+        detail = f"收盤({current_price:.2f}) > MA20({ma20_now:.2f}) ✓ 且MA20向上 ✓"
+        return {"score": 1, "detail": detail, "pass": True}
+    elif above_ma20:
+        detail = f"收盤 > MA20 ✓ 但MA20斜率持平/向下"
+        return {"score": 0, "detail": detail, "pass": False}
+    else:
+        detail = f"收盤({current_price:.2f}) < MA20({ma20_now:.2f}) ✗"
+        return {"score": 0, "detail": detail, "pass": False}
+
+
+def check_4_1_ma_alignment(prices: "pd.Series") -> dict:
+    """
+    層 4.1 — 均線多頭排列（最高2分）
+    MA10 > MA30 > MA90 全部多頭排列 → +2分
+    僅 MA10 > MA30（短中多頭）        → +1分
+    否則                              → +0分
+    """
+    if len(prices) < MA_LONG_TERM:
+        return {"score": 0, "detail": "資料不足", "pass": False}
+
+    ma10 = prices.rolling(MA_SHORT).mean().iloc[-1]
+    ma30 = prices.rolling(MA_LONG).mean().iloc[-1]
+    ma90 = prices.rolling(MA_LONG_TERM).mean().iloc[-1]
+
+    full_align  = ma10 > ma30 > ma90
+    short_align = ma10 > ma30
+
+    if full_align:
+        detail = f"MA10({ma10:.2f}) > MA30({ma30:.2f}) > MA90({ma90:.2f}) ✓ 完整多頭"
+        return {"score": 2, "detail": detail, "pass": True}
+    elif short_align:
+        detail = f"MA10 > MA30 ✓  但 MA30({ma30:.2f}) < MA90({ma90:.2f})，長線仍弱"
+        return {"score": 1, "detail": detail, "pass": False}
+    else:
+        detail = f"MA10({ma10:.2f}) < MA30({ma30:.2f})，均線空頭排列 ✗"
+        return {"score": 0, "detail": detail, "pass": False}
+
+
+def check_4_2_macd(prices: "pd.Series") -> dict:
+    """
+    層 4.2 — MACD 金叉（最高2分）
+    MACD線 > 訊號線（多頭/金叉）     → +2分
+    MACD線 < 訊號線（死叉/空頭）     → +0分
+    """
+    if len(prices) < MACD_SLOW + MACD_SIGNAL:
+        return {"score": 0, "detail": "資料不足", "pass": False}
+
+    ema_fast   = prices.ewm(span=MACD_FAST,   adjust=False).mean()
+    ema_slow   = prices.ewm(span=MACD_SLOW,   adjust=False).mean()
+    macd_line  = ema_fast - ema_slow
+    signal     = macd_line.ewm(span=MACD_SIGNAL, adjust=False).mean()
+
+    macd_val   = macd_line.iloc[-1]
+    signal_val = signal.iloc[-1]
+    histogram  = macd_val - signal_val
+
+    if macd_val > signal_val:
+        detail = f"MACD({macd_val:.3f}) > Signal({signal_val:.3f}) ✓ 金叉多頭"
+        return {"score": 2, "detail": detail, "pass": True}
+    else:
+        detail = f"MACD({macd_val:.3f}) < Signal({signal_val:.3f}) ✗ 死叉空頭"
+        return {"score": 0, "detail": detail, "pass": False}
+
+
+def calc_buy_score(prices: "pd.Series") -> dict:
+    """
+    五層框架綜合買入評分（對 ETF 可量化的三項）
+    ┌──────────────┬──────┬────────────────────────┐
+    │ 層           │ 配分 │ 說明                   │
+    ├──────────────┼──────┼────────────────────────┤
+    │ 1.3 大盤趨勢 │  1   │ 收盤>MA20 且MA20向上   │
+    │ 4.1 均線排列 │  2   │ MA10>MA30>MA90 多頭    │
+    │ 4.2 MACD     │  2   │ MACD線 > 訊號線 金叉   │
+    └──────────────┴──────┴────────────────────────┘
+    總分 5 分 → 4-5:積極買入 / 2-3:觀望 / 0-1:迴避
+    """
+    r_1_3 = check_1_3_ma20_trend(prices)
+    r_4_1 = check_4_1_ma_alignment(prices)
+    r_4_2 = check_4_2_macd(prices)
+
+    total = r_1_3["score"] + r_4_1["score"] + r_4_2["score"]
+
+    if total >= SCORE_BUY_THRESHOLD:
+        verdict = "🟢 積極買入"
+    elif total >= SCORE_HOLD_THRESHOLD:
+        verdict = "🟡 觀望等待"
+    else:
+        verdict = "🔴 謹慎迴避"
+
+    return {
+        "total":   total,
+        "max":     5,
+        "verdict": verdict,
+        "layer_1_3": r_1_3,
+        "layer_4_1": r_4_1,
+        "layer_4_2": r_4_2,
+    }
