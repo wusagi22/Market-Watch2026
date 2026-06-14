@@ -1,5 +1,5 @@
 # 📰 每日市場討論表
-更新時間：2026-06-14 12:05:04　｜　共抓取 40 條標題
+更新時間：2026-06-14 12:35:03　｜　共抓取 40 條標題
 
 ---
 
@@ -7,11 +7,12 @@
 
 | 主題 | 熱度 | 則數 | 市場情緒 | 代表標題 |
 |------|:----:|:----:|:--------:|---------|
-| 🤖 AI / 科技 | 🔥🔥🔥 | 14 | 😊 偏多 | ‘It seems too good to be true’: At a steak-dinner retir… |
-| ⚡ 能源 / 大宗 | 🔥🔥🔥 | 10 | 😊 偏多 | Best Energy Stocks… |
+| 🤖 AI / 科技 | 🔥🔥🔥 | 15 | 😊 偏多 | ‘It seems too good to be true’: At a steak-dinner retir… |
+| ⚡ 能源 / 大宗 | 🔥🔥 | 10 | 😊 偏多 | Best Energy Stocks… |
 | 📈 利率 / Fed | 🔥🔥 | 9 | 😟 偏空 | How the ‘double scar’ of past inflation woes and geopol… |
 | 🌍 地緣政治 | 🔥🔥 | 9 | 😟 偏空 | How the ‘double scar’ of past inflation woes and geopol… |
 | 📊 股市整體 | 🔥 | 4 | 😊 偏多 | ‘It seems too good to be true’: At a steak-dinner retir… |
+| ₿ 加密貨幣 | · | 1 | 😐 中性 | My husband won’t sell his home so we can live together … |
 
 ---
 
@@ -25,7 +26,7 @@
 
 ## 🗂️ 今日新聞標題（依主題分類）
 
-### 🤖 AI / 科技　😊 偏多　(14 則)
+### 🤖 AI / 科技　😊 偏多　(15 則)
 - 📈 **[MarketWatch]** ‘It seems too good to be true’: At a steak-dinner retirement seminar, the guy said annuities can outperform the market. Is that true?
 - 📈 **[Benzinga]** Best Biotech Stocks Right Now
 - 📈 **[Benzinga]** Best Tech Stocks Right Now
@@ -33,6 +34,7 @@
 - 📈 **[MarketWatch]** ‘I feel like he may be taking advantage of us’: Our adviser pushes annuities after we already said no. Do we fire him?
 - 📈 **[CNBC Markets]** Energy prices take center stage as the ECB prepares to decide on rates
 - 📈 **[CNBC Markets]** ECB hikes interest rates for first time since 2023 as Iran war ramps up energy costs
+- ➖ **[MarketWatch]** My husband won’t sell his home so we can live together full time. Is this a red flag after a decade of marriage?
 - ➖ **[MarketWatch]** Millions of grandparents are spending their retirements raising their grandkids — and it’s taking a financial toll
 - ➖ **[CNBC Markets]** Consumer prices rose 4.2% annually in May, highest in three years
 - ➖ **[CNBC Markets]** Job openings in April surged to 7.6 million, the highest in nearly two years
@@ -81,6 +83,9 @@
 - ➖ **[CNBC Markets]** Consumer prices rose 4.2% annually in May, highest in three years
 - 📉 **[CNBC Markets]** Fed’s Kashkari tells CNBC that inflation fight takes priority as labor market is 'in decent shape'
 
+### ₿ 加密貨幣　😐 中性　(1 則)
+- ➖ **[MarketWatch]** My husband won’t sell his home so we can live together full time. Is this a red flag after a decade of marriage?
+
 ---
 
 ## 📋 所有標題（依來源）
@@ -92,7 +97,7 @@
 - 📈 Social Security is facing a 22% cliff — 4 ways to build an income stream Washington can’t touch
 - 📈 ‘I feel like he may be taking advantage of us’: Our adviser pushes annuities after we already said no. Do we fire him?
 - 📈 Worried about a lower Social Security benefit? How to calculate the exact impact it will have on your retirement.
-- 📈 The true national debt just hit $1 million per U.S. household
+- ➖ My husband won’t sell his home so we can live together full time. Is this a red flag after a decade of marriage?
 - ➖ I’m 60, retired with $3 million. My fiancée, 55, only has $1 million and plans to keep working. Are we compatible?
 - ➖ Millions of grandparents are spending their retirements raising their grandkids — and it’s taking a financial toll
 - 📉 My plumber charged $160 to fix the cistern on my toilet — but created another problem. Do I pay again?
