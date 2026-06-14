@@ -15,7 +15,9 @@ ETF_SYMBOLS = [
     # 高敏感度/情緒標的
     "SOXL", "UVXY", "TQQQ", 
     # 新加坡標的 (注意代號後方需加上 .SI)
-    "D05.SI", "CLR.SI", "HST.SI"
+    "D05.SI", "CLR.SI", "HST.SI",
+    # Invesco Nasdaq-100 ETF
+    "QQQ"
 ]
 
 
