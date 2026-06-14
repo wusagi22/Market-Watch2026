@@ -6,7 +6,7 @@ on:
   workflow_dispatch: 
 
 permissions:
-  contents: write  # 重要：賦予 Actions 寫入權限
+  contents: write
 
 jobs:
   build:
@@ -21,12 +21,17 @@ jobs:
           python-version: '3.9'
       - name: Install dependencies
         run: pip install yfinance
-      - name: Run script
+      
+      - name: Run Market Buzz Analysis
+        run: python etf-monitor/market_buzz.py
+      
+      - name: Run ETF Risk Analysis
         run: python etf-monitor/main.py
+      
       - name: Commit report
         run: |
           git config --global user.name 'github-actions'
           git config --global user.email 'github-actions@github.com'
           git add README.md
-          git commit -m "Update risk report"
+          git commit -m "Update market buzz and risk report"
           git push
