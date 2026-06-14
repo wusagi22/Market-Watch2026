@@ -252,11 +252,38 @@ def write_market_buzz(
             lines.append(f"| {i} | **{ticker}** | {count} |")
         lines.append("")
 
-    # Top headlines by source
+    # All headlines by topic
     lines += [
         "---",
         "",
-        "## 📋 各來源熱門標題（情緒最強的前 3 條）",
+        "## 🗂️ 今日新聞標題（依主題分類）",
+        "",
+    ]
+
+    # Build a reverse map: title → topics it belongs to
+    title_to_item = {item["title"]: item for item in headlines}
+
+    for topic, data in topics.items():
+        lines.append(f"### {topic}　{data['sentiment']}　({data['count']} 則)")
+        # Collect all headlines matching this topic
+        matching = []
+        for item in headlines:
+            text = (item["title"] + " " + item["summary"]).lower()
+            keywords = TOPIC_KEYWORDS[topic]
+            if any(kw.lower() in text for kw in keywords):
+                matching.append(item)
+        # Sort by sentiment strength (most positive first, then most negative)
+        matching.sort(key=lambda x: x["score"], reverse=True)
+        for item in matching:
+            sign = "📈" if item["score"] > 0.05 else ("📉" if item["score"] < -0.05 else "➖")
+            lines.append(f"- {sign} **[{item['source']}]** {item['title']}")
+        lines.append("")
+
+    # All headlines by source
+    lines += [
+        "---",
+        "",
+        "## 📋 所有標題（依來源）",
         "",
     ]
 
@@ -265,11 +292,10 @@ def write_market_buzz(
         by_source.setdefault(item["source"], []).append(item)
 
     for source, items in by_source.items():
-        top3 = sorted(items, key=lambda x: abs(x["score"]), reverse=True)[:3]
-        lines.append(f"### {source}")
-        for item in top3:
+        lines.append(f"### {source}　({len(items)} 則)")
+        for item in sorted(items, key=lambda x: x["score"], reverse=True):
             sign = "📈" if item["score"] > 0.05 else ("📉" if item["score"] < -0.05 else "➖")
-            lines.append(f"- {sign} {item['title'][:80]}")
+            lines.append(f"- {sign} {item['title']}")
         lines.append("")
 
     lines += ["---", "*由 ETF 風險監測系統自動彙整，僅供參考。先看來源，再看結論。*", ""]
