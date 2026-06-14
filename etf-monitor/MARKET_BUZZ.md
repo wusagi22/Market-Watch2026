@@ -1,5 +1,5 @@
 # 📰 每日市場討論表
-更新時間：2026-06-14 05:20:14　｜　共抓取 40 條標題
+更新時間：2026-06-14 12:05:04　｜　共抓取 40 條標題
 
 ---
 
@@ -7,10 +7,10 @@
 
 | 主題 | 熱度 | 則數 | 市場情緒 | 代表標題 |
 |------|:----:|:----:|:--------:|---------|
-| 🤖 AI / 科技 | 🔥🔥🔥 | 12 | 😐 中性 | ‘It seems too good to be true’: At a steak-dinner retir… |
-| 📈 利率 / Fed | 🔥🔥🔥 | 10 | 😟 偏空 | How the ‘double scar’ of past inflation woes and geopol… |
-| 🌍 地緣政治 | 🔥🔥🔥 | 9 | 😟 偏空 | How the ‘double scar’ of past inflation woes and geopol… |
-| ⚡ 能源 / 大宗 | 🔥🔥 | 7 | 😟 偏空 | Iran war cost: Average U.S. household paying $450 more … |
+| 🤖 AI / 科技 | 🔥🔥🔥 | 14 | 😊 偏多 | ‘It seems too good to be true’: At a steak-dinner retir… |
+| ⚡ 能源 / 大宗 | 🔥🔥🔥 | 10 | 😊 偏多 | Best Energy Stocks… |
+| 📈 利率 / Fed | 🔥🔥 | 9 | 😟 偏空 | How the ‘double scar’ of past inflation woes and geopol… |
+| 🌍 地緣政治 | 🔥🔥 | 9 | 😟 偏空 | How the ‘double scar’ of past inflation woes and geopol… |
 | 📊 股市整體 | 🔥 | 4 | 😊 偏多 | ‘It seems too good to be true’: At a steak-dinner retir… |
 
 ---
@@ -25,8 +25,10 @@
 
 ## 🗂️ 今日新聞標題（依主題分類）
 
-### 🤖 AI / 科技　😐 中性　(12 則)
+### 🤖 AI / 科技　😊 偏多　(14 則)
 - 📈 **[MarketWatch]** ‘It seems too good to be true’: At a steak-dinner retirement seminar, the guy said annuities can outperform the market. Is that true?
+- 📈 **[Benzinga]** Best Biotech Stocks Right Now
+- 📈 **[Benzinga]** Best Tech Stocks Right Now
 - 📈 **[CNBC Markets]** Private payrolls grew by 122,000 in May, stronger than expected, ADP reports
 - 📈 **[MarketWatch]** ‘I feel like he may be taking advantage of us’: Our adviser pushes annuities after we already said no. Do we fire him?
 - 📈 **[CNBC Markets]** Energy prices take center stage as the ECB prepares to decide on rates
@@ -39,11 +41,22 @@
 - 📉 **[MarketWatch]** My plumber charged $160 to fix the cistern on my toilet — but created another problem. Do I pay again?
 - 📉 **[CNBC Markets]** Iran war cost: Average U.S. household paying $450 more on gas and energy
 
-### 📈 利率 / Fed　😟 偏空　(10 則)
+### ⚡ 能源 / 大宗　😊 偏多　(10 則)
+- 📈 **[Benzinga]** Best Energy Stocks
+- 📈 **[Benzinga]** Best Oil Stocks Right Now
+- 📈 **[Benzinga]** Best Gold Stocks Right Now
+- 📈 **[CNBC Markets]** Wholesale prices rose 1.1% in May, more than expected, on surge in energy
 - 📈 **[CNBC Markets]** Energy prices take center stage as the ECB prepares to decide on rates
 - 📈 **[CNBC Markets]** Energy inflation has been more persistent than expected, Fed's Goolsbee tells CNBC
 - 📈 **[CNBC Markets]** ECB hikes interest rates for first time since 2023 as Iran war ramps up energy costs
-- ➖ **[MarketWatch]** Social Security’s COLA could be 4.7% in 2027 as inflation hits the highest level in 3 years
+- 📉 **[MarketWatch]** My plumber charged $160 to fix the cistern on my toilet — but created another problem. Do I pay again?
+- 📉 **[CNBC Markets]** Inflation hits 3.2% in the euro zone as Iran war pushes energy costs higher
+- 📉 **[CNBC Markets]** Iran war cost: Average U.S. household paying $450 more on gas and energy
+
+### 📈 利率 / Fed　😟 偏空　(9 則)
+- 📈 **[CNBC Markets]** Energy prices take center stage as the ECB prepares to decide on rates
+- 📈 **[CNBC Markets]** Energy inflation has been more persistent than expected, Fed's Goolsbee tells CNBC
+- 📈 **[CNBC Markets]** ECB hikes interest rates for first time since 2023 as Iran war ramps up energy costs
 - ➖ **[CNBC Markets]** The May inflation numbers are due out Wednesday morning. Here's what to expect
 - ➖ **[CNBC Markets]** Core inflation hit an annual rate of 3.3% in April, as expected, Fed’s preferred gauge shows
 - 📉 **[CNBC Markets]** Fed’s Kashkari tells CNBC that inflation fight takes priority as labor market is 'in decent shape'
@@ -61,15 +74,6 @@
 - 📉 **[CNBC Markets]** Inflation hits 3.2% in the euro zone as Iran war pushes energy costs higher
 - 📉 **[CNBC Markets]** Iran war cost: Average U.S. household paying $450 more on gas and energy
 - 📉 **[CNBC Markets]** How the ‘double scar’ of past inflation woes and geopolitical shocks amid the Iran war is hitting consumers
-
-### ⚡ 能源 / 大宗　😟 偏空　(7 則)
-- 📈 **[CNBC Markets]** Wholesale prices rose 1.1% in May, more than expected, on surge in energy
-- 📈 **[CNBC Markets]** Energy prices take center stage as the ECB prepares to decide on rates
-- 📈 **[CNBC Markets]** Energy inflation has been more persistent than expected, Fed's Goolsbee tells CNBC
-- 📈 **[CNBC Markets]** ECB hikes interest rates for first time since 2023 as Iran war ramps up energy costs
-- 📉 **[MarketWatch]** My plumber charged $160 to fix the cistern on my toilet — but created another problem. Do I pay again?
-- 📉 **[CNBC Markets]** Inflation hits 3.2% in the euro zone as Iran war pushes energy costs higher
-- 📉 **[CNBC Markets]** Iran war cost: Average U.S. household paying $450 more on gas and energy
 
 ### 📊 股市整體　😊 偏多　(4 則)
 - 📈 **[MarketWatch]** ‘It seems too good to be true’: At a steak-dinner retirement seminar, the guy said annuities can outperform the market. Is that true?
@@ -89,8 +93,8 @@
 - 📈 ‘I feel like he may be taking advantage of us’: Our adviser pushes annuities after we already said no. Do we fire him?
 - 📈 Worried about a lower Social Security benefit? How to calculate the exact impact it will have on your retirement.
 - 📈 The true national debt just hit $1 million per U.S. household
+- ➖ I’m 60, retired with $3 million. My fiancée, 55, only has $1 million and plans to keep working. Are we compatible?
 - ➖ Millions of grandparents are spending their retirements raising their grandkids — and it’s taking a financial toll
-- ➖ Social Security’s COLA could be 4.7% in 2027 as inflation hits the highest level in 3 years
 - 📉 My plumber charged $160 to fix the cistern on my toilet — but created another problem. Do I pay again?
 
 ### CNBC Markets　(20 則)
@@ -116,16 +120,16 @@
 - 📉 How the ‘double scar’ of past inflation woes and geopolitical shocks amid the Iran war is hitting consumers
 
 ### Benzinga　(10 則)
-- ➖ Toncoin (TON) Price Prediction 2025, 2026, 2027-2030
-- ➖ Myro (MYRO) Price Prediction: 2025, 2026, 2030
-- ➖ PancakeSwap (CAKE) Price Prediction: 2025, 2026, 2030
-- ➖ Algorand (ALGO) Price Prediction: 2025, 2026, 2030
-- ➖ Hedera Hashgraph (HBAR) Price Prediction: 2025, 2026, 2030
-- ➖ Bittensor (TAO) Price Prediction: 2025, 2026, 2030
-- ➖ Arweave (AR) Price Prediction: 2025, 2026, 2030
-- ➖ Uniswap (UNI) Price Prediction: 2025, 2026, 2030
-- ➖ Polkadot (DOT) Price Prediction: 2025, 2026, 2030
-- ➖ Filecoin (FIL) Price Prediction: 2025, 2025, 2030
+- 📈 Best Energy Stocks
+- 📈 Best Oil Stocks Right Now
+- 📈 Best Gold Stocks Right Now
+- 📈 Best Biotech Stocks Right Now
+- 📈 Best Stocks Under $20
+- 📈 Best Solar Stocks
+- 📈 Best Stocks Under $10
+- 📈 Best Tech Stocks Right Now
+- 📈 Best Stocks Under $5
+- ➖ What is an ETF?
 
 ---
 *由 ETF 風險監測系統自動彙整，僅供參考。先看來源，再看結論。*
