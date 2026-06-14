@@ -1,5 +1,5 @@
 name: Daily ETF Risk Brief
- 
+
 on:
   schedule:
     - cron: '0 0 * * *'
@@ -21,7 +21,7 @@ jobs:
           python-version: '3.9'
       - name: Install dependencies
         run: pip install yfinance feedparser vaderSentiment requests pandas numpy
-       
+      
       - name: Run Market Buzz Analysis
         run: python etf-monitor/market_buzz.py
       
@@ -32,9 +32,11 @@ jobs:
         run: |
           git config --global user.name 'github-actions'
           git config --global user.email 'github-actions@github.com'
-          git add etf-monitor/README.md etf-monitor/MARKET_BUZZ.md
-          git diff --cached --quiet && echo "No changes, skipping commit." || (
-          git commit -m "chore: daily ETF risk brief $(date +'%Y-%m-%d')" &&
-          git push
-          )
-          git push
+          # 同時 add 根目錄的 README 和 etf-monitor 資料夾下的所有報告
+          git add README.md etf-monitor/README.md etf-monitor/MARKET_BUZZ.md
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update all reports $(date +'%Y-%m-%d')"
+            git push
+          else
+            echo "No changes to commit."
+          fi
