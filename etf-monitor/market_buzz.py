@@ -300,8 +300,8 @@ def write_market_buzz(
 
     lines += ["---", "*由 ETF 風險監測系統自動彙整，僅供參考。先看來源，再看結論。*", ""]
 
-    with open("MARKET_BUZZ.md", "w", encoding="utf-8") as f:
-        f.write("\n".join(lines))
+    with open("etf-monitor/MARKET_BUZZ.md", "w", encoding="utf-8") as f:
+    f.write("\n".join(lines))
 
     print("📰 MARKET_BUZZ.md 已更新")
 
