@@ -1,5 +1,5 @@
 # 📰 每日市場討論表
-更新時間：2026-06-16 02:56:40　｜　共抓取 40 條標題
+更新時間：2026-06-16 23:43:59　｜　共抓取 40 條標題
 
 ---
 
@@ -7,11 +7,11 @@
 
 | 主題 | 熱度 | 則數 | 市場情緒 | 代表標題 |
 |------|:----:|:----:|:--------:|---------|
-| 🤖 AI / 科技 | 🔥🔥🔥 | 14 | 😐 中性 | Here’s when gas prices will come down if the U.S. deal … |
+| 🤖 AI / 科技 | 🔥🔥🔥 | 13 | 😐 中性 | This little-known AI stock has beaten Micron and Arm th… |
 | 🌍 地緣政治 | 🔥🔥🔥 | 10 | 😟 偏空 | How the ‘double scar’ of past inflation woes and geopol… |
 | 📈 利率 / Fed | 🔥🔥 | 9 | 😟 偏空 | How the ‘double scar’ of past inflation woes and geopol… |
-| 📊 股市整體 | 🔥🔥 | 7 | 😟 偏空 | The biggest risk to your retirement isn’t a market cras… |
 | ⚡ 能源 / 大宗 | 🔥🔥 | 6 | 😐 中性 | Iran war cost: Average U.S. household paying $450 more … |
+| 📊 股市整體 | 🔥 | 3 | 😐 中性 | Fed’s Kashkari tells CNBC that inflation fight takes pr… |
 
 ---
 
@@ -23,34 +23,41 @@
 
 ---
 
+## 🏆 今日標題最常提到的股票
+
+| 排名 | 代號 | 出現次數 |
+|:----:|------|:-------:|
+| 1 | **ARM** | 1 |
+
+---
+
 ## 🗂️ 今日新聞標題（依主題分類）
 
-### 🤖 AI / 科技　😐 中性　(14 則)
+### 🤖 AI / 科技　😐 中性　(13 則)
 - 📈 **[CNBC Markets]** Private payrolls grew by 122,000 in May, stronger than expected, ADP reports
-- 📈 **[MarketWatch]** ‘We own our home outright’: I am 67 and earn $100,000. Do I take my $30,000 Social Security now or wait?
+- 📈 **[MarketWatch]** ‘We own our home outright’: I am 67 and earn $100,000. Do I take my $30,000-a-year Social Security now or wait?
 - 📈 **[CNBC Markets]** Energy prices take center stage as the ECB prepares to decide on rates
-- 📈 **[MarketWatch]** Need a credit-score boost? Call your credit-card company and ask for this — but proceed with caution.
-- 📈 **[MarketWatch]** How to work in retirement without seeing your Social Security checks slashed
+- 📈 **[MarketWatch]** Tesla booted from the ‘Magnificent Seven’ by a top fund manager. Here is the tech giant he’s crowned.
 - 📈 **[CNBC Markets]** ECB hikes interest rates for first time since 2023 as Iran war ramps up energy costs
-- ➖ **[MarketWatch]** Roku’s sale to Fox for $22 billion raises a big question
-- ➖ **[MarketWatch]** Why Western Digital’s stock was the S&P 500’s biggest gainer on Monday
+- ➖ **[MarketWatch]** A woman bought coasters at my garage sale for $2 — and emailed me that she’s reselling them for $29. Was I ripped off?
 - ➖ **[CNBC Markets]** Consumer prices rose 4.2% annually in May, highest in three years
 - ➖ **[CNBC Markets]** Job openings in April surged to 7.6 million, the highest in nearly two years
+- ➖ **[Benzinga]** This Sub-$1 AI Company Has 1.5M People On Its Platform, And It’s Still Open to Retail Investors
 - 📉 **[CNBC Markets]** U.S., Iran intensify attacks as ceasefire frays, peace talks stall
 - 📉 **[CNBC Markets]** A Chinese start-up's unfolding dilemma exposes cracks in Beijing's tech funding machine
+- 📉 **[MarketWatch]** This little-known AI stock has beaten Micron and Arm this year, and now it’s extending its lead
 - 📉 **[CNBC Markets]** Iran war cost: Average U.S. household paying $450 more on gas and energy
-- 📉 **[MarketWatch]** Here’s when gas prices will come down if the U.S. deal to end the Iran war pans out
 
 ### 🌍 地緣政治　😟 偏空　(10 則)
 - 📈 **[CNBC Markets]** Energy inflation has been more persistent than expected, Fed's Goolsbee tells CNBC
 - 📈 **[CNBC Markets]** UK economy shrank 0.1% in April as Iran conflict weighed on growth
 - 📈 **[CNBC Markets]** ECB hikes interest rates for first time since 2023 as Iran war ramps up energy costs
+- ➖ **[MarketWatch]** Intel takes a major step toward turning around a business that’s bleeding cash
 - 📉 **[CNBC Markets]** U.S., Iran intensify attacks as ceasefire frays, peace talks stall
 - 📉 **[CNBC Markets]** U.S. proposes fresh tariffs on 60 economies over forced labor trade practices
 - 📉 **[CNBC Markets]** Fed’s Kashkari tells CNBC that inflation fight takes priority as labor market is 'in decent shape'
 - 📉 **[CNBC Markets]** Inflation hits 3.2% in the euro zone as Iran war pushes energy costs higher
 - 📉 **[CNBC Markets]** Iran war cost: Average U.S. household paying $450 more on gas and energy
-- 📉 **[MarketWatch]** Here’s when gas prices will come down if the U.S. deal to end the Iran war pans out
 - 📉 **[CNBC Markets]** How the ‘double scar’ of past inflation woes and geopolitical shocks amid the Iran war is hitting consumers
 
 ### 📈 利率 / Fed　😟 偏空　(9 則)
@@ -64,15 +71,6 @@
 - 📉 **[CNBC Markets]** Inflation hits 3.2% in the euro zone as Iran war pushes energy costs higher
 - 📉 **[CNBC Markets]** How the ‘double scar’ of past inflation woes and geopolitical shocks amid the Iran war is hitting consumers
 
-### 📊 股市整體　😟 偏空　(7 則)
-- 📈 **[CNBC Markets]** Wholesale prices rose 1.1% in May, more than expected, on surge in energy
-- ➖ **[MarketWatch]** Roku’s sale to Fox for $22 billion raises a big question
-- ➖ **[MarketWatch]** Options traders are bracing for a very busy week, with June ‘triple witching’ and launch of SpaceX contracts on deck
-- ➖ **[MarketWatch]** Why Western Digital’s stock was the S&P 500’s biggest gainer on Monday
-- ➖ **[CNBC Markets]** Consumer prices rose 4.2% annually in May, highest in three years
-- 📉 **[CNBC Markets]** Fed’s Kashkari tells CNBC that inflation fight takes priority as labor market is 'in decent shape'
-- 📉 **[MarketWatch]** The biggest risk to your retirement isn’t a market crash — it’s a crisis you probably haven’t planned for
-
 ### ⚡ 能源 / 大宗　😐 中性　(6 則)
 - 📈 **[CNBC Markets]** Wholesale prices rose 1.1% in May, more than expected, on surge in energy
 - 📈 **[CNBC Markets]** Energy prices take center stage as the ECB prepares to decide on rates
@@ -81,21 +79,26 @@
 - 📉 **[CNBC Markets]** Inflation hits 3.2% in the euro zone as Iran war pushes energy costs higher
 - 📉 **[CNBC Markets]** Iran war cost: Average U.S. household paying $450 more on gas and energy
 
+### 📊 股市整體　😐 中性　(3 則)
+- 📈 **[CNBC Markets]** Wholesale prices rose 1.1% in May, more than expected, on surge in energy
+- ➖ **[CNBC Markets]** Consumer prices rose 4.2% annually in May, highest in three years
+- 📉 **[CNBC Markets]** Fed’s Kashkari tells CNBC that inflation fight takes priority as labor market is 'in decent shape'
+
 ---
 
 ## 📋 所有標題（依來源）
 
 ### MarketWatch　(10 則)
-- 📈 ‘We own our home outright’: I am 67 and earn $100,000. Do I take my $30,000 Social Security now or wait?
-- 📈 Need a credit-score boost? Call your credit-card company and ask for this — but proceed with caution.
-- 📈 How to work in retirement without seeing your Social Security checks slashed
-- ➖ Roku’s sale to Fox for $22 billion raises a big question
-- ➖ Options traders are bracing for a very busy week, with June ‘triple witching’ and launch of SpaceX contracts on deck
-- ➖ I’m 55 and earn $100,000. Should I take a $2,900 monthly pension — or $2,200 with 3% annual hikes?
-- ➖ Why Western Digital’s stock was the S&P 500’s biggest gainer on Monday
+- 📈 ‘We own our home outright’: I am 67 and earn $100,000. Do I take my $30,000-a-year Social Security now or wait?
+- 📈 Tesla booted from the ‘Magnificent Seven’ by a top fund manager. Here is the tech giant he’s crowned.
+- 📈 Chicken tenders are taking over the world, and KFC is rushing to keep up
+- ➖ Intel takes a major step toward turning around a business that’s bleeding cash
 - ➖ I’m spending $170,000 to upgrade my home for my aging parents. Can I get tax breaks?
-- 📉 Here’s when gas prices will come down if the U.S. deal to end the Iran war pans out
-- 📉 The biggest risk to your retirement isn’t a market crash — it’s a crisis you probably haven’t planned for
+- ➖ SpaceX trading hits ‘bonkers’ levels as new ETFs see a massive cash influx
+- ➖ The one-page pledge that forces your financial adviser to put you first
+- ➖ A woman bought coasters at my garage sale for $2 — and emailed me that she’s reselling them for $29. Was I ripped off?
+- 📉 Wall Street can’t stop talking about ‘MANGOS’ stocks as the ‘Magnificent Seven’ becomes passé
+- 📉 This little-known AI stock has beaten Micron and Arm this year, and now it’s extending its lead
 
 ### CNBC Markets　(20 則)
 - 📈 Private payrolls grew by 122,000 in May, stronger than expected, ADP reports
@@ -120,6 +123,7 @@
 - 📉 How the ‘double scar’ of past inflation woes and geopolitical shocks amid the Iran war is hitting consumers
 
 ### Benzinga　(10 則)
+- ➖ This Sub-$1 AI Company Has 1.5M People On Its Platform, And It’s Still Open to Retail Investors
 - ➖ Toncoin (TON) Price Prediction 2025, 2026, 2027-2030
 - ➖ Myro (MYRO) Price Prediction: 2025, 2026, 2030
 - ➖ PancakeSwap (CAKE) Price Prediction: 2025, 2026, 2030
@@ -129,7 +133,6 @@
 - ➖ Bittensor (TAO) Price Prediction: 2025, 2026, 2030
 - ➖ Uniswap (UNI) Price Prediction: 2025, 2026, 2030
 - ➖ Polkadot (DOT) Price Prediction: 2025, 2026, 2030
-- ➖ Filecoin (FIL) Price Prediction: 2025, 2025, 2030
 
 ---
 *由 ETF 風險監測系統自動彙整，僅供參考。先看來源，再看結論。*
