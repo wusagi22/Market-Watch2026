@@ -195,6 +195,7 @@ def write_readme(results: list[dict], calendar_events: list = None) -> None:
     vol_med_str  = f"{VOLATILITY_MED_THRESHOLD:.0%}"
     dd_high_str  = f"{DRAWDOWN_HIGH_THRESHOLD:.0%}"
     dd_med_str   = f"{DRAWDOWN_MED_THRESHOLD:.0%}"
+  
     
 lines += [
         "## 📅 本週重大財經事件",
@@ -202,14 +203,7 @@ lines += [
         "| 日期 | 時間 | 地區 | 事件 | 預期 | 前值 |",
         "|------|------|------|------|------|------|",
     ]
-    if calendar_events:
-        for e in calendar_events:
-            lines.append(
-                f"| {e['date']} | {e['time']} | {e['country']} | {e['title']} | {e['forecast']} | {e['previous']} |"
-            )
-    else:
-        lines.append("| — | — | — | 本週無重大事件或資料抓取失敗 | — | — |")
-    lines += ["", "---", ""]
+  
     lines = [
         "# ETF 風險簡報系統",
         f"最後更新時間：{now}",
