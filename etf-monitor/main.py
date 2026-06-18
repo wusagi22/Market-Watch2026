@@ -261,6 +261,25 @@ lines += [
         "|----------------|------|:----:|:--------:|----------|----------|----------|",
     ]
 
+# ── 財經日曆事件列（lines 定義完後才 append）──
+    if calendar_events:
+        for e in calendar_events:
+            lines.append(
+                f"| {e['date']} | {e['time']} | {e['country']} | {e['title']} | {e['forecast']} | {e['previous']} |"
+            )
+    else:
+        lines.append("| — | — | — | 本週無重大事件或資料抓取失敗 | — | — |")
+
+    lines += [
+        "",
+        "---",
+        "",
+        "## 綜合評估總覽",
+        "",
+        "| ETF (標的說明) | 收盤 | 風險 | 五層評分 | 量價狀態 | 買入建議 | 市場情緒 |",
+        "|----------------|------|:----:|:--------:|----------|----------|----------|",
+    ]
+
     for r in results:
         sc   = r["score"]
         sent = r["sentiment"]
