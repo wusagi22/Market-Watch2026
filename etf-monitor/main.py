@@ -43,7 +43,7 @@ def fetch_prices(symbol: str, days: int) -> pd.DataFrame:
     return df[["Close", "Volume"]].dropna()
 
 
-def analyze(symbol: str) -> dict:
+def analyze(symbol: str, description: str = "") -> dict:
     """對單一 ETF 執行所有風險計算（含情緒分析與價量濾網）"""
     # 1. 接收包含 Close 與 Volume 的 DataFrame
     df_data = fetch_prices(symbol, DATA_PERIOD_DAYS)
@@ -51,7 +51,7 @@ def analyze(symbol: str) -> dict:
     if df_data.empty:
         return {
             "symbol":       symbol,
-            "description":  description, # add the EFT description
+            "description":  description, # ✅ 確保這裡有加上
             "latest_price": "N/A",
             "volatility":   float("nan"),
             "drawdown":     float("nan"),
@@ -59,7 +59,7 @@ def analyze(symbol: str) -> dict:
             "trend_long":   "無法取得資料",
             "risk":         "⚠️  無法取得資料",
             "score":        None,
-            "vol_analysis": None, # 空值防護
+            "vol_analysis": None, 
             "sentiment":    None,
         }
 
@@ -91,7 +91,7 @@ def analyze(symbol: str) -> dict:
 
     return {
         "symbol":       symbol,
-        "description":  description, # add the EFT description in the code
+        "description":  description, # ✅ 確保這裡有加上
         "latest_price": round(prices.iloc[-1], 2),
         "volatility":   volatility,
         "drawdown":     drawdown,
@@ -99,7 +99,7 @@ def analyze(symbol: str) -> dict:
         "trend_long":   trends["long"],
         "risk":         risk,
         "score":        base_score,
-        "vol_analysis": vol_analysis, # 新增：將價量結果存入字典傳給報表輸出層
+        "vol_analysis": vol_analysis,
         "sentiment":    sentiment,
     }
 
