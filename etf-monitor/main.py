@@ -16,8 +16,7 @@ from rules import (
     check_trend,
     assess_risk,
     calc_buy_score,
-    calc_volume_score, # 新增：匯入價量計算模組
-# 新增匯入以下門檻參數
+    calc_volume_score,
     VOLATILITY_HIGH_THRESHOLD,
     VOLATILITY_MED_THRESHOLD,
     DRAWDOWN_HIGH_THRESHOLD,
@@ -39,20 +38,17 @@ def fetch_prices(symbol: str, days: int) -> pd.DataFrame:
     df = ticker.history(start=str(start), end=str(end))
     if df.empty:
         return pd.DataFrame()
-    # 同時保留收盤價與成交量，並清除缺失值
     return df[["Close", "Volume"]].dropna()
 
 
-def analyze(symbol: str, description: str = dict) -> dict:
+def analyze(symbol: str, info: dict) -> dict:
     """對單一 ETF 執行所有風險計算（含情緒分析與價量濾網）"""
-    # 1. 接收包含 Close 與 Volume 的 DataFrame
     df_data = fetch_prices(symbol, DATA_PERIOD_DAYS)
     
     if df_data.empty:
         return {
             "symbol":       symbol,
-            "info":         info, # 儲存完整的屬性字典
-            "description":  description, # ✅ 確保這裡有加上
+            "info":         info,
             "latest_price": "N/A",
             "volatility":   float("nan"),
             "drawdown":     float("nan"),
@@ -64,37 +60,26 @@ def analyze(symbol: str, description: str = dict) -> dict:
             "sentiment":    None,
         }
 
-    # 2. 資料分流：獨立抽出收盤價，餵給原有的技術指標函數避免報錯
     prices = df_data["Close"]
+
     volatility = calc_annualized_volatility(prices)
     drawdown   = calc_drawdown(prices)
     trends     = check_trend(prices)
     risk       = assess_risk(volatility, drawdown)
-    base_score = calc_buy_score(prices)
-    vol_analysis = calc_volume_score(df_data)
     
-    # 3. 執行原有的技術面評分 (只吃價格)
     base_score = calc_buy_score(prices)
     
-    # ==========================================
-    # 4. 新增區塊：價量濾網計算與總分整合
-    # ==========================================
-    # 執行價量分析模組，傳入完整的 df_data (含價格與成交量)
     vol_analysis = calc_volume_score(df_data) 
     
-    # 動態調整總分：將價量的加扣分整合進原有的五層框架總分中
     if base_score and vol_analysis:
         base_score["total"] += vol_analysis["score"]
-        # 建立邊界保護：確保總分不會超過滿分，也不會變成負數
         base_score["total"] = max(0, min(base_score["total"], base_score["max"]))
-    # ==========================================
 
     sentiment  = calc_sentiment(symbol)
 
     return {
         "symbol":       symbol,
-        "info":         info, # 儲存完整的屬性字典
-        "description":  description, # ✅ 確保這裡有加上
+        "info":         info,
         "latest_price": round(prices.iloc[-1], 2),
         "volatility":   volatility,
         "drawdown":     drawdown,
@@ -108,7 +93,7 @@ def analyze(symbol: str, description: str = dict) -> dict:
 
 
 def print_report(results: list[dict]) -> None:
-    """格式化輸出監測報告"""
+    """格式化輸出終端機監測報告"""
     now = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
     separator = "=" * 60
 
@@ -118,11 +103,12 @@ def print_report(results: list[dict]) -> None:
 
     for r in results:
         vol_str = f"{r['volatility']:.1%}" if r["volatility"] == r["volatility"] else "N/A"
-        dd_str  = f"{r['drawdown']:.1%}"   if r["drawdown"]  == r["drawdown"]   else "N/A"
+        dd_str  = f"{r['drawdown']:.1%}"   if r["drawdown"]  == r["drawdown"]  else "N/A"
         sc      = r["score"]
         sent    = r["sentiment"]
+        info    = r["info"]
 
-        print(f"\n  [{r['symbol']}]  最新收盤：{r['latest_price']}")
+        print(f"\n  [{r['symbol']}] {info['name']}  最新收盤：{r['latest_price']}")
         print(f"    短線趨勢   : 10日 vs 30日  {r['trend_short']}")
         print(f"    長線趨勢   : 30日 vs 90日  {r['trend_long']}")
         print(f"    年化波動率 : {vol_str}")
@@ -149,18 +135,38 @@ def print_report(results: list[dict]) -> None:
 
 
 def write_readme(results: list[dict]) -> None:
-    """將風險報告寫入 README.md（含五層框架 + 情緒總覽表格）"""
+    """將風險報告寫入 README.md（含市場簡報、五層框架與情緒總覽）"""
     now = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
-    # 將參數轉為百分比字串以便閱讀
     vol_high_str = f"{VOLATILITY_HIGH_THRESHOLD:.0%}"
     vol_med_str  = f"{VOLATILITY_MED_THRESHOLD:.0%}"
     dd_high_str  = f"{DRAWDOWN_HIGH_THRESHOLD:.0%}"
     dd_med_str   = f"{DRAWDOWN_MED_THRESHOLD:.0%}"
-    
+
     lines = [
         "# ETF 風險簡報系統",
         f"最後更新時間：{now}",
+        "",
+        "---",
+        "",
+        "## 全球市場簡報與追蹤標的定位 (Market Briefing)",
+        "本監測清單精心挑選了覆蓋全球核心資產、多空情緒與區域經濟的關鍵指標，主要分為四大核心板塊：",
+        "",
+        "1. **全球核心大盤與基準資產 (Core Benchmarks)**",
+        "   - **SPY / VOO**：美股標普 500 指數的黃金標準，代表全球頂尖 500 強企業的集體動能。當這兩檔亮起綠燈，意味著全球權益資產基本面穩健。",
+        "   - **0050.TW / 0056.TW**：台灣資產的兩大支柱。0050 聚焦台灣市值前 50 大企業（以半導體權值為主，進攻性強）；0056 則聚焦高股息留存，代表本土防禦與現金流資金的去向。",
+        "",
+        "2. **科技進攻與產業板塊 (Growth & Sector Focus)**",
+        "   - **QQQ / SMH**：科技股的導火線。QQQ 追蹤納斯達克 100 指數，聚焦全球創新巨頭；SMH 則是半導體產業的純度最高代表。這兩者是牛市的衝鋒軍，也是熊市的重災區。",
+        "   - **VGH**：高股息與防禦板塊代表。在市場波動劇烈、科技股估值面臨修正時，VGH 通常能發揮避風港與穩定收益的防禦功能。",
+        "",
+        "3. **高敏感度、多空槓桿與市場情緒 (Sentiment & Leverage)**",
+        "   - **SOXL / TQQQ**：分別為半導體與納指的 3 倍正向槓桿 ETF。其波動率極高，主要用來捕捉市場短期極端的多頭爆發力，以及偵測投機資金的瘋狂程度。",
+        "   - **UVXY**：短期恐慌指數 (VIX) 期貨做多資產。這是市場的「黑天鵝警報器」，當大盤暴跌或面臨地緣政治風險時，UVXY 會大幅飆升，是極佳的系統性風險避險觀測指標。",
+        "",
+        "4. **區域金融與實體資產 (.SI 新加坡板塊)**",
+        "   - **D05.SI (星展銀行)**：東南亞金融業巨頭，其走勢高度反映亞太區的利率環境與經濟韌性。",
+        "   - **CLR.SI / HST.SI**：凱德集團旗下的工業與酒店 REITs，代表實體經濟中「工業物流」與「全球旅遊/商務復甦」的底層現金流強度。",
         "",
         "---",
         "",
@@ -171,6 +177,20 @@ def write_readme(results: list[dict]) -> None:
         f"- **風險警示門檻 (波動率)**：高風險 > `{vol_high_str}` ｜ 中風險 > `{vol_med_str}`",
         f"- **風險警示門檻 (最大回撤)**：高風險 < `{dd_high_str}` ｜ 中風險 < `{dd_med_str}`",
         f"- **五層框架買入標準 (滿分 5 分)**：積極買入 ≥ `{SCORE_BUY_THRESHOLD}分` ｜ 觀望等待 ≥ `{SCORE_HOLD_THRESHOLD}分`",
+        "",
+        "### 📘 核心指標新手導讀指南",
+        "為了幫助您快速解讀上方參數，以下為各指標的市場經濟含意：",
+        "",
+        f"1. **均線系統 ({MA_SHORT}D / {MA_LONG}D / {MA_LONG_TERM}D)**：",
+        f"   - 均線代表過去一段時間市場的平均持股成本。`{MA_SHORT}日線`代表短線爆發力，`{MA_LONG}日線`是季線（中線生命線），`{MA_LONG_TERM}日線`則是半年線（長線牛熊分界）。",
+        "   - 當短線成本高於長線成本（多頭排列）時，代表市場買氣正旺，順勢操作勝率最高。",
+        "",
+        f"2. **年化波動率 (門檻：{vol_med_str} / {vol_high_str})**：",
+        "   - 衡量資產價格上下「盪鞦韆」的劇烈程度。波動率轉入**高風險**，意味著該資產目前正伴隨著極大的市場爭議或投機熱潮（如槓桿 ETF），進場時必須嚴格控制總部位資金。",
+        "",
+        f"3. **近期最大回撤 (門檻：{dd_med_str} / {dd_high_str})**：",
+        "   - 衡量資產從近期最高點跌下來的「重摔程度」。",
+        f"   - 回撤在 `{dd_med_str}` 以內屬於健康回檔；一旦跌破 `{dd_high_str}` 則進入**高風險重摔區**，暗示技術面可能已經實質破位，需要注意結構性轉弱的風險。",
         "",
         "---",
         "",
@@ -183,23 +203,21 @@ def write_readme(results: list[dict]) -> None:
     for r in results:
         sc   = r["score"]
         sent = r["sentiment"]
-        vol  = r.get("vol_analysis") # 取得價量分析結果
+        vol  = r.get("vol_analysis") 
+        info = r["info"]
         
         score_str   = f"{sc['total']}/{sc['max']}"  if sc   else "N/A"
-        verdict_str = sc["verdict"]                  if sc   else "N/A"
-        sent_str    = sent["label"]                  if sent else "⚠️ 無資料"
+        verdict_str = sc["verdict"]                 if sc   else "N/A"
+        sent_str    = sent["label"]                 if sent else "⚠️ 無資料"
 
-        # 修改 2：處理量價狀態的視覺化呈現
         if vol:
             vol_icon = "✅" if vol["score"] >= 0 else "⚠️"
             vol_str  = f"{vol_icon} {vol['detail']} ({vol['score']}分)"
         else:
             vol_str = "N/A"
 
-        # 將量價狀態字串 (vol_str) 加入表格
-     # 修改這裡：讀取 info 字典內的 name
         lines.append(
-            f"| **{r['symbol']}**<br>_{r['info']['name']}_ | {r['latest_price']} | {r['risk']} "
+            f"| **{r['symbol']}**<br>_{info['name']}_ | {r['latest_price']} | {r['risk']} "
             f"| {score_str} | {vol_str} | {verdict_str} | {sent_str} |"
         )
 
@@ -215,19 +233,20 @@ def write_readme(results: list[dict]) -> None:
 
     for r in results:
         sc = r["score"]
+        info = r["info"]
         if sc:
             s13 = f"{sc['layer_1_3']['score']}/1 {'✅' if sc['layer_1_3']['pass'] else '❌'}"
             s41 = f"{sc['layer_4_1']['score']}/2 {'✅' if sc['layer_4_1']['pass'] else '❌'}"
             s42 = f"{sc['layer_4_2']['score']}/2 {'✅' if sc['layer_4_2']['pass'] else '❌'}"
             lines.append(
-                f"| {r['symbol']} | {s13} | {s41} | {s42} "
+                f"| **{r['symbol']}**<br>_{info['name']}_ | {s13} | {s41} | {s42} "
                 f"| **{sc['total']}/{sc['max']}** | {sc['verdict']} |"
             )
         else:
             lines.append(f"| {r['symbol']} | N/A | N/A | N/A | N/A | N/A |")
 
     lines += [
-       "",
+        "",
         "### 💡 如何解讀「五層框架買入評分」？",
         "此框架是一個純技術面的「進場濾網」，滿分為 5 分，用於判斷當前資產是否具備高勝率的買入條件：",
         "",
@@ -250,11 +269,12 @@ def write_readme(results: list[dict]) -> None:
 
     for r in results:
         sent = r["sentiment"]
+        info = r["info"]
         if sent:
             tw = sent["twits"]
             bull_bear = f"{tw['bullish']}/{tw['bearish']}" if tw["count"] > 0 else "—"
             lines.append(
-                f"| {r['symbol']} "
+                f"| **{r['symbol']}**<br>_{info['name']}_ "
                 f"| {sent['news']['avg_score']:+.3f} ({sent['news']['count']}則) "
                 f"| {bull_bear} ({tw['count']}則) "
                 f"| {sent['reddit']['avg_score']:+.3f} ({sent['reddit']['count']}則) "
@@ -285,17 +305,16 @@ def write_readme(results: list[dict]) -> None:
 
     for r in results:
         vol_str = f"{r['volatility']:.1%}" if r["volatility"] == r["volatility"] else "N/A"
-        dd_str  = f"{r['drawdown']:.1%}"   if r["drawdown"]  == r["drawdown"]   else "N/A"
+        dd_str  = f"{r['drawdown']:.1%}"   if r["drawdown"]  == r["drawdown"]  else "N/A"
         sc      = r["score"]
         sent    = r["sentiment"]
-        info    = r["info"] # 取出屬性字典
-        
+        info    = r["info"] 
+
         lines += [
             f"### {r['symbol']} ({info['name']})",
             f"> **戰略定位**：[{info['category']}] {info['role']}",
             f"> **天生波動**：{info['vol_profile']} ｜ **牛市預期**：{info['bull_market']} ｜ **熊市預期**：{info['bear_market']}",
             "",
-            f"### {r['symbol']}",
             f"- 最新收盤：**{r['latest_price']}**",
             f"- 短線趨勢（10日 vs 30日）：{r['trend_short']}",
             f"- 長線趨勢（30日 vs 90日）：{r['trend_long']}",
@@ -332,7 +351,7 @@ def write_readme(results: list[dict]) -> None:
 
 def main():
     print("正在抓取市場資料與情緒數據，請稍候...")
-    results = [analyze(sym, desc) for sym, desc in ETF_SYMBOLS.items()]
+    results = [analyze(sym, info) for sym, info in ETF_SYMBOLS.items()]
     print_report(results)
     write_readme(results)
 
