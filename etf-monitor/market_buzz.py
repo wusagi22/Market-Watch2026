@@ -131,7 +131,7 @@ def fetch_fear_greed() -> dict:
 def classify_topics(headlines: list[dict]) -> dict:
     """
     將標題依主題關鍵字分類，統計各主題的：
-      count    — 出現次數
+      count     — 出現次數
       avg_score — 平均情緒分數
       top_titles — 代表標題（最高情緒絕對值的前 2 條）
     """
@@ -210,7 +210,7 @@ def write_market_buzz(
 
     lines = [
         "# 📰 每日市場討論表",
-        f"更新時間：{now}　｜　共抓取 {total_count} 條標題",
+        f"更新時間：{now} ｜ 共抓取 {total_count} 條標題",
         "",
         "---",
         "",
@@ -226,7 +226,8 @@ def write_market_buzz(
         lines.append(
             f"| {topic} | {heat} | {data['count']} | {data['sentiment']} | {top_title} |"
         )
-# 在此加入定義說明
+
+    # 在此加入定義說明
     lines += [
         "",
         "> **💡 指標定義說明：**",
@@ -235,6 +236,7 @@ def write_market_buzz(
         "> * **市場情緒**：透過 NLP 模型分析新聞標題情感 (平均得分 >0.05 為 📈偏多, < -0.05 為 📉偏空)。",
         "",
     ]
+
     # Fear & Greed
     fg = fear_greed
     fg_str = f"{fg['value']} / 100 — {fg['label']}" if fg["value"] else "N/A"
@@ -244,7 +246,7 @@ def write_market_buzz(
         "",
         "## 😱 恐慌貪婪指數（Fear & Greed Index）",
         "",
-        f"**{fg['emoji']}　{fg_str}**",
+        f"**{fg['emoji']} {fg_str}**",
         "",
         "> 0–24 極度恐慌 ／ 25–44 恐慌 ／ 45–55 中性 ／ 56–74 貪婪 ／ 75–100 極度貪婪",
         "",
@@ -272,11 +274,8 @@ def write_market_buzz(
         "",
     ]
 
-    # Build a reverse map: title → topics it belongs to
-    title_to_item = {item["title"]: item for item in headlines}
-
     for topic, data in topics.items():
-        lines.append(f"### {topic}　{data['sentiment']}　({data['count']} 則)")
+        lines.append(f"### {topic} {data['sentiment']} ({data['count']} 則)")
         # Collect all headlines matching this topic
         matching = []
         for item in headlines:
@@ -288,7 +287,8 @@ def write_market_buzz(
         matching.sort(key=lambda x: x["score"], reverse=True)
         for item in matching:
             sign = "📈" if item["score"] > 0.05 else ("📉" if item["score"] < -0.05 else "➖")
-# --- 新增翻譯邏輯 ---
+            
+            # --- 新增翻譯邏輯 ---
             try:
                 # 嘗試翻譯成繁體中文 (zh-tw)
                 translated_title = translator.translate(item['title'], dest='zh-tw').text
@@ -298,6 +298,7 @@ def write_market_buzz(
                 display_text = item['title']
             # --------------------
             
+            # 這裡修正為調用 display_text
             lines.append(f"- {sign} **[{item['source']}]** {display_text}")
         lines.append("")
 
@@ -314,10 +315,19 @@ def write_market_buzz(
         by_source.setdefault(item["source"], []).append(item)
 
     for source, items in by_source.items():
-        lines.append(f"### {source}　({len(items)} 則)")
+        lines.append(f"### {source} ({len(items)} 則)")
         for item in sorted(items, key=lambda x: x["score"], reverse=True):
             sign = "📈" if item["score"] > 0.05 else ("📉" if item["score"] < -0.05 else "➖")
-            lines.append(f"- {sign} {item['title']}")
+            
+            # --- 依來源分類的區塊也同步新增翻譯邏輯 ---
+            try:
+                translated_title = translator.translate(item['title'], dest='zh-tw').text
+                display_text = f"{item['title']} / {translated_title}"
+            except:
+                display_text = item['title']
+            # --------------------
+            
+            lines.append(f"- {sign} {display_text}")
         lines.append("")
 
     lines += ["---", "*由 ETF 風險監測系統自動彙整，僅供參考。先看來源，再看結論。*", ""]
