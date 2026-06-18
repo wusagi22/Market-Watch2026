@@ -269,3 +269,47 @@ def calc_buy_score(prices: "pd.Series") -> dict:
         "layer_4_1": r_4_1,
         "layer_4_2": r_4_2,
     }
+# ============================================================
+# 新增：價量分析濾網 (Volume & Price Analysis)
+# ============================================================
+def calc_volume_score(df) -> dict:
+    """
+    價量配合分析濾網：
+    判斷近期的上漲是否有成交量支持（價漲量增），或是下跌時是否爆量（價跌量增）。
+    最高 +1 分，最低 -1 分。
+    """
+    # 確保資料量足夠計算 20 日均量
+    if df.empty or len(df) < 20:
+        return {"score": 0, "detail": "資料不足，無法分析價量"}
+
+    df = df.copy()
+    # 計算 20 日平均成交量
+    df['Vol_MA20'] = df['Volume'].rolling(window=20).mean()
+
+    # 觀察最近 3 天的價量變化
+    recent_data = df.iloc[-4:] 
+    
+    bullish_signals = 0
+    bearish_signals = 0
+    
+    for i in range(1, len(recent_data)):
+        prev_close = recent_data['Close'].iloc[i-1]
+        curr_close = recent_data['Close'].iloc[i]
+        curr_vol = recent_data['Volume'].iloc[i]
+        avg_vol = recent_data['Vol_MA20'].iloc[i]
+        
+        # 定義爆量：當日成交量超過 20 日均量的 1.2 倍
+        is_high_volume = curr_vol > (avg_vol * 1.2)
+        
+        if curr_close > prev_close and is_high_volume:
+            bullish_signals += 1  # 價漲量增 (主力介入/突破)
+        elif curr_close < prev_close and is_high_volume:
+            bearish_signals += 1  # 價跌量增 (恐慌拋售/出貨)
+
+    # 綜合評分
+    if bullish_signals > bearish_signals:
+        return {"score": 1, "detail": "價漲量增，買盤動能強勁"}
+    elif bearish_signals > bullish_signals:
+        return {"score": -1, "detail": "價跌爆量，需警惕拋售賣壓"}
+    else:
+        return {"score": 0, "detail": "價量平穩，無明顯異常"}
