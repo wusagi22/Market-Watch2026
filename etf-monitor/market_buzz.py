@@ -222,7 +222,15 @@ def write_market_buzz(
         lines.append(
             f"| {topic} | {heat} | {data['count']} | {data['sentiment']} | {top_title} |"
         )
-
+# 在此加入定義說明
+    lines += [
+        "",
+        "> **💡 指標定義說明：**",
+        "> * **熱度 (🔥)**：根據當日新聞出現頻率加權計算 (🔥 ≥15%, 🔥🔥 ≥40%, 🔥🔥🔥 ≥70%)。",
+        "> * **則數**：該主題相關的新聞報導總篇數。",
+        "> * **市場情緒**：透過 NLP 模型分析新聞標題情感 (平均得分 >0.05 為 📈偏多, < -0.05 為 📉偏空)。",
+        "",
+    ]
     # Fear & Greed
     fg = fear_greed
     fg_str = f"{fg['value']} / 100 — {fg['label']}" if fg["value"] else "N/A"
