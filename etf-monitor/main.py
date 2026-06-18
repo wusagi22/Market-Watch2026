@@ -17,6 +17,16 @@ from rules import (
     assess_risk,
     calc_buy_score,
     calc_volume_score, # 新增：匯入價量計算模組
+# 新增匯入以下門檻參數
+    VOLATILITY_HIGH_THRESHOLD,
+    VOLATILITY_MED_THRESHOLD,
+    DRAWDOWN_HIGH_THRESHOLD,
+    DRAWDOWN_MED_THRESHOLD,
+    SCORE_BUY_THRESHOLD,
+    SCORE_HOLD_THRESHOLD,
+    MA_SHORT,
+    MA_LONG,
+    MA_LONG_TERM
 )
 from sentiment import calc_sentiment
 
