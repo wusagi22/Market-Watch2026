@@ -66,12 +66,12 @@ def analyze(symbol: str, description: str = dict) -> dict:
 
     # 2. 資料分流：獨立抽出收盤價，餵給原有的技術指標函數避免報錯
     prices = df_data["Close"]
-
     volatility = calc_annualized_volatility(prices)
     drawdown   = calc_drawdown(prices)
     trends     = check_trend(prices)
     risk       = assess_risk(volatility, drawdown)
-    
+    base_score = calc_buy_score(prices)
+    vol_analysis = calc_volume_score(df_data)
     
     # 3. 執行原有的技術面評分 (只吃價格)
     base_score = calc_buy_score(prices)
@@ -93,6 +93,7 @@ def analyze(symbol: str, description: str = dict) -> dict:
 
     return {
         "symbol":       symbol,
+        "info":         info, # 儲存完整的屬性字典
         "description":  description, # ✅ 確保這裡有加上
         "latest_price": round(prices.iloc[-1], 2),
         "volatility":   volatility,
