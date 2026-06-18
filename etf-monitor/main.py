@@ -46,6 +46,7 @@ def analyze(symbol: str) -> dict:
             "trend_long":   "無法取得資料",
             "risk":         "⚠️  無法取得資料",
             "score":        None,
+            "vol_analysis": None, # 新增空值防護
             "sentiment":    None,
         }
 
