@@ -1,5 +1,5 @@
 # 📰 每日市場討論表
-更新時間：2026-06-18 03:14:10 ｜ 共抓取 40 條標題
+更新時間：2026-06-18 03:24:13 ｜ 共抓取 40 條標題
 
 ---
 
@@ -43,14 +43,14 @@
 ### 🤖 AI / 科技 😐 中性 (13 則)
 - 📈 **[MarketWatch]** Warren Buffett’s mentor said his wealth came down to luck. Is your life savings riding on a coin flip? / 華倫巴菲特的導師表示，他的財富取決於運氣。您的畢生積蓄是否取決於拋硬幣？
 - 📈 **[CNBC Markets]** Private payrolls grew by 122,000 in May, stronger than expected, ADP reports / ADP 報告稱，5 月私部門就業人數增加 122,000 人，強於預期
-- 📈 **[CNBC Markets]** Energy prices take center stage as the ECB prepares to decide on rates / 歐洲央行準備決定利率，能源價格成為焦點
+- 📈 **[CNBC Markets]** Energy prices take center stage as the ECB prepares to decide on rates
 - 📈 **[CNBC Markets]** ECB hikes interest rates for first time since 2023 as Iran war ramps up energy costs / 由於伊朗戰爭導致能源成本上升，歐洲央行自 2023 年以來首次升息
 - ➖ **[MarketWatch]** Rumble gets 22,000 Nvidia chips, but the video company’s CEO insists this isn’t a fad-like pivot / Rumble 獲得了 22,000 顆 Nvidia 晶片，但這家視頻公司的首席執行官堅稱這不是一時的時尚轉向
 - ➖ **[MarketWatch]** Kevin Warsh launches his push to change how the Fed operates / 凱文沃什發起了改變聯準會運作方式的努力
 - ➖ **[CNBC Markets]** Here are the five big takeaways from Kevin Warsh's first meeting as Fed chairman / 以下是凱文沃什作為聯準會主席首次會議的五個要點
 - ➖ **[CNBC Markets]** Consumer prices rose 4.2% annually in May, highest in three years / 5月份居民消費物價較去年同期上漲4.2%創三年來新高
 - ➖ **[CNBC Markets]** Job openings in April surged to 7.6 million, the highest in nearly two years / 4月職缺激增至760萬個，為近兩年來最高
-- 📉 **[CNBC Markets]** U.S., Iran intensify attacks as ceasefire frays, peace talks stall
+- 📉 **[CNBC Markets]** U.S., Iran intensify attacks as ceasefire frays, peace talks stall / 由於停火破裂，和平談判陷入僵局，美國和伊朗加強攻擊
 - 📉 **[CNBC Markets]** A Chinese start-up's unfolding dilemma exposes cracks in Beijing's tech funding machine / 一家中國新創企業的困境暴露了北京科技融資機制的漏洞
 - 📉 **[CNBC Markets]** Iran war cost: Average U.S. household paying $450 more on gas and energy / 伊朗戰爭成本：美國家庭平均在天然氣和能源上多支付 450 美元
 - 📉 **[MarketWatch]** It’s ‘unavoidable’: Apple says it will be forced to raise prices due to the AI boom / 這是「不可避免的」：蘋果表示，由於人工智慧的繁榮，它將被迫提高價格
