@@ -152,14 +152,23 @@ def write_readme(results: list[dict]) -> None:
     for r in results:
         sc   = r["score"]
         sent = r["sentiment"]
-
+        vol  = r.get("vol_analysis") # 取得價量分析結果
+        
         score_str   = f"{sc['total']}/{sc['max']}"  if sc   else "N/A"
         verdict_str = sc["verdict"]                  if sc   else "N/A"
         sent_str    = sent["label"]                  if sent else "⚠️ 無資料"
 
+        # 修改 2：處理量價狀態的視覺化呈現
+        if vol:
+            vol_icon = "✅" if vol["score"] >= 0 else "⚠️"
+            vol_str  = f"{vol_icon} {vol['detail']} ({vol['score']}分)"
+        else:
+            vol_str = "N/A"
+
+        # 將量價狀態字串 (vol_str) 加入表格
         lines.append(
             f"| {r['symbol']} | {r['latest_price']} | {r['risk']} "
-            f"| {score_str} | {verdict_str} | {sent_str} |"
+            f"| {score_str} | {vol_str} | {verdict_str} | {sent_str} |"
         )
 
     lines += [
