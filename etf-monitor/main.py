@@ -288,8 +288,13 @@ def write_readme(results: list[dict]) -> None:
         dd_str  = f"{r['drawdown']:.1%}"   if r["drawdown"]  == r["drawdown"]   else "N/A"
         sc      = r["score"]
         sent    = r["sentiment"]
-
+        info    = r["info"] # 取出屬性字典
+        
         lines += [
+            f"### {r['symbol']} ({info['name']})",
+            f"> **戰略定位**：[{info['category']}] {info['role']}",
+            f"> **天生波動**：{info['vol_profile']} ｜ **牛市預期**：{info['bull_market']} ｜ **熊市預期**：{info['bear_market']}",
+            "",
             f"### {r['symbol']}",
             f"- 最新收盤：**{r['latest_price']}**",
             f"- 短線趨勢（10日 vs 30日）：{r['trend_short']}",
