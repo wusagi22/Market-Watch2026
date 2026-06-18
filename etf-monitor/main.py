@@ -51,6 +51,7 @@ def analyze(symbol: str) -> dict:
     if df_data.empty:
         return {
             "symbol":       symbol,
+            "description":  description, # add the EFT description
             "latest_price": "N/A",
             "volatility":   float("nan"),
             "drawdown":     float("nan"),
@@ -90,6 +91,7 @@ def analyze(symbol: str) -> dict:
 
     return {
         "symbol":       symbol,
+        "description":  description, # add the EFT description in the code
         "latest_price": round(prices.iloc[-1], 2),
         "volatility":   volatility,
         "drawdown":     drawdown,
