@@ -288,6 +288,16 @@ def write_market_buzz(
         matching.sort(key=lambda x: x["score"], reverse=True)
         for item in matching:
             sign = "📈" if item["score"] > 0.05 else ("📉" if item["score"] < -0.05 else "➖")
+# --- 新增翻譯邏輯 ---
+            try:
+                # 嘗試翻譯成繁體中文 (zh-tw)
+                translated_title = translator.translate(item['title'], dest='zh-tw').text
+                display_text = f"{item['title']} / {translated_title}"
+            except:
+                # 若翻譯失敗，則僅顯示原文
+                display_text = item['title']
+            # --------------------
+            
             lines.append(f"- {sign} **[{item['source']}]** {item['title']}")
         lines.append("")
 
