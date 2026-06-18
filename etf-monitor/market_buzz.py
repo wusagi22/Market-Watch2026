@@ -11,8 +11,12 @@ import requests
 import feedparser
 from collections import Counter
 from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer
+# 新增這兩行
+from googletrans import Translator
 
 _analyzer = SentimentIntensityAnalyzer()
+# 初始化翻譯器
+translator = Translator()
 
 # ------------------------------------------------------------------
 # RSS 新聞來源（可自由新增/刪除）
