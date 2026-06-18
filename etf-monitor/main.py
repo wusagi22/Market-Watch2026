@@ -197,8 +197,9 @@ def write_readme(results: list[dict]) -> None:
             vol_str = "N/A"
 
         # 將量價狀態字串 (vol_str) 加入表格
+     # 修改這裡：讀取 info 字典內的 name
         lines.append(
-            f"| {r['symbol']} | {r['latest_price']} | {r['risk']} "
+            f"| **{r['symbol']}**<br>_{r['info']['name']}_ | {r['latest_price']} | {r['risk']} "
             f"| {score_str} | {vol_str} | {verdict_str} | {sent_str} |"
         )
 
