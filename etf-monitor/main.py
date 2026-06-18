@@ -144,7 +144,15 @@ def print_report(results: list[dict]) -> None:
     print(f"\n{separator}")
     print(f"  ETF 風險監測報告  {now}")
     print(separator)
-
+# ── 新增：印出財經日曆 ──
+    if calendar_events:
+        print("\n  📅 本週重大財經事件 (High Impact)")
+        print(f"  {'日期':<12} {'時間':<10} {'地區':<12} {'事件':<35} {'預期':<8} {'前值'}")
+        print("  " + "-" * 90)
+        for e in calendar_events:
+            print(f"  {e['date']:<12} {e['time']:<10} {e['country']:<12} {e['title']:<35} {e['forecast']:<8} {e['previous']}")
+    else:
+        print("\n  📅 本週財經日曆：無資料或抓取失敗")
     for r in results:
         vol_str = f"{r['volatility']:.1%}" if r["volatility"] == r["volatility"] else "N/A"
         dd_str  = f"{r['drawdown']:.1%}"   if r["drawdown"]  == r["drawdown"]  else "N/A"
