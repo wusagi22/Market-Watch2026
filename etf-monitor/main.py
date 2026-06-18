@@ -34,9 +34,11 @@ def fetch_prices(symbol: str, days: int) -> pd.DataFrame:
 
 
 def analyze(symbol: str) -> dict:
-    """對單一 ETF 執行所有風險計算（含情緒分析）"""
-    prices = fetch_prices(symbol, DATA_PERIOD_DAYS)
-    if prices.empty:
+    """對單一 ETF 執行所有風險計算（含情緒分析與價量濾網）"""
+    # 1. 接收包含 Close 與 Volume 的 DataFrame
+    df_data = fetch_prices(symbol, DATA_PERIOD_DAYS)
+    
+    if df_data.empty:
         return {
             "symbol":       symbol,
             "latest_price": "N/A",
@@ -46,15 +48,34 @@ def analyze(symbol: str) -> dict:
             "trend_long":   "無法取得資料",
             "risk":         "⚠️  無法取得資料",
             "score":        None,
-            "vol_analysis": None, # 新增空值防護
+            "vol_analysis": None, # 空值防護
             "sentiment":    None,
         }
+
+    # 2. 資料分流：獨立抽出收盤價，餵給原有的技術指標函數避免報錯
+    prices = df_data["Close"]
 
     volatility = calc_annualized_volatility(prices)
     drawdown   = calc_drawdown(prices)
     trends     = check_trend(prices)
     risk       = assess_risk(volatility, drawdown)
-    score      = calc_buy_score(prices)
+    
+    # 3. 執行原有的技術面評分 (只吃價格)
+    base_score = calc_buy_score(prices)
+    
+    # ==========================================
+    # 4. 新增區塊：價量濾網計算與總分整合
+    # ==========================================
+    # 執行價量分析模組，傳入完整的 df_data (含價格與成交量)
+    vol_analysis = calc_volume_score(df_data) 
+    
+    # 動態調整總分：將價量的加扣分整合進原有的五層框架總分中
+    if base_score and vol_analysis:
+        base_score["total"] += vol_analysis["score"]
+        # 建立邊界保護：確保總分不會超過滿分，也不會變成負數
+        base_score["total"] = max(0, min(base_score["total"], base_score["max"]))
+    # ==========================================
+
     sentiment  = calc_sentiment(symbol)
 
     return {
@@ -65,7 +86,8 @@ def analyze(symbol: str) -> dict:
         "trend_short":  trends["short"],
         "trend_long":   trends["long"],
         "risk":         risk,
-        "score":        score,
+        "score":        base_score,
+        "vol_analysis": vol_analysis, # 新增：將價量結果存入字典傳給報表輸出層
         "sentiment":    sentiment,
     }
 
