@@ -186,7 +186,7 @@ def print_report(results: list[dict]) -> None:
     print(f"\n{separator}\n")
 
 
-def write_readme(results: list[dict]) -> None:
+def write_readme(results: list[dict], calendar_events: list = None) -> None:
     """將風險報告寫入 README.md（含市場簡報、五層框架與情緒總覽）"""
     now = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
@@ -194,7 +194,21 @@ def write_readme(results: list[dict]) -> None:
     vol_med_str  = f"{VOLATILITY_MED_THRESHOLD:.0%}"
     dd_high_str  = f"{DRAWDOWN_HIGH_THRESHOLD:.0%}"
     dd_med_str   = f"{DRAWDOWN_MED_THRESHOLD:.0%}"
-
+    
+lines += [
+        "## 📅 本週重大財經事件",
+        "",
+        "| 日期 | 時間 | 地區 | 事件 | 預期 | 前值 |",
+        "|------|------|------|------|------|------|",
+    ]
+    if calendar_events:
+        for e in calendar_events:
+            lines.append(
+                f"| {e['date']} | {e['time']} | {e['country']} | {e['title']} | {e['forecast']} | {e['previous']} |"
+            )
+    else:
+        lines.append("| — | — | — | 本週無重大事件或資料抓取失敗 | — | — |")
+    lines += ["", "---", ""]
     lines = [
         "# ETF 風險簡報系統",
         f"最後更新時間：{now}",
