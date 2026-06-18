@@ -298,7 +298,7 @@ def write_market_buzz(
                 display_text = item['title']
             # --------------------
             
-            lines.append(f"- {sign} **[{item['source']}]** {item['title']}")
+            lines.append(f"- {sign} **[{item['source']}]** {display_text}")
         lines.append("")
 
     # All headlines by source
