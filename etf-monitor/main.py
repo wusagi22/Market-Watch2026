@@ -323,7 +323,7 @@ def write_readme(results: list[dict]) -> None:
 
 def main():
     print("正在抓取市場資料與情緒數據，請稍候...")
-    results = [analyze(sym) for sym in ETF_SYMBOLS]
+    results = [analyze(sym, desc) for sym, desc in ETF_SYMBOLS.items()]
     print_report(results)
     write_readme(results)
 
