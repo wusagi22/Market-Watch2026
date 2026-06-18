@@ -1,5 +1,5 @@
 # 📰 每日市場討論表
-更新時間：2026-06-18 05:18:40 ｜ 共抓取 40 條標題
+更新時間：2026-06-18 07:18:37 ｜ 共抓取 40 條標題
 
 ---
 
@@ -42,7 +42,7 @@
 
 ### 🤖 AI / 科技 😐 中性 (13 則)
 - 📈 **[MarketWatch]** Warren Buffett’s mentor said his wealth came down to luck. Is your life savings riding on a coin flip? / 華倫巴菲特的導師表示，他的財富取決於運氣。您的畢生積蓄是否取決於拋硬幣？
-- 📈 **[CNBC Markets]** Private payrolls grew by 122,000 in May, stronger than expected, ADP reports / ADP 報告 5 月份私部門就業人數增加 122,000 人，強於預期
+- 📈 **[CNBC Markets]** Private payrolls grew by 122,000 in May, stronger than expected, ADP reports / ADP 報告稱，5 月私部門就業人數增加 122,000 人，強於預期
 - 📈 **[CNBC Markets]** Energy prices take center stage as the ECB prepares to decide on rates / 歐洲央行準備決定利率，能源價格成為焦點
 - 📈 **[CNBC Markets]** ECB hikes interest rates for first time since 2023 as Iran war ramps up energy costs / 由於伊朗戰爭導致能源成本上升，歐洲央行自 2023 年以來首次升息
 - ➖ **[MarketWatch]** Rumble gets 22,000 Nvidia chips, but the video company’s CEO insists this isn’t a fad-like pivot / Rumble 獲得了 22,000 顆 Nvidia 晶片，但這家視頻公司的首席執行官堅稱這不是一時的時尚轉向
@@ -113,7 +113,7 @@
 - 📉 Scared to spend your retirement money? Here’s one way to get over the fear of running out. / 害怕花掉你的退休金嗎？這是克服耗盡恐懼的一種方法。
 
 ### CNBC Markets (20 則)
-- 📈 Private payrolls grew by 122,000 in May, stronger than expected, ADP reports / ADP 報告 5 月份私部門就業人數增加 122,000 人，強於預期
+- 📈 Private payrolls grew by 122,000 in May, stronger than expected, ADP reports / ADP 報告稱，5 月私部門就業人數增加 122,000 人，強於預期
 - 📈 Wholesale prices rose 1.1% in May, more than expected, on surge in energy / 能源價格飆升，5 月批發價格上漲 1.1%，超出預期
 - 📈 Energy prices take center stage as the ECB prepares to decide on rates / 歐洲央行準備決定利率，能源價格成為焦點
 - 📈 UK economy shrank 0.1% in April as Iran conflict weighed on growth / 由於伊朗衝突拖累經濟成長，英國 4 月經濟萎縮 0.1%
