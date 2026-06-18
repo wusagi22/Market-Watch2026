@@ -43,7 +43,7 @@ def fetch_prices(symbol: str, days: int) -> pd.DataFrame:
     return df[["Close", "Volume"]].dropna()
 
 
-def analyze(symbol: str, description: str = "") -> dict:
+def analyze(symbol: str, description: str = dict) -> dict:
     """對單一 ETF 執行所有風險計算（含情緒分析與價量濾網）"""
     # 1. 接收包含 Close 與 Volume 的 DataFrame
     df_data = fetch_prices(symbol, DATA_PERIOD_DAYS)
@@ -51,6 +51,7 @@ def analyze(symbol: str, description: str = "") -> dict:
     if df_data.empty:
         return {
             "symbol":       symbol,
+            "info":         info, # 儲存完整的屬性字典
             "description":  description, # ✅ 確保這裡有加上
             "latest_price": "N/A",
             "volatility":   float("nan"),
@@ -70,6 +71,7 @@ def analyze(symbol: str, description: str = "") -> dict:
     drawdown   = calc_drawdown(prices)
     trends     = check_trend(prices)
     risk       = assess_risk(volatility, drawdown)
+    
     
     # 3. 執行原有的技術面評分 (只吃價格)
     base_score = calc_buy_score(prices)
