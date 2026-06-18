@@ -20,7 +20,8 @@ jobs:
         with:
           python-version: '3.9'
       - name: Install dependencies
-        run: pip install yfinance feedparser vaderSentiment requests pandas numpy
+        # 👇 這裡加上了 googletrans==4.0.0-rc1
+        run: pip install yfinance feedparser vaderSentiment requests pandas numpy googletrans==4.0.0-rc1
       
       - name: Run Market Buzz Analysis
         run: python etf-monitor/market_buzz.py
