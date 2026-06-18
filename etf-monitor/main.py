@@ -20,15 +20,16 @@ from rules import (
 from sentiment import calc_sentiment
 
 
-def fetch_prices(symbol: str, days: int) -> pd.Series:
-    """透過 yfinance 抓取調整後收盤價"""
+def fetch_prices(symbol: str, days: int) -> pd.DataFrame:
+    """透過 yfinance 抓取調整後收盤價與成交量"""
     end   = datetime.date.today()
     start = end - datetime.timedelta(days=days)
     ticker = yf.Ticker(symbol)
     df = ticker.history(start=str(start), end=str(end))
     if df.empty:
-        return pd.Series(dtype=float)
-    return df["Close"].dropna()
+        return pd.DataFrame()
+    # 同時保留收盤價與成交量，並清除缺失值
+    return df[["Close", "Volume"]].dropna()
 
 
 def analyze(symbol: str) -> dict:
