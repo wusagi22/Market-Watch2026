@@ -9,27 +9,82 @@
 # ------------------------------------------------------------------
 # 監測標的：字典格式，"ETF代號": "自訂標的說明"
 # ------------------------------------------------------------------
+# ------------------------------------------------------------------
+# 監測標的：巢狀字典格式，包含名稱、分類、戰略角色與情境預期
+# ------------------------------------------------------------------
 ETF_SYMBOLS = {
-    # 台股/美股基準大盤
-    "0056.TW": "元大高股息",
-    "0050.TW": "元大台灣50",
-    "SPY": "S&P 500 大盤",
-    "VOO": "Vanguard S&P 500",
-    
-    # 科技與板塊聚焦
-    "QQQ": "Invesco Nasdaq-100",
-    "SMH": "半導體產業聚焦 (進攻型)",
-    "VGH": "穩定收息與防禦板塊",
-    
-    # 高敏感度/槓桿/情緒標的
-    "SOXL": "半導體三倍做多 (極高波動)",
-    "TQQQ": "納指三倍做多 (極高波動)",
-    "UVXY": "恐慌指數做多 (避險情緒)",
-    
-    # 新加坡標的 (.SI)
-    "D05.SI": "星展銀行 DBS (金融)",
-    "CLR.SI": "CapitaLand Ascendas (工業 REITs)",
-    "HST.SI": "CapitaLand Ascott (酒店 REITs)"
+    # --- 基準標的 ---
+    "VOO": {
+        "name": "Vanguard S&P 500", "category": "核心基準", 
+        "vol_profile": "低 (<15%)", "role": "資產底座，長期持有", 
+        "bull_market": "穩健跟漲", "bear_market": "相對抗跌"
+    },
+    "SPY": {
+        "name": "S&P 500 大盤", "category": "核心基準", 
+        "vol_profile": "低 (<15%)", "role": "資產底座，高流動性", 
+        "bull_market": "穩健跟漲", "bear_market": "相對抗跌"
+    },
+    "0050.TW": {
+        "name": "元大台灣50", "category": "核心基準", 
+        "vol_profile": "中 (15%-20%)", "role": "台股大盤與半導體權值", 
+        "bull_market": "強勢跟漲", "bear_market": "隨外資提款回撤"
+    },
+    "0056.TW": {
+        "name": "元大高股息", "category": "防禦收息", 
+        "vol_profile": "低 (<15%)", "role": "創造穩定現金流", 
+        "bull_market": "溫和緩漲", "bear_market": "展現強大抗跌韌性"
+    },
+
+    # --- 科技與板塊聚焦 ---
+    "QQQ": {
+        "name": "Invesco Nasdaq-100", "category": "進攻引擎", 
+        "vol_profile": "中 (15%-25%)", "role": "科技巨頭資本利得增長", 
+        "bull_market": "領跑大盤", "bear_market": "回撤大於大盤"
+    },
+    "SMH": {
+        "name": "半導體產業聚焦", "category": "產業進攻", 
+        "vol_profile": "中高 (20%-30%)", "role": "捕捉硬體與AI爆發力", 
+        "bull_market": "極度強勢", "bear_market": "劇烈修正"
+    },
+    "VGH": {
+        "name": "穩定收息與防禦", "category": "防禦板塊", 
+        "vol_profile": "低 (<15%)", "role": "降低投組波動，股息保護", 
+        "bull_market": "落後大盤", "bear_market": "避風港效應"
+    },
+
+    # --- 高敏感度/情緒標的 ---
+    "SOXL": {
+        "name": "半導體三倍做多", "category": "極端槓桿", 
+        "vol_profile": "極高 (>60%)", "role": "短線投機與波段暴擊", 
+        "bull_market": "瘋狂飆升", "bear_market": "毀滅性打擊"
+    },
+    "TQQQ": {
+        "name": "納指三倍做多", "category": "極端槓桿", 
+        "vol_profile": "高 (45%-60%)", "role": "強勢多頭趨勢放大器", 
+        "bull_market": "大幅跑贏", "bear_market": "資產快速縮水"
+    },
+    "UVXY": {
+        "name": "恐慌指數做多", "category": "避險對沖", 
+        "vol_profile": "極高 (>60%)", "role": "黑天鵝系統性風險保護", 
+        "bull_market": "價值持續耗損", "bear_market": "逆勢暴漲"
+    },
+
+    # --- 新加坡標的 ---
+    "D05.SI": {
+        "name": "星展銀行 DBS", "category": "區域金融", 
+        "vol_profile": "低 (<15%)", "role": "亞太高息防禦與降息受惠", 
+        "bull_market": "穩定收息", "bear_market": "資金避風港"
+    },
+    "CLR.SI": {
+        "name": "CapitaLand Ascendas", "category": "實體資產", 
+        "vol_profile": "低 (<15%)", "role": "工業與物流底層現金流", 
+        "bull_market": "溫和收息", "bear_market": "抗通膨防禦"
+    },
+    "HST.SI": {
+        "name": "CapitaLand Ascott", "category": "實體資產", 
+        "vol_profile": "中低 (15%)", "role": "全球旅遊與商務復甦", 
+        "bull_market": "穩定增長", "bear_market": "景氣連動修正"
+    }
 }
 
 # ------------------------------------------------------------------
