@@ -395,9 +395,16 @@ def write_readme(results: list[dict]) -> None:
 
 def main():
     print("正在抓取市場資料與情緒數據，請稍候...")
+    
+    # 1. 抓取重大財經日曆
+    calendar_events = fetch_economic_calendar()
+    
+    # 2. 執行 ETF 分析
     results = [analyze(sym, info) for sym, info in ETF_SYMBOLS.items()]
-    print_report(results)
-    write_readme(results)
+    
+    # 3. 輸出報告 (將財經日曆傳給報告生成函數)
+    print_report(results, calendar_events)
+    write_readme(results, calendar_events)
 
 
 if __name__ == "__main__":
