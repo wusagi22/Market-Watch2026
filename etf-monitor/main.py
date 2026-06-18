@@ -147,9 +147,25 @@ def write_readme(results: list[dict]) -> None:
     """將風險報告寫入 README.md（含五層框架 + 情緒總覽表格）"""
     now = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
+    # 將參數轉為百分比字串以便閱讀
+    vol_high_str = f"{VOLATILITY_HIGH_THRESHOLD:.0%}"
+    vol_med_str  = f"{VOLATILITY_MED_THRESHOLD:.0%}"
+    dd_high_str  = f"{DRAWDOWN_HIGH_THRESHOLD:.0%}"
+    dd_med_str   = f"{DRAWDOWN_MED_THRESHOLD:.0%}"
+    
     lines = [
         "# ETF 風險簡報系統",
         f"最後更新時間：{now}",
+        "",
+        "---",
+        "",
+        "## ⚙️ 系統當前判定參數 (System Rules)",
+        "本報告之燈號與風險評級，皆根據以下預設之量化門檻自動判定：",
+        "",
+        f"- **短/中/長線均線 (MA)**：`{MA_SHORT}日` / `{MA_LONG}日` / `{MA_LONG_TERM}日`",
+        f"- **風險警示門檻 (波動率)**：高風險 > `{vol_high_str}` ｜ 中風險 > `{vol_med_str}`",
+        f"- **風險警示門檻 (最大回撤)**：高風險 < `{dd_high_str}` ｜ 中風險 < `{dd_med_str}`",
+        f"- **五層框架買入標準 (滿分 5 分)**：積極買入 ≥ `{SCORE_BUY_THRESHOLD}分` ｜ 觀望等待 ≥ `{SCORE_HOLD_THRESHOLD}分`",
         "",
         "---",
         "",
