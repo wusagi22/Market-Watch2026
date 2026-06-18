@@ -16,6 +16,7 @@ from rules import (
     check_trend,
     assess_risk,
     calc_buy_score,
+    calc_volume_score, # 新增：匯入價量計算模組
 )
 from sentiment import calc_sentiment
 
