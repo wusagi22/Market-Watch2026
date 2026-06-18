@@ -7,6 +7,8 @@
 import datetime
 import yfinance as yf
 import pandas as pd
+import requests
+import xml.etree.ElementTree as ET
 
 from rules import (
     ETF_SYMBOLS,
@@ -28,7 +30,49 @@ from rules import (
     MA_LONG_TERM
 )
 from sentiment import calc_sentiment
-
+def fetch_economic_calendar() -> list:
+    """
+    從開源財經日曆抓取本週重大總經事件 (High Impact)
+    免 API Key，自動過濾美、歐、中、日、英等主要經濟體。
+    """
+    url = "https://nfs.faireconomy.media/ff_calendar_thisweek.xml"
+    target_currencies = ["USD", "EUR", "JPY", "CNY", "GBP"]
+    country_flags = {"USD": "🇺🇸 USD", "EUR": "🇪🇺 EUR", "JPY": "🇯🇵 JPY", "CNY": "🇨🇳 CNY", "GBP": "🇬🇧 GBP"}
+    
+    events = []
+    try:
+        headers = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'}
+        resp = requests.get(url, headers=headers, timeout=10)
+        resp.raise_for_status()
+        tree = ET.fromstring(resp.content)
+        
+        for item in tree.findall('event'):
+            impact = item.find('impact').text
+            country = item.find('country').text
+            
+            # 只篩選出 "高影響力" 且是 "主要貨幣" 的事件
+            if impact == "High" and country in target_currencies:
+                date_str = item.find('date').text or ""
+                time_str = item.find('time').text or ""
+                title = item.find('title').text or ""
+                forecast = item.find('forecast').text or "-"
+                previous = item.find('previous').text or "-"
+                
+                # 清洗時間格式 (若整天事件通常標為 All Day)
+                time_display = time_str if time_str.strip() else "All Day"
+                
+                events.append({
+                    "date": date_str,
+                    "time": time_display,
+                    "country": country_flags.get(country, country),
+                    "title": title,
+                    "forecast": forecast,
+                    "previous": previous
+                })
+        return events
+    except Exception as e:
+        print(f"⚠️ 財經日曆抓取失敗: {e}")
+        return []
 
 def fetch_prices(symbol: str, days: int) -> pd.DataFrame:
     """透過 yfinance 抓取調整後收盤價與成交量"""
