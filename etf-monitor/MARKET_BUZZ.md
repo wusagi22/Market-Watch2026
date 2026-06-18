@@ -1,5 +1,5 @@
 # 📰 每日市場討論表
-更新時間：2026-06-18 03:24:13 ｜ 共抓取 40 條標題
+更新時間：2026-06-18 04:02:52 ｜ 共抓取 40 條標題
 
 ---
 
@@ -43,7 +43,7 @@
 ### 🤖 AI / 科技 😐 中性 (13 則)
 - 📈 **[MarketWatch]** Warren Buffett’s mentor said his wealth came down to luck. Is your life savings riding on a coin flip? / 華倫巴菲特的導師表示，他的財富取決於運氣。您的畢生積蓄是否取決於拋硬幣？
 - 📈 **[CNBC Markets]** Private payrolls grew by 122,000 in May, stronger than expected, ADP reports / ADP 報告稱，5 月私部門就業人數增加 122,000 人，強於預期
-- 📈 **[CNBC Markets]** Energy prices take center stage as the ECB prepares to decide on rates
+- 📈 **[CNBC Markets]** Energy prices take center stage as the ECB prepares to decide on rates / 歐洲央行準備決定利率，能源價格成為焦點
 - 📈 **[CNBC Markets]** ECB hikes interest rates for first time since 2023 as Iran war ramps up energy costs / 由於伊朗戰爭導致能源成本上升，歐洲央行自 2023 年以來首次升息
 - ➖ **[MarketWatch]** Rumble gets 22,000 Nvidia chips, but the video company’s CEO insists this isn’t a fad-like pivot / Rumble 獲得了 22,000 顆 Nvidia 晶片，但這家視頻公司的首席執行官堅稱這不是一時的時尚轉向
 - ➖ **[MarketWatch]** Kevin Warsh launches his push to change how the Fed operates / 凱文沃什發起了改變聯準會運作方式的努力
