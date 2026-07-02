@@ -9,6 +9,9 @@ concurrency:
   group: daily-etf-brief
   cancel-in-progress: false
 
+permissions:
+  contents: write
+
 jobs:
   report:
     uses: ./.github/workflows/report-pipeline.yml
