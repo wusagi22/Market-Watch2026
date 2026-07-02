@@ -1,5 +1,5 @@
 # 📰 每日市場討論表
-更新時間：2026-07-02 10:24:43 ｜ 共抓取 40 條標題
+更新時間：2026-07-02 11:10:05 ｜ 共抓取 40 條標題
 
 ---
 
@@ -8,7 +8,7 @@
 | 主題 | 熱度 | 則數 | 市場情緒 | 代表標題 |
 |------|:----:|:----:|:--------:|---------|
 | 🤖 AI / 科技 | 🔥🔥🔥 | 19 | 😐 中性 | Iran warns ships it's 'unacceptable and dangerous' to t… |
-| 🌍 地緣政治 | 🔥🔥 | 13 | 😐 中性 | Iran warns ships it's 'unacceptable and dangerous' to t… |
+| 🌍 地緣政治 | 🔥🔥🔥 | 14 | 😐 中性 | Iran warns ships it's 'unacceptable and dangerous' to t… |
 | 📈 利率 / Fed | 🔥 | 6 | 😊 偏多 | Bank of England holds interest rates at 3.75% amid Iran… |
 | ⚡ 能源 / 大宗 | 🔥 | 5 | 😊 偏多 | World Cup could boost the June jobs report by 40,000, G… |
 | 🏦 財報 / 企業 | 🔥 | 4 | 😊 偏多 | Do you really, really love your job? Then you're not al… |
@@ -31,28 +31,20 @@
 
 ---
 
-## 🏆 今日標題最常提到的股票
-
-| 排名 | 代號 | 出現次數 |
-|:----:|------|:-------:|
-| 1 | **META** | 1 |
-
----
-
 ## 🗂️ 今日新聞標題（依主題分類）
 
 ### 🤖 AI / 科技 😐 中性 (19 則)
 - 📈 **[Benzinga]** Best AI Stocks / 最佳人工智慧股票
 - 📈 **[Benzinga]** Artificial Intelligence Stocks Under $10 / 10 美元以下的人工智慧股票
 - 📈 **[CNBC Markets]** World Cup could boost the June jobs report by 40,000, Goldman estimates / 高盛估計，世界盃可能會使 6 月就業報告增加 4 萬人
-- 📈 **[CNBC Markets]** Shipping rebounds in Strait of Hormuz one week after U.S.-Iran deal – but fragile confidence threatens recovery / 美伊協議一週後霍爾木茲海峽航運反彈，但脆弱的信心威脅復甦
+- 📈 **[CNBC Markets]** Shipping rebounds in Strait of Hormuz one week after U.S.-Iran deal – but fragile confidence threatens recovery
 - 📈 **[CNBC Markets]** Hormuz relief may not ease the economic toll that's already 'baked in,' analysts warn / 分析人士警告稱，霍爾木茲海峽救援可能無法減輕已經「根深蒂固」的經濟損失
 - 📈 **[CNBC Markets]** UN agency pauses Hormuz ship evacuation plan after first vessel attack under peace deal / 和平協議下首次船隻遇襲後，聯合國機構暫停霍爾木茲船隻疏散計畫
-- ➖ **[MarketWatch]** CoreWeave, Nebius shares tumble as Meta stands to become a fresh threat in the cloud / 隨著 Meta 成為雲端領域的新威脅，CoreWeave 和 Nebius 股價暴跌
+- ➖ **[MarketWatch]** ‘We were stunned’: My daughter, 39, said her mother-in-law gives her more money than we do. Do I call her out? / 「我們都驚呆了」：我 39 歲的女兒說，她婆婆給她的錢比我們多。我叫她出來嗎？
+- ➖ **[MarketWatch]** This fund manager bought Nvidia and SK Hynix and sold software before others. His simple message on AI: ‘Follow the money.’
 - ➖ **[MarketWatch]** Warsh’s throwaway comment injects life into the debasement trade, for one day at least / 沃什的一次性評論至少在一天內為貶低交易注入了活力
 - ➖ **[MarketWatch]** OpenAI reportedly considers handing 5% stake to the government. Here’s why the AI lab would consider that move. / 據報道，OpenAI 考慮將 5% 的股份交給政府。這就是為什麼人工智慧實驗室會考慮採取這項措施的原因。
 - ➖ **[MarketWatch]** Nvidia is betting on a trillion-dollar robotics boom. Here is the hidden way to trade it. / 英偉達押注機器人技術將迎來數兆美元的繁榮。這是隱藏的交易方式。
-- ➖ **[MarketWatch]** ‘We were stunned’: My daughter, 39, said her mother-in-law gives her more money than we do. Do I call her out? / 「我們都驚呆了」：我 39 歲的女兒說，她婆婆給她的錢比我們多。我叫她出來嗎？
 - ➖ **[CNBC Markets]** Europe wants to rebalance trade with Beijing, but can't quit Chinese air conditioners / 歐洲希望與北京實現貿易再平衡，但無法戒掉中國空調
 - ➖ **[CNBC Markets]** U.S. issues sweeping Iran oil sanctions waivers, unlocking billions in revenue for Tehran / 美國全面豁免伊朗石油製裁，為德黑蘭釋放數十億美元的收入
 - ➖ **[CNBC Markets]** Trump claims Iran deal is 'unconditional surrender,' says his power has 'no limits': Axios / 川普聲稱伊朗協議是“無條件投降”，稱他的權力“沒有限制”：Axios
@@ -62,15 +54,16 @@
 - 📉 **[MarketWatch]** Protein-packed Cheerios and cat food: How General Mills plans to combat a tough spending backdrop / 富含蛋白質的麥片和貓糧：通用磨坊計劃如何應對艱難的支出背景
 - 📉 **[CNBC Markets]** Iran warns ships it's 'unacceptable and dangerous' to transit the Strait of Hormuz without their approval / 伊朗警告船隻未經批准通過霍爾木茲海峽是“不可接受且危險的”
 
-### 🌍 地緣政治 😐 中性 (13 則)
+### 🌍 地緣政治 😐 中性 (14 則)
 - 📈 **[CNBC Markets]** Bank of England holds interest rates at 3.75% amid Iran war peace prospects / 英國央行在伊朗戰爭和平前景中維持利率在3.75%
 - 📈 **[CNBC Markets]** Shipping rebounds in Strait of Hormuz one week after U.S.-Iran deal – but fragile confidence threatens recovery / 美伊協議一週後霍爾木茲海峽航運反彈，但脆弱的信心威脅復甦
 - 📈 **[Benzinga]** Top Performing Stocks / 表現最佳的股票
 - 📈 **[CNBC Markets]** Hormuz relief may not ease the economic toll that's already 'baked in,' analysts warn / 分析人士警告稱，霍爾木茲海峽救援可能無法減輕已經「根深蒂固」的經濟損失
 - 📈 **[CNBC Markets]** China widens Japan export curbs, targeting drone makers, nuclear firms and defense institutes / 中國擴大對日本的出口限制，針對無人機製造商、核能公司和國防機構
 - 📈 **[CNBC Markets]** UN agency pauses Hormuz ship evacuation plan after first vessel attack under peace deal / 和平協議下首次船隻遇襲後，聯合國機構暫停霍爾木茲船隻疏散計畫
+- ➖ **[MarketWatch]** This fund manager bought Nvidia and SK Hynix and sold software before others. His simple message on AI: ‘Follow the money.’ / 這位基金經理人先於其他人購買了 Nvidia 和 SK Hynix，並出售了軟體。他對人工智慧的簡單訊息是：“追隨金錢。”
 - ➖ **[MarketWatch]** Warsh’s throwaway comment injects life into the debasement trade, for one day at least / 沃什的一次性評論至少在一天內為貶低交易注入了活力
-- ➖ **[CNBC Markets]** Private payrolls rose by 98,000 in June, less than expected, ADP reports / ADP報告稱，6月私部門就業人數增加98,000人，低於預期
+- ➖ **[CNBC Markets]** Private payrolls rose by 98,000 in June, less than expected, ADP reports
 - ➖ **[CNBC Markets]** U.S. issues sweeping Iran oil sanctions waivers, unlocking billions in revenue for Tehran / 美國全面豁免伊朗石油製裁，為德黑蘭釋放數十億美元的收入
 - ➖ **[CNBC Markets]** Trump claims Iran deal is 'unconditional surrender,' says his power has 'no limits': Axios / 川普聲稱伊朗協議是“無條件投降”，稱他的權力“沒有限制”：Axios
 - ➖ **[CNBC Markets]** Here are the five big takeaways from Kevin Warsh's first meeting as Fed chairman / 以下是凱文沃什作為聯準會主席首次會議的五個要點
@@ -112,12 +105,12 @@
 ## 📋 所有標題（依來源）
 
 ### MarketWatch (10 則)
-- ➖ CoreWeave, Nebius shares tumble as Meta stands to become a fresh threat in the cloud / 隨著 Meta 成為雲端領域的新威脅，CoreWeave 和 Nebius 股價暴跌
+- ➖ ‘We were stunned’: My daughter, 39, said her mother-in-law gives her more money than we do. Do I call her out? / 「我們都驚呆了」：我 39 歲的女兒說，她婆婆給她的錢比我們多。我叫她出來嗎？
+- ➖ This fund manager bought Nvidia and SK Hynix and sold software before others. His simple message on AI: ‘Follow the money.’ / 這位基金經理人先於其他人購買了 Nvidia 和 SK Hynix，並出售了軟體。他對人工智慧的簡單訊息是：“追隨金錢。”
 - ➖ Warsh’s throwaway comment injects life into the debasement trade, for one day at least / 沃什的一次性評論至少在一天內為貶低交易注入了活力
 - ➖ Tamera Mowry lists Bay Area house for $2.7 million as she prepares to build Napa Valley ‘dream home’ / 塔梅拉·莫里 (Tamera Mowry) 以 270 萬美元掛牌灣區房屋，準備建造納帕谷“夢想家園”
 - ➖ OpenAI reportedly considers handing 5% stake to the government. Here’s why the AI lab would consider that move. / 據報道，OpenAI 考慮將 5% 的股份交給政府。這就是為什麼人工智慧實驗室會考慮採取這項措施的原因。
 - ➖ Nvidia is betting on a trillion-dollar robotics boom. Here is the hidden way to trade it. / 英偉達押注機器人技術將迎來數兆美元的繁榮。這是隱藏的交易方式。
-- ➖ ‘We were stunned’: My daughter, 39, said her mother-in-law gives her more money than we do. Do I call her out? / 「我們都驚呆了」：我 39 歲的女兒說，她婆婆給她的錢比我們多。我叫她出來嗎？
 - 📉 ‘There was a catch’: My doctor friend was outraged by his hospital’s fundraising tactics. Where do we draw the line? / 「有一個問題」：我的醫生朋友對他醫院的募款策略感到憤怒。我們在哪裡劃清界線？
 - 📉 After eight years, Google loses final appeal against $4.7 billion European Union fine / 八年後，谷歌在針對歐盟 47 億美元罰款的最終上訴中敗訴
 - 📉 Opening a ‘Trump account’ for your children? Here is the risk you need to reckon with first. / 為您的孩子開立「川普帳戶」？這是您需要首先考慮的風險。
@@ -155,7 +148,7 @@
 - 📈 Top Performing Stocks / 表現最佳的股票
 - 📈 Top Performing Monthly Dividend ETFs / 表現最佳的月股利 ETF
 - 📈 Top Performing Pet Insurance Stocks / 表現最佳的寵物保險股票
-- 📈 Top Performing Green Penny Stocks
+- 📈 Top Performing Green Penny Stocks / 表現最佳的綠色細價股
 
 ---
 *由 ETF 風險監測系統自動彙整，僅供參考。先看來源，再看結論。*
