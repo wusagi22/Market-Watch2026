@@ -55,25 +55,13 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/WatchlistItemResponse"
-  /watchlist/commit:
-    post:
-      operationId: commitWatchlist
-      tags: [watchlist]
-      summary: Commit watchlist.json to git
-      responses:
-        "200":
-          description: Commit result
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/WatchlistCommitResponse"
-  /watchlist/{symbol}:
+  /watchlist/{code}:
     delete:
       operationId: deleteWatchlistItem
       tags: [watchlist]
       summary: Delete watchlist item
       parameters:
-        - name: symbol
+        - name: code
           in: path
           required: true
           schema:
@@ -93,12 +81,12 @@ components:
     WatchlistItem:
       type: object
       properties:
-        symbol:
+        code:
           type: string
         name:
           type: string
       required:
-        - symbol
+        - code
         - name
     WatchlistResponse:
       type: object
@@ -112,12 +100,12 @@ components:
     WatchlistCreateRequest:
       type: object
       properties:
-        symbol:
+        code:
           type: string
         name:
           type: string
       required:
-        - symbol
+        - code
         - name
     WatchlistItemResponse:
       type: object
@@ -126,16 +114,3 @@ components:
           $ref: "#/components/schemas/WatchlistItem"
       required:
         - item
-    WatchlistCommitResponse:
-      type: object
-      properties:
-        committed:
-          type: boolean
-        commitHash:
-          type: string
-        message:
-          type: string
-      required:
-        - committed
-        - message
-

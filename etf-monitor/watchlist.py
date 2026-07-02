@@ -1,18 +1,14 @@
 # ============================================================
-# watchlist.py — 監測名單載入（JSON 持久化）
+# watchlist.py — 監測名單載入（Neon PostgreSQL）
 # ============================================================
 
 from __future__ import annotations
 
 import datetime
-import json
 import os
-from pathlib import Path
 from typing import TypedDict
 
-WATCHLIST_PATH = Path(__file__).parent / "data" / "watchlist.json"
-ROOT_README_PATH = Path(__file__).parent.parent / "README.md"
-PAGES_DATA_PATH = Path(__file__).parent.parent / "docs" / "data" / "watchlist.json"
+import psycopg
 
 DEFAULT_META: dict[str, str] = {
     "category": "自訂標的",
@@ -22,7 +18,6 @@ DEFAULT_META: dict[str, str] = {
     "bear_market": "—",
 }
 
-# 保留原 hardcoded 清單的戰略定位 metadata（僅供已知標的）
 KNOWN_META: dict[str, dict[str, str]] = {
     "VOO": {
         "category": "核心基準",
@@ -119,86 +114,57 @@ KNOWN_META: dict[str, dict[str, str]] = {
 
 
 class WatchlistItem(TypedDict):
-    symbol: str
+    code: str
     name: str
 
 
-def _normalize_symbol(symbol: str) -> str:
-    return symbol.strip().upper()
+def _database_url() -> str:
+    url = os.environ.get("DATABASE_URL")
+    if not url:
+        raise RuntimeError("DATABASE_URL 環境變數未設定，無法連線 Neon 讀取監測名單")
+    return url
 
 
-def _build_info(symbol: str, name: str) -> dict[str, str]:
-    meta = KNOWN_META.get(symbol, DEFAULT_META)
+def _build_info(code: str, name: str) -> dict[str, str]:
+    meta = KNOWN_META.get(code, DEFAULT_META)
     return {"name": name, **meta}
 
 
 def load_watchlist_items() -> list[WatchlistItem]:
-    """從 JSON 讀取監測名單（symbol + name）。"""
-    if not WATCHLIST_PATH.exists():
-        return []
+    """從 Neon watchlist 資料表讀取監測名單。"""
+    with psycopg.connect(_database_url()) as conn:
+        with conn.cursor() as cur:
+            cur.execute("SELECT code, name FROM watchlist ORDER BY id")
+            rows = cur.fetchall()
 
-    try:
-        raw = json.loads(WATCHLIST_PATH.read_text(encoding="utf-8"))
-        items = raw.get("items", [])
-        result: list[WatchlistItem] = []
-        seen: set[str] = set()
-
-        for item in items:
-            if not isinstance(item, dict):
-                continue
-            symbol = _normalize_symbol(str(item.get("symbol", "")))
-            name = str(item.get("name", "")).strip()
-            if not symbol or not name or symbol in seen:
-                continue
-            seen.add(symbol)
-            result.append({"symbol": symbol, "name": name})
-
-        return result
-    except (json.JSONDecodeError, OSError) as exc:
-        raise RuntimeError(f"無法讀取監測名單：{WATCHLIST_PATH}") from exc
+    return [{"code": code, "name": name} for code, name in rows]
 
 
 def load_watchlist() -> dict[str, dict[str, str]]:
-    """回傳 {symbol: info_dict}，供 main.py 分析流程使用。"""
+    """回傳 {code: info_dict}，供 main.py 分析流程使用。"""
     items = load_watchlist_items()
     if not items:
-        raise RuntimeError(
-            f"監測名單為空，請透過 UI 新增標的或編輯 {WATCHLIST_PATH}"
-        )
+        raise RuntimeError("監測名單為空，請透過 UI 新增標的至 Neon watchlist 資料表")
 
     return {
-        item["symbol"]: _build_info(item["symbol"], item["name"])
+        item["code"]: _build_info(item["code"], item["name"])
         for item in items
     }
 
 
-def format_symbol_label(symbol: str, name: str) -> str:
+def format_symbol_label(code: str, name: str) -> str:
     """報告用：代碼 - 名稱"""
-    return f"{symbol} - {name}"
-
-
-def _github_repo() -> str:
-    return os.environ.get("GITHUB_REPOSITORY", "wusagi22/Market-Watch2026")
-
-
-def sync_pages_watchlist() -> None:
-    """同步 watchlist.json 到 docs/data，供 GitHub Pages 讀取。"""
-    items = load_watchlist_items()
-    payload = {"version": 1, "items": items}
-    PAGES_DATA_PATH.parent.mkdir(parents=True, exist_ok=True)
-    PAGES_DATA_PATH.write_text(
-        f"{json.dumps(payload, ensure_ascii=False, indent=2)}\n",
-        encoding="utf-8",
-    )
+    return f"{code} - {name}"
 
 
 def write_root_readme() -> None:
-    """更新 repo 根目錄 README：監測名單表格 + 管理 UI 連結。"""
+    """更新 repo 根目錄 README：監測名單表格 + Cloudflare UI 連結。"""
+    from pathlib import Path
+
     now = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     items = load_watchlist_items()
-    repo = _github_repo()
-    pages_url = f"https://{repo.split('/')[0]}.github.io/{repo.split('/')[1]}/"
-    edit_url = f"https://github.com/{repo}/edit/main/etf-monitor/data/watchlist.json"
+    ui_url = os.environ.get("WATCHLIST_UI_URL", "https://your-project.pages.dev/watchlist")
+    root_readme_path = Path(__file__).parent.parent / "README.md"
 
     lines = [
         "# 📊 ETF 風險與市場監控儀表板",
@@ -214,11 +180,13 @@ def write_root_readme() -> None:
     ]
 
     for item in items:
-        lines.append(f"| **{item['symbol']}** | {item['name']} |")
+        lines.append(f"| **{item['code']}** | {item['name']} |")
 
     lines += [
         "",
-        f"👉 **[開啟管理介面 (UI)]({pages_url})** ｜ [直接編輯 JSON]({edit_url})",
+        f"👉 **[開啟管理介面 (UI)]({ui_url})**",
+        "",
+        "_資料來源：Neon PostgreSQL `watchlist` 資料表_",
         "",
         "---",
         "",
@@ -239,5 +207,5 @@ def write_root_readme() -> None:
         "",
     ]
 
-    ROOT_README_PATH.write_text("\n".join(lines), encoding="utf-8")
-    print(f"📄 {ROOT_README_PATH.name} 已更新（含監測名單 UI 連結）")
+    root_readme_path.write_text("\n".join(lines), encoding="utf-8")
+    print(f"📄 {root_readme_path.name} 已更新（含 Neon 監測名單）")

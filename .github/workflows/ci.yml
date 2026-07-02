@@ -15,8 +15,10 @@ concurrency:
 
 jobs:
   validate-watchlist:
-    name: Validate watchlist
+    name: Validate Neon watchlist
     runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -26,7 +28,10 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Validate watchlist.json
+      - name: Install Python dependencies
+        run: pip install "psycopg[binary]>=3.2.0"
+
+      - name: Validate Neon watchlist table
         run: |
           python - <<'PY'
           import sys
@@ -35,14 +40,14 @@ jobs:
 
           items = load_watchlist_items()
           if not items:
-              raise SystemExit("watchlist.json has no valid items")
+              raise SystemExit("Neon watchlist table has no valid items")
 
           for item in items:
-              if not item["symbol"] or not item["name"]:
+              if not item["code"] or not item["name"]:
                   raise SystemExit(f"invalid watchlist entry: {item}")
 
           watchlist = load_watchlist()
-          print(f"Validated {len(items)} watchlist entries")
+          print(f"Validated {len(items)} Neon watchlist entries")
           PY
 
   python-check:
@@ -64,3 +69,27 @@ jobs:
 
       - name: Compile etf-monitor modules
         run: python -m compileall etf-monitor
+
+  db-schema-check:
+    name: Drizzle schema check
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Push Drizzle schema to Neon
+        run: pnpm --filter @workspace/db run push

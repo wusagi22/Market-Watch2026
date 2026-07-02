@@ -1,123 +1,87 @@
-import fs from "fs/promises";
-import path from "path";
-import { fileURLToPath } from "url";
+import { asc, eq } from "drizzle-orm";
+import { db, watchlistTable } from "@workspace/db";
 
 export interface WatchlistItem {
-  symbol: string;
+  code: string;
   name: string;
 }
 
-interface WatchlistFile {
-  version: number;
-  items: WatchlistItem[];
-}
-
-const WATCHLIST_PATH = path.resolve(
-  path.dirname(fileURLToPath(import.meta.url)),
-  "../../../../etf-monitor/data/watchlist.json",
-);
-
-function normalizeSymbol(symbol: string): string {
-  return symbol.trim().toUpperCase();
+function normalizeCode(code: string): string {
+  return code.trim().toUpperCase();
 }
 
 function normalizeName(name: string): string {
   return name.trim();
 }
 
-async function readFile(): Promise<WatchlistFile> {
-  try {
-    const raw = await fs.readFile(WATCHLIST_PATH, "utf-8");
-    const parsed = JSON.parse(raw) as WatchlistFile;
-    return {
-      version: parsed.version ?? 1,
-      items: Array.isArray(parsed.items) ? parsed.items : [],
-    };
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException).code === "ENOENT") {
-      return { version: 1, items: [] };
-    }
-    throw error;
-  }
-}
-
-async function writeFile(data: WatchlistFile): Promise<void> {
-  await fs.mkdir(path.dirname(WATCHLIST_PATH), { recursive: true });
-  const tempPath = `${WATCHLIST_PATH}.tmp`;
-  await fs.writeFile(tempPath, `${JSON.stringify(data, null, 2)}\n`, "utf-8");
-  await fs.rename(tempPath, WATCHLIST_PATH);
-}
-
 export async function listWatchlistItems(): Promise<WatchlistItem[]> {
-  const data = await readFile();
-  const seen = new Set<string>();
-  const items: WatchlistItem[] = [];
+  const rows = await db
+    .select({
+      code: watchlistTable.code,
+      name: watchlistTable.name,
+    })
+    .from(watchlistTable)
+    .orderBy(asc(watchlistTable.id));
 
-  for (const item of data.items) {
-    const symbol = normalizeSymbol(item.symbol ?? "");
-    const name = normalizeName(item.name ?? "");
-    if (!symbol || !name || seen.has(symbol)) {
-      continue;
-    }
-    seen.add(symbol);
-    items.push({ symbol, name });
-  }
-
-  return items;
+  return rows;
 }
 
 export async function addWatchlistItem(
-  symbol: string,
+  code: string,
   name: string,
 ): Promise<WatchlistItem> {
-  const normalizedSymbol = normalizeSymbol(symbol);
+  const normalizedCode = normalizeCode(code);
   const normalizedName = normalizeName(name);
 
-  if (!normalizedSymbol) {
+  if (!normalizedCode) {
     throw new WatchlistValidationError("代碼為必填欄位");
   }
   if (!normalizedName) {
     throw new WatchlistValidationError("名稱為必填欄位");
   }
 
-  const data = await readFile();
-  const items = await listWatchlistItems();
+  const existing = await db
+    .select({ code: watchlistTable.code })
+    .from(watchlistTable)
+    .where(eq(watchlistTable.code, normalizedCode))
+    .limit(1);
 
-  if (items.some((item) => item.symbol === normalizedSymbol)) {
-    throw new WatchlistValidationError(`代碼 ${normalizedSymbol} 已存在`);
+  if (existing.length > 0) {
+    throw new WatchlistValidationError(`代碼 ${normalizedCode} 已存在`);
   }
 
-  const nextItem: WatchlistItem = {
-    symbol: normalizedSymbol,
-    name: normalizedName,
-  };
+  const [item] = await db
+    .insert(watchlistTable)
+    .values({
+      code: normalizedCode,
+      name: normalizedName,
+    })
+    .returning({
+      code: watchlistTable.code,
+      name: watchlistTable.name,
+    });
 
-  await writeFile({
-    version: data.version,
-    items: [...items, nextItem],
-  });
+  if (!item) {
+    throw new Error("無法新增監測標的");
+  }
 
-  return nextItem;
+  return item;
 }
 
-export async function deleteWatchlistItem(symbol: string): Promise<void> {
-  const normalizedSymbol = normalizeSymbol(symbol);
-  if (!normalizedSymbol) {
+export async function deleteWatchlistItem(code: string): Promise<void> {
+  const normalizedCode = normalizeCode(code);
+  if (!normalizedCode) {
     throw new WatchlistValidationError("代碼為必填欄位");
   }
 
-  const data = await readFile();
-  const items = await listWatchlistItems();
-  const nextItems = items.filter((item) => item.symbol !== normalizedSymbol);
+  const deleted = await db
+    .delete(watchlistTable)
+    .where(eq(watchlistTable.code, normalizedCode))
+    .returning({ code: watchlistTable.code });
 
-  if (nextItems.length === items.length) {
-    throw new WatchlistNotFoundError(`找不到代碼 ${normalizedSymbol}`);
+  if (deleted.length === 0) {
+    throw new WatchlistNotFoundError(`找不到代碼 ${normalizedCode}`);
   }
-
-  await writeFile({
-    version: data.version,
-    items: nextItems,
-  });
 }
 
 export class WatchlistValidationError extends Error {
