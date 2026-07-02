@@ -1,0 +1,20 @@
+---
+description: 下單執行、動態倉位控制與帳戶風控的最後防線。處理頭寸計算、止損止盈與全局斷路器邏輯。
+globs: "**/execution/**, **/order/**, **/orders/**, **/risk/**, **/portfolio/**, **/strategies/**"
+alwaysApply: false
+---
+
+# Order Execution & Risk Management Safeguards
+
+## 1. Capital Allocation & Dynamic Position Sizing
+- **No Hardcoded Sizes:** Dynamic sizing is mandatory. Position sizes must always be programmatically calculated using current available portfolio equity and real-time risk parameters. Never hardcode fixed lot sizes or fixed share amounts.
+- **Single-Trade Risk Cap:** By default, enforce a strict risk cap where the maximum capital-at-risk for a single trade exposure does not exceed **2%** of total account equity.
+- **Volatility-Adjusted Sizing:** Prioritize position sizing models based on historical volatility (e.g., Average True Range - ATR equal-risk model) or mathematical optimization (e.g., Kelly Criterion).
+
+## 2. Hard Stop-Loss & Position Protection
+- **Mandatory Risk Caps:** Every signal-generating function or order execution wrapper MUST bundle an automated, immutable **Stop-Loss (SL)** or Trailing Stop protection layer. Pure naked entries without pre-defined risk boundaries are strictly prohibited.
+- **Take-Profit (TP) Alignment:** Ensure that whenever a Stop-Loss is generated, a corresponding Take-Profit or dynamic exit logic is evaluated to maintain an acceptable risk-to-reward ratio.
+
+## 3. Execution Pre-Checks & Portfolio Circuit Breakers
+- **Pre-Flight Ingestion Check:** Immediately before pushing any generated order payload to the execution stage/broker API, invoke a validation step to verify that the order parameters (size, price, leverage) match portfolio constraints.
+- **Max Drawdown Circuit Breaker:** Implement a global, account-level daily loss limit. If the current total portfolio drawdown breaches the global safety threshold (e.g., **5%** daily drawdown), the system must execute a **Circuit Breaker Protocol**: immediately halt new trade entries, reject pending orders, and optionally transition active positions into a flattened or protective state.

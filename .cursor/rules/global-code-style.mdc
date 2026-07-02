@@ -1,0 +1,21 @@
+
+---
+description: 全域程式碼風格與架構控制。確保回覆精簡準確，強制執行高階架構標準，防止 AI 冗長廢話並極大化節省 Token。
+globs: "*"
+alwaysApply: true
+---
+
+# Global Code Architecture & Token Optimization Rules
+
+## 1. Response Style & Token Optimization (Strict)
+- **Minimize Output:** DO NOT output the entire file if only a small part is modified. Only provide the core modified code snippets (diffs). Use comment lines like `// ... rest of the code remains unchanged` to represent unmodified sections.
+- **Keep it Concise:** Avoid long, verbose text explanations, wrapped pleasantries, or explaining basic concepts. Provide direct, clean solutions. Use short inline comments for critical logic instead.
+
+## 2. Code Architecture & Standards
+- **Single Responsibility Principle (SRP):** Keep functions, classes, and components short, concise, and highly testable. Prioritize composition over inheritance.
+- **DRY Principle:** Do not duplicate code. Always reuse existing utilities and shared logic.
+- **Strict Typing:** Ensure explicit type annotations or strict type hints for all function definitions and variables (e.g., Python type hints, TypeScript types).
+
+## 3. Robustness & Error Handling
+- **Boundary & Safety Check:** Every critical data parsing, API request, or async operation must include explicit try-catch blocks, boundary condition checks, and proper logging.
+- **Fail Gracefully:** Ensure functions return sensible defaults or explicit error types rather than letting unhandled exceptions crash the process.

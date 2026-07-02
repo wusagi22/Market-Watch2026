@@ -1,0 +1,23 @@
+---
+description: 市場資料抓取、API 串接與 WebSocket 的穩定性規範
+globs: "etf-monitor/{main,sentiment,market_buzz}.py, artifacts/api-server/**/*.ts, lib/api-client-react/**/*.ts"
+alwaysApply: false
+---
+
+
+# Market Data & API Integration Standards
+
+## 1. Network & Rate Limit Protocols
+- **Rate Limiting & Backoff:** Every API client must strictly respect the endpoint's rate limits. Automatically implement **Exponential Backoff** and jitter when encountering `429 (Too Many Requests)` or `503` status codes.
+- **Timeouts & Retries:** Enforce strict connection and read timeouts (default: 5s–10s). Allow a maximum of 3 retry attempts, but **ONLY for idempotent requests** (e.g., GET requests for market data; never retry unsafe POST/ORDER requests without verification).
+- **Asynchronous Execution:** Prioritize asynchronous I/O (e.g., `asyncio`, `aiohttp`, or `httpx` in Python) to prevent blocking the main data-processing thread during high-frequency fetching.
+
+## 2. WebSocket Resilience & Streaming
+- **Heartbeat Mechanism:** Persistent streams must implement a strict ping-pong/heartbeat mechanism to actively detect half-open connections or silent drops.
+- **Auto-Reconnect Loop:** Implement an automatic reconnection loop with an incremental delay (e.g., max 30s delay) to recover from temporary network disconnects without crashing the system.
+- **Buffer Management:** Ensure incoming streaming data is pushed to a thread-safe queue/buffer immediately to decoupling ingestion from heavy data parsing.
+
+## 3. Data Integrity & Ingestion Rules
+- **Schema Validation:** Validate all incoming API/WebSocket payloads against an expected schema or data model (e.g., Pydantic or strict TypeGuards) before writing to dataframes or databases.
+- **Missing Data Handling:** Explicitly check for empty responses, missing fields, or stale timestamps. Handle `null` data gracefully rather than letting it throw runtime exceptions.
+- **Local Caching:** For static or slow-moving market data (e.g., ETF constituent lists, instrument specs), always implement a local caching layer (TTL cache) to avoid wasting API quotas.
