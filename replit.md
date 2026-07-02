@@ -4,9 +4,11 @@ _Replace the heading above with the project's name, and this line with one sente
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
-- `PORT=5173 BASE_PATH=/ pnpm --filter @workspace/mockup-sandbox run dev` — run the UI (含 `/watchlist` 監測名單管理)
-- `python etf-monitor/main.py` — 執行 ETF 風險監測（讀取 `etf-monitor/data/watchlist.json`）
+- `DATABASE_URL=... pnpm --filter @workspace/db run push` — sync Neon schema
+- `DATABASE_URL=... pnpm --filter @workspace/db run seed:watchlist` — seed watchlist from legacy JSON
+- `DATABASE_URL=... PORT=5000 pnpm --filter @workspace/api-server run dev` — run the API server
+- `VITE_API_URL=http://localhost:5000/api PORT=5173 pnpm --filter @workspace/mockup-sandbox run dev` — run watchlist UI
+- `DATABASE_URL=... python etf-monitor/main.py` — run ETF risk monitor against Neon
 - `pnpm run typecheck` — full typecheck across all packages
 - `pnpm run build` — typecheck + build all packages
 - `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec

@@ -1,15 +1,9 @@
 export interface WatchlistItem {
-  symbol: string;
+  code: string;
   name: string;
 }
 
-export interface WatchlistCommitResult {
-  committed: boolean;
-  commitHash?: string;
-  message: string;
-}
-
-const API_BASE = "/api";
+const API_BASE = import.meta.env.VITE_API_URL?.replace(/\/$/, "") ?? "/api";
 
 async function parseError(response: Response): Promise<string> {
   try {
@@ -30,13 +24,13 @@ export async function fetchWatchlist(): Promise<WatchlistItem[]> {
 }
 
 export async function createWatchlistItem(
-  symbol: string,
+  code: string,
   name: string,
 ): Promise<WatchlistItem> {
   const response = await fetch(`${API_BASE}/watchlist`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ symbol, name }),
+    body: JSON.stringify({ code, name }),
   });
   if (!response.ok) {
     throw new Error(await parseError(response));
@@ -45,22 +39,12 @@ export async function createWatchlistItem(
   return data.item;
 }
 
-export async function removeWatchlistItem(symbol: string): Promise<void> {
+export async function removeWatchlistItem(code: string): Promise<void> {
   const response = await fetch(
-    `${API_BASE}/watchlist/${encodeURIComponent(symbol)}`,
+    `${API_BASE}/watchlist/${encodeURIComponent(code)}`,
     { method: "DELETE" },
   );
   if (!response.ok) {
     throw new Error(await parseError(response));
   }
-}
-
-export async function commitWatchlist(): Promise<WatchlistCommitResult> {
-  const response = await fetch(`${API_BASE}/watchlist/commit`, {
-    method: "POST",
-  });
-  if (!response.ok) {
-    throw new Error(await parseError(response));
-  }
-  return (await response.json()) as WatchlistCommitResult;
 }

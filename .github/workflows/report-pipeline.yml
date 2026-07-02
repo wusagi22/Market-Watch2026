@@ -22,6 +22,8 @@ jobs:
       GIT_AUTHOR_EMAIL: github-actions[bot]@users.noreply.github.com
       GIT_COMMITTER_NAME: github-actions[bot]
       GIT_COMMITTER_EMAIL: github-actions[bot]@users.noreply.github.com
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      WATCHLIST_UI_URL: ${{ vars.WATCHLIST_UI_URL }}
 
     steps:
       - name: Checkout repository
@@ -37,7 +39,7 @@ jobs:
       - name: Install Python dependencies
         run: pip install -r etf-monitor/requirements.txt
 
-      - name: Validate watchlist.json
+      - name: Validate Neon watchlist
         run: |
           python - <<'PY'
           import sys
@@ -45,7 +47,7 @@ jobs:
           from watchlist import load_watchlist
 
           watchlist = load_watchlist()
-          print(f"Watchlist validated: {len(watchlist)} symbols")
+          print(f"Neon watchlist validated: {len(watchlist)} symbols")
           PY
 
       - name: Run Market Buzz Analysis
@@ -57,7 +59,7 @@ jobs:
       - name: Commit reports
         if: inputs.commit_reports
         run: |
-          git add README.md etf-monitor/README.md etf-monitor/MARKET_BUZZ.md docs/data/watchlist.json
+          git add README.md etf-monitor/README.md etf-monitor/MARKET_BUZZ.md
           if git diff --cached --quiet; then
             echo "No report changes to commit."
             exit 0

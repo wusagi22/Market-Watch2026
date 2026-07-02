@@ -30,7 +30,7 @@ from rules import (
     MA_LONG_TERM
 )
 from sentiment import calc_sentiment
-from watchlist import load_watchlist, format_symbol_label, write_root_readme, sync_pages_watchlist
+from watchlist import load_watchlist, format_symbol_label, write_root_readme
 
 REPORT_PATH = Path(__file__).parent / "README.md"
 
@@ -434,13 +434,12 @@ def main():
     
     # 2. 執行 ETF 分析
     watchlist = load_watchlist()
-    results = [analyze(sym, info) for sym, info in watchlist.items()]
+    results = [analyze(code, info) for code, info in watchlist.items()]
     
     # 3. 輸出報告 (將財經日曆傳給報告生成函數)
     print_report(results, calendar_events)
     write_readme(results, calendar_events)
     write_root_readme()
-    sync_pages_watchlist()
 
 
 if __name__ == "__main__":
