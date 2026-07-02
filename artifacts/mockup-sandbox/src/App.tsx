@@ -1,6 +1,7 @@
 import { useEffect, useState, type ComponentType } from "react";
 
 import { modules as discoveredModules } from "./.generated/mockup-components";
+import WatchListPage from "./pages/WatchListPage";
 
 type ModuleMap = Record<string, () => Promise<Record<string, unknown>>>;
 
@@ -106,12 +107,18 @@ function Gallery() {
         <p className="text-gray-500 mb-4">
           This server renders individual components for the workspace canvas.
         </p>
-        <p className="text-sm text-gray-400">
+        <p className="text-sm text-gray-400 mb-4">
           Access component previews at{" "}
           <code className="bg-gray-100 px-1.5 py-0.5 rounded text-gray-600">
             {getPreviewExamplePath()}
           </code>
         </p>
+        <a
+          href={`${getBasePath()}/watchlist`}
+          className="inline-flex rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
+        >
+          開啟監測名單管理
+        </a>
       </div>
     </div>
   );
@@ -128,6 +135,16 @@ function getPreviewPath(): string | null {
   return match ? match[1] : null;
 }
 
+function getWatchlistPath(): boolean {
+  const basePath = getBasePath();
+  const { pathname } = window.location;
+  const local =
+    basePath && pathname.startsWith(basePath)
+      ? pathname.slice(basePath.length) || "/"
+      : pathname;
+  return local === "/watchlist" || local.startsWith("/watchlist/");
+}
+
 function App() {
   const previewPath = getPreviewPath();
 
@@ -138,6 +155,10 @@ function App() {
         modules={discoveredModules}
       />
     );
+  }
+
+  if (getWatchlistPath()) {
+    return <WatchListPage />;
   }
 
   return <Gallery />;
