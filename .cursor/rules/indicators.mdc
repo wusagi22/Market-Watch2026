@@ -1,0 +1,19 @@
+---
+description: 用於技術指標（MACD, RSI, 布林通道等）與數學公式計算時的精準度、效能優化與異常值處理。
+globs: "etf-monitor/**/*.py"
+alwaysApply: false
+---
+
+# Technical Indicators & Quantitative Calculation Standards
+
+## 1. Leverage Standard Libraries (Anti-Wheel-Revention)
+- **Prioritize Standard Tools:** Always prioritize industry-standard libraries like `pandas_ta` or `TA-Lib` for technical indicator calculations. Avoid writing complex rolling window math or moving average formulas from scratch to prevent implementation bugs.
+- **Custom Logic Fallback:** Only implement custom mathematical formulas if the indicator is proprietary or unavailable in standard libraries.
+
+## 2. Mathematical Precision & Type Validation
+- **Strict Data Type:** Ensure all input price series (Open, High, Low, Close, Volume) are explicitly verified or cast to `float64` (or `Decimal` if executing precise ledger/monetary math) before passing into any calculator to prevent type mismatch or precision drift.
+- **Vectorization over Loops:** Never use iterative loops (e.g., `for index, row in df.iterrows()`) to calculate indicators. Always enforce **vectorized operations** using `pandas`, `numpy`, or `polars` to optimize speed and efficiency.
+
+## 3. Strict NaN & Edge Case Handling
+- **Insufficient Data Periods:** Explicitly handle `NaN`, `Inf`, or `Null` values caused by insufficient historical lookback windows (e.g., the first 14 periods of RSI or 26 periods of MACD) or division by zero.
+- **Downstream Pipeline Safety:** After any indicator calculation, enforce an explicit strategy to handle resulting missing values (e.g., using explicit clipping, `.dropna()`, `.bfill()`, or `.fillna(0)`) to prevent downstream backtesting engines or machine learning models from crashing.

@@ -1,0 +1,21 @@
+
+description: 回測、策略模擬時的 look-ahead 防護與交易成本規範
+globs: "**/backtest/**, **/backtests/**, **/simulation/**, **/strategies/**"
+alwaysApply: false
+---
+
+
+# Backtesting Safety & System Integrity Standards
+
+## 1. Zero-Tolerance for Look-Ahead Bias (Anti-Cheating)
+- **Strict Historical Boundary:** When calculating a trading signal or extracting indicators for timestamp $T$, the strategy must strictly use historical data up to and including $\le T$. Accessing, slicing, or referencing any data from $T+1$ or beyond is strictly prohibited.
+- **Strict Timestamp Alignment:** When merging market data, macro data, and secondary indicators, always align datasets precisely on the exact closure or available timestamp to prevent accidental future-data leakage.
+- **Execution Price Assumption:** Unless explicitly parameterized with an intraday model, always assume execution orders occur at the **NEXT available interval's OPEN price** ($T+1$ Open), never the current interval's close/high/low price.
+
+## 2. Realistic Friction & Transaction Costs
+- **Mandatory Trading Friction:** All backtesting execution pipelines and performance metrics must explicitly factor in transaction costs. Naked performance curves without friction are banned.
+- **Default Slippage & Fee Penalties:** Apply a default penalty of **0.1% commission rate** and **1 minimum tick size of slippage** per trade entry/exit, unless explicitly configured otherwise via localized backtest configuration parameters.
+
+## 3. Data Bias & Universe Safeguards
+- **Survivorship Bias Mitigation:** When dynamically fetching or constructing stock/asset universes for historical simulation, explicitly account for delisted, acquired, or bankrupt tickers. Alert the user if the backtest data source is prone to survivorship bias.
+- **Corporate Action Adjustments:** Ensure all historical price series passed into backtesters utilize split-adjusted and dividend-adjusted prices (e.g., Total Return/Adjusted OHLCV) to prevent artificially inflated or deflated asset performance calculations.
