@@ -4,11 +4,15 @@
 
 from __future__ import annotations
 
+import datetime
 import json
+import os
 from pathlib import Path
 from typing import TypedDict
 
 WATCHLIST_PATH = Path(__file__).parent / "data" / "watchlist.json"
+ROOT_README_PATH = Path(__file__).parent.parent / "README.md"
+PAGES_DATA_PATH = Path(__file__).parent.parent / "docs" / "data" / "watchlist.json"
 
 DEFAULT_META: dict[str, str] = {
     "category": "自訂標的",
@@ -171,3 +175,69 @@ def load_watchlist() -> dict[str, dict[str, str]]:
 def format_symbol_label(symbol: str, name: str) -> str:
     """報告用：代碼 - 名稱"""
     return f"{symbol} - {name}"
+
+
+def _github_repo() -> str:
+    return os.environ.get("GITHUB_REPOSITORY", "wusagi22/Market-Watch2026")
+
+
+def sync_pages_watchlist() -> None:
+    """同步 watchlist.json 到 docs/data，供 GitHub Pages 讀取。"""
+    items = load_watchlist_items()
+    payload = {"version": 1, "items": items}
+    PAGES_DATA_PATH.parent.mkdir(parents=True, exist_ok=True)
+    PAGES_DATA_PATH.write_text(
+        f"{json.dumps(payload, ensure_ascii=False, indent=2)}\n",
+        encoding="utf-8",
+    )
+
+
+def write_root_readme() -> None:
+    """更新 repo 根目錄 README：監測名單表格 + 管理 UI 連結。"""
+    now = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    items = load_watchlist_items()
+    repo = _github_repo()
+    pages_url = f"https://{repo.split('/')[0]}.github.io/{repo.split('/')[1]}/"
+    edit_url = f"https://github.com/{repo}/edit/main/etf-monitor/data/watchlist.json"
+
+    lines = [
+        "# 📊 ETF 風險與市場監控儀表板",
+        "",
+        "這是一個自動化的投資輔助系統，每天會自動抓取市場數據與新聞情緒，並生成分析報告。",
+        "",
+        "---",
+        "",
+        "## 📋 監測名單 (Watch List)",
+        "",
+        "| 代碼 | 名稱 |",
+        "|------|------|",
+    ]
+
+    for item in items:
+        lines.append(f"| **{item['symbol']}** | {item['name']} |")
+
+    lines += [
+        "",
+        f"👉 **[開啟管理介面 (UI)]({pages_url})** ｜ [直接編輯 JSON]({edit_url})",
+        "",
+        "---",
+        "",
+        "## 📈 每日監控報表 (自動更新)",
+        "",
+        "| 報表類型 | 說明 |",
+        "| :--- | :--- |",
+        "| **[📊 ETF 風險詳細監測報告](etf-monitor/README.md)** | 包含五層買入決策框架、MACD/MA 技術分析及各標的風險評估。 |",
+        "| **[💬 每日市場情緒討論表](etf-monitor/MARKET_BUZZ.md)** | 彙整全球重要 RSS 新聞、恐慌貪婪指數及市場熱門話題與情緒分數。 |",
+        "",
+        "---",
+        "",
+        "### ℹ️ 關於本專案",
+        "* **自動更新時間**：每天 UTC 00:00 (新加坡時間上午 8:00)",
+        f"* **最後更新時間**：`{now}`",
+        "",
+        "> *本系統僅作為投資參考，不構成任何財務建議。*",
+        "",
+    ]
+
+    ROOT_README_PATH.write_text("\n".join(lines), encoding="utf-8")
+    print(f"📄 {ROOT_README_PATH.name} 已更新（含監測名單 UI 連結）")

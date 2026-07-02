@@ -7,7 +7,7 @@
 | [`run-report.yml`](./run-report.yml) | **手動 Run workflow** | 立即產生 ETF 風險報告與市場情緒報告 |
 | [`daily_brief.yml`](./daily_brief.yml) | 每天 UTC 00:00、手動 | 每日自動排程，邏輯與 `run-report.yml` 相同 |
 | [`report-pipeline.yml`](./report-pipeline.yml) | 被其他 workflow 呼叫 | 共用報告產生步驟 |
-| [`ci.yml`](./ci.yml) | push / PR 至 `main` | 驗證 `watchlist.json` 與 Python 腳本可編譯 |
+| [`deploy-pages.yml`](./deploy-pages.yml) | push 至 `main`（`docs/` 變更）、手動 | 部署 GitHub Pages 管理介面 |
 
 ## 監測名單 (Watch List)
 
@@ -29,6 +29,16 @@
 6. 點綠色 **Run workflow** 按鈕
 
 排程 workflow **Daily ETF Risk Brief** 也可從 Actions 頁手動觸發，效果相同。
+
+## GitHub Pages 管理介面
+
+報告 workflow 執行後會更新根目錄 `README.md` 的監測名單表格，並同步 `docs/data/watchlist.json`。
+
+Pages 部署後，UI 網址為：
+
+`https://<username>.github.io/Market-Watch2026/`
+
+首次使用請至 **Settings → Pages → Build and deployment → Source** 確認為 **GitHub Actions**。
 
 ## 報告輸出
 

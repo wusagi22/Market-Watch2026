@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>監測名單管理 | Market Watch</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+      body {
+        margin: 0;
+        background: #f8fafc;
+        color: #0f172a;
+      }
+      .wrap {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 32px 20px 48px;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 1.75rem;
+      }
+      .sub {
+        color: #64748b;
+        margin-bottom: 24px;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .btn {
+        display: inline-block;
+        padding: 10px 16px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.95rem;
+      }
+      .btn-primary {
+        background: #2563eb;
+        color: #fff;
+      }
+      .btn-secondary {
+        background: #fff;
+        color: #0f172a;
+        border: 1px solid #cbd5e1;
+      }
+      .card {
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      th,
+      td {
+        padding: 12px 16px;
+        text-align: left;
+        border-bottom: 1px solid #f1f5f9;
+      }
+      th {
+        background: #f8fafc;
+        color: #475569;
+        font-size: 0.85rem;
+      }
+      .symbol {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-weight: 700;
+      }
+      .empty,
+      .error {
+        padding: 24px 16px;
+        color: #64748b;
+      }
+      .error {
+        color: #b91c1c;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>📋 監測名單管理 (Watch List)</h1>
+      <p class="sub">
+        此頁面由 GitHub Pages 提供。完整新增/刪除功能請在本機啟動 UI，或直接編輯 JSON。
+      </p>
+
+      <div class="actions">
+        <a
+          id="edit-json-link"
+          class="btn btn-primary"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          在 GitHub 編輯 watchlist.json
+        </a>
+        <a
+          class="btn btn-secondary"
+          href="../etf-monitor/README.md"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          查看 ETF 風險報告
+        </a>
+        <a
+          class="btn btn-secondary"
+          href="../README.md"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          返回專案 README
+        </a>
+      </div>
+
+      <div class="card">
+        <table>
+          <thead>
+            <tr>
+              <th>代碼</th>
+              <th>名稱</th>
+            </tr>
+          </thead>
+          <tbody id="watchlist-body">
+            <tr>
+              <td colspan="2" class="empty">載入中...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <script>
+      const repo = "wusagi22/Market-Watch2026";
+      const editLink = document.getElementById("edit-json-link");
+      editLink.href = `https://github.com/${repo}/edit/main/etf-monitor/data/watchlist.json`;
+
+      async function loadWatchlist() {
+        const tbody = document.getElementById("watchlist-body");
+        try {
+          const response = await fetch("./data/watchlist.json");
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+          const data = await response.json();
+          const items = Array.isArray(data.items) ? data.items : [];
+          if (items.length === 0) {
+            tbody.innerHTML =
+              '<tr><td colspan="2" class="empty">尚未設定任何監測標的。</td></tr>';
+            return;
+          }
+          tbody.innerHTML = items
+            .map(
+              (item) =>
+                `<tr><td class="symbol">${item.symbol}</td><td>${item.name}</td></tr>`,
+            )
+            .join("");
+        } catch (error) {
+          tbody.innerHTML = `<tr><td colspan="2" class="error">無法載入監測名單：${error.message}</td></tr>`;
+        }
+      }
+
+      loadWatchlist();
+    </script>
+  </body>
+</html>

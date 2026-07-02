@@ -30,7 +30,7 @@ from rules import (
     MA_LONG_TERM
 )
 from sentiment import calc_sentiment
-from watchlist import load_watchlist, format_symbol_label
+from watchlist import load_watchlist, format_symbol_label, write_root_readme, sync_pages_watchlist
 
 REPORT_PATH = Path(__file__).parent / "README.md"
 
@@ -439,6 +439,8 @@ def main():
     # 3. 輸出報告 (將財經日曆傳給報告生成函數)
     print_report(results, calendar_events)
     write_readme(results, calendar_events)
+    write_root_readme()
+    sync_pages_watchlist()
 
 
 if __name__ == "__main__":
