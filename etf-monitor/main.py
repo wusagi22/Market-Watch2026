@@ -5,13 +5,13 @@
 # ============================================================
 
 import datetime
+from pathlib import Path
 import yfinance as yf
 import pandas as pd
 import requests
 import xml.etree.ElementTree as ET
 
 from rules import (
-    ETF_SYMBOLS,
     DATA_PERIOD_DAYS,
     calc_annualized_volatility,
     calc_drawdown,
@@ -30,11 +30,13 @@ from rules import (
     MA_LONG_TERM
 )
 from sentiment import calc_sentiment
+from watchlist import load_watchlist, format_symbol_label
+
+REPORT_PATH = Path(__file__).parent / "README.md"
+
+
 def fetch_economic_calendar() -> list:
-    """
-    從開源財經日曆抓取本週重大總經事件 (High Impact)
-    免 API Key，自動過濾美、歐、中、日、英等主要經濟體。
-    """
+    """從開源財經日曆抓取本週重大總經事件 (High Impact)。"""
     url = "https://nfs.faireconomy.media/ff_calendar_thisweek.xml"
     target_currencies = ["USD", "EUR", "JPY", "CNY", "GBP"]
     country_flags = {"USD": "🇺🇸 USD", "EUR": "🇪🇺 EUR", "JPY": "🇯🇵 JPY", "CNY": "🇨🇳 CNY", "GBP": "🇬🇧 GBP"}
@@ -161,7 +163,7 @@ def print_report(results: list[dict], calendar_events: list = None) -> None:
         sent    = r["sentiment"]
         info    = r["info"]
 
-        print(f"\n  [{r['symbol']}] {info['name']}  最新收盤：{r['latest_price']}")
+        print(f"\n  {format_symbol_label(r['symbol'], info['name'])}  最新收盤：{r['latest_price']}")
         print(f"    短線趨勢   : 10日 vs 30日  {r['trend_short']}")
         print(f"    長線趨勢   : 30日 vs 90日  {r['trend_long']}")
         print(f"    年化波動率 : {vol_str}")
@@ -272,8 +274,8 @@ def write_readme(results: list[dict], calendar_events: list = None) -> None:
         "",
         "## 綜合評估總覽",
         "",
-        "| ETF (標的說明) | 收盤 | 風險 | 五層評分 | 量價狀態 | 買入建議 | 市場情緒 |",
-        "|----------------|------|:----:|:--------:|----------|----------|----------|",
+        "| 代碼 | 名稱 | 收盤 | 風險 | 五層評分 | 量價狀態 | 買入建議 | 市場情緒 |",
+        "|------|------|------|:----:|:--------:|----------|----------|----------|",
     ]
 
     for r in results:
@@ -293,7 +295,7 @@ def write_readme(results: list[dict], calendar_events: list = None) -> None:
             vol_str = "N/A"
 
         lines.append(
-            f"| **{r['symbol']}**<br>_{info['name']}_ | {r['latest_price']} | {r['risk']} "
+            f"| **{r['symbol']}** | {info['name']} | {r['latest_price']} | {r['risk']} "
             f"| {score_str} | {vol_str} | {verdict_str} | {sent_str} |"
         )
 
@@ -303,8 +305,8 @@ def write_readme(results: list[dict], calendar_events: list = None) -> None:
         "",
         "## 五層框架買入評分",
         "",
-        "| ETF | 1.3 大盤趨勢 | 4.1 均線排列 | 4.2 MACD | 總分 | 建議 |",
-        "|-----|:---:|:---:|:---:|:---:|------|",
+        "| 代碼 | 名稱 | 1.3 大盤趨勢 | 4.1 均線排列 | 4.2 MACD | 總分 | 建議 |",
+        "|------|------|:---:|:---:|:---:|:---:|------|",
     ]
 
     for r in results:
@@ -315,11 +317,11 @@ def write_readme(results: list[dict], calendar_events: list = None) -> None:
             s41 = f"{sc['layer_4_1']['score']}/2 {'✅' if sc['layer_4_1']['pass'] else '❌'}"
             s42 = f"{sc['layer_4_2']['score']}/2 {'✅' if sc['layer_4_2']['pass'] else '❌'}"
             lines.append(
-                f"| **{r['symbol']}**<br>_{info['name']}_ | {s13} | {s41} | {s42} "
+                f"| **{r['symbol']}** | {info['name']} | {s13} | {s41} | {s42} "
                 f"| **{sc['total']}/{sc['max']}** | {sc['verdict']} |"
             )
         else:
-            lines.append(f"| {r['symbol']} | N/A | N/A | N/A | N/A | N/A |")
+            lines.append(f"| {r['symbol']} | {info['name']} | N/A | N/A | N/A | N/A | N/A |")
 
     lines += [
         "",
@@ -339,8 +341,8 @@ def write_readme(results: list[dict], calendar_events: list = None) -> None:
         "",
         "## 情緒分析師",
         "",
-        "| ETF | 新聞分數 | StockTwits 多/空 | Reddit分數 | 綜合情緒 |",
-        "|-----|:--------:|:----------------:|:----------:|----------|",
+        "| 代碼 | 名稱 | 新聞分數 | StockTwits 多/空 | Reddit分數 | 綜合情緒 |",
+        "|------|------|:--------:|:----------------:|:----------:|----------|",
     ]
 
     for r in results:
@@ -350,14 +352,14 @@ def write_readme(results: list[dict], calendar_events: list = None) -> None:
             tw = sent["twits"]
             bull_bear = f"{tw['bullish']}/{tw['bearish']}" if tw["count"] > 0 else "—"
             lines.append(
-                f"| **{r['symbol']}**<br>_{info['name']}_ "
+                f"| **{r['symbol']}** | {info['name']} "
                 f"| {sent['news']['avg_score']:+.3f} ({sent['news']['count']}則) "
                 f"| {bull_bear} ({tw['count']}則) "
                 f"| {sent['reddit']['avg_score']:+.3f} ({sent['reddit']['count']}則) "
                 f"| **{sent['label']}** ({sent['score']:+.3f}) |"
             )
         else:
-            lines.append(f"| {r['symbol']} | N/A | N/A | N/A | ⚠️ 無資料 |")
+            lines.append(f"| {r['symbol']} | {info['name']} | N/A | N/A | N/A | ⚠️ 無資料 |")
 
     lines += [
         "",
@@ -387,7 +389,7 @@ def write_readme(results: list[dict], calendar_events: list = None) -> None:
         info    = r["info"] 
 
         lines += [
-            f"### {r['symbol']} ({info['name']})",
+            f"### {format_symbol_label(r['symbol'], info['name'])}",
             f"> **戰略定位**：[{info['category']}] {info['role']}",
             f"> **天生波動**：{info['vol_profile']} ｜ **牛市預期**：{info['bull_market']} ｜ **熊市預期**：{info['bear_market']}",
             "",
@@ -419,10 +421,9 @@ def write_readme(results: list[dict], calendar_events: list = None) -> None:
 
     lines += ["---", "*由 AI 自動監控生成的風險邊界。*", ""]
     
-    with open("etf-monitor/README.md", "w", encoding="utf-8") as f:
-        f.write("\n".join(lines))
+    REPORT_PATH.write_text("\n".join(lines), encoding="utf-8")
 
-    print("📄 README.md 已更新")
+    print(f"📄 {REPORT_PATH.name} 已更新")
 
 
 def main():
@@ -432,7 +433,8 @@ def main():
     calendar_events = fetch_economic_calendar()
     
     # 2. 執行 ETF 分析
-    results = [analyze(sym, info) for sym, info in ETF_SYMBOLS.items()]
+    watchlist = load_watchlist()
+    results = [analyze(sym, info) for sym, info in watchlist.items()]
     
     # 3. 輸出報告 (將財經日曆傳給報告生成函數)
     print_report(results, calendar_events)
