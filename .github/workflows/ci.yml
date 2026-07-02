@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+      - "cursor/**"
+  pull_request:
+    branches:
+      - main
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate-watchlist:
+    name: Validate watchlist
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate watchlist.json
+        run: |
+          python - <<'PY'
+          import sys
+          sys.path.insert(0, "etf-monitor")
+          from watchlist import load_watchlist_items, load_watchlist
+
+          items = load_watchlist_items()
+          if not items:
+              raise SystemExit("watchlist.json has no valid items")
+
+          for item in items:
+              if not item["symbol"] or not item["name"]:
+                  raise SystemExit(f"invalid watchlist entry: {item}")
+
+          watchlist = load_watchlist()
+          print(f"Validated {len(items)} watchlist entries")
+          PY
+
+  python-check:
+    name: Python compile check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: etf-monitor/requirements.txt
+
+      - name: Install Python dependencies
+        run: pip install -r etf-monitor/requirements.txt
+
+      - name: Compile etf-monitor modules
+        run: python -m compileall etf-monitor

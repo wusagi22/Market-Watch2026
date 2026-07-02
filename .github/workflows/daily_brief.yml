@@ -2,8 +2,12 @@ name: Daily ETF Risk Brief
 
 on:
   schedule:
-    - cron: '0 0 * * *'
-  workflow_dispatch: 
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: daily-etf-brief
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -11,33 +15,51 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     env:
-      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true 
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+      GIT_AUTHOR_NAME: github-actions[bot]
+      GIT_AUTHOR_EMAIL: github-actions[bot]@users.noreply.github.com
+      GIT_COMMITTER_NAME: github-actions[bot]
+      GIT_COMMITTER_EMAIL: github-actions[bot]@users.noreply.github.com
+
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.9'
-      - name: Install dependencies
-        # 👇 這裡加上了 googletrans==4.0.0-rc1
-        run: pip install yfinance feedparser vaderSentiment requests pandas numpy googletrans==4.0.0-rc1
-      
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: etf-monitor/requirements.txt
+
+      - name: Install Python dependencies
+        run: pip install -r etf-monitor/requirements.txt
+
+      - name: Validate watchlist.json
+        run: |
+          python - <<'PY'
+          import sys
+          sys.path.insert(0, "etf-monitor")
+          from watchlist import load_watchlist
+
+          watchlist = load_watchlist()
+          print(f"Watchlist validated: {len(watchlist)} symbols")
+          PY
+
       - name: Run Market Buzz Analysis
         run: python etf-monitor/market_buzz.py
-      
+
       - name: Run ETF Risk Analysis
         run: python etf-monitor/main.py
-      
-      - name: Commit report
+
+      - name: Commit reports
         run: |
-          git config --global user.name 'github-actions'
-          git config --global user.email 'github-actions@github.com'
-          # 同時 add 根目錄的 README 和 etf-monitor 資料夾下的所有報告
           git add README.md etf-monitor/README.md etf-monitor/MARKET_BUZZ.md
-          if ! git diff --cached --quiet; then
-            git commit -m "chore: update all reports $(date +'%Y-%m-%d')"
-            git push
-          else
-            echo "No changes to commit."
+          if git diff --cached --quiet; then
+            echo "No report changes to commit."
+            exit 0
           fi
+          git commit -m "chore: update all reports $(date +'%Y-%m-%d')"
+          git push
