@@ -1,0 +1,20 @@
+name: Run ETF Report
+
+on:
+  workflow_dispatch:
+    inputs:
+      commit_reports:
+        description: Commit and push updated report files
+        required: true
+        type: boolean
+        default: true
+
+concurrency:
+  group: run-etf-report
+  cancel-in-progress: false
+
+jobs:
+  report:
+    uses: ./.github/workflows/report-pipeline.yml
+    with:
+      commit_reports: ${{ inputs.commit_reports }}
