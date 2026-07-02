@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: watchlist
+    description: Watch list management
 paths:
   /healthz:
     get:
@@ -24,6 +26,61 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /watchlist:
+    get:
+      operationId: listWatchlist
+      tags: [watchlist]
+      summary: List watchlist items
+      responses:
+        "200":
+          description: Watchlist items
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WatchlistResponse"
+    post:
+      operationId: createWatchlistItem
+      tags: [watchlist]
+      summary: Add watchlist item
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/WatchlistCreateRequest"
+      responses:
+        "201":
+          description: Created item
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WatchlistItemResponse"
+  /watchlist/commit:
+    post:
+      operationId: commitWatchlist
+      tags: [watchlist]
+      summary: Commit watchlist.json to git
+      responses:
+        "200":
+          description: Commit result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WatchlistCommitResponse"
+  /watchlist/{symbol}:
+    delete:
+      operationId: deleteWatchlistItem
+      tags: [watchlist]
+      summary: Delete watchlist item
+      parameters:
+        - name: symbol
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "204":
+          description: Deleted
 components:
   schemas:
     HealthStatus:
@@ -33,4 +90,52 @@ components:
           type: string
       required:
         - status
+    WatchlistItem:
+      type: object
+      properties:
+        symbol:
+          type: string
+        name:
+          type: string
+      required:
+        - symbol
+        - name
+    WatchlistResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/WatchlistItem"
+      required:
+        - items
+    WatchlistCreateRequest:
+      type: object
+      properties:
+        symbol:
+          type: string
+        name:
+          type: string
+      required:
+        - symbol
+        - name
+    WatchlistItemResponse:
+      type: object
+      properties:
+        item:
+          $ref: "#/components/schemas/WatchlistItem"
+      required:
+        - item
+    WatchlistCommitResponse:
+      type: object
+      properties:
+        committed:
+          type: boolean
+        commitHash:
+          type: string
+        message:
+          type: string
+      required:
+        - committed
+        - message
 

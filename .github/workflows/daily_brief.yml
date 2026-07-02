@@ -2,42 +2,15 @@ name: Daily ETF Risk Brief
 
 on:
   schedule:
-    - cron: '0 0 * * *'
-  workflow_dispatch: 
+    - cron: "0 0 * * *"
+  workflow_dispatch:
 
-permissions:
-  contents: write
+concurrency:
+  group: daily-etf-brief
+  cancel-in-progress: false
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    env:
-      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true 
-    steps:
-      - uses: actions/checkout@v4
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.9'
-      - name: Install dependencies
-        # 👇 這裡加上了 googletrans==4.0.0-rc1
-        run: pip install yfinance feedparser vaderSentiment requests pandas numpy googletrans==4.0.0-rc1
-      
-      - name: Run Market Buzz Analysis
-        run: python etf-monitor/market_buzz.py
-      
-      - name: Run ETF Risk Analysis
-        run: python etf-monitor/main.py
-      
-      - name: Commit report
-        run: |
-          git config --global user.name 'github-actions'
-          git config --global user.email 'github-actions@github.com'
-          # 同時 add 根目錄的 README 和 etf-monitor 資料夾下的所有報告
-          git add README.md etf-monitor/README.md etf-monitor/MARKET_BUZZ.md
-          if ! git diff --cached --quiet; then
-            git commit -m "chore: update all reports $(date +'%Y-%m-%d')"
-            git push
-          else
-            echo "No changes to commit."
-          fi
+  report:
+    uses: ./.github/workflows/report-pipeline.yml
+    with:
+      commit_reports: true
