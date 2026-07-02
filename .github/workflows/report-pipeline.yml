@@ -1,0 +1,66 @@
+name: Report Pipeline
+
+on:
+  workflow_call:
+    inputs:
+      commit_reports:
+        description: Commit and push generated report files
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+      GIT_AUTHOR_NAME: github-actions[bot]
+      GIT_AUTHOR_EMAIL: github-actions[bot]@users.noreply.github.com
+      GIT_COMMITTER_NAME: github-actions[bot]
+      GIT_COMMITTER_EMAIL: github-actions[bot]@users.noreply.github.com
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: etf-monitor/requirements.txt
+
+      - name: Install Python dependencies
+        run: pip install -r etf-monitor/requirements.txt
+
+      - name: Validate watchlist.json
+        run: |
+          python - <<'PY'
+          import sys
+          sys.path.insert(0, "etf-monitor")
+          from watchlist import load_watchlist
+
+          watchlist = load_watchlist()
+          print(f"Watchlist validated: {len(watchlist)} symbols")
+          PY
+
+      - name: Run Market Buzz Analysis
+        run: python etf-monitor/market_buzz.py
+
+      - name: Run ETF Risk Analysis
+        run: python etf-monitor/main.py
+
+      - name: Commit reports
+        if: inputs.commit_reports
+        run: |
+          git add README.md etf-monitor/README.md etf-monitor/MARKET_BUZZ.md
+          if git diff --cached --quiet; then
+            echo "No report changes to commit."
+            exit 0
+          fi
+          git commit -m "chore: update all reports $(date +'%Y-%m-%d')"
+          git push
