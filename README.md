@@ -4,6 +4,28 @@
 
 ---
 
+## 📋 監測名單 (Watch List)
+
+| 代碼 | 名稱 |
+|------|------|
+| **VOO** | Vanguard S&P 500 |
+| **SPY** | S&P 500 大盤 |
+| **0050.TW** | 元大台灣50 |
+| **0056.TW** | 元大高股息 |
+| **QQQ** | Invesco Nasdaq-100 |
+| **SMH** | 半導體產業聚焦 |
+| **VIG** | Vanguard 股息增值 |
+| **SOXL** | 半導體三倍做多 |
+| **TQQQ** | 納指三倍做多 |
+| **UVXY** | 恐慌指數做多 |
+| **D05.SI** | 星展銀行 DBS |
+| **CLR.SI** | CapitaLand Ascendas |
+| **HST.SI** | CapitaLand Ascott |
+
+👉 **[開啟管理介面 (UI)](https://wusagi22.github.io/Market-Watch2026/)** ｜ [直接編輯 JSON](https://github.com/wusagi22/Market-Watch2026/edit/main/etf-monitor/data/watchlist.json)
+
+---
+
 ## 📈 每日監控報表 (自動更新)
 
 | 報表類型 | 說明 |
@@ -15,6 +37,6 @@
 
 ### ℹ️ 關於本專案
 * **自動更新時間**：每天 UTC 00:00 (新加坡時間上午 8:00)
-* **最後更新時間**：`2026-06-14`
+* **最後更新時間**：`2026-07-02 17:08:43`
 
 > *本系統僅作為投資參考，不構成任何財務建議。*
