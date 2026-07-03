@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, type ReactNode } from "react";
 
 import AppNav from "@/components/AppNav";
 import {
@@ -12,6 +12,7 @@ import {
   removeWatchlistItem,
   type WatchlistItem,
 } from "@/services/watchlistApi";
+import { triggerRiskReport } from "@/services/reportTriggerApi";
 
 export default function WatchListPage() {
   const [items, setItems] = useState<WatchlistItem[]>([]);
@@ -20,8 +21,9 @@ export default function WatchListPage() {
   const [name, setName] = useState("");
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
+  const [triggeringReport, setTriggeringReport] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [success, setSuccess] = useState<string | null>(null);
+  const [success, setSuccess] = useState<ReactNode | null>(null);
 
   const loadItems = useCallback(async () => {
     setLoading(true);
@@ -69,6 +71,32 @@ export default function WatchListPage() {
     }
   }
 
+  async function handleTriggerReport() {
+    setTriggeringReport(true);
+    setError(null);
+    setSuccess(null);
+    try {
+      const result = await triggerRiskReport();
+      setSuccess(
+        <>
+          {result.message}{" "}
+          <a
+            href={result.actionsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium underline"
+          >
+            查看 Actions 進度
+          </a>
+        </>,
+      );
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "觸發報告失敗");
+    } finally {
+      setTriggeringReport(false);
+    }
+  }
+
   async function handleDelete(itemCode: string) {
     setError(null);
     setSuccess(null);
@@ -107,6 +135,19 @@ export default function WatchListPage() {
               </a>
             </p>
           ) : null}
+          <div className="mt-4">
+            <button
+              type="button"
+              onClick={() => void handleTriggerReport()}
+              disabled={triggeringReport}
+              className="rounded-md border border-indigo-200 bg-indigo-50 px-4 py-2 text-sm font-medium text-indigo-700 hover:bg-indigo-100 disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              {triggeringReport ? "觸發中..." : "更新風險數據"}
+            </button>
+            <p className="mt-2 text-xs text-gray-400">
+              觸發 GitHub Actions 重新產生 ETF 風險簡報，完成後請重新整理頁面。
+            </p>
+          </div>
         </header>
 
         <section className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
