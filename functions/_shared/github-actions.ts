@@ -1,5 +1,5 @@
 export interface GitHubEnv {
-  GITHUB_PAT?: string;
+  REPORT_TRIGGER_TOKEN?: string;
   GITHUB_REPO?: string;
 }
 
@@ -24,11 +24,11 @@ export function optionsResponse(): Response {
 }
 
 export async function triggerEtfReport(env: GitHubEnv) {
-  const token = env.GITHUB_PAT?.trim();
+  const token = env.REPORT_TRIGGER_TOKEN?.trim();
   if (!token) {
-    const keys = Object.keys(env).filter((key) => key !== "GITHUB_PAT");
+    const keys = Object.keys(env).filter((key) => key !== "REPORT_TRIGGER_TOKEN");
     throw new Error(
-      `GITHUB_PAT 未設定。請在 Cloudflare Production 以 Secret 新增 GITHUB_PAT（不要用 GITHUB_TOKEN），然後重新部署。目前可用 env：${keys.join(", ") || "（無）"}`,
+      `REPORT_TRIGGER_TOKEN 未設定。請在 GitHub Secrets 新增 REPORT_TRIGGER_TOKEN（GitHub PAT），重新部署後會自動同步到 Cloudflare。目前可用 env：${keys.join(", ") || "（無）"}`,
     );
   }
 
