@@ -1,5 +1,5 @@
 export interface GitHubEnv {
-  GITHUB_TOKEN?: string;
+  GITHUB_PAT?: string;
   GITHUB_REPO?: string;
 }
 
@@ -24,11 +24,11 @@ export function optionsResponse(): Response {
 }
 
 export async function triggerEtfReport(env: GitHubEnv) {
-  const token = env.GITHUB_TOKEN?.trim();
+  const token = env.GITHUB_PAT?.trim();
   if (!token) {
-    const keys = Object.keys(env).filter((key) => key !== "GITHUB_TOKEN");
+    const keys = Object.keys(env).filter((key) => key !== "GITHUB_PAT");
     throw new Error(
-      `GITHUB_TOKEN 未設定。請在 Cloudflare Production 環境以 Secret 新增後，重新部署 Pages。目前可用 env：${keys.join(", ") || "（無）"}`,
+      `GITHUB_PAT 未設定。請在 Cloudflare Production 以 Secret 新增 GITHUB_PAT（不要用 GITHUB_TOKEN），然後重新部署。目前可用 env：${keys.join(", ") || "（無）"}`,
     );
   }
 

@@ -4,10 +4,10 @@ const router: IRouter = Router();
 
 router.post("/reports/trigger", async (_req, res) => {
   try {
-    const token = process.env.GITHUB_TOKEN?.trim();
+    const token = process.env.GITHUB_PAT?.trim();
     if (!token) {
       res.status(500).json({
-        error: "GITHUB_TOKEN 未設定（請在 .env 新增）",
+        error: "GITHUB_PAT 未設定（請在 .env 新增）",
       });
       return;
     }
