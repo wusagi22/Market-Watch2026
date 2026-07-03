@@ -7,15 +7,11 @@ import {
   WatchlistNotFoundError,
   WatchlistValidationError,
 } from "../lib/watchlist-store";
-import {
-  commitWatchlist,
-  WatchlistGitError,
-} from "../lib/watchlist-git";
 
 const router: IRouter = Router();
 
 const createWatchlistBodySchema = z.object({
-  symbol: z.string().min(1, "代碼為必填欄位"),
+  code: z.string().min(1, "代碼為必填欄位"),
   name: z.string().min(1, "名稱為必填欄位"),
 });
 
@@ -24,19 +20,24 @@ router.get("/watchlist", async (_req, res) => {
     const items = await listWatchlistItems();
     res.json({ items });
   } catch (error) {
-    res.status(500).json({ error: "無法讀取監測名單" });
+    res.status(500).json({
+      error:
+        error instanceof Error ? error.message : "無法讀取 Neon 監測名單",
+    });
   }
 });
 
 router.post("/watchlist", async (req, res) => {
   const parsed = createWatchlistBodySchema.safeParse(req.body);
   if (!parsed.success) {
-    res.status(400).json({ error: parsed.error.errors[0]?.message ?? "請求格式錯誤" });
+    res.status(400).json({
+      error: parsed.error.errors[0]?.message ?? "請求格式錯誤",
+    });
     return;
   }
 
   try {
-    const item = await addWatchlistItem(parsed.data.symbol, parsed.data.name);
+    const item = await addWatchlistItem(parsed.data.code, parsed.data.name);
     res.status(201).json({ item });
   } catch (error) {
     if (error instanceof WatchlistValidationError) {
@@ -47,28 +48,15 @@ router.post("/watchlist", async (req, res) => {
   }
 });
 
-router.post("/watchlist/commit", async (_req, res) => {
-  try {
-    const result = await commitWatchlist();
-    res.json(result);
-  } catch (error) {
-    if (error instanceof WatchlistGitError) {
-      res.status(400).json({ error: error.message });
-      return;
-    }
-    res.status(500).json({ error: "無法提交 watchlist.json" });
-  }
-});
-
-router.delete("/watchlist/:symbol", async (req, res) => {
-  const symbol = req.params.symbol;
-  if (!symbol) {
+router.delete("/watchlist/:code", async (req, res) => {
+  const code = req.params.code;
+  if (!code) {
     res.status(400).json({ error: "代碼為必填欄位" });
     return;
   }
 
   try {
-    await deleteWatchlistItem(symbol);
+    await deleteWatchlistItem(code);
     res.status(204).send();
   } catch (error) {
     if (error instanceof WatchlistValidationError) {
