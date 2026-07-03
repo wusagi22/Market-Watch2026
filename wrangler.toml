@@ -6,6 +6,8 @@ compatibility_flags = ["nodejs_compat_v2"]
 pages_build_output_dir = "docs"
 
 # Deploy via: pnpm cf:pages:deploy  (NOT wrangler versions upload)
+# Cloudflare Git integration: set Build command to `pnpm install --frozen-lockfile` (output: docs)
+# Functions deps live in functions/package.json (pnpm workspace); install before deploy.
 # DATABASE_URL: set as Encrypted Secret in Pages dashboard (not Plaintext — wrangler.toml blocks plaintext vars)
 # REPORT_TRIGGER_TOKEN: GitHub PAT (repo + workflow). Set in GitHub Secrets; deploy workflow syncs to Cloudflare.
 # GITHUB_REPO: optional, defaults to wusagi22/Market-Watch2026

@@ -34,6 +34,9 @@ jobs:
       - name: Build Pages output
         run: pnpm cf:pages:build
 
+      - name: Verify Pages Functions bundle
+        run: npx wrangler pages functions build functions
+
       - name: Sync report trigger secret to Cloudflare
         run: |
           if [ -z "$REPORT_TRIGGER_TOKEN" ]; then
