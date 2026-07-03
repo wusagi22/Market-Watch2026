@@ -4,6 +4,7 @@
 
 | Workflow | 觸發 | 用途 |
 | :--- | :--- | :--- |
+| [`pattern-search.yml`](./pattern-search.yml) | **手動 Run workflow**、UI 觸發 | 型態相似度搜尋（STUMPY MASS） |
 | [`run-report.yml`](./run-report.yml) | **手動 Run workflow** | 立即產生 ETF 風險報告與市場情緒報告 |
 | [`daily_brief.yml`](./daily_brief.yml) | 每天 UTC 00:00、手動 | 每日自動排程，邏輯與 `run-report.yml` 相同 |
 | [`report-pipeline.yml`](./report-pipeline.yml) | 被其他 workflow 呼叫 | 共用報告產生步驟 |
@@ -29,6 +30,14 @@
 6. 點綠色 **Run workflow** 按鈕
 
 排程 workflow **Daily ETF Risk Brief** 也可從 Actions 頁手動觸發，效果相同。
+
+## 型態相似度搜尋
+
+1. 開啟 UI [`/pattern-search.html`](../docs/pattern-search.html) 填寫代碼與 Query 起訖日
+2. 點 **搜尋相似型態**（觸發 GitHub Actions）
+3. 約 1–3 分鐘後重新整理頁面，讀取 `docs/reports/pattern-matches.json`
+
+測試分支請在 URL 加 `?ref=feature/pattern-search`，或至 Actions 選 **Pattern Search** 手動 Run workflow。
 
 ## GitHub Pages 管理介面
 

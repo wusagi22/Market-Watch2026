@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>相似型態搜尋 | Market Watch 2026</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+      body {
+        margin: 0;
+        background: #f8fafc;
+        color: #0f172a;
+      }
+      .nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px 20px;
+        background: rgba(255, 255, 255, 0.95);
+        border-bottom: 1px solid #e2e8f0;
+      }
+      .nav-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .wrap {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 32px 20px 48px;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 1.75rem;
+      }
+      h2 {
+        margin: 0 0 16px;
+        font-size: 1.1rem;
+      }
+      .sub {
+        color: #64748b;
+        margin-bottom: 24px;
+      }
+      .btn {
+        display: inline-block;
+        padding: 10px 16px;
+        border-radius: 999px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.9rem;
+        border: 1px solid transparent;
+        cursor: pointer;
+      }
+      .btn-primary {
+        background: #2563eb;
+        color: #fff;
+      }
+      .btn-primary:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+      .btn-home {
+        background: #f1f5f9;
+        color: #334155;
+        border-color: #e2e8f0;
+      }
+      .btn-pattern {
+        background: #faf5ff;
+        color: #7e22ce;
+        border-color: #e9d5ff;
+      }
+      .btn-ghost {
+        background: #fff;
+        color: #475569;
+        border-color: #cbd5e1;
+      }
+      .card {
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+        margin-bottom: 20px;
+      }
+      .card-body {
+        padding: 20px;
+      }
+      .form-grid {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .form-grid .span-2 {
+        grid-column: 1 / -1;
+      }
+      label {
+        display: block;
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: #334155;
+      }
+      label span {
+        display: block;
+        margin-bottom: 6px;
+      }
+      input,
+      select {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 10px 12px;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        font-size: 0.95rem;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      th,
+      td {
+        padding: 12px 16px;
+        text-align: left;
+        border-bottom: 1px solid #f1f5f9;
+      }
+      th {
+        background: #f8fafc;
+        color: #475569;
+        font-size: 0.85rem;
+      }
+      .symbol {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-weight: 700;
+      }
+      .empty,
+      .error,
+      .success,
+      .warn {
+        padding: 16px;
+        font-size: 0.95rem;
+        border-radius: 8px;
+        margin-bottom: 16px;
+      }
+      .error {
+        color: #b91c1c;
+        background: #fef2f2;
+        border: 1px solid #fecaca;
+      }
+      .success {
+        color: #166534;
+        background: #f0fdf4;
+        border: 1px solid #bbf7d0;
+      }
+      .warn {
+        color: #92400e;
+        background: #fffbeb;
+        border: 1px solid #fde68a;
+      }
+      .stats-grid {
+        display: grid;
+        gap: 12px;
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      }
+      .stat {
+        background: #f8fafc;
+        border-radius: 8px;
+        padding: 12px;
+      }
+      .stat-label {
+        font-size: 0.75rem;
+        color: #64748b;
+      }
+      .stat-value {
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin-top: 4px;
+      }
+      .quality-bar {
+        height: 6px;
+        background: #e2e8f0;
+        border-radius: 999px;
+        overflow: hidden;
+        margin-top: 6px;
+      }
+      .quality-fill {
+        height: 100%;
+        background: #7c3aed;
+      }
+      .actions-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+      }
+      @media (max-width: 720px) {
+        .form-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="nav">
+      <strong>Market Watch 2026</strong>
+      <div class="nav-links">
+        <a class="btn btn-home" href="/">觀察名單</a>
+        <a class="btn btn-pattern" href="/pattern-search.html">相似型態</a>
+      </div>
+    </nav>
+
+    <div class="wrap">
+      <h1>股市相似型態搜尋</h1>
+      <p class="sub">
+        以 STUMPY MASS 比對歷史日報酬率型態（預設）。搜尋由 GitHub Actions 非同步執行，完成後請重新整理查看結果。
+      </p>
+      <p class="sub" style="margin-top: -12px; font-size: 0.85rem">
+        免責：distance 低只代表歷史形狀相似，不代表未來漲跌。
+      </p>
+
+      <div id="message"></div>
+
+      <div class="card">
+        <div class="card-body">
+          <h2>查詢條件</h2>
+          <div class="form-grid">
+            <label>
+              <span>股票代碼 *</span>
+              <input id="symbol-input" placeholder="例如：VOO、0050.TW" />
+            </label>
+            <label>
+              <span>名稱（選填）</span>
+              <input id="name-input" placeholder="例如：Vanguard S&P 500" />
+            </label>
+            <label>
+              <span>Query 起始日 *</span>
+              <input id="query-start-input" type="date" />
+            </label>
+            <label>
+              <span>Query 結束日 *</span>
+              <input id="query-end-input" type="date" />
+            </label>
+            <label>
+              <span>比對方式</span>
+              <select id="transform-input">
+                <option value="returns" selected>日報酬率型態（預設）</option>
+                <option value="price">調整後收盤價形狀</option>
+              </select>
+            </label>
+            <label>
+              <span>搜尋歷史（年）</span>
+              <input id="history-years-input" type="number" min="1" max="10" value="5" />
+            </label>
+            <div class="span-2 actions-row">
+              <button id="search-btn" class="btn btn-primary" type="button">
+                搜尋相似型態
+              </button>
+              <button id="refresh-btn" class="btn btn-ghost" type="button">
+                重新整理結果
+              </button>
+            </div>
+          </div>
+          <p class="sub" style="margin: 12px 0 0; font-size: 0.85rem">
+            Query 至少 7 個交易日。觸發後約 1–3 分鐘完成。
+            測試分支請在 URL 加 <code>?ref=feature/pattern-search</code>。
+          </p>
+        </div>
+      </div>
+
+      <div id="results-section" style="display: none">
+        <div class="card">
+          <div class="card-body">
+            <h2 id="results-title">搜尋結果</h2>
+            <p id="results-meta" class="sub" style="margin-top: -8px"></p>
+            <div id="results-warnings"></div>
+            <div id="distance-stats" class="stats-grid" style="margin-bottom: 20px"></div>
+            <table>
+              <thead>
+                <tr>
+                  <th>排名</th>
+                  <th>起始日</th>
+                  <th>結束日</th>
+                  <th>Distance</th>
+                  <th>優於歷史窗口</th>
+                </tr>
+              </thead>
+              <tbody id="matches-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div id="empty-section" class="card">
+        <div class="card-body empty">尚未載入結果。請觸發搜尋或按「重新整理結果」。</div>
+      </div>
+    </div>
+
+    <script>
+      const API_BASE = "/api";
+      const WORKFLOW_REF =
+        new URLSearchParams(window.location.search).get("ref") || "main";
+
+      const symbolInput = document.getElementById("symbol-input");
+      const nameInput = document.getElementById("name-input");
+      const queryStartInput = document.getElementById("query-start-input");
+      const queryEndInput = document.getElementById("query-end-input");
+      const transformInput = document.getElementById("transform-input");
+      const historyYearsInput = document.getElementById("history-years-input");
+      const searchBtn = document.getElementById("search-btn");
+      const refreshBtn = document.getElementById("refresh-btn");
+      const messageBox = document.getElementById("message");
+      const resultsSection = document.getElementById("results-section");
+      const emptySection = document.getElementById("empty-section");
+      const resultsTitle = document.getElementById("results-title");
+      const resultsMeta = document.getElementById("results-meta");
+      const resultsWarnings = document.getElementById("results-warnings");
+      const distanceStats = document.getElementById("distance-stats");
+      const matchesBody = document.getElementById("matches-body");
+
+      function showMessage(text, type) {
+        messageBox.innerHTML = `<div class="${type}">${text}</div>`;
+      }
+
+      function clearMessage() {
+        messageBox.innerHTML = "";
+      }
+
+      async function parseJson(response) {
+        const contentType = response.headers.get("content-type") || "";
+        if (!contentType.includes("application/json")) {
+          const preview = (await response.text()).slice(0, 80);
+          throw new Error(
+            `API 回傳非 JSON（可能未部署 Pages Functions）。Content: ${preview}`,
+          );
+        }
+        return response.json();
+      }
+
+      function transformLabel(value) {
+        return value === "price" ? "調整後收盤價" : "日報酬率";
+      }
+
+      function renderStats(stats) {
+        if (!stats) return "";
+        const items = [
+          ["最小", stats.min?.toFixed?.(3) ?? stats.min],
+          ["中位數", stats.median?.toFixed?.(3) ?? stats.median],
+          ["P10", stats.p10?.toFixed?.(3) ?? stats.p10],
+          ["P25", stats.p25?.toFixed?.(3) ?? stats.p25],
+          ["有效候選", stats.validCandidateCount],
+          ["跳過窗口", stats.skippedWindows],
+        ];
+        return items
+          .map(
+            ([label, value]) => `
+              <div class="stat">
+                <div class="stat-label">${label}</div>
+                <div class="stat-value">${value ?? "—"}</div>
+              </div>
+            `,
+          )
+          .join("");
+      }
+
+      function renderResults(data) {
+        if (!data) {
+          resultsSection.style.display = "none";
+          emptySection.style.display = "block";
+          return;
+        }
+
+        emptySection.style.display = "none";
+        resultsSection.style.display = "block";
+
+        if (!data.ok) {
+          const err = data.error || {};
+          resultsTitle.textContent = "搜尋失敗";
+          resultsMeta.textContent = "";
+          resultsWarnings.innerHTML = `<div class="error">${err.message || "未知錯誤"} (${err.code || "ERROR"})</div>`;
+          distanceStats.innerHTML = "";
+          matchesBody.innerHTML =
+            '<tr><td colspan="5" class="empty">—</td></tr>';
+          return;
+        }
+
+        const q = data.query || {};
+        const meta = data.metadata || {};
+        resultsTitle.textContent = `${data.symbol}${data.name ? " · " + data.name : ""}`;
+        resultsMeta.innerHTML = `
+          Query：<strong>${q.startDate}</strong> → <strong>${q.endDate}</strong>
+          （${q.tradingDays} 交易日，effective ${q.effectiveLength}）
+          · ${transformLabel(q.transform || meta.transform)}
+          · engine ${meta.engine || "stumpy.mass"}
+        `;
+
+        const warnings = Array.isArray(data.warnings) ? data.warnings : [];
+        resultsWarnings.innerHTML = warnings.length
+          ? warnings.map((w) => `<div class="warn">${w}</div>`).join("")
+          : "";
+
+        distanceStats.innerHTML = renderStats(data.distanceStats);
+
+        const matches = Array.isArray(data.matches) ? data.matches : [];
+        if (matches.length === 0) {
+          matchesBody.innerHTML =
+            '<tr><td colspan="5" class="empty">未找到相似區間。</td></tr>';
+          return;
+        }
+
+        matchesBody.innerHTML = matches
+          .map((m) => {
+            const pct = m.betterThanPct ?? 0;
+            return `
+              <tr>
+                <td>${m.rank}</td>
+                <td>${m.startDate}</td>
+                <td>${m.endDate}</td>
+                <td>${m.distance}</td>
+                <td>
+                  ${pct.toFixed(1)}%
+                  <div class="quality-bar"><div class="quality-fill" style="width:${Math.min(pct, 100)}%"></div></div>
+                </td>
+              </tr>
+            `;
+          })
+          .join("");
+      }
+
+      async function loadResults() {
+        clearMessage();
+        try {
+          const response = await fetch("/reports/pattern-matches.json");
+          if (!response.ok) {
+            renderResults(null);
+            showMessage("尚無 pattern-matches.json，請先觸發搜尋。", "warn");
+            return;
+          }
+          const data = await response.json();
+          renderResults(data);
+
+          if (data.ok && data.query) {
+            symbolInput.value = data.symbol || "";
+            nameInput.value = data.name || "";
+            queryStartInput.value = data.query.startDate || "";
+            queryEndInput.value = data.query.endDate || "";
+            if (data.query.transform) {
+              transformInput.value = data.query.transform;
+            }
+          } else if (!data.ok && data.error) {
+            showMessage(`${data.error.message} (${data.error.code})`, "error");
+          }
+        } catch (error) {
+          showMessage(`載入結果失敗：${error.message}`, "error");
+        }
+      }
+
+      async function handleSearch() {
+        const symbol = symbolInput.value.trim();
+        const queryStart = queryStartInput.value;
+        const queryEnd = queryEndInput.value;
+
+        if (!symbol || !queryStart || !queryEnd) {
+          showMessage("請填寫股票代碼與 Query 起訖日。", "error");
+          return;
+        }
+        if (queryStart > queryEnd) {
+          showMessage("Query 起始日不可晚於結束日。", "error");
+          return;
+        }
+
+        searchBtn.disabled = true;
+        clearMessage();
+        try {
+          const response = await fetch(`${API_BASE}/pattern/trigger`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Accept: "application/json",
+            },
+            body: JSON.stringify({
+              symbol,
+              queryStart,
+              queryEnd,
+              name: nameInput.value.trim() || undefined,
+              transform: transformInput.value,
+              historyYears: Number(historyYearsInput.value) || 5,
+              topK: 3,
+              ref: WORKFLOW_REF,
+            }),
+          });
+          const data = await parseJson(response);
+          if (!response.ok) {
+            throw new Error(data.error || `HTTP ${response.status}`);
+          }
+          showMessage(
+            `${data.message} <a href="${data.actionsUrl}" target="_blank" rel="noopener noreferrer">查看 Actions 進度</a>`,
+            "success",
+          );
+        } catch (error) {
+          showMessage(`觸發搜尋失敗：${error.message}`, "error");
+        } finally {
+          searchBtn.disabled = false;
+        }
+      }
+
+      searchBtn.addEventListener("click", () => {
+        void handleSearch();
+      });
+      refreshBtn.addEventListener("click", () => {
+        void loadResults();
+      });
+
+      void loadResults();
+    </script>
+  </body>
+</html>
