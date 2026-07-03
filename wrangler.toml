@@ -1,4 +1,4 @@
-name = "market-watch2026"
+name = "new-market-watch2026"
 compatibility_date = "2024-09-23"
 compatibility_flags = ["nodejs_compat_v2"]
 
@@ -6,6 +6,4 @@ compatibility_flags = ["nodejs_compat_v2"]
 pages_build_output_dir = "docs"
 
 # Deploy via: pnpm cf:pages:deploy  (NOT wrangler versions upload)
-
-[vars]
-# DATABASE_URL must be set in Cloudflare dashboard (Secrets), not here.
+# DATABASE_URL: set as Encrypted Secret in Pages dashboard (not Plaintext — wrangler.toml blocks plaintext vars)
