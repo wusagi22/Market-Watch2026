@@ -5,6 +5,8 @@
 # ============================================================
 
 import datetime
+import json
+import shutil
 from pathlib import Path
 import yfinance as yf
 import pandas as pd
@@ -30,7 +32,13 @@ from rules import (
     MA_LONG_TERM
 )
 from sentiment import calc_sentiment
-from watchlist import load_watchlist, format_symbol_label, write_root_readme, sync_pages_watchlist
+from watchlist import (
+    load_watchlist,
+    format_symbol_label,
+    write_root_readme,
+    sync_pages_watchlist,
+    sync_pages_reports,
+)
 
 REPORT_PATH = Path(__file__).parent / "README.md"
 
@@ -426,6 +434,40 @@ def write_readme(results: list[dict], calendar_events: list = None) -> None:
     print(f"📄 {REPORT_PATH.name} 已更新")
 
 
+def write_risk_summary_json(results: list[dict]) -> None:
+    """匯出綜合評估 JSON，供 Cloudflare Pages 觀察名單 UI 讀取。"""
+    now = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    items = []
+
+    for r in results:
+        sc = r["score"]
+        sent = r["sentiment"]
+        vol = r.get("vol_analysis")
+        info = r["info"]
+        items.append(
+            {
+                "code": r["symbol"],
+                "name": info["name"],
+                "price": r["latest_price"],
+                "risk": r["risk"],
+                "score": f"{sc['total']}/{sc['max']}" if sc else None,
+                "scoreTotal": sc["total"] if sc else None,
+                "verdict": sc["verdict"] if sc else None,
+                "volumeStatus": vol["detail"] if vol else None,
+                "sentiment": sent["label"] if sent else "⚠️ 無資料",
+            }
+        )
+
+    payload = {"version": 1, "updatedAt": now, "items": items}
+    summary_path = Path(__file__).parent.parent / "docs" / "reports" / "risk-summary.json"
+    summary_path.parent.mkdir(parents=True, exist_ok=True)
+    summary_path.write_text(
+        f"{json.dumps(payload, ensure_ascii=False, indent=2)}\n",
+        encoding="utf-8",
+    )
+    print(f"📄 {summary_path.relative_to(Path(__file__).parent.parent)} 已更新")
+
+
 def main():
     print("正在抓取市場資料與情緒數據，請稍候...")
     
@@ -439,8 +481,10 @@ def main():
     # 3. 輸出報告 (將財經日曆傳給報告生成函數)
     print_report(results, calendar_events)
     write_readme(results, calendar_events)
+    write_risk_summary_json(results)
     write_root_readme()
     sync_pages_watchlist()
+    sync_pages_reports()
 
 
 if __name__ == "__main__":

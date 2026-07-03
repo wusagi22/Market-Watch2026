@@ -2,6 +2,11 @@ import { useCallback, useEffect, useState } from "react";
 
 import AppNav from "@/components/AppNav";
 import {
+  fetchRiskSummary,
+  riskByCode,
+  type RiskSummary,
+} from "@/services/riskReportApi";
+import {
   createWatchlistItem,
   fetchWatchlist,
   removeWatchlistItem,
@@ -10,6 +15,7 @@ import {
 
 export default function WatchListPage() {
   const [items, setItems] = useState<WatchlistItem[]>([]);
+  const [riskSummary, setRiskSummary] = useState<RiskSummary | null>(null);
   const [code, setCode] = useState("");
   const [name, setName] = useState("");
   const [loading, setLoading] = useState(true);
@@ -21,7 +27,12 @@ export default function WatchListPage() {
     setLoading(true);
     setError(null);
     try {
-      setItems(await fetchWatchlist());
+      const [watchlist, summary] = await Promise.all([
+        fetchWatchlist(),
+        fetchRiskSummary(),
+      ]);
+      setItems(watchlist);
+      setRiskSummary(summary);
     } catch (err) {
       setError(err instanceof Error ? err.message : "載入失敗");
     } finally {
@@ -32,6 +43,8 @@ export default function WatchListPage() {
   useEffect(() => {
     void loadItems();
   }, [loadItems]);
+
+  const riskMap = riskByCode(riskSummary);
 
   async function handleAddWatchlist() {
     const trimmedCode = code.trim();
@@ -71,14 +84,29 @@ export default function WatchListPage() {
   return (
     <div className="min-h-screen bg-gray-50">
       <AppNav />
-      <div className="mx-auto max-w-4xl space-y-8 p-6 md:p-10">
+      <div className="mx-auto max-w-6xl space-y-8 p-6 md:p-10">
         <header>
           <h1 className="text-2xl font-semibold text-gray-900">
             觀察名單 (Watchlist)
           </h1>
           <p className="mt-2 text-sm text-gray-500">
-            輸入代碼後點擊「加入觀察」，資料即時寫入 Neon PostgreSQL，不再依賴 GitHub JSON。
+            觀察股由 Neon 雲端資料庫管理；風險評分、買入建議與市場情緒來自
+            etf-monitor 每日簡報。
           </p>
+          {riskSummary?.updatedAt ? (
+            <p className="mt-1 text-xs text-gray-400">
+              ETF 風險簡報最後更新：{riskSummary.updatedAt}
+              {" · "}
+              <a
+                href="/reports/etf-risk.md"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-blue-600 hover:underline"
+              >
+                查看完整報告
+              </a>
+            </p>
+          ) : null}
         </header>
 
         <section className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
@@ -131,7 +159,9 @@ export default function WatchListPage() {
 
         <section className="rounded-lg border border-gray-200 bg-white shadow-sm">
           <div className="border-b border-gray-200 px-6 py-4">
-            <h2 className="text-lg font-medium text-gray-900">目前觀察名單</h2>
+            <h2 className="text-lg font-medium text-gray-900">
+              目前觀察名單與 ETF 風險簡報
+            </h2>
           </div>
           {loading ? (
             <p className="px-6 py-8 text-sm text-gray-500">載入中...</p>
@@ -144,35 +174,64 @@ export default function WatchListPage() {
               <table className="min-w-full text-sm">
                 <thead className="bg-gray-50 text-left text-gray-600">
                   <tr>
-                    <th className="px-6 py-3 font-medium">代碼</th>
-                    <th className="px-6 py-3 font-medium">名稱</th>
-                    <th className="px-6 py-3 font-medium">操作</th>
+                    <th className="px-4 py-3 font-medium">代碼</th>
+                    <th className="px-4 py-3 font-medium">名稱</th>
+                    <th className="px-4 py-3 font-medium">收盤</th>
+                    <th className="px-4 py-3 font-medium">風險</th>
+                    <th className="px-4 py-3 font-medium">五層評分</th>
+                    <th className="px-4 py-3 font-medium">買入建議</th>
+                    <th className="px-4 py-3 font-medium">市場情緒</th>
+                    <th className="px-4 py-3 font-medium">操作</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-100">
-                  {items.map((item) => (
-                    <tr key={item.code}>
-                      <td className="px-6 py-3 font-mono font-medium text-gray-900">
-                        {item.code}
-                      </td>
-                      <td className="px-6 py-3 text-gray-700">
-                        {item.name ?? "—"}
-                      </td>
-                      <td className="px-6 py-3">
-                        <button
-                          type="button"
-                          onClick={() => void handleDelete(item.code)}
-                          className="rounded-md border border-red-200 px-3 py-1.5 text-red-600 hover:bg-red-50"
-                        >
-                          移除
-                        </button>
-                      </td>
-                    </tr>
-                  ))}
+                  {items.map((item) => {
+                    const risk = riskMap.get(item.code.trim().toUpperCase());
+                    return (
+                      <tr key={item.code}>
+                        <td className="px-4 py-3 font-mono font-medium text-gray-900">
+                          {item.code}
+                        </td>
+                        <td className="px-4 py-3 text-gray-700">
+                          {item.name ?? risk?.name ?? "—"}
+                        </td>
+                        <td className="px-4 py-3 text-gray-700">
+                          {risk?.price ?? "—"}
+                        </td>
+                        <td className="px-4 py-3 text-gray-700">
+                          {risk?.risk ?? "—"}
+                        </td>
+                        <td className="px-4 py-3 text-gray-700">
+                          {risk?.score ?? "—"}
+                        </td>
+                        <td className="px-4 py-3 text-gray-700">
+                          {risk?.verdict ?? "—"}
+                        </td>
+                        <td className="px-4 py-3 text-gray-700">
+                          {risk?.sentiment ?? "—"}
+                        </td>
+                        <td className="px-4 py-3">
+                          <button
+                            type="button"
+                            onClick={() => void handleDelete(item.code)}
+                            className="rounded-md border border-red-200 px-3 py-1.5 text-red-600 hover:bg-red-50"
+                          >
+                            移除
+                          </button>
+                        </td>
+                      </tr>
+                    );
+                  })}
                 </tbody>
               </table>
             </div>
           )}
+          {!loading && !riskSummary ? (
+            <p className="border-t border-gray-100 px-6 py-4 text-xs text-amber-700">
+              尚未載入 ETF 風險簡報資料。請確認報告 workflow 已執行，或重新部署
+              Pages。
+            </p>
+          ) : null}
         </section>
       </div>
     </div>

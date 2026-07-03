@@ -7,12 +7,18 @@ from __future__ import annotations
 import datetime
 import json
 import os
+import shutil
 from pathlib import Path
 from typing import TypedDict
 
 WATCHLIST_PATH = Path(__file__).parent / "data" / "watchlist.json"
 ROOT_README_PATH = Path(__file__).parent.parent / "README.md"
 PAGES_DATA_PATH = Path(__file__).parent.parent / "docs" / "data" / "watchlist.json"
+PAGES_REPORTS_DIR = Path(__file__).parent.parent / "docs" / "reports"
+PAGES_UI_URL = os.environ.get(
+    "PAGES_UI_URL",
+    "https://new-market-watch2026.pages.dev/",
+)
 
 DEFAULT_META: dict[str, str] = {
     "category": "自訂標的",
@@ -192,12 +198,25 @@ def sync_pages_watchlist() -> None:
     )
 
 
+def sync_pages_reports() -> None:
+    """同步 ETF 風險簡報到 docs/reports，供 Cloudflare Pages 靜態讀取。"""
+    PAGES_REPORTS_DIR.mkdir(parents=True, exist_ok=True)
+    report_dir = Path(__file__).parent
+    mappings = {
+        report_dir / "README.md": PAGES_REPORTS_DIR / "etf-risk.md",
+        report_dir / "MARKET_BUZZ.md": PAGES_REPORTS_DIR / "market-buzz.md",
+    }
+    for src, dest in mappings.items():
+        if src.exists():
+            shutil.copy2(src, dest)
+
+
 def write_root_readme() -> None:
     """更新 repo 根目錄 README：監測名單表格 + 管理 UI 連結。"""
     now = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     items = load_watchlist_items()
     repo = _github_repo()
-    pages_url = f"https://{repo.split('/')[0]}.github.io/{repo.split('/')[1]}/"
+    pages_url = PAGES_UI_URL
     edit_url = f"https://github.com/{repo}/edit/main/etf-monitor/data/watchlist.json"
 
     lines = [
