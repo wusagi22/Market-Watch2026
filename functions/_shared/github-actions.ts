@@ -26,7 +26,10 @@ export function optionsResponse(): Response {
 export async function triggerEtfReport(env: GitHubEnv) {
   const token = env.GITHUB_TOKEN?.trim();
   if (!token) {
-    throw new Error("GITHUB_TOKEN 未設定（請在 Cloudflare Secrets 新增）");
+    const keys = Object.keys(env).filter((key) => key !== "GITHUB_TOKEN");
+    throw new Error(
+      `GITHUB_TOKEN 未設定。請在 Cloudflare Production 環境以 Secret 新增後，重新部署 Pages。目前可用 env：${keys.join(", ") || "（無）"}`,
+    );
   }
 
   const repo = env.GITHUB_REPO?.trim() || "wusagi22/Market-Watch2026";
