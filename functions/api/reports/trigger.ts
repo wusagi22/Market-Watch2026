@@ -3,7 +3,7 @@ import {
   optionsResponse,
   triggerEtfReport,
   type GitHubEnv,
-} from "../_shared/github-actions";
+} from "../../_shared/github-actions";
 
 export const onRequestOptions = optionsResponse;
 
