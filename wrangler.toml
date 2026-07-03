@@ -2,16 +2,10 @@ name = "market-watch2026"
 compatibility_date = "2024-09-23"
 compatibility_flags = ["nodejs_compat_v2"]
 
-# Pages static output + /functions API routes
+# Pages static output + /functions API routes (do not add [assets] — Pages rejects it)
 pages_build_output_dir = "docs"
 
-# Lets `wrangler versions upload` succeed if Cloudflare still uses Workers Builds deploy.
-[assets]
-directory = "./docs"
-
-# Cloudflare Workers Builds deploy command should be:
-#   pnpm cf:pages:deploy
-# NOT `npx wrangler versions upload` (static assets only; no /api Functions).
+# Deploy via: pnpm cf:pages:deploy  (NOT wrangler versions upload)
 
 [vars]
 # DATABASE_URL must be set in Cloudflare dashboard (Secrets), not here.
