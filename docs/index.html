@@ -70,6 +70,11 @@
         color: #1d4ed8;
         border-color: #bfdbfe;
       }
+      .btn-report {
+        background: #eef2ff;
+        color: #4338ca;
+        border-color: #c7d2fe;
+      }
       .btn-danger {
         background: #fff;
         color: #b91c1c;
@@ -187,6 +192,14 @@
         每日簡報。
       </p>
       <p id="report-meta" class="sub" style="margin-top: -12px; font-size: 0.85rem"></p>
+      <div style="margin-bottom: 24px">
+        <button id="trigger-report-btn" class="btn btn-report" type="button">
+          更新風險數據
+        </button>
+        <p class="sub" style="margin: 8px 0 0; font-size: 0.85rem">
+          觸發 GitHub Actions 重新產生 ETF 風險簡報，完成後請重新整理頁面。
+        </p>
+      </div>
 
       <div id="message"></div>
 
@@ -279,6 +292,7 @@
       const codeInput = document.getElementById("code-input");
       const nameInput = document.getElementById("name-input");
       const addBtn = document.getElementById("add-btn");
+      const triggerReportBtn = document.getElementById("trigger-report-btn");
       const tbody = document.getElementById("watchlist-body");
       const messageBox = document.getElementById("message");
 
@@ -408,6 +422,29 @@
         }
       }
 
+      async function handleTriggerReport() {
+        triggerReportBtn.disabled = true;
+        clearMessage();
+        try {
+          const response = await fetch(`${API_BASE}/reports/trigger`, {
+            method: "POST",
+            headers: { Accept: "application/json" },
+          });
+          const data = await parseJson(response).catch(() => ({}));
+          if (!response.ok) {
+            throw new Error(data.error || `HTTP ${response.status}`);
+          }
+          showMessage(
+            `${data.message} <a href="${data.actionsUrl}" target="_blank" rel="noopener noreferrer">查看 Actions 進度</a>`,
+            "success",
+          );
+        } catch (error) {
+          showMessage(`觸發報告失敗：${error.message}`, "error");
+        } finally {
+          triggerReportBtn.disabled = false;
+        }
+      }
+
       async function handleDelete(code) {
         clearMessage();
         try {
@@ -431,6 +468,10 @@
 
       addBtn.addEventListener("click", () => {
         void handleAddWatchlist();
+      });
+
+      triggerReportBtn.addEventListener("click", () => {
+        void handleTriggerReport();
       });
 
       renderWatchlist();
