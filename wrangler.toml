@@ -7,5 +7,5 @@ pages_build_output_dir = "docs"
 
 # Deploy via: pnpm cf:pages:deploy  (NOT wrangler versions upload)
 # DATABASE_URL: set as Encrypted Secret in Pages dashboard (not Plaintext — wrangler.toml blocks plaintext vars)
-# GITHUB_TOKEN: PAT with actions:write for /api/reports/trigger (workflow_dispatch)
+# GITHUB_PAT: GitHub PAT with repo + workflow (use this name, not GITHUB_TOKEN)
 # GITHUB_REPO: optional, defaults to wusagi22/Market-Watch2026
