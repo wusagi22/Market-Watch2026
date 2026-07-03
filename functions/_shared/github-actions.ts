@@ -47,6 +47,7 @@ export async function triggerEtfReport(env: GitHubEnv) {
         Accept: "application/vnd.github+json",
         "Content-Type": "application/json",
         "X-GitHub-Api-Version": "2022-11-28",
+        "User-Agent": "Market-Watch2026-Cloudflare-Pages",
       },
       body: JSON.stringify({
         ref: "main",
