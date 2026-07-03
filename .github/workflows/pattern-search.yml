@@ -1,0 +1,105 @@
+name: Pattern Search
+
+on:
+  workflow_dispatch:
+    inputs:
+      symbol:
+        description: "Stock ticker (e.g. VOO, 0050.TW)"
+        required: true
+        type: string
+      query_start:
+        description: "Query start date (YYYY-MM-DD)"
+        required: true
+        type: string
+      query_end:
+        description: "Query end date (YYYY-MM-DD)"
+        required: true
+        type: string
+      name:
+        description: "Display name (optional)"
+        required: false
+        type: string
+        default: ""
+      transform:
+        description: "returns or price"
+        required: false
+        type: choice
+        options:
+          - returns
+          - price
+        default: returns
+      history_years:
+        description: "Years of history before query"
+        required: false
+        type: string
+        default: "5"
+      top_k:
+        description: "Number of matches"
+        required: false
+        type: string
+        default: "3"
+      commit_results:
+        description: Commit and push pattern-matches.json
+        required: false
+        type: boolean
+        default: true
+
+concurrency:
+  group: pattern-search
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GIT_AUTHOR_NAME: github-actions[bot]
+      GIT_AUTHOR_EMAIL: github-actions[bot]@users.noreply.github.com
+      GIT_COMMITTER_NAME: github-actions[bot]
+      GIT_COMMITTER_EMAIL: github-actions[bot]@users.noreply.github.com
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: etf-monitor/requirements.txt
+
+      - name: Install Python dependencies
+        run: pip install -r etf-monitor/requirements.txt
+
+      - name: Run pattern search
+        working-directory: etf-monitor
+        env:
+          PYTHONPATH: .
+        continue-on-error: true
+        run: |
+          ARGS=(
+            --symbol "${{ inputs.symbol }}"
+            --query-start "${{ inputs.query_start }}"
+            --query-end "${{ inputs.query_end }}"
+            --transform "${{ inputs.transform }}"
+            --history-years "${{ inputs.history_years }}"
+            --top-k "${{ inputs.top_k }}"
+          )
+          if [ -n "${{ inputs.name }}" ]; then
+            ARGS+=(--name "${{ inputs.name }}")
+          fi
+          python pattern_search.py "${ARGS[@]}"
+
+      - name: Commit pattern results
+        if: inputs.commit_results
+        run: |
+          git add docs/reports/pattern-matches.json
+          if git diff --cached --quiet; then
+            echo "No pattern-matches.json changes to commit."
+            exit 0
+          fi
+          git commit -m "chore: update pattern-matches.json (${{ inputs.symbol }})"
+          git push

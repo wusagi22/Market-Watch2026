@@ -3,6 +3,17 @@ export interface GitHubEnv {
   GITHUB_REPO?: string;
 }
 
+export interface PatternSearchParams {
+  symbol: string;
+  queryStart: string;
+  queryEnd: string;
+  name?: string;
+  transform?: string;
+  historyYears?: number;
+  topK?: number;
+  ref?: string;
+}
+
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, POST, DELETE, OPTIONS",
@@ -23,7 +34,7 @@ export function optionsResponse(): Response {
   return new Response(null, { headers: corsHeaders });
 }
 
-export async function triggerEtfReport(env: GitHubEnv) {
+function resolveRepo(env: GitHubEnv): { owner: string; repoName: string; token: string } {
   const token = env.REPORT_TRIGGER_TOKEN?.trim();
   if (!token) {
     const keys = Object.keys(env).filter((key) => key !== "REPORT_TRIGGER_TOKEN");
@@ -38,8 +49,19 @@ export async function triggerEtfReport(env: GitHubEnv) {
     throw new Error("GITHUB_REPO 格式錯誤，應為 owner/repo");
   }
 
+  return { owner, repoName, token };
+}
+
+async function dispatchWorkflow(
+  env: GitHubEnv,
+  workflowFile: string,
+  ref: string,
+  inputs: Record<string, string | boolean>,
+): Promise<{ owner: string; repoName: string }> {
+  const { owner, repoName, token } = resolveRepo(env);
+
   const response = await fetch(
-    `https://api.github.com/repos/${owner}/${repoName}/actions/workflows/run-report.yml/dispatches`,
+    `https://api.github.com/repos/${owner}/${repoName}/actions/workflows/${workflowFile}/dispatches`,
     {
       method: "POST",
       headers: {
@@ -49,12 +71,7 @@ export async function triggerEtfReport(env: GitHubEnv) {
         "X-GitHub-Api-Version": "2022-11-28",
         "User-Agent": "Market-Watch2026-Cloudflare-Pages",
       },
-      body: JSON.stringify({
-        ref: "main",
-        inputs: {
-          commit_reports: "true",
-        },
-      }),
+      body: JSON.stringify({ ref, inputs }),
     },
   );
 
@@ -63,9 +80,60 @@ export async function triggerEtfReport(env: GitHubEnv) {
     throw new Error(`GitHub Actions 觸發失敗 (${response.status}): ${detail}`);
   }
 
+  return { owner, repoName };
+}
+
+export async function triggerEtfReport(env: GitHubEnv) {
+  const { owner, repoName } = await dispatchWorkflow(env, "run-report.yml", "main", {
+    commit_reports: true,
+  });
+
   return {
     ok: true,
     message: "已觸發 ETF 風險報告 workflow，約 2–5 分鐘後完成。",
     actionsUrl: `https://github.com/${owner}/${repoName}/actions/workflows/run-report.yml`,
+  };
+}
+
+export async function triggerPatternSearch(env: GitHubEnv, params: PatternSearchParams) {
+  const symbol = params.symbol?.trim();
+  const queryStart = params.queryStart?.trim();
+  const queryEnd = params.queryEnd?.trim();
+
+  if (!symbol) throw new Error("symbol 為必填");
+  if (!queryStart || !/^\d{4}-\d{2}-\d{2}$/.test(queryStart)) {
+    throw new Error("queryStart 格式須為 YYYY-MM-DD");
+  }
+  if (!queryEnd || !/^\d{4}-\d{2}-\d{2}$/.test(queryEnd)) {
+    throw new Error("queryEnd 格式須為 YYYY-MM-DD");
+  }
+  if (queryStart > queryEnd) {
+    throw new Error("queryStart 不可晚於 queryEnd");
+  }
+
+  const transform = params.transform === "price" ? "price" : "returns";
+  const historyYears = String(params.historyYears ?? 5);
+  const topK = String(params.topK ?? 3);
+  const ref = params.ref?.trim() || "main";
+
+  const { owner, repoName } = await dispatchWorkflow(env, "pattern-search.yml", ref, {
+    symbol,
+    query_start: queryStart,
+    query_end: queryEnd,
+    name: params.name?.trim() || "",
+    transform,
+    history_years: historyYears,
+    top_k: topK,
+    commit_results: true,
+  });
+
+  return {
+    ok: true,
+    message: "已觸發型態搜尋 workflow，約 1–3 分鐘後完成。完成後請重新整理此頁。",
+    actionsUrl: `https://github.com/${owner}/${repoName}/actions/workflows/pattern-search.yml`,
+    symbol,
+    queryStart,
+    queryEnd,
+    transform,
   };
 }
