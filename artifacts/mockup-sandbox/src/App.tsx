@@ -157,7 +157,7 @@ function App() {
     );
   }
 
-  if (getWatchlistPath()) {
+  if (getWatchlistPath() || window.location.pathname === "/") {
     return <WatchListPage />;
   }
 
