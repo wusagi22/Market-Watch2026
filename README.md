@@ -22,7 +22,7 @@
 | **CLR.SI** | CapitaLand Ascendas |
 | **HST.SI** | CapitaLand Ascott |
 
-👉 **[開啟管理介面 (UI)](https://wusagi22.github.io/Market-Watch2026/)** ｜ [直接編輯 JSON](https://github.com/wusagi22/Market-Watch2026/edit/main/etf-monitor/data/watchlist.json)
+👉 **[開啟管理介面 (UI)](https://new-market-watch2026.pages.dev/)** ｜ [直接編輯 JSON](https://github.com/wusagi22/Market-Watch2026/edit/main/etf-monitor/data/watchlist.json)
 
 ---
 
@@ -37,6 +37,6 @@
 
 ### ℹ️ 關於本專案
 * **自動更新時間**：每天 UTC 00:00 (新加坡時間上午 8:00)
-* **最後更新時間**：`2026-07-02 11:11:37`
+* **最後更新時間**：`2026-07-03 08:22:52`
 
 > *本系統僅作為投資參考，不構成任何財務建議。*
