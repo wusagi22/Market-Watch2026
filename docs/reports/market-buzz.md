@@ -1,5 +1,5 @@
 # 📰 每日市場討論表
-更新時間：2026-07-03 09:44:36 ｜ 共抓取 40 條標題
+更新時間：2026-07-03 10:11:02 ｜ 共抓取 40 條標題
 
 ---
 
@@ -35,7 +35,7 @@
 
 ### 🤖 AI / 科技 😊 偏多 (20 則)
 - 📈 **[MarketWatch]** My doctor friend objected to his hospital’s fundraising tactics. Did management go too far? / 我的醫生朋友反對他醫院的募款策略。管理是否太過分了？
-- 📈 **[MarketWatch]** Trump blasts ‘hostile’ Fed and says Warsh ‘has to do what he has to do’ on interest rates
+- 📈 **[MarketWatch]** Trump blasts ‘hostile’ Fed and says Warsh ‘has to do what he has to do’ on interest rates / 川普抨擊“敵對”美聯儲，並表示沃什在利率問題上“必須做他必須做的事情”
 - 📈 **[CNBC Markets]** World Cup could boost the June jobs report by 40,000, Goldman estimates / 高盛估計，世界盃可能會使 6 月就業報告增加 4 萬人
 - 📈 **[MarketWatch]** ‘I claimed Social Security at 62’: At 76, I’m working at Walmart. Why do I still owe payroll taxes? / 「我在 62 歲時領取了社會安全保障」：76 歲的我在沃爾瑪工作。為什麼我仍然欠薪資稅？
 - 📈 **[MarketWatch]** Dow scores fresh record despite tepid jobs report. Why the rest of 2026 is about workers. / 儘管就業報告不溫不火，但道瓊斯指數創下新紀錄。為什麼 2026 年剩下的時間與工人有關。
@@ -47,12 +47,12 @@
 - ➖ **[CNBC Markets]** Europe wants to rebalance trade with Beijing, but can't quit Chinese air conditioners / 歐洲希望與北京實現貿易再平衡，但無法戒掉中國空調
 - ➖ **[CNBC Markets]** U.S. issues sweeping Iran oil sanctions waivers, unlocking billions in revenue for Tehran / 美國全面豁免伊朗石油製裁，為德黑蘭釋放數十億美元的收入
 - ➖ **[CNBC Markets]** Trump claims Iran deal is 'unconditional surrender,' says his power has 'no limits': Axios / 川普聲稱伊朗協議是“無條件投降”，稱他的權力“沒有限制”：Axios
-- ➖ **[Benzinga]** 1.5M+ People Spend Their Work Week In Headsets. The Company Behind It Is Soon Closing Its Round for Retail Investors / 超過 150 萬人每週都戴著耳機工作。背後的公司即將結束散戶投資者的一輪融資
+- ➖ **[Benzinga]** 1.5M+ People Spend Their Work Week In Headsets. The Company Behind It Is Soon Closing Its Round for Retail Investors / 超过 150 万人每周都戴着耳机工作。背後的公司即將結束散戶投資者的一輪融資
 - ➖ **[Benzinga]** 1.5M+ People Spend Their Work Week In Headsets. The Company Behind It Is Soon Closing Its Round for Retail Investors / 超過 150 萬人每週都戴著耳機工作。背後的公司即將結束散戶投資者的一輪融資
 - ➖ **[Benzinga]** 1.5M+ People Spend Their Work Week In Headsets. The Company Behind It Is Soon Closing Its Round for Retail Investors / 超過 150 萬人每週都戴著耳機工作。背後的公司即將結束散戶投資者的一輪融資
 - ➖ **[Benzinga]** This Sub-$1 AI Company Has 1.5M People On Its Platform, And It’s Still Open to Retail Investors / 這家價值低於 1 美元的人工智慧公司在其平台上擁有 150 萬人，並且仍然向散戶投資者開放
 - ➖ **[Benzinga]** This Sub-$1 AI Company Has 1.5M People On Its Platform, And It’s Still Open to Retail Investors / 這家價值低於 1 美元的人工智慧公司在其平台上擁有 150 萬人，並且仍然向散戶投資者開放
-- 📉 **[MarketWatch]** Trump’s billion-dollar crypto haul triggers some everyday investors sitting on big losses / 川普數十億美元的加密貨幣大手筆讓一些日常投資者蒙受巨額損失
+- 📉 **[MarketWatch]** Trump’s billion-dollar crypto haul triggers some everyday investors sitting on big losses / 川普數十億美元的加密貨幣大手筆讓一些普通投資者蒙受巨額損失
 - 📉 **[CNBC Markets]** Iran warns ships it's 'unacceptable and dangerous' to transit the Strait of Hormuz without their approval / 伊朗警告船隻未經批准通過霍爾木茲海峽是“不可接受且危險的”
 
 ### 🌍 地緣政治 😊 偏多 (10 則)
@@ -62,8 +62,8 @@
 - 📈 **[CNBC Markets]** Hormuz relief may not ease the economic toll that's already 'baked in,' analysts warn / 分析人士警告稱，霍爾木茲海峽救援可能無法減輕已經「根深蒂固」的經濟損失
 - 📈 **[CNBC Markets]** China widens Japan export curbs, targeting drone makers, nuclear firms and defense institutes / 中國擴大對日本的出口限制，針對無人機製造商、核能公司和國防機構
 - 📈 **[CNBC Markets]** UN agency pauses Hormuz ship evacuation plan after first vessel attack under peace deal / 和平協議下首次船隻遇襲後，聯合國機構暫停霍爾木茲船隻疏散計畫
-- ➖ **[CNBC Markets]** Private payrolls rose by 98,000 in June, less than expected, ADP reports
-- ➖ **[CNBC Markets]** U.S. issues sweeping Iran oil sanctions waivers, unlocking billions in revenue for Tehran
+- ➖ **[CNBC Markets]** Private payrolls rose by 98,000 in June, less than expected, ADP reports / ADP報告稱，6月私部門就業人數增加98,000人，低於預期
+- ➖ **[CNBC Markets]** U.S. issues sweeping Iran oil sanctions waivers, unlocking billions in revenue for Tehran / 美國全面豁免伊朗石油製裁，為德黑蘭釋放數十億美元的收入
 - ➖ **[CNBC Markets]** Trump claims Iran deal is 'unconditional surrender,' says his power has 'no limits': Axios / 川普聲稱伊朗協議是“無條件投降”，稱他的權力“沒有限制”：Axios
 - 📉 **[CNBC Markets]** Iran warns ships it's 'unacceptable and dangerous' to transit the Strait of Hormuz without their approval / 伊朗警告船隻未經批准通過霍爾木茲海峽是“不可接受且危險的”
 
@@ -77,12 +77,12 @@
 - 📈 **[CNBC Markets]** Do you really, really love your job? Then you're not alone, according to surprising results from this survey / 你真的真的熱愛你的工作嗎？根據這項調查的令人驚訝的結果，你並不孤單
 - ➖ **[MarketWatch]** 5 things to know about Jersey Mike’s ahead of its IPO / 關於 Jersey Mike’s IPO 之前需要了解的 5 件事
 - ➖ **[CNBC Markets]** U.S. issues sweeping Iran oil sanctions waivers, unlocking billions in revenue for Tehran / 美國全面豁免伊朗石油製裁，為德黑蘭釋放數十億美元的收入
-- 📉 **[MarketWatch]** Trump’s billion-dollar crypto haul triggers some everyday investors sitting on big losses / 川普數十億美元的加密貨幣大手筆讓一些日常投資者蒙受巨額損失
+- 📉 **[MarketWatch]** Trump’s billion-dollar crypto haul triggers some everyday investors sitting on big losses / 川普數十億美元的加密貨幣大手筆讓一些普通投資者蒙受巨額損失
 
 ### 📊 股市整體 😟 偏空 (4 則)
-- 📈 **[CNBC Markets]** World Cup could boost the June jobs report by 40,000, Goldman estimates
+- 📈 **[CNBC Markets]** World Cup could boost the June jobs report by 40,000, Goldman estimates / 高盛估計，世界盃可能會使 6 月就業報告增加 4 萬人
 - ➖ **[MarketWatch]** Is the stock market open today? Here’s how Fourth of July weekend affects trading hours. / 今天股市開市嗎？以下是 7 月 4 日週末對交易時間的影響。
-- 📉 **[MarketWatch]** Trump’s billion-dollar crypto haul triggers some everyday investors sitting on big losses / 川普數十億美元的加密貨幣大手筆讓一些日常投資者蒙受巨額損失
+- 📉 **[MarketWatch]** Trump’s billion-dollar crypto haul triggers some everyday investors sitting on big losses / 川普數十億美元的加密貨幣大手筆讓一些普通投資者蒙受巨額損失
 - 📉 **[CNBC Markets]** Factory job cuts in June neared financial crisis and Covid levels, S&P says / 標準普爾表示，六月工廠裁員接近金融危機和新冠疫情水平
 
 ### 📈 利率 / Fed 😊 偏多 (3 則)
@@ -93,7 +93,7 @@
 ### ₿ 加密貨幣 😐 中性 (3 則)
 - 📈 **[CNBC Markets]** North Sea oil and renewables: The UK’s next PM faces a defining energy policy decision / 北海石油與再生能源：英國下一任首相面臨決定性的能源政策決定
 - ➖ **[MarketWatch]** Trump’s real-estate licensing income in foreign countries nearly doubled — and now features Qatar and Romania / 川普在外國的房地產許可收入幾乎翻了一番——現在包括卡達和羅馬尼亞
-- 📉 **[MarketWatch]** Trump’s billion-dollar crypto haul triggers some everyday investors sitting on big losses / 川普數十億美元的加密貨幣大手筆讓一些日常投資者蒙受巨額損失
+- 📉 **[MarketWatch]** Trump’s billion-dollar crypto haul triggers some everyday investors sitting on big losses / 川普數十億美元的加密貨幣大手筆讓一些普通投資者蒙受巨額損失
 
 ---
 
@@ -109,10 +109,10 @@
 - ➖ 5 things to know about Jersey Mike’s ahead of its IPO / 關於 Jersey Mike’s IPO 之前需要了解的 5 件事
 - ➖ Trump’s real-estate licensing income in foreign countries nearly doubled — and now features Qatar and Romania / 川普在外國的房地產許可收入幾乎翻了一番——現在包括卡達和羅馬尼亞
 - 📉 I have no kids. Will I cause family drama by leaving different amounts to my nieces and nephews? / 我沒有孩子。我給侄女和侄子留下不同數額的錢會引起家庭鬧劇嗎？
-- 📉 Trump’s billion-dollar crypto haul triggers some everyday investors sitting on big losses / 川普數十億美元的加密貨幣大手筆讓一些日常投資者蒙受巨額損失
+- 📉 Trump’s billion-dollar crypto haul triggers some everyday investors sitting on big losses / 川普數十億美元的加密貨幣大手筆讓一些普通投資者蒙受巨額損失
 
 ### CNBC Markets (20 則)
-- 📈 Do you really, really love your job? Then you're not alone, according to surprising results from this survey
+- 📈 Do you really, really love your job? Then you're not alone, according to surprising results from this survey / 你真的真的熱愛你的工作嗎？根據這項調查的令人驚訝的結果，你並不孤單
 - 📈 Bank of England holds interest rates at 3.75% amid Iran war peace prospects / 英國央行在伊朗戰爭和平前景中維持利率在3.75%
 - 📈 World Cup could boost the June jobs report by 40,000, Goldman estimates / 高盛估計，世界盃可能會使 6 月就業報告增加 4 萬人
 - 📈 North Sea oil and renewables: The UK’s next PM faces a defining energy policy decision / 北海石油與再生能源：英國下一任首相面臨決定性的能源政策決定
@@ -138,7 +138,7 @@
 - ➖ 1.5M+ People Spend Their Work Week In Headsets. The Company Behind It Is Soon Closing Its Round for Retail Investors / 超過 150 萬人每週都戴著耳機工作。背後的公司即將結束散戶投資者的一輪融資
 - ➖ 1.5M+ People Spend Their Work Week In Headsets. The Company Behind It Is Soon Closing Its Round for Retail Investors / 超過 150 萬人每週都戴著耳機工作。背後的公司即將結束散戶投資者的一輪融資
 - ➖ 1.5M+ People Spend Their Work Week In Headsets. The Company Behind It Is Soon Closing Its Round for Retail Investors / 超過 150 萬人每週都戴著耳機工作。背後的公司即將結束散戶投資者的一輪融資
-- ➖ 1.5M People Already Work Inside This Platform — You Can Still Invest at $0.79/Share
+- ➖ 1.5M People Already Work Inside This Platform — You Can Still Invest at $0.79/Share / 已有 150 萬人在該平台內工作 — 您仍可以 0.79 美元/股的價格進行投資
 - ➖ This Sub-$1 AI Company Has 1.5M People On Its Platform, And It’s Still Open to Retail Investors / 這家價值低於 1 美元的人工智慧公司在其平台上擁有 150 萬人，並且仍然向散戶投資者開放
 - ➖ This Sub-$1 AI Company Has 1.5M People On Its Platform, And It’s Still Open to Retail Investors / 這家價值低於 1 美元的人工智慧公司在其平台上擁有 150 萬人，並且仍然向散戶投資者開放
 - ➖ Toncoin (TON) Price Prediction 2025, 2026, 2027-2030 / Toncoin (TON) 價格預測 2025, 2026, 2027-2030
