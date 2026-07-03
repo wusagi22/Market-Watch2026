@@ -1,11 +1,18 @@
 export interface WatchlistItem {
+  id?: number;
   code: string;
-  name: string;
+  name: string | null;
+  createdAt?: string | null;
+  created_at?: string | null;
 }
 
-// Cloudflare Pages 同網域走 /api；本地 dev 可設 VITE_API_URL
-const API_BASE =
-  import.meta.env.VITE_API_URL?.replace(/\/$/, "") ?? "/api";
+function resolveApiBase(): string {
+  const configured = import.meta.env.VITE_API_URL?.replace(/\/$/, "");
+  if (!configured) return "/api";
+  return configured.endsWith("/api") ? configured : `${configured}/api`;
+}
+
+const API_BASE = resolveApiBase();
 
 async function parseJsonResponse<T>(response: Response): Promise<T> {
   const contentType = response.headers.get("content-type") ?? "";
@@ -27,6 +34,15 @@ async function parseError(response: Response): Promise<string> {
   }
 }
 
+function normalizeItem(item: WatchlistItem): WatchlistItem {
+  return {
+    id: item.id,
+    code: item.code,
+    name: item.name ?? null,
+    createdAt: item.createdAt ?? item.created_at ?? null,
+  };
+}
+
 export async function fetchWatchlist(): Promise<WatchlistItem[]> {
   const response = await fetch(`${API_BASE}/watchlist`, {
     headers: { Accept: "application/json" },
@@ -35,12 +51,12 @@ export async function fetchWatchlist(): Promise<WatchlistItem[]> {
     throw new Error(await parseError(response));
   }
   const data = await parseJsonResponse<{ items: WatchlistItem[] }>(response);
-  return data.items;
+  return data.items.map(normalizeItem);
 }
 
 export async function createWatchlistItem(
   code: string,
-  name: string,
+  name?: string,
 ): Promise<WatchlistItem> {
   const response = await fetch(`${API_BASE}/watchlist`, {
     method: "POST",
@@ -48,13 +64,15 @@ export async function createWatchlistItem(
       "Content-Type": "application/json",
       Accept: "application/json",
     },
-    body: JSON.stringify({ code, name }),
+    body: JSON.stringify({
+      code,
+      name: name?.trim() ? name.trim() : undefined,
+    }),
   });
   if (!response.ok) {
     throw new Error(await parseError(response));
   }
-  const data = await parseJsonResponse<{ item: WatchlistItem }>(response);
-  return data.item;
+  return normalizeItem(await parseJsonResponse<WatchlistItem>(response));
 }
 
 export async function removeWatchlistItem(code: string): Promise<void> {
