@@ -5,9 +5,13 @@ compatibility_flags = ["nodejs_compat_v2"]
 # Pages static output + /functions API routes
 pages_build_output_dir = "docs"
 
-# Cloudflare Workers Builds: use deploy command
+# Lets `wrangler versions upload` succeed if Cloudflare still uses Workers Builds deploy.
+[assets]
+directory = "./docs"
+
+# Cloudflare Workers Builds deploy command should be:
 #   pnpm cf:pages:deploy
-# NOT `wrangler versions upload` (Workers-only; this is a Pages project).
+# NOT `npx wrangler versions upload` (static assets only; no /api Functions).
 
 [vars]
 # DATABASE_URL must be set in Cloudflare dashboard (Secrets), not here.
