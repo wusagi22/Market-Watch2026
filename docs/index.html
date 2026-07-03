@@ -30,7 +30,7 @@
         gap: 8px;
       }
       .wrap {
-        max-width: 960px;
+        max-width: 1100px;
         margin: 0 auto;
         padding: 32px 20px 48px;
       }
@@ -163,7 +163,7 @@
       <div class="nav-links">
         <a
           class="btn btn-buzz"
-          href="https://github.com/wusagi22/Market-Watch2026/blob/main/etf-monitor/MARKET_BUZZ.md"
+          href="/reports/market-buzz.md"
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -171,7 +171,7 @@
         </a>
         <a
           class="btn btn-risk"
-          href="https://github.com/wusagi22/Market-Watch2026/blob/main/etf-monitor/README.md"
+          href="/reports/etf-risk.md"
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -183,8 +183,10 @@
     <div class="wrap">
       <h1>觀察名單 (Watchlist)</h1>
       <p class="sub">
-        透過 <code>/api/watchlist</code> 即時讀寫 Neon 雲端資料庫，不再依賴 GitHub JSON。
+        觀察股由 Neon 雲端資料庫管理；風險評分、買入建議與市場情緒來自 etf-monitor
+        每日簡報。
       </p>
+      <p id="report-meta" class="sub" style="margin-top: -12px; font-size: 0.85rem"></p>
 
       <div id="message"></div>
 
@@ -210,25 +212,69 @@
       </div>
 
       <div class="card">
+        <div class="card-body" style="border-bottom: 1px solid #e2e8f0">
+          <h2 style="margin: 0; font-size: 1.1rem">目前觀察名單與 ETF 風險簡報</h2>
+        </div>
         <table>
           <thead>
             <tr>
               <th>代碼</th>
               <th>名稱</th>
+              <th>收盤</th>
+              <th>風險</th>
+              <th>五層評分</th>
+              <th>買入建議</th>
+              <th>市場情緒</th>
               <th>操作</th>
             </tr>
           </thead>
           <tbody id="watchlist-body">
             <tr>
-              <td colspan="3" class="empty">載入中...</td>
+              <td colspan="8" class="empty">載入中...</td>
             </tr>
           </tbody>
         </table>
+        <p id="risk-warning" class="empty" style="display: none; border-top: 1px solid #f1f5f9"></p>
       </div>
     </div>
 
     <script>
       const API_BASE = "/api";
+      const REPORT_META = document.getElementById("report-meta");
+      const RISK_WARNING = document.getElementById("risk-warning");
+
+      let riskByCode = new Map();
+
+      function normalizeCode(code) {
+        return String(code || "").trim().toUpperCase();
+      }
+
+      async function fetchRiskSummary() {
+        try {
+          const response = await fetch("/reports/risk-summary.json");
+          if (!response.ok) return null;
+          return response.json();
+        } catch {
+          return null;
+        }
+      }
+
+      function buildRiskMap(summary) {
+        const map = new Map();
+        if (!summary || !Array.isArray(summary.items)) return map;
+        for (const item of summary.items) {
+          map.set(normalizeCode(item.code), item);
+        }
+        return map;
+      }
+
+      function renderReportMeta(summary) {
+        if (!summary?.updatedAt) {
+          REPORT_META.textContent = "";
+          return;
+        }
+        REPORT_META.innerHTML = `ETF 風險簡報最後更新：${summary.updatedAt} · <a href="/reports/etf-risk.md" target="_blank" rel="noopener noreferrer">查看完整報告</a>`;
+      }
 
       const codeInput = document.getElementById("code-input");
       const nameInput = document.getElementById("name-input");
@@ -268,28 +314,49 @@
       }
 
       async function renderWatchlist() {
-        tbody.innerHTML = '<tr><td colspan="3" class="empty">載入中...</td></tr>';
+        tbody.innerHTML =
+          '<tr><td colspan="8" class="empty">載入中...</td></tr>';
         try {
-          const items = await fetchWatchlistData();
+          const [items, summary] = await Promise.all([
+            fetchWatchlistData(),
+            fetchRiskSummary(),
+          ]);
+          riskByCode = buildRiskMap(summary);
+          renderReportMeta(summary);
+
+          if (!summary) {
+            RISK_WARNING.style.display = "block";
+            RISK_WARNING.textContent =
+              "尚未載入 ETF 風險簡報資料。請確認報告 workflow 已執行，或重新部署 Pages。";
+          } else {
+            RISK_WARNING.style.display = "none";
+          }
+
           if (items.length === 0) {
             tbody.innerHTML =
-              '<tr><td colspan="3" class="empty">尚未加入任何觀察股。</td></tr>';
+              '<tr><td colspan="8" class="empty">尚未加入任何觀察股。</td></tr>';
             return;
           }
           tbody.innerHTML = items
-            .map(
-              (item) => `
+            .map((item) => {
+              const risk = riskByCode.get(normalizeCode(item.code));
+              return `
                 <tr>
                   <td class="symbol">${item.code}</td>
-                  <td>${item.name || "—"}</td>
+                  <td>${item.name || risk?.name || "—"}</td>
+                  <td>${risk?.price ?? "—"}</td>
+                  <td>${risk?.risk ?? "—"}</td>
+                  <td>${risk?.score ?? "—"}</td>
+                  <td>${risk?.verdict ?? "—"}</td>
+                  <td>${risk?.sentiment ?? "—"}</td>
                   <td>
                     <button class="btn btn-danger" data-code="${item.code}" type="button">
                       移除
                     </button>
                   </td>
                 </tr>
-              `,
-            )
+              `;
+            })
             .join("");
 
           tbody.querySelectorAll("[data-code]").forEach((button) => {
@@ -298,7 +365,7 @@
             });
           });
         } catch (error) {
-          tbody.innerHTML = `<tr><td colspan="3" class="error">無法載入觀察名單：${error.message}</td></tr>`;
+          tbody.innerHTML = `<tr><td colspan="8" class="error">無法載入觀察名單：${error.message}</td></tr>`;
         }
       }
 

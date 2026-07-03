@@ -1,6 +1,6 @@
 const REPORT_LINKS = {
-  buzz: "https://github.com/wusagi22/Market-Watch2026/blob/main/etf-monitor/MARKET_BUZZ.md",
-  risk: "https://github.com/wusagi22/Market-Watch2026/blob/main/etf-monitor/README.md",
+  buzz: "/reports/market-buzz.md",
+  risk: "/reports/etf-risk.md",
 } as const;
 
 export default function AppNav() {

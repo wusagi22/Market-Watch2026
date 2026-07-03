@@ -5,7 +5,8 @@
   "scripts": {
     "preinstall": "sh -c 'rm -f package-lock.json yarn.lock; case \"$npm_config_user_agent\" in pnpm/*) ;; *) echo \"Use pnpm instead\" >&2; exit 1 ;; esac'",
     "build": "pnpm run typecheck && pnpm -r --if-present run build",
-    "cf:pages:build": "pnpm install --frozen-lockfile",
+    "cf:pages:sync-reports": "mkdir -p docs/reports && cp -f etf-monitor/README.md docs/reports/etf-risk.md && cp -f etf-monitor/MARKET_BUZZ.md docs/reports/market-buzz.md",
+    "cf:pages:build": "pnpm install --frozen-lockfile && pnpm cf:pages:sync-reports",
     "cf:pages:deploy": "npx wrangler pages deploy docs --project-name new-market-watch2026 --skip-caching",
     "deploy": "pnpm cf:pages:deploy",
     "typecheck:libs": "tsc --build",
