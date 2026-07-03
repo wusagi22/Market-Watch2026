@@ -12,7 +12,7 @@ const router: IRouter = Router();
 
 const createWatchlistBodySchema = z.object({
   code: z.string().min(1, "代碼為必填欄位"),
-  name: z.string().min(1, "名稱為必填欄位"),
+  name: z.string().optional(),
 });
 
 router.get("/watchlist", async (_req, res) => {
@@ -38,13 +38,15 @@ router.post("/watchlist", async (req, res) => {
 
   try {
     const item = await addWatchlistItem(parsed.data.code, parsed.data.name);
-    res.status(201).json({ item });
+    res.status(201).json(item);
   } catch (error) {
     if (error instanceof WatchlistValidationError) {
       res.status(400).json({ error: error.message });
       return;
     }
-    res.status(500).json({ error: "無法新增監測標的" });
+    res.status(500).json({
+      error: error instanceof Error ? error.message : "無法新增監測標的",
+    });
   }
 });
 

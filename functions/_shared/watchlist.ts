@@ -1,8 +1,10 @@
 import { neon } from "@neondatabase/serverless";
 
 export interface WatchlistItem {
+  id: number;
   code: string;
-  name: string;
+  name: string | null;
+  created_at: string | null;
 }
 
 export interface Env {
@@ -40,14 +42,15 @@ export function normalizeCode(code: string): string {
   return code.trim().toUpperCase();
 }
 
-export function normalizeName(name: string): string {
-  return name.trim();
+export function normalizeName(name?: string | null): string | null {
+  const trimmed = name?.trim();
+  return trimmed ? trimmed : null;
 }
 
 export async function listWatchlist(env: Env): Promise<WatchlistItem[]> {
   const sql = getSql(env);
   return sql`
-    SELECT code, name
+    SELECT id, code, name, created_at
     FROM watchlist
     ORDER BY id ASC
   `;
@@ -56,13 +59,13 @@ export async function listWatchlist(env: Env): Promise<WatchlistItem[]> {
 export async function createWatchlistItem(
   env: Env,
   code: string,
-  name: string,
+  name?: string | null,
 ): Promise<WatchlistItem> {
   const normalizedCode = normalizeCode(code);
   const normalizedName = normalizeName(name);
 
-  if (!normalizedCode || !normalizedName) {
-    throw new Error("代碼與名稱為必填欄位");
+  if (!normalizedCode) {
+    throw new Error("代碼為必填欄位");
   }
 
   const sql = getSql(env);
@@ -70,7 +73,7 @@ export async function createWatchlistItem(
     INSERT INTO watchlist (code, name)
     VALUES (${normalizedCode}, ${normalizedName})
     ON CONFLICT (code) DO NOTHING
-    RETURNING code, name
+    RETURNING id, code, name, created_at
   `;
 
   if (rows.length === 0) {

@@ -2,37 +2,42 @@ import { asc, eq } from "drizzle-orm";
 import { db, watchlistTable } from "@workspace/db";
 
 export interface WatchlistItem {
+  id: number;
   code: string;
-  name: string;
+  name: string | null;
+  createdAt: Date | null;
 }
 
 function normalizeCode(code: string): string {
   return code.trim().toUpperCase();
 }
 
-function normalizeName(name: string): string {
-  return name.trim();
+function normalizeName(name?: string | null): string | null {
+  const trimmed = name?.trim();
+  return trimmed ? trimmed : null;
 }
 
 export async function listWatchlistItems(): Promise<WatchlistItem[]> {
   return db
-    .select({ code: watchlistTable.code, name: watchlistTable.name })
+    .select({
+      id: watchlistTable.id,
+      code: watchlistTable.code,
+      name: watchlistTable.name,
+      createdAt: watchlistTable.createdAt,
+    })
     .from(watchlistTable)
     .orderBy(asc(watchlistTable.id));
 }
 
 export async function addWatchlistItem(
   code: string,
-  name: string,
+  name?: string | null,
 ): Promise<WatchlistItem> {
   const normalizedCode = normalizeCode(code);
   const normalizedName = normalizeName(name);
 
   if (!normalizedCode) {
     throw new WatchlistValidationError("代碼為必填欄位");
-  }
-  if (!normalizedName) {
-    throw new WatchlistValidationError("名稱為必填欄位");
   }
 
   const existing = await db
@@ -48,7 +53,12 @@ export async function addWatchlistItem(
   const [item] = await db
     .insert(watchlistTable)
     .values({ code: normalizedCode, name: normalizedName })
-    .returning({ code: watchlistTable.code, name: watchlistTable.name });
+    .returning({
+      id: watchlistTable.id,
+      code: watchlistTable.code,
+      name: watchlistTable.name,
+      createdAt: watchlistTable.createdAt,
+    });
 
   if (!item) {
     throw new Error("無法新增監測標的");
