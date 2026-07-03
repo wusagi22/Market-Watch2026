@@ -32,13 +32,14 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
     const item = await createWatchlistItem(
       context.env,
       body.code ?? "",
-      body.name ?? "",
+      body.name,
     );
-    return jsonResponse({ item }, 201);
+    return jsonResponse(item, 201);
   } catch (error) {
     const message =
       error instanceof Error ? error.message : "無法新增監測標的";
-    const status = message.includes("已存在") ? 400 : 500;
+    const status =
+      message.includes("已存在") || message.includes("必填") ? 400 : 500;
     return jsonResponse({ error: message }, status);
   }
 };

@@ -17,8 +17,8 @@ async function main() {
 
   for (const item of data.items) {
     const code = (item.code ?? item.symbol ?? "").trim().toUpperCase();
-    const name = item.name.trim();
-    if (!code || !name) continue;
+    const name = item.name?.trim() || null;
+    if (!code) continue;
 
     await db
       .insert(watchlistTable)
