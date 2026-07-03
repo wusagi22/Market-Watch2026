@@ -2,8 +2,12 @@ name = "market-watch2026"
 compatibility_date = "2024-09-23"
 compatibility_flags = ["nodejs_compat_v2"]
 
-# Static site output; Pages Functions live in /functions
+# Pages static output + /functions API routes
 pages_build_output_dir = "docs"
+
+# Cloudflare Workers Builds: use deploy command
+#   pnpm cf:pages:deploy
+# NOT `wrangler versions upload` (Workers-only; this is a Pages project).
 
 [vars]
 # DATABASE_URL must be set in Cloudflare dashboard (Secrets), not here.
