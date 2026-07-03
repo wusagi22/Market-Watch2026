@@ -1,4 +1,4 @@
-import { FormEvent, useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 import AppNav from "@/components/AppNav";
 import {
@@ -33,19 +33,24 @@ export default function WatchListPage() {
     void loadItems();
   }, [loadItems]);
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
+  async function handleAddWatchlist() {
+    const trimmedCode = code.trim();
+    if (!trimmedCode) {
+      setError("請輸入代碼");
+      return;
+    }
+
     setSubmitting(true);
     setError(null);
     setSuccess(null);
     try {
-      await createWatchlistItem(code, name);
+      await createWatchlistItem(trimmedCode, name);
       setCode("");
       setName("");
-      setSuccess("已寫入 Neon 資料庫，重新整理後仍會同步最新名單。");
+      setSuccess("已加入觀察名單，並同步至 Neon 雲端資料庫。");
       await loadItems();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "新增失敗");
+      setError(err instanceof Error ? err.message : "加入觀察失敗");
     } finally {
       setSubmitting(false);
     }
@@ -56,7 +61,7 @@ export default function WatchListPage() {
     setSuccess(null);
     try {
       await removeWatchlistItem(itemCode);
-      setSuccess("已從 Neon 資料庫刪除。");
+      setSuccess("已從觀察名單移除。");
       await loadItems();
     } catch (err) {
       setError(err instanceof Error ? err.message : "刪除失敗");
@@ -69,50 +74,47 @@ export default function WatchListPage() {
       <div className="mx-auto max-w-4xl space-y-8 p-6 md:p-10">
         <header>
           <h1 className="text-2xl font-semibold text-gray-900">
-            監測名單管理 (Watch List)
+            觀察名單 (Watchlist)
           </h1>
           <p className="mt-2 text-sm text-gray-500">
-            透過 <code className="rounded bg-gray-100 px-1.5 py-0.5">/api/watchlist</code>{" "}
-            即時讀寫 Neon PostgreSQL，不再依賴靜態 JSON 檔。
+            輸入代碼後點擊「加入觀察」，資料即時寫入 Neon PostgreSQL，不再依賴 GitHub JSON。
           </p>
         </header>
 
         <section className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
-          <h2 className="mb-4 text-lg font-medium text-gray-900">新增標的</h2>
-          <form
-            className="grid gap-4 md:grid-cols-[1fr_1fr_auto]"
-            onSubmit={handleSubmit}
-          >
+          <h2 className="mb-4 text-lg font-medium text-gray-900">新增觀察股</h2>
+          <div className="grid gap-4 md:grid-cols-[1fr_1fr_auto]">
             <label className="block text-sm">
               <span className="mb-1 block font-medium text-gray-700">代碼 *</span>
               <input
-                required
                 value={code}
                 onChange={(event) => setCode(event.target.value)}
-                placeholder="例如：AAPL、0050.TW"
+                placeholder="例如：VOO、SPY、0050.TW"
                 className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
               />
             </label>
             <label className="block text-sm">
-              <span className="mb-1 block font-medium text-gray-700">名稱 *</span>
+              <span className="mb-1 block font-medium text-gray-700">
+                名稱（選填）
+              </span>
               <input
-                required
                 value={name}
                 onChange={(event) => setName(event.target.value)}
-                placeholder="例如：Apple Inc."
+                placeholder="例如：Vanguard S&P 500"
                 className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
               />
             </label>
             <div className="flex items-end">
               <button
-                type="submit"
+                type="button"
+                onClick={() => void handleAddWatchlist()}
                 disabled={submitting}
                 className="w-full rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60 md:w-auto"
               >
-                {submitting ? "新增中..." : "新增"}
+                {submitting ? "加入中..." : "加入觀察"}
               </button>
             </div>
-          </form>
+          </div>
         </section>
 
         {error ? (
@@ -129,12 +131,14 @@ export default function WatchListPage() {
 
         <section className="rounded-lg border border-gray-200 bg-white shadow-sm">
           <div className="border-b border-gray-200 px-6 py-4">
-            <h2 className="text-lg font-medium text-gray-900">目前監測名單</h2>
+            <h2 className="text-lg font-medium text-gray-900">目前觀察名單</h2>
           </div>
           {loading ? (
             <p className="px-6 py-8 text-sm text-gray-500">載入中...</p>
           ) : items.length === 0 ? (
-            <p className="px-6 py-8 text-sm text-gray-500">尚未新增任何標的。</p>
+            <p className="px-6 py-8 text-sm text-gray-500">
+              尚未加入任何觀察股。
+            </p>
           ) : (
             <div className="overflow-x-auto">
               <table className="min-w-full text-sm">
@@ -151,14 +155,16 @@ export default function WatchListPage() {
                       <td className="px-6 py-3 font-mono font-medium text-gray-900">
                         {item.code}
                       </td>
-                      <td className="px-6 py-3 text-gray-700">{item.name}</td>
+                      <td className="px-6 py-3 text-gray-700">
+                        {item.name ?? "—"}
+                      </td>
                       <td className="px-6 py-3">
                         <button
                           type="button"
                           onClick={() => void handleDelete(item.code)}
                           className="rounded-md border border-red-200 px-3 py-1.5 text-red-600 hover:bg-red-50"
                         >
-                          刪除
+                          移除
                         </button>
                       </td>
                     </tr>
