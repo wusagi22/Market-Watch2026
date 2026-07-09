@@ -138,30 +138,96 @@ def _build_info(symbol: str, name: str) -> dict[str, str]:
     return {"name": name, **meta}
 
 
-def load_watchlist_items() -> list[WatchlistItem]:
-    """從 JSON 讀取監測名單（symbol + name）。"""
+def _coerce_items(raw_items: list[object]) -> list[WatchlistItem]:
+    """正規化 items：支援 symbol/code，空名稱以代碼代替。"""
+    result: list[WatchlistItem] = []
+    seen: set[str] = set()
+
+    for item in raw_items:
+        if not isinstance(item, dict):
+            continue
+        raw_symbol = item.get("symbol", item.get("code", ""))
+        symbol = _normalize_symbol(str(raw_symbol or ""))
+        name = str(item.get("name") or "").strip() or symbol
+        if not symbol or symbol in seen:
+            continue
+        seen.add(symbol)
+        result.append({"symbol": symbol, "name": name})
+
+    return result
+
+
+def _load_watchlist_items_from_json() -> list[WatchlistItem]:
+    """從本地 JSON 讀取監測名單。"""
     if not WATCHLIST_PATH.exists():
         return []
 
     try:
         raw = json.loads(WATCHLIST_PATH.read_text(encoding="utf-8"))
         items = raw.get("items", [])
-        result: list[WatchlistItem] = []
-        seen: set[str] = set()
-
-        for item in items:
-            if not isinstance(item, dict):
-                continue
-            symbol = _normalize_symbol(str(item.get("symbol", "")))
-            name = str(item.get("name", "")).strip()
-            if not symbol or not name or symbol in seen:
-                continue
-            seen.add(symbol)
-            result.append({"symbol": symbol, "name": name})
-
-        return result
+        if not isinstance(items, list):
+            return []
+        return _coerce_items(items)
     except (json.JSONDecodeError, OSError) as exc:
         raise RuntimeError(f"無法讀取監測名單：{WATCHLIST_PATH}") from exc
+
+
+def _load_watchlist_items_from_neon() -> list[WatchlistItem] | None:
+    """從 Neon Postgres 讀取監測名單；無 DATABASE_URL 或失敗時回傳 None。"""
+    database_url = os.environ.get("DATABASE_URL", "").strip()
+    if not database_url:
+        return None
+
+    try:
+        import psycopg
+
+        with psycopg.connect(database_url) as conn:
+            with conn.cursor() as cur:
+                cur.execute("SELECT code, name FROM watchlist ORDER BY id ASC")
+                rows = cur.fetchall()
+    except Exception as exc:
+        print(f"⚠️ 無法從 Neon 讀取監測名單，改用本地 JSON：{exc}")
+        return None
+
+    raw_items: list[object] = [
+        {"code": str(code or ""), "name": name}
+        for code, name in rows
+    ]
+    return _coerce_items(raw_items)
+
+
+def write_watchlist_json(items: list[WatchlistItem]) -> None:
+    """寫入 etf-monitor/data/watchlist.json。"""
+    payload = {"version": 1, "items": items}
+    WATCHLIST_PATH.parent.mkdir(parents=True, exist_ok=True)
+    WATCHLIST_PATH.write_text(
+        f"{json.dumps(payload, ensure_ascii=False, indent=2)}\n",
+        encoding="utf-8",
+    )
+
+
+def sync_watchlist_from_neon() -> list[WatchlistItem]:
+    """
+    以 Neon 為準同步本地 JSON。
+    有 DATABASE_URL 且連線成功時寫回 watchlist.json；否則讀本地 JSON。
+    """
+    db_items = _load_watchlist_items_from_neon()
+    if db_items is not None:
+        write_watchlist_json(db_items)
+        print(f"✅ 已從 Neon 同步 {len(db_items)} 檔標的到 {WATCHLIST_PATH}")
+        return db_items
+
+    items = _load_watchlist_items_from_json()
+    print(f"ℹ️ 使用本地 JSON 監測名單：{len(items)} 檔標的")
+    return items
+
+
+def load_watchlist_items() -> list[WatchlistItem]:
+    """優先從 Neon 讀取；否則回退本地 JSON。"""
+    db_items = _load_watchlist_items_from_neon()
+    if db_items is not None:
+        return db_items
+    return _load_watchlist_items_from_json()
 
 
 def load_watchlist() -> dict[str, dict[str, str]]:
@@ -169,7 +235,8 @@ def load_watchlist() -> dict[str, dict[str, str]]:
     items = load_watchlist_items()
     if not items:
         raise RuntimeError(
-            f"監測名單為空，請透過 UI 新增標的或編輯 {WATCHLIST_PATH}"
+            "監測名單為空，請透過 UI 新增標的（Neon）或編輯 "
+            f"{WATCHLIST_PATH}"
         )
 
     return {
