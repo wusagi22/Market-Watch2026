@@ -1,5 +1,5 @@
 # 📰 每日市場討論表
-更新時間：2026-07-09 07:48:46 ｜ 共抓取 40 條標題
+更新時間：2026-07-09 07:56:23 ｜ 共抓取 40 條標題
 
 ---
 
@@ -57,7 +57,7 @@
 - 📈 **[CNBC Markets]** Hormuz relief may not ease the economic toll that's already 'baked in,' analysts warn / 分析人士警告稱，霍爾木茲海峽救援可能無法減輕已經「根深蒂固」的經濟損失
 - 📈 **[CNBC Markets]** China widens Japan export curbs, targeting drone makers, nuclear firms and defense institutes / 中國擴大對日本的出口限制，針對無人機製造商、核能公司和國防機構
 - 📈 **[CNBC Markets]** UN agency pauses Hormuz ship evacuation plan after first vessel attack under peace deal / 和平協議下首次船隻遇襲後，聯合國機構暫停霍爾木茲船隻疏散計畫
-- 📈 **[CNBC Markets]** China consumer price growth weakens in June while producer inflation rises to near 4-year high
+- 📈 **[CNBC Markets]** China consumer price growth weakens in June while producer inflation rises to near 4-year high / 中國6月消費者物價成長放緩，生產者通膨上升至近四年高點
 - ➖ **[MarketWatch]** Investors haven’t been this bullish on the dollar in a decade. How the buck can keep climbing. / 投資者十年來從未如此看好美元。巴克如何能夠繼續攀升。
 - ➖ **[CNBC Markets]** Private payrolls rose by 98,000 in June, less than expected, ADP reports / ADP報告稱，6月私部門就業人數增加98,000人，低於預期
 - ➖ **[CNBC Markets]** U.S. issues sweeping Iran oil sanctions waivers, unlocking billions in revenue for Tehran / 美國全面豁免伊朗石油製裁，為德黑蘭釋放數十億美元的收入
