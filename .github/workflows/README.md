@@ -11,13 +11,13 @@
 
 ## 監測名單 (Watch List)
 
-每日排程會讀取 [`etf-monitor/data/watchlist.json`](../../etf-monitor/data/watchlist.json)。
+報告 pipeline 會優先從 **Neon `watchlist` 資料表**（`DATABASE_URL` secret）同步名單，再寫回 [`etf-monitor/data/watchlist.json`](../../etf-monitor/data/watchlist.json)。
 
-1. 在本機 UI（`/watchlist`）新增或刪除標的
-2. 點 **一鍵 Commit watchlist.json**
-3. `git push` 到 `main` 後，下次排程就會使用新名單
+1. 在 UI（`/watchlist`）用 **新增觀察股** 新增或刪除標的（寫入 Neon）
+2. 點 **更新風險數據**（或等每日排程）
+3. workflow 會把 Neon 名單同步到 JSON，再產生風險報告
 
-若 `watchlist.json` 為空或格式錯誤，workflow 會在分析前失敗。
+若 Neon 連線失敗，會回退讀取本地 `watchlist.json`。名單為空或格式錯誤時，workflow 會在分析前失敗。
 
 ## 手動執行報告
 

@@ -37,6 +37,21 @@ jobs:
       - name: Install Python dependencies
         run: pip install -r etf-monitor/requirements.txt
 
+      - name: Sync watchlist from Neon
+        run: |
+          python - <<'PY'
+          import sys
+          sys.path.insert(0, "etf-monitor")
+          from watchlist import sync_watchlist_from_neon
+
+          items = sync_watchlist_from_neon()
+          if not items:
+              raise SystemExit("監測名單為空：請先在 UI 新增觀察股（Neon）")
+          print(f"Watchlist ready: {len(items)} symbols")
+          for item in items:
+              print(f"  - {item['symbol']} ({item['name']})")
+          PY
+
       - name: Validate watchlist.json
         run: |
           python - <<'PY'
@@ -57,7 +72,8 @@ jobs:
       - name: Commit reports
         if: inputs.commit_reports
         run: |
-          git add README.md etf-monitor/README.md etf-monitor/MARKET_BUZZ.md docs/data/watchlist.json docs/reports/
+          git add README.md etf-monitor/README.md etf-monitor/MARKET_BUZZ.md \
+            etf-monitor/data/watchlist.json docs/data/watchlist.json docs/reports/
           if git diff --cached --quiet; then
             echo "No report changes to commit."
             exit 0
