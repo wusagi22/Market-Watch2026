@@ -32,6 +32,7 @@ from rules import (
     MA_LONG_TERM
 )
 from sentiment import calc_sentiment
+from defense_rotation import write_defense_rotation_json
 from watchlist import (
     load_watchlist,
     format_symbol_label,
@@ -482,6 +483,7 @@ def main():
     print_report(results, calendar_events)
     write_readme(results, calendar_events)
     write_risk_summary_json(results)
+    write_defense_rotation_json()
     write_root_readme()
     sync_pages_watchlist()
     sync_pages_reports()
