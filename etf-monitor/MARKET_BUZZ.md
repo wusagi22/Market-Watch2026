@@ -1,5 +1,5 @@
 # 📰 每日市場討論表
-更新時間：2026-07-09 07:56:23 ｜ 共抓取 40 條標題
+更新時間：2026-08-06 07:06:30 ｜ 共抓取 40 條標題
 
 ---
 
@@ -7,13 +7,12 @@
 
 | 主題 | 熱度 | 則數 | 市場情緒 | 代表標題 |
 |------|:----:|:----:|:--------:|---------|
-| 🤖 AI / 科技 | 🔥🔥🔥 | 14 | 😊 偏多 | Iran warns ships it's 'unacceptable and dangerous' to t… |
-| 🌍 地緣政治 | 🔥🔥🔥 | 14 | 😐 中性 | Iran warns ships it's 'unacceptable and dangerous' to t… |
-| ⚡ 能源 / 大宗 | 🔥🔥 | 8 | 😊 偏多 | World Cup could boost the June jobs report by 40,000, G… |
-| 📊 股市整體 | 🔥 | 4 | 😐 中性 | Factory job cuts in June neared financial crisis and Co… |
-| 📈 利率 / Fed | 🔥 | 3 | 😐 中性 | China consumer price growth weakens in June while produ… |
-| ₿ 加密貨幣 | 🔥 | 3 | 😊 偏多 | North Sea oil and renewables: The UK’s next PM faces a … |
-| 🏦 財報 / 企業 | · | 2 | 😊 偏多 | Do you really, really love your job? Then you're not al… |
+| 🤖 AI / 科技 | 🔥🔥🔥 | 12 | 😟 偏空 | Import prices post surprise gain as costs of goods from… |
+| 🌍 地緣政治 | 🔥🔥🔥 | 12 | 😟 偏空 | Import prices post surprise gain as costs of goods from… |
+| 📈 利率 / Fed | 🔥🔥🔥 | 10 | 😟 偏空 | Manufacturing survey shows inflation worries 'worse tha… |
+| ⚡ 能源 / 大宗 | 🔥🔥 | 6 | 😐 中性 | Import prices post surprise gain as costs of goods from… |
+| 🏦 財報 / 企業 | 🔥 | 4 | 😐 中性 | Block slashed 40% of its workforce for AI — and its ear… |
+| ₿ 加密貨幣 | 🔥 | 3 | 😟 偏空 | Renewed Hormuz hostilities drive ECB rates rethink amid… |
 
 > **💡 指標定義說明：**
 > * **熱度 (🔥)**：根據當日新聞出現頻率加權計算 (🔥 ≥15%, 🔥🔥 ≥40%, 🔥🔥🔥 ≥70%)。
@@ -25,7 +24,7 @@
 
 ## 😱 恐慌貪婪指數（Fear & Greed Index）
 
-**🫨 極度恐慌 22 / 100 — Extreme Fear**
+**😟 恐慌 25 / 100 — Extreme Fear**
 
 > 0–24 極度恐慌 ／ 25–44 恐慌 ／ 45–55 中性 ／ 56–74 貪婪 ／ 75–100 極度貪婪
 
@@ -33,117 +32,114 @@
 
 ## 🗂️ 今日新聞標題（依主題分類）
 
-### 🤖 AI / 科技 😊 偏多 (14 則)
-- 📈 **[MarketWatch]** Levi’s is finding new ways to win customers — by looking toward tops and ‘denim luxury’ / 李維斯 (Levi's) 正在尋找贏得顧客的新方法 - 著眼於上衣和“牛仔奢侈品”
-- 📈 **[CNBC Markets]** World Cup could boost the June jobs report by 40,000, Goldman estimates / 高盛估計，世界盃可能會使 6 月就業報告增加 4 萬人
-- 📈 **[MarketWatch]** The Strait of Hormuz is back under ‘full-conflict conditions’ — and energy markets are scrambling / 霍爾木茲海峽再次陷入「全面衝突」—能源市場陷入混亂
-- 📈 **[CNBC Markets]** Shipping rebounds in Strait of Hormuz one week after U.S.-Iran deal – but fragile confidence threatens recovery / 美伊協議一週後霍爾木茲海峽航運反彈，但脆弱的信心威脅復甦
-- 📈 **[MarketWatch]** Oil prices extend gains after hours as U.S. forces conduct additional strikes on Iran / 由於美軍對伊朗進行更多打擊，油價盤後延續漲勢
-- 📈 **[CNBC Markets]** Hormuz relief may not ease the economic toll that's already 'baked in,' analysts warn / 分析人士警告稱，霍爾木茲海峽救援可能無法減輕已經「根深蒂固」的經濟損失
-- 📈 **[CNBC Markets]** UN agency pauses Hormuz ship evacuation plan after first vessel attack under peace deal / 和平協議下首次船隻遇襲後，聯合國機構暫停霍爾木茲船隻疏散計畫
-- ➖ **[MarketWatch]** This chart shows stamp prices over the years as USPS hikes postage again this weekend / 這張圖表顯示了隨著美國郵政本週末再次提高郵資，多年來的郵票價格
-- ➖ **[MarketWatch]** Nvidia’s stock trades at a juicy discount, according to BofA / 美國銀行表示，英偉達的股票交易價格大幅折扣
-- ➖ **[CNBC Markets]** Europe wants to rebalance trade with Beijing, but can't quit Chinese air conditioners / 歐洲希望與北京實現貿易再平衡，但無法戒掉中國空調
-- ➖ **[CNBC Markets]** U.S. issues sweeping Iran oil sanctions waivers, unlocking billions in revenue for Tehran / 美國全面豁免伊朗石油製裁，為德黑蘭釋放數十億美元的收入
-- ➖ **[CNBC Markets]** Trump claims Iran deal is 'unconditional surrender,' says his power has 'no limits': Axios / 川普聲稱伊朗協議是“無條件投降”，稱他的權力“沒有限制”：Axios
-- 📉 **[MarketWatch]** Higher gas prices aren’t the only way rising tensions with Iran will hit home / 天然氣價格上漲並不是與伊朗緊張局勢加劇的唯一原因
-- 📉 **[CNBC Markets]** Iran warns ships it's 'unacceptable and dangerous' to transit the Strait of Hormuz without their approval / 伊朗警告船隻未經批准通過霍爾木茲海峽是“不可接受且危險的”
+### 🤖 AI / 科技 😟 偏空 (12 則)
+- 📈 **[CNBC Markets]** Import prices post surprise gain as costs of goods from China hit highest since 2008 / 由於中國商品成本創 2008 年以來最高水平，進口價格意外上漲
+- 📈 **[MarketWatch]** Nvidia’s stock is basking in the glow of a high-profile endorsement / 英偉達的股票正沐浴在高調認可的光芒中
+- 📈 **[MarketWatch]** I got two email invitations from friends. Is this a phishing scam — or am I suddenly popular? / 我收到了兩封來自朋友的電子郵件邀請。這是網路釣魚騙局——還是我突然受歡迎了？
+- ➖ **[MarketWatch]** Figma’s stock falls as the company’s AI push requires steep investments / Figma 的股價下跌，因為該公司的人工智慧推動需要大量投資
+- ➖ **[MarketWatch]** SpaceX’s stock falls as Wall Street gets spooked by the extent of AI spending / 隨著華爾街對人工智慧支出的規模感到震驚，SpaceX 的股價下跌
+- ➖ **[CNBC Markets]** Singapore tightens monetary policy in surprise move as rising oil prices rekindle inflation risk / 油價上漲重燃通膨風險 新加坡意外收緊貨幣政策
+- ➖ **[CNBC Markets]** India's inflation accelerates to 4.38% in June, exceeding forecasts / 印度6月通膨加速至4.38%，超乎預期
+- 📉 **[MarketWatch]** Alphabet’s stock drops as Google loses another key AI executive / 谷歌失去另一位關鍵人工智慧主管，Alphabet 股價下跌
+- 📉 **[CNBC Markets]** Renewed Hormuz hostilities drive ECB rates rethink amid ‘extremely volatile’ outlook / 霍爾木茲新一輪敵對行動促使歐洲央行在前景「極度波動」的情況下重新考慮利率
+- 📉 **[MarketWatch]** Block slashed 40% of its workforce for AI — and its earnings suggest that’s paying off / Block 為 AI 削減了 40% 的員工——其收益表明這一舉措正在得到回報
+- 📉 **[CNBC Markets]** As Warsh’s Fed faces pressure to act on inflation, these indicators show it’s at its lowest in years / 由於沃什領導的聯準會面臨對通膨採取行動的壓力，這些指標顯示通膨處於多年來的最低水平
+- 📉 **[CNBC Markets]** Europe is blowing up riverbeds as an extreme drought wreaks havoc on its economy / 由於極端乾旱對其經濟造成嚴重破壞，歐洲正在炸毀河床
 
-### 🌍 地緣政治 😐 中性 (14 則)
-- 📈 **[MarketWatch]** Levi’s is finding new ways to win customers — by looking toward tops and ‘denim luxury’ / 李維斯 (Levi's) 正在尋找贏得顧客的新方法 - 著眼於上衣和“牛仔奢侈品”
-- 📈 **[MarketWatch]** The Strait of Hormuz is back under ‘full-conflict conditions’ — and energy markets are scrambling / 霍爾木茲海峽再次陷入「全面衝突」—能源市場陷入混亂
-- 📈 **[CNBC Markets]** Shipping rebounds in Strait of Hormuz one week after U.S.-Iran deal – but fragile confidence threatens recovery / 美伊協議一週後霍爾木茲海峽航運反彈，但脆弱的信心威脅復甦
-- 📈 **[MarketWatch]** Oil prices extend gains after hours as U.S. forces conduct additional strikes on Iran / 由於美軍對伊朗進行更多打擊，油價盤後延續漲勢
-- 📈 **[CNBC Markets]** Hormuz relief may not ease the economic toll that's already 'baked in,' analysts warn / 分析人士警告稱，霍爾木茲海峽救援可能無法減輕已經「根深蒂固」的經濟損失
-- 📈 **[CNBC Markets]** China widens Japan export curbs, targeting drone makers, nuclear firms and defense institutes / 中國擴大對日本的出口限制，針對無人機製造商、核能公司和國防機構
-- 📈 **[CNBC Markets]** UN agency pauses Hormuz ship evacuation plan after first vessel attack under peace deal / 和平協議下首次船隻遇襲後，聯合國機構暫停霍爾木茲船隻疏散計畫
+### 🌍 地緣政治 😟 偏空 (12 則)
+- 📈 **[CNBC Markets]** Import prices post surprise gain as costs of goods from China hit highest since 2008 / 由於中國商品成本創 2008 年以來最高水平，進口價格意外上漲
+- 📈 **[CNBC Markets]** China posts slowest quarterly growth since 2022 as investment slumps, fanning stimulus calls / 由於投資下滑，刺激呼聲高漲，中國季度經濟成長為2022年以來最慢
+- 📈 **[CNBC Markets]** World Cup gave bars and restaurants a needed boost as consumers flash warning signs, Fed says / 聯準會表示，消費者發出警告信號，世界盃為酒吧和餐廳帶來了必要的提振
+- 📈 **[CNBC Markets]** China consumer price growth weakens in June while producer inflation rises to near 4-year high
+- ➖ **[CNBC Markets]** Kevin Warsh has homed in on three key phrases. How Fed watchers interpret them
+- ➖ **[CNBC Markets]** India's inflation accelerates to 4.38% in June, exceeding forecasts / 印度6月通膨加速至4.38%，超乎預期
+- 📉 **[CNBC Markets]** China's factory activity unexpectedly contracts in July on demand slump, typhoons
+- 📉 **[CNBC Markets]** Wholesale prices unexpectedly declined 0.3% in June on big drop in gasoline / 由於汽油大幅下跌，6 月批發價格意外下降 0.3%
+- 📉 **[CNBC Markets]** Trump plans generic drug tariffs from 2028 with two-year delay testing U.S. onshoring push / 川普計劃從 2028 年起對仿製藥徵收關稅，並推遲兩年測試美國本土化進程
+- 📉 **[CNBC Markets]** Trump's new global tariff draws rebukes from trade partners over forced labor justification / 川普新的全球關稅因強迫勞動理由而遭到貿易夥伴的譴責
+- 📉 **[CNBC Markets]** Renewed Hormuz hostilities drive ECB rates rethink amid ‘extremely volatile’ outlook / 霍爾木茲新一輪敵對行動促使歐洲央行在前景「極度波動」的情況下重新考慮利率
+- 📉 **[CNBC Markets]** As Warsh’s Fed faces pressure to act on inflation, these indicators show it’s at its lowest in years / 由於沃什領導的聯準會面臨對通膨採取行動的壓力，這些指標顯示通膨處於多年來的最低水平
+
+### 📈 利率 / Fed 😟 偏空 (10 則)
+- 📈 **[CNBC Markets]** U.S. economy slowed to 1.5% growth rate in Q2; June core inflation at 3.3% / 美國第二季經濟成長放緩至1.5%；6 月核心通膨率為 3.3%
+- 📈 **[CNBC Markets]** World Cup gave bars and restaurants a needed boost as consumers flash warning signs, Fed says / 聯準會表示，消費者發出警告信號，世界盃為酒吧和餐廳帶來了必要的提振
 - 📈 **[CNBC Markets]** China consumer price growth weakens in June while producer inflation rises to near 4-year high / 中國6月消費者物價成長放緩，生產者通膨上升至近四年高點
-- ➖ **[MarketWatch]** Investors haven’t been this bullish on the dollar in a decade. How the buck can keep climbing. / 投資者十年來從未如此看好美元。巴克如何能夠繼續攀升。
-- ➖ **[CNBC Markets]** Private payrolls rose by 98,000 in June, less than expected, ADP reports / ADP報告稱，6月私部門就業人數增加98,000人，低於預期
-- ➖ **[CNBC Markets]** U.S. issues sweeping Iran oil sanctions waivers, unlocking billions in revenue for Tehran / 美國全面豁免伊朗石油製裁，為德黑蘭釋放數十億美元的收入
-- ➖ **[CNBC Markets]** Trump claims Iran deal is 'unconditional surrender,' says his power has 'no limits': Axios / 川普聲稱伊朗協議是“無條件投降”，稱他的權力“沒有限制”：Axios
-- 📉 **[MarketWatch]** Higher gas prices aren’t the only way rising tensions with Iran will hit home / 天然氣價格上漲並不是與伊朗緊張局勢加劇的唯一原因
-- 📉 **[CNBC Markets]** Iran warns ships it's 'unacceptable and dangerous' to transit the Strait of Hormuz without their approval / 伊朗警告船隻未經批准通過霍爾木茲海峽是“不可接受且危險的”
+- ➖ **[CNBC Markets]** What a divided Fed means for investors / 分裂的聯準會對投資者意味著什麼
+- ➖ **[CNBC Markets]** Singapore tightens monetary policy in surprise move as rising oil prices rekindle inflation risk / 油價上漲重燃通膨風險 新加坡意外收緊貨幣政策
+- ➖ **[CNBC Markets]** Kevin Warsh has homed in on three key phrases. How Fed watchers interpret them / 凱文沃什 (Kevin Warsh) 重點關注了三個關鍵短語。聯準會觀察家如何解讀它們
+- ➖ **[CNBC Markets]** India's inflation accelerates to 4.38% in June, exceeding forecasts / 印度6月通膨加速至4.38%，超乎預期
+- 📉 **[CNBC Markets]** Renewed Hormuz hostilities drive ECB rates rethink amid ‘extremely volatile’ outlook / 霍爾木茲新一輪敵對行動促使歐洲央行在前景「極度波動」的情況下重新考慮利率
+- 📉 **[CNBC Markets]** As Warsh’s Fed faces pressure to act on inflation, these indicators show it’s at its lowest in years / 由於沃什領導的聯準會面臨對通膨採取行動的壓力，這些指標顯示通膨處於多年來的最低水平
+- 📉 **[CNBC Markets]** Manufacturing survey shows inflation worries 'worse than pandemic era,' adding to Fed pressure / 製造業調查顯示通膨擔憂“比大流行時代更嚴重”，增加了聯準會的壓力
 
-### ⚡ 能源 / 大宗 😊 偏多 (8 則)
-- 📈 **[CNBC Markets]** World Cup could boost the June jobs report by 40,000, Goldman estimates / 高盛估計，世界盃可能會使 6 月就業報告增加 4 萬人
-- 📈 **[MarketWatch]** The Strait of Hormuz is back under ‘full-conflict conditions’ — and energy markets are scrambling / 霍爾木茲海峽再次陷入「全面衝突」—能源市場陷入混亂
-- 📈 **[CNBC Markets]** North Sea oil and renewables: The UK’s next PM faces a defining energy policy decision / 北海石油與再生能源：英國下一任首相面臨決定性的能源政策決定
-- 📈 **[MarketWatch]** Oil prices extend gains after hours as U.S. forces conduct additional strikes on Iran / 由於美軍對伊朗進行更多打擊，油價盤後延續漲勢
-- 📈 **[CNBC Markets]** Hormuz relief may not ease the economic toll that's already 'baked in,' analysts warn / 分析人士警告稱，霍爾木茲海峽救援可能無法減輕已經「根深蒂固」的經濟損失
-- ➖ **[MarketWatch]** Investors haven’t been this bullish on the dollar in a decade. How the buck can keep climbing. / 投資者十年來從未如此看好美元。巴克如何能夠繼續攀升。
-- ➖ **[CNBC Markets]** U.S. issues sweeping Iran oil sanctions waivers, unlocking billions in revenue for Tehran / 美國全面豁免伊朗石油製裁，為德黑蘭釋放數十億美元的收入
-- 📉 **[MarketWatch]** Higher gas prices aren’t the only way rising tensions with Iran will hit home / 天然氣價格上漲並不是與伊朗緊張局勢加劇的唯一原因
+### ⚡ 能源 / 大宗 😐 中性 (6 則)
+- 📈 **[CNBC Markets]** Import prices post surprise gain as costs of goods from China hit highest since 2008 / 由於中國商品成本創 2008 年以來最高水平，進口價格意外上漲
+- 📈 **[CNBC Markets]** Consumer prices rose 3.5% annually in June, less than expected as energy prices eased / 由於能源價格回落，6 月消費者物價年增 3.5%，低於預期
+- ➖ **[CNBC Markets]** Singapore tightens monetary policy in surprise move as rising oil prices rekindle inflation risk / 油價上漲重燃通膨風險 新加坡意外收緊貨幣政策
+- ➖ **[CNBC Markets]** India's inflation accelerates to 4.38% in June, exceeding forecasts / 印度6月通膨加速至4.38%，超乎預期
+- 📉 **[CNBC Markets]** Wholesale prices unexpectedly declined 0.3% in June on big drop in gasoline / 由於汽油大幅下跌，6 月批發價格意外下降 0.3%
+- 📉 **[CNBC Markets]** Europe is blowing up riverbeds as an extreme drought wreaks havoc on its economy / 由於極端乾旱對其經濟造成嚴重破壞，歐洲正在炸毀河床
 
-### 📊 股市整體 😐 中性 (4 則)
-- 📈 **[CNBC Markets]** World Cup could boost the June jobs report by 40,000, Goldman estimates / 高盛估計，世界盃可能會使 6 月就業報告增加 4 萬人
-- 📈 **[MarketWatch]** The Strait of Hormuz is back under ‘full-conflict conditions’ — and energy markets are scrambling / 霍爾木茲海峽再次陷入「全面衝突」—能源市場陷入混亂
-- ➖ **[MarketWatch]** Investors haven’t been this bullish on the dollar in a decade. How the buck can keep climbing. / 投資者十年來從未如此看好美元。巴克如何能夠繼續攀升。
-- 📉 **[CNBC Markets]** Factory job cuts in June neared financial crisis and Covid levels, S&P says / 標準普爾表示，六月工廠裁員接近金融危機和新冠疫情水平
+### 🏦 財報 / 企業 😐 中性 (4 則)
+- 📈 **[CNBC Markets]** China posts slowest quarterly growth since 2022 as investment slumps, fanning stimulus calls / 由於投資下滑，刺激呼聲高漲，中國季度經濟成長為2022年以來最慢
+- 📈 **[MarketWatch]** Why AT&T, Verizon and T-Mobile shares are down after SpaceX’s earnings / 為什麼 AT&T、Verizon 和 T-Mobile 股價在 SpaceX 公佈財報後下跌
+- ➖ **[MarketWatch]** Sandisk’s stock falls as the company’s forecast doesn’t live up to high expectations / 由於該公司的預測未達高預期，Sandisk 股價下跌
+- 📉 **[MarketWatch]** Block slashed 40% of its workforce for AI — and its earnings suggest that’s paying off / Block 為 AI 削減了 40% 的員工——其收益表明這一舉措正在得到回報
 
-### 📈 利率 / Fed 😐 中性 (3 則)
-- 📈 **[CNBC Markets]** China consumer price growth weakens in June while producer inflation rises to near 4-year high / 中國6月消費者物價成長放緩，生產者通膨上升至近四年高點
-- ➖ **[MarketWatch]** Investors haven’t been this bullish on the dollar in a decade. How the buck can keep climbing. / 投資者十年來從未如此看好美元。巴克如何能夠繼續攀升。
-- ➖ **[CNBC Markets]** Core inflation rate hit 3.4% in May, highest since October 2023, Fed’s preferred gauge shows / 聯準會首選指標顯示，5 月核心通膨率達 3.4%，為 2023 年 10 月以來最高
-
-### ₿ 加密貨幣 😊 偏多 (3 則)
-- 📈 **[CNBC Markets]** North Sea oil and renewables: The UK’s next PM faces a defining energy policy decision / 北海石油與再生能源：英國下一任首相面臨決定性的能源政策決定
-- 📈 **[CNBC Markets]** China consumer price growth weakens in June while producer inflation rises to near 4-year high / 中國6月消費者物價成長放緩，生產者通膨上升至近四年高點
-- ➖ **[MarketWatch]** Investors haven’t been this bullish on the dollar in a decade. How the buck can keep climbing. / 投資者十年來從未如此看好美元。巴克如何能夠繼續攀升。
-
-### 🏦 財報 / 企業 😊 偏多 (2 則)
-- 📈 **[CNBC Markets]** Do you really, really love your job? Then you're not alone, according to surprising results from this survey / 你真的真的熱愛你的工作嗎？根據這項調查的令人驚訝的結果，你並不孤單
-- ➖ **[CNBC Markets]** U.S. issues sweeping Iran oil sanctions waivers, unlocking billions in revenue for Tehran / 美國全面豁免伊朗石油製裁，為德黑蘭釋放數十億美元的收入
+### ₿ 加密貨幣 😟 偏空 (3 則)
+- 📈 **[CNBC Markets]** China consumer price growth weakens in June while producer inflation rises to near 4-year high
+- ➖ **[CNBC Markets]** India's inflation accelerates to 4.38% in June, exceeding forecasts / 印度6月通膨加速至4.38%，超乎預期
+- 📉 **[CNBC Markets]** Renewed Hormuz hostilities drive ECB rates rethink amid ‘extremely volatile’ outlook
 
 ---
 
 ## 📋 所有標題（依來源）
 
 ### MarketWatch (10 則)
-- 📈 Levi’s is finding new ways to win customers — by looking toward tops and ‘denim luxury’ / 李維斯 (Levi's) 正在尋找贏得顧客的新方法 - 著眼於上衣和“牛仔奢侈品”
-- 📈 The Strait of Hormuz is back under ‘full-conflict conditions’ — and energy markets are scrambling / 霍爾木茲海峽再次陷入「全面衝突」—能源市場陷入混亂
-- 📈 Oil prices extend gains after hours as U.S. forces conduct additional strikes on Iran / 由於美軍對伊朗進行更多打擊，油價盤後延續漲勢
-- ➖ Investors haven’t been this bullish on the dollar in a decade. How the buck can keep climbing. / 投資者十年來從未如此看好美元。巴克如何能夠繼續攀升。
-- ➖ This chart shows stamp prices over the years as USPS hikes postage again this weekend / 這張圖表顯示了隨著美國郵政本週末再次提高郵資，多年來的郵票價格
-- ➖ Nvidia’s stock trades at a juicy discount, according to BofA / 美國銀行表示，英偉達的股票交易價格大幅折扣
-- 📉 ‘I’d hate to end up with an unexpected tax bill’: I’m 73 and still work full time. Can I avoid paying taxes on my Social Security benefits? / 「我不想最終收到意外的稅單」：我 73 歲了，仍在全職工作。我可以避免繳納社會安全福利稅嗎？
-- 📉 Higher gas prices aren’t the only way rising tensions with Iran will hit home / 天然氣價格上漲並不是與伊朗緊張局勢加劇的唯一原因
-- 📉 I started retirement with $3 million. Now I’m 89 and down to $2 million. What if I get sick? / 我以 300 萬美元開始退休。現在我已經 89 歲了，身家只剩下 200 萬美元。如果我生病了怎麼辦？
-- 📉 Did you mess up on your taxes? The IRS just made it easier to avoid paying a penalty. / 你的稅有搞錯嗎？美國國稅局只是讓避免支付罰款變得更容易。
+- 📈 Nvidia’s stock is basking in the glow of a high-profile endorsement / 英偉達的股票正沐浴在高調認可的光芒中
+- 📈 I got two email invitations from friends. Is this a phishing scam — or am I suddenly popular? / 我收到了兩封來自朋友的電子郵件邀請。這是網路釣魚騙局——還是我突然受歡迎了？
+- 📈 Why AT&T, Verizon and T-Mobile shares are down after SpaceX’s earnings / 為什麼 AT&T、Verizon 和 T-Mobile 股價在 SpaceX 公佈財報後下跌
+- ➖ Sandisk’s stock falls as the company’s forecast doesn’t live up to high expectations / 由於該公司的預測未達高預期，Sandisk 股價下跌
+- ➖ Figma’s stock falls as the company’s AI push requires steep investments / Figma 的股價下跌，因為該公司的人工智慧推動需要大量投資
+- ➖ SpaceX’s stock falls as Wall Street gets spooked by the extent of AI spending / 隨著華爾街對人工智慧支出的規模感到震驚，SpaceX 的股價下跌
+- 📉 ‘I don’t wish to be cold-hearted’: My elderly relative can no longer care for himself. Am I wrong to leave his care to the state? / 「我不想冷酷無情」：我年邁的親戚已經無法照顧自己了。我將祂的照顧交給國家是錯的嗎？
+- 📉 Alphabet’s stock drops as Google loses another key AI executive / 谷歌失去另一位關鍵人工智慧主管，Alphabet 股價下跌
+- 📉 Block slashed 40% of its workforce for AI — and its earnings suggest that’s paying off / Block 為 AI 削減了 40% 的員工——其收益表明這一舉措正在得到回報
+- 📉 Missouri voters just rejected a bid to ditch income tax, while other tax votes loom in Florida and California this fall / 密蘇裡州選民剛剛拒絕了放棄所得稅的提議，而今年秋天佛羅裡達州和加利福尼亞州也將進行其他稅收投票
 
 ### CNBC Markets (20 則)
-- 📈 Do you really, really love your job? Then you're not alone, according to surprising results from this survey / 你真的真的熱愛你的工作嗎？根據這項調查的令人驚訝的結果，你並不孤單
-- 📈 World Cup could boost the June jobs report by 40,000, Goldman estimates / 高盛估計，世界盃可能會使 6 月就業報告增加 4 萬人
-- 📈 North Sea oil and renewables: The UK’s next PM faces a defining energy policy decision / 北海石油與再生能源：英國下一任首相面臨決定性的能源政策決定
-- 📈 Shipping rebounds in Strait of Hormuz one week after U.S.-Iran deal – but fragile confidence threatens recovery / 美伊協議一週後霍爾木茲海峽航運反彈，但脆弱的信心威脅復甦
-- 📈 U.S. job creation cools in June with payrolls growth of just 57,000; unemployment rate at 4.2% / 美國 6 月就業創造降溫，就業人數僅增加 57,000 人；失業率為 4.2%
-- 📈 Hormuz relief may not ease the economic toll that's already 'baked in,' analysts warn / 分析人士警告稱，霍爾木茲海峽救援可能無法減輕已經「根深蒂固」的經濟損失
-- 📈 China widens Japan export curbs, targeting drone makers, nuclear firms and defense institutes / 中國擴大對日本的出口限制，針對無人機製造商、核能公司和國防機構
-- 📈 UN agency pauses Hormuz ship evacuation plan after first vessel attack under peace deal / 和平協議下首次船隻遇襲後，聯合國機構暫停霍爾木茲船隻疏散計畫
+- 📈 Import prices post surprise gain as costs of goods from China hit highest since 2008 / 由於中國商品成本創 2008 年以來最高水平，進口價格意外上漲
+- 📈 Consumer prices rose 3.5% annually in June, less than expected as energy prices eased / 由於能源價格回落，6 月消費者物價年增 3.5%，低於預期
+- 📈 U.S. economy slowed to 1.5% growth rate in Q2; June core inflation at 3.3% / 美國第二季經濟成長放緩至1.5%；6 月核心通膨率為 3.3%
+- 📈 China posts slowest quarterly growth since 2022 as investment slumps, fanning stimulus calls / 由於投資下滑，刺激呼聲高漲，中國季度經濟成長為2022年以來最慢
+- 📈 World Cup gave bars and restaurants a needed boost as consumers flash warning signs, Fed says / 聯準會表示，消費者發出警告信號，世界盃為酒吧和餐廳帶來了必要的提振
 - 📈 China consumer price growth weakens in June while producer inflation rises to near 4-year high / 中國6月消費者物價成長放緩，生產者通膨上升至近四年高點
-- ➖ Christine Lagarde leaves door open to early ECB exit, as she mulls French politics / 克里斯蒂娜·拉加德考慮法國政治，為歐洲央行提前退出敞開大門
-- ➖ Europe wants to rebalance trade with Beijing, but can't quit Chinese air conditioners / 歐洲希望與北京實現貿易再平衡，但無法戒掉中國空調
-- ➖ Private payrolls rose by 98,000 in June, less than expected, ADP reports / ADP報告稱，6月私部門就業人數增加98,000人，低於預期
-- ➖ Core inflation rate hit 3.4% in May, highest since October 2023, Fed’s preferred gauge shows / 聯準會首選指標顯示，5 月核心通膨率達 3.4%，為 2023 年 10 月以來最高
-- ➖ U.S. issues sweeping Iran oil sanctions waivers, unlocking billions in revenue for Tehran / 美國全面豁免伊朗石油製裁，為德黑蘭釋放數十億美元的收入
-- ➖ Trump claims Iran deal is 'unconditional surrender,' says his power has 'no limits': Axios / 川普聲稱伊朗協議是“無條件投降”，稱他的權力“沒有限制”：Axios
-- 📉 Job seekers giving up: Labor force participation rate falls to lowest in 50 years, outside of Covid era / 求職者放棄：勞動參與率降至Covid時代之外50年來的最低水平
-- 📉 Struggling to find a job? Try looking in Nevada / 正在努力尋找工作嗎？嘗試在內華達州尋找
-- 📉 Trump pledges rapid U.S. response for Venezuela after historic earthquakes kill hundreds / 川普承諾美國將在委內瑞拉歷史性地震造成數百人死亡後迅速做出反應
-- 📉 Factory job cuts in June neared financial crisis and Covid levels, S&P says / 標準普爾表示，六月工廠裁員接近金融危機和新冠疫情水平
-- 📉 Iran warns ships it's 'unacceptable and dangerous' to transit the Strait of Hormuz without their approval / 伊朗警告船隻未經批准通過霍爾木茲海峽是“不可接受且危險的”
+- ➖ Private companies added just 44,000 workers in July, below expectations, ADP reports / ADP 報告稱，7 月私人企業僅新增 44,000 名員工，低於預期
+- ➖ What a divided Fed means for investors / 分裂的聯準會對投資者意味著什麼
+- ➖ Singapore tightens monetary policy in surprise move as rising oil prices rekindle inflation risk / 油價上漲重燃通膨風險 新加坡意外收緊貨幣政策
+- ➖ Kevin Warsh has homed in on three key phrases. How Fed watchers interpret them / 凱文沃什 (Kevin Warsh) 重點關注了三個關鍵短語。聯準會觀察家如何解讀它們
+- ➖ India's inflation accelerates to 4.38% in June, exceeding forecasts / 印度6月通膨加速至4.38%，超乎預期
+- ➖ 'Funflation' hits home: Why staying in isn't the cost-saver it used to be / 「Funflation」擊中要害：為什麼待在家裡並不能像以前那樣節省成本
+- 📉 China's factory activity unexpectedly contracts in July on demand slump, typhoons / 由於需求下滑和颱風，中國 7 月工廠活動意外收縮
+- 📉 Wholesale prices unexpectedly declined 0.3% in June on big drop in gasoline / 由於汽油大幅下跌，6 月批發價格意外下降 0.3%
+- 📉 Trump plans generic drug tariffs from 2028 with two-year delay testing U.S. onshoring push / 川普計劃從 2028 年起對仿製藥徵收關稅，並推遲兩年測試美國本土化進程
+- 📉 Trump's new global tariff draws rebukes from trade partners over forced labor justification
+- 📉 Renewed Hormuz hostilities drive ECB rates rethink amid ‘extremely volatile’ outlook
+- 📉 As Warsh’s Fed faces pressure to act on inflation, these indicators show it’s at its lowest in years / 由於沃什領導的聯準會面臨對通膨採取行動的壓力，這些指標顯示通膨處於多年來的最低水平
+- 📉 Europe is blowing up riverbeds as an extreme drought wreaks havoc on its economy / 由於極端乾旱對其經濟造成嚴重破壞，歐洲正在炸毀河床
+- 📉 Manufacturing survey shows inflation worries 'worse than pandemic era,' adding to Fed pressure / 製造業調查顯示通膨擔憂“比大流行時代更嚴重”，增加了聯準會的壓力
 
 ### Benzinga (10 則)
-- ➖ Credible Review / 可信的審查
+- ➖ eToro vs. Plus500 / eToro 與 Plus500
+- ➖ Plus500 Review / Plus500 評測
 - ➖ Myro (MYRO) Price Prediction: 2025, 2026, 2030 / Myro (MYRO) 價格預測：2025、2026、2030
-- ➖ Toncoin (TON) Price Prediction 2025, 2026, 2027-2030 / Toncoin (TON) 價格預測 2025, 2026, 2027-2030
-- ➖ PancakeSwap (CAKE) Price Prediction: 2025, 2026, 2030 / PancakeSwap (CAKE) 價格預測：2025、2026、2030
+- ➖ Toncoin (TON) Price Prediction 2025, 2026, 2027-2030
+- ➖ PancakeSwap (CAKE) Price Prediction: 2025, 2026, 2030
 - ➖ Algorand (ALGO) Price Prediction: 2025, 2026, 2030 / Algorand (ALGO) 價格預測：2025、2026、2030
-- ➖ Hedera Hashgraph (HBAR) Price Prediction: 2025, 2026, 2030 / Hedera Hashgraph (HBAR) 價格預測：2025、2026、2030
+- ➖ Hedera Hashgraph (HBAR) Price Prediction: 2025, 2026, 2030
 - ➖ Arweave (AR) Price Prediction: 2025, 2026, 2030 / Arweave (AR) 價格預測：2025、2026、2030
 - ➖ Bittensor (TAO) Price Prediction: 2025, 2026, 2030 / Bittensor (TAO) 價格預測：2025、2026、2030
 - ➖ Uniswap (UNI) Price Prediction: 2025, 2026, 2030 / Uniswap (UNI) 價格預測：2025、2026、2030
-- ➖ Polkadot (DOT) Price Prediction: 2025, 2026, 2030 / Polkadot (DOT) 價格預測：2025、2026、2030
 
 ---
 *由 ETF 風險監測系統自動彙整，僅供參考。先看來源，再看結論。*
