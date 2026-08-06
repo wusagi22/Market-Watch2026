@@ -1,5 +1,5 @@
 # 📰 每日市場討論表
-更新時間：2026-08-06 07:06:30 ｜ 共抓取 40 條標題
+更新時間：2026-08-06 07:12:19 ｜ 共抓取 40 條標題
 
 ---
 
@@ -50,13 +50,13 @@
 - 📈 **[CNBC Markets]** Import prices post surprise gain as costs of goods from China hit highest since 2008 / 由於中國商品成本創 2008 年以來最高水平，進口價格意外上漲
 - 📈 **[CNBC Markets]** China posts slowest quarterly growth since 2022 as investment slumps, fanning stimulus calls / 由於投資下滑，刺激呼聲高漲，中國季度經濟成長為2022年以來最慢
 - 📈 **[CNBC Markets]** World Cup gave bars and restaurants a needed boost as consumers flash warning signs, Fed says / 聯準會表示，消費者發出警告信號，世界盃為酒吧和餐廳帶來了必要的提振
-- 📈 **[CNBC Markets]** China consumer price growth weakens in June while producer inflation rises to near 4-year high
-- ➖ **[CNBC Markets]** Kevin Warsh has homed in on three key phrases. How Fed watchers interpret them
+- 📈 **[CNBC Markets]** China consumer price growth weakens in June while producer inflation rises to near 4-year high / 中國6月消費者物價成長放緩，生產者通膨上升至近四年高點
+- ➖ **[CNBC Markets]** Kevin Warsh has homed in on three key phrases. How Fed watchers interpret them / 凱文沃什 (Kevin Warsh) 重點關注了三個關鍵短語。聯準會觀察家如何解讀它們
 - ➖ **[CNBC Markets]** India's inflation accelerates to 4.38% in June, exceeding forecasts / 印度6月通膨加速至4.38%，超乎預期
-- 📉 **[CNBC Markets]** China's factory activity unexpectedly contracts in July on demand slump, typhoons
+- 📉 **[CNBC Markets]** China's factory activity unexpectedly contracts in July on demand slump, typhoons / 由於需求下滑和颱風，中國 7 月工廠活動意外收縮
 - 📉 **[CNBC Markets]** Wholesale prices unexpectedly declined 0.3% in June on big drop in gasoline / 由於汽油大幅下跌，6 月批發價格意外下降 0.3%
 - 📉 **[CNBC Markets]** Trump plans generic drug tariffs from 2028 with two-year delay testing U.S. onshoring push / 川普計劃從 2028 年起對仿製藥徵收關稅，並推遲兩年測試美國本土化進程
-- 📉 **[CNBC Markets]** Trump's new global tariff draws rebukes from trade partners over forced labor justification / 川普新的全球關稅因強迫勞動理由而遭到貿易夥伴的譴責
+- 📉 **[CNBC Markets]** Trump's new global tariff draws rebukes from trade partners over forced labor justification
 - 📉 **[CNBC Markets]** Renewed Hormuz hostilities drive ECB rates rethink amid ‘extremely volatile’ outlook / 霍爾木茲新一輪敵對行動促使歐洲央行在前景「極度波動」的情況下重新考慮利率
 - 📉 **[CNBC Markets]** As Warsh’s Fed faces pressure to act on inflation, these indicators show it’s at its lowest in years / 由於沃什領導的聯準會面臨對通膨採取行動的壓力，這些指標顯示通膨處於多年來的最低水平
 
@@ -84,12 +84,12 @@
 - 📈 **[CNBC Markets]** China posts slowest quarterly growth since 2022 as investment slumps, fanning stimulus calls / 由於投資下滑，刺激呼聲高漲，中國季度經濟成長為2022年以來最慢
 - 📈 **[MarketWatch]** Why AT&T, Verizon and T-Mobile shares are down after SpaceX’s earnings / 為什麼 AT&T、Verizon 和 T-Mobile 股價在 SpaceX 公佈財報後下跌
 - ➖ **[MarketWatch]** Sandisk’s stock falls as the company’s forecast doesn’t live up to high expectations / 由於該公司的預測未達高預期，Sandisk 股價下跌
-- 📉 **[MarketWatch]** Block slashed 40% of its workforce for AI — and its earnings suggest that’s paying off / Block 為 AI 削減了 40% 的員工——其收益表明這一舉措正在得到回報
+- 📉 **[MarketWatch]** Block slashed 40% of its workforce for AI — and its earnings suggest that’s paying off
 
 ### ₿ 加密貨幣 😟 偏空 (3 則)
-- 📈 **[CNBC Markets]** China consumer price growth weakens in June while producer inflation rises to near 4-year high
+- 📈 **[CNBC Markets]** China consumer price growth weakens in June while producer inflation rises to near 4-year high / 中國6月消費者物價成長放緩，生產者通膨上升至近四年高點
 - ➖ **[CNBC Markets]** India's inflation accelerates to 4.38% in June, exceeding forecasts / 印度6月通膨加速至4.38%，超乎預期
-- 📉 **[CNBC Markets]** Renewed Hormuz hostilities drive ECB rates rethink amid ‘extremely volatile’ outlook
+- 📉 **[CNBC Markets]** Renewed Hormuz hostilities drive ECB rates rethink amid ‘extremely volatile’ outlook / 霍爾木茲新一輪敵對行動促使歐洲央行在前景「極度波動」的情況下重新考慮利率
 
 ---
 
@@ -105,7 +105,7 @@
 - 📉 ‘I don’t wish to be cold-hearted’: My elderly relative can no longer care for himself. Am I wrong to leave his care to the state? / 「我不想冷酷無情」：我年邁的親戚已經無法照顧自己了。我將祂的照顧交給國家是錯的嗎？
 - 📉 Alphabet’s stock drops as Google loses another key AI executive / 谷歌失去另一位關鍵人工智慧主管，Alphabet 股價下跌
 - 📉 Block slashed 40% of its workforce for AI — and its earnings suggest that’s paying off / Block 為 AI 削減了 40% 的員工——其收益表明這一舉措正在得到回報
-- 📉 Missouri voters just rejected a bid to ditch income tax, while other tax votes loom in Florida and California this fall / 密蘇裡州選民剛剛拒絕了放棄所得稅的提議，而今年秋天佛羅裡達州和加利福尼亞州也將進行其他稅收投票
+- 📉 Missouri voters just rejected a bid to ditch income tax, while other tax votes loom in Florida and California this fall / 密蘇裡州選民剛剛拒絕了廢除所得稅的提議，而今年秋天佛羅裡達州和加利福尼亞州也將進行其他稅收投票
 
 ### CNBC Markets (20 則)
 - 📈 Import prices post surprise gain as costs of goods from China hit highest since 2008 / 由於中國商品成本創 2008 年以來最高水平，進口價格意外上漲
@@ -119,24 +119,24 @@
 - ➖ Singapore tightens monetary policy in surprise move as rising oil prices rekindle inflation risk / 油價上漲重燃通膨風險 新加坡意外收緊貨幣政策
 - ➖ Kevin Warsh has homed in on three key phrases. How Fed watchers interpret them / 凱文沃什 (Kevin Warsh) 重點關注了三個關鍵短語。聯準會觀察家如何解讀它們
 - ➖ India's inflation accelerates to 4.38% in June, exceeding forecasts / 印度6月通膨加速至4.38%，超乎預期
-- ➖ 'Funflation' hits home: Why staying in isn't the cost-saver it used to be / 「Funflation」擊中要害：為什麼待在家裡並不能像以前那樣節省成本
+- ➖ 'Funflation' hits home: Why staying in isn't the cost-saver it used to be
 - 📉 China's factory activity unexpectedly contracts in July on demand slump, typhoons / 由於需求下滑和颱風，中國 7 月工廠活動意外收縮
 - 📉 Wholesale prices unexpectedly declined 0.3% in June on big drop in gasoline / 由於汽油大幅下跌，6 月批發價格意外下降 0.3%
 - 📉 Trump plans generic drug tariffs from 2028 with two-year delay testing U.S. onshoring push / 川普計劃從 2028 年起對仿製藥徵收關稅，並推遲兩年測試美國本土化進程
-- 📉 Trump's new global tariff draws rebukes from trade partners over forced labor justification
-- 📉 Renewed Hormuz hostilities drive ECB rates rethink amid ‘extremely volatile’ outlook
+- 📉 Trump's new global tariff draws rebukes from trade partners over forced labor justification / 川普新的全球關稅因強迫勞動理由而遭到貿易夥伴的譴責
+- 📉 Renewed Hormuz hostilities drive ECB rates rethink amid ‘extremely volatile’ outlook / 霍爾木茲新一輪敵對行動促使歐洲央行在前景「極度波動」的情況下重新考慮利率
 - 📉 As Warsh’s Fed faces pressure to act on inflation, these indicators show it’s at its lowest in years / 由於沃什領導的聯準會面臨對通膨採取行動的壓力，這些指標顯示通膨處於多年來的最低水平
 - 📉 Europe is blowing up riverbeds as an extreme drought wreaks havoc on its economy / 由於極端乾旱對其經濟造成嚴重破壞，歐洲正在炸毀河床
 - 📉 Manufacturing survey shows inflation worries 'worse than pandemic era,' adding to Fed pressure / 製造業調查顯示通膨擔憂“比大流行時代更嚴重”，增加了聯準會的壓力
 
 ### Benzinga (10 則)
 - ➖ eToro vs. Plus500 / eToro 與 Plus500
-- ➖ Plus500 Review / Plus500 評測
+- ➖ Plus500 Review
 - ➖ Myro (MYRO) Price Prediction: 2025, 2026, 2030 / Myro (MYRO) 價格預測：2025、2026、2030
-- ➖ Toncoin (TON) Price Prediction 2025, 2026, 2027-2030
-- ➖ PancakeSwap (CAKE) Price Prediction: 2025, 2026, 2030
+- ➖ Toncoin (TON) Price Prediction 2025, 2026, 2027-2030 / Toncoin (TON) 價格預測 2025, 2026, 2027-2030
+- ➖ PancakeSwap (CAKE) Price Prediction: 2025, 2026, 2030 / PancakeSwap (CAKE) 價格預測：2025、2026、2030
 - ➖ Algorand (ALGO) Price Prediction: 2025, 2026, 2030 / Algorand (ALGO) 價格預測：2025、2026、2030
-- ➖ Hedera Hashgraph (HBAR) Price Prediction: 2025, 2026, 2030
+- ➖ Hedera Hashgraph (HBAR) Price Prediction: 2025, 2026, 2030 / Hedera Hashgraph (HBAR) 價格預測：2025、2026、2030
 - ➖ Arweave (AR) Price Prediction: 2025, 2026, 2030 / Arweave (AR) 價格預測：2025、2026、2030
 - ➖ Bittensor (TAO) Price Prediction: 2025, 2026, 2030 / Bittensor (TAO) 價格預測：2025、2026、2030
 - ➖ Uniswap (UNI) Price Prediction: 2025, 2026, 2030 / Uniswap (UNI) 價格預測：2025、2026、2030
