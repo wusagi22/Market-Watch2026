@@ -155,8 +155,135 @@
         border-radius: 8px;
         margin-bottom: 16px;
       }
+      .strategy-head {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 16px;
+      }
+      .strategy-meta {
+        color: #64748b;
+        font-size: 0.85rem;
+        margin: 6px 0 0;
+      }
+      .regime-pill {
+        display: inline-block;
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        background: #f1f5f9;
+        color: #334155;
+        border: 1px solid #e2e8f0;
+      }
+      .regime-hedge {
+        background: #fff7ed;
+        color: #c2410c;
+        border-color: #fed7aa;
+      }
+      .regime-risk {
+        background: #ecfdf5;
+        color: #047857;
+        border-color: #a7f3d0;
+      }
+      .scenario-tree {
+        display: grid;
+        gap: 12px;
+        margin-bottom: 20px;
+      }
+      .scenario {
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 14px 16px;
+        background: #f8fafc;
+      }
+      .scenario.active {
+        border-color: #fdba74;
+        background: #fff7ed;
+        box-shadow: inset 3px 0 0 #ea580c;
+      }
+      .scenario h3 {
+        margin: 0 0 4px;
+        font-size: 1rem;
+      }
+      .scenario .cond {
+        color: #64748b;
+        font-size: 0.85rem;
+        margin: 0 0 8px;
+      }
+      .flow-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        align-items: center;
+      }
+      .flow-tag {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.8rem;
+        font-weight: 700;
+        padding: 4px 8px;
+        border-radius: 6px;
+        background: #fff;
+        border: 1px solid #cbd5e1;
+        color: #0f172a;
+      }
+      .flow-note {
+        color: #475569;
+        font-size: 0.8rem;
+      }
+      .rs-grid {
+        display: grid;
+        gap: 12px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .rs-card {
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 14px;
+        background: #fff;
+      }
+      .rs-card .label {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-weight: 700;
+        margin: 0 0 4px;
+      }
+      .rs-card .meaning {
+        color: #64748b;
+        font-size: 0.8rem;
+        margin: 0 0 10px;
+        min-height: 2.4em;
+      }
+      .rs-signal {
+        display: inline-block;
+        padding: 4px 8px;
+        border-radius: 999px;
+        font-size: 0.78rem;
+        font-weight: 700;
+      }
+      .tone-hedge {
+        background: #fff7ed;
+        color: #c2410c;
+      }
+      .tone-risk_on {
+        background: #ecfdf5;
+        color: #047857;
+      }
+      .tone-neutral {
+        background: #f1f5f9;
+        color: #475569;
+      }
+      .rs-metric {
+        margin-top: 8px;
+        font-size: 0.82rem;
+        color: #334155;
+      }
       @media (max-width: 720px) {
         .form-grid {
+          grid-template-columns: 1fr;
+        }
+        .rs-grid {
           grid-template-columns: 1fr;
         }
       }
@@ -225,6 +352,26 @@
       </div>
 
       <div class="card">
+        <div class="card-body">
+          <div class="strategy-head">
+            <div>
+              <h2 style="margin: 0; font-size: 1.1rem">S&amp;P 500 下跌策略</h2>
+              <p id="strategy-meta" class="strategy-meta">載入避險相對強度中...</p>
+            </div>
+            <span id="regime-pill" class="regime-pill">—</span>
+          </div>
+
+          <div id="scenario-tree" class="scenario-tree"></div>
+
+          <h3 style="margin: 0 0 10px; font-size: 0.95rem">相對強度確認（近 20 交易日）</h3>
+          <p class="strategy-meta" style="margin: 0 0 12px">
+            用避險資產相對 SPY 的強弱，確認資金是否真的在避險。
+          </p>
+          <div id="rs-grid" class="rs-grid"></div>
+        </div>
+      </div>
+
+      <div class="card">
         <div class="card-body" style="border-bottom: 1px solid #e2e8f0">
           <h2 style="margin: 0; font-size: 1.1rem">目前觀察名單與 ETF 風險簡報</h2>
         </div>
@@ -255,11 +402,54 @@
       const API_BASE = "/api";
       const REPORT_META = document.getElementById("report-meta");
       const RISK_WARNING = document.getElementById("risk-warning");
+      const STRATEGY_META = document.getElementById("strategy-meta");
+      const REGIME_PILL = document.getElementById("regime-pill");
+      const SCENARIO_TREE = document.getElementById("scenario-tree");
+      const RS_GRID = document.getElementById("rs-grid");
+
+      const FALLBACK_SCENARIOS = [
+        {
+          id: "cyclical_pullback",
+          title: "週期性回調",
+          drawdownRange: "-5% ~ -15%",
+          condition: "景氣仍佳",
+          flows: ["XLU", "XLP", "SCHD", "USMV"],
+          flowNote: "防禦輪動",
+          manual: false,
+          active: false,
+        },
+        {
+          id: "systemic_crash",
+          title: "系統性股災",
+          drawdownRange: "-20% 以上",
+          condition: "經濟衰退",
+          flows: ["TLT", "GLD", "BIL", "SH"],
+          flowNote: "債券+黃金+現金+做空",
+          manual: false,
+          active: false,
+        },
+        {
+          id: "stock_bond_selloff",
+          title: "股債雙殺",
+          drawdownRange: "升息環境（如 2022）",
+          condition: "股債同步承壓",
+          flows: ["SGOV", "BIL", "GLD", "XLU"],
+          flowNote: "短債+黃金+公用事業",
+          manual: true,
+          active: false,
+        },
+      ];
 
       let riskByCode = new Map();
 
       function normalizeCode(code) {
         return String(code || "").trim().toUpperCase();
+      }
+
+      function pct(value) {
+        if (typeof value !== "number" || Number.isNaN(value)) return "—";
+        const sign = value > 0 ? "+" : "";
+        return `${sign}${(value * 100).toFixed(1)}%`;
       }
 
       async function fetchRiskSummary() {
@@ -270,6 +460,117 @@
         } catch {
           return null;
         }
+      }
+
+      async function fetchDefenseRotation() {
+        try {
+          const response = await fetch("/reports/defense-rotation.json");
+          if (!response.ok) return null;
+          return response.json();
+        } catch {
+          return null;
+        }
+      }
+
+      function renderScenarios(scenarios) {
+        const list = Array.isArray(scenarios) && scenarios.length
+          ? scenarios
+          : FALLBACK_SCENARIOS;
+        SCENARIO_TREE.innerHTML = list
+          .map((sc) => {
+            const activeClass = sc.active ? " active" : "";
+            const activeBadge = sc.active
+              ? `<span class="rs-signal tone-hedge" style="margin-left:8px">目前對應</span>`
+              : sc.manual
+                ? `<span class="rs-signal tone-neutral" style="margin-left:8px">需人工判斷</span>`
+                : "";
+            const tags = (sc.flows || [])
+              .map((code) => `<span class="flow-tag">${code}</span>`)
+              .join("");
+            return `
+              <article class="scenario${activeClass}">
+                <h3>${sc.title}${activeBadge}</h3>
+                <p class="cond">${sc.drawdownRange} · ${sc.condition}</p>
+                <div class="flow-tags">
+                  <span class="flow-note">資金流向：</span>
+                  ${tags}
+                  <span class="flow-note">（${sc.flowNote || "—"}）</span>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+      }
+
+      function renderRelativeStrength(items) {
+        if (!Array.isArray(items) || items.length === 0) {
+          RS_GRID.innerHTML =
+            `<div class="rs-card"><p class="meaning" style="margin:0">尚未產生相對強度資料。點「更新風險數據」後約 2–5 分鐘可看到最新訊號。</p></div>`;
+          return;
+        }
+
+        RS_GRID.innerHTML = items
+          .map((item) => {
+            const metrics = item.metrics;
+            const volume = item.volume;
+            if (!metrics) {
+              return `
+                <article class="rs-card">
+                  <p class="label">${item.label}</p>
+                  <p class="meaning">${item.meaning || ""}</p>
+                  <span class="rs-signal tone-neutral">資料不足</span>
+                </article>
+              `;
+            }
+            const volLine =
+              volume && typeof volume.multiple === "number"
+                ? `<div class="rs-metric">SH 成交量：近值 / 20日均 = ${volume.multiple.toFixed(2)}x${
+                    volume.spike ? " · 量能暴增" : ""
+                  }</div>`
+                : "";
+            return `
+              <article class="rs-card">
+                <p class="label">${item.label}</p>
+                <p class="meaning">${item.meaning || ""}</p>
+                <span class="rs-signal tone-${metrics.tone || "neutral"}">${metrics.signal}</span>
+                <div class="rs-metric">
+                  RS 價差：${pct(metrics.rsSpread)}
+                  （${item.numerator} ${pct(metrics.numReturn)} / ${item.denominator} ${pct(metrics.denReturn)}）
+                </div>
+                ${volLine}
+              </article>
+            `;
+          })
+          .join("");
+      }
+
+      function renderDefenseStrategy(report) {
+        if (!report) {
+          STRATEGY_META.textContent =
+            "尚未載入策略資料。策略架構可先參考下方情境；相對強度需等報告更新。";
+          REGIME_PILL.textContent = "等待更新";
+          REGIME_PILL.className = "regime-pill";
+          renderScenarios(FALLBACK_SCENARIOS);
+          renderRelativeStrength([]);
+          return;
+        }
+
+        const spy = report.spy || {};
+        const dd = spy.drawdownPct || "—";
+        const price = spy.price != null ? spy.price : "—";
+        STRATEGY_META.textContent = `SPY ${price} · 距近期高點 ${dd} · 更新 ${report.updatedAt || "—"}`;
+
+        const regime = report.regime || "—";
+        REGIME_PILL.textContent = regime;
+        REGIME_PILL.className = "regime-pill";
+        if (String(regime).includes("避險")) {
+          REGIME_PILL.classList.add("regime-hedge");
+        } else if (String(regime).includes("風險偏好")) {
+          REGIME_PILL.classList.add("regime-risk");
+        }
+
+        renderScenarios(report.scenarios);
+        renderRelativeStrength(report.relativeStrength);
       }
 
       function buildRiskMap(summary) {
@@ -331,12 +632,14 @@
         tbody.innerHTML =
           '<tr><td colspan="8" class="empty">載入中...</td></tr>';
         try {
-          const [items, summary] = await Promise.all([
+          const [items, summary, defense] = await Promise.all([
             fetchWatchlistData(),
             fetchRiskSummary(),
+            fetchDefenseRotation(),
           ]);
           riskByCode = buildRiskMap(summary);
           renderReportMeta(summary);
+          renderDefenseStrategy(defense);
 
           if (!summary) {
             RISK_WARNING.style.display = "block";
