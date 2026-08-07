@@ -12,12 +12,13 @@ from typing import Any
 import pandas as pd
 import yfinance as yf
 
-LOOKBACK_CALENDAR_DAYS = 400  # ~252 trading days for Z-score lookback
+# 400 日曆天 ≈ 260+ 交易日，撐住 RS_WINDOW(20) + Z_LOOKBACK(120)
+LOOKBACK_CALENDAR_DAYS = 400
 RS_WINDOW = 20  # trading days for relative strength
 RATIO_SERIES_DAYS = 60  # trading days exported for charts
-Z_LOOKBACK = 120  # rolling window of daily 20d RS spreads for mean/std
+Z_LOOKBACK = 120  # RS 價差歷史分布（約半年交易日）
 Z_HISTORY_EXPORT = 60  # recent Z path for UI sparkline
-Z_MIN_SAMPLES = 30
+Z_MIN_SAMPLES = 30  # 低於此則退回固定 ±1% 門檻
 
 SCENARIOS: list[dict[str, Any]] = [
     {
@@ -207,6 +208,15 @@ def _zscore_from_spreads(
     }
 
 
+def _fixed_threshold_signal(rs_spread: float) -> tuple[str, str]:
+    """舊版固定 ±1% 門檻，保留以便比對。"""
+    if rs_spread > 0.01:
+        return "避險偏強", "hedge"
+    if rs_spread < -0.01:
+        return "風險偏好", "risk_on"
+    return "中性", "neutral"
+
+
 def _relative_strength(
     num: pd.Series,
     den: pd.Series,
@@ -225,23 +235,29 @@ def _relative_strength(
     ratio_then = float(window_df["num"].iloc[0] / window_df["den"].iloc[0])
     ratio_chg = (ratio_now / ratio_then - 1) if ratio_then else None
 
+    fixed_signal, fixed_tone = _fixed_threshold_signal(current)
     z_meta = _zscore_from_spreads(spreads)
+
     if z_meta is None:
-        # fallback：樣本不足時沿用絕對門檻
-        if current > 0.01:
-            signal, tone = "避險偏強", "hedge"
-        elif current < -0.01:
-            signal, tone = "風險偏好", "risk_on"
-        else:
-            signal, tone = "中性", "neutral"
+        zscore_block = {
+            "zScore": None,
+            "mean": None,
+            "stdDev": None,
+            "sampleSize": int(len(spreads)),
+            "label": f"{fixed_signal}（樣本不足）",
+            "tone": fixed_tone,
+            "significance": "insufficient",
+        }
         return {
             "numReturn": round(num_ret, 4),
             "denReturn": round(den_ret, 4),
             "rsSpread": round(current, 4),
             "ratioChange": round(ratio_chg, 4) if ratio_chg is not None else None,
-            "signal": signal,
-            "tone": tone,
+            "signal": zscore_block["label"],
+            "tone": fixed_tone,
             "windowDays": window,
+            "fixedThresholdSignal": fixed_signal,
+            "zscore": zscore_block,
             "zScore": None,
             "zMean": None,
             "zStdDev": None,
@@ -252,6 +268,15 @@ def _relative_strength(
             "thresholds": {"mild": 1.0, "strong": 2.0},
         }
 
+    zscore_block = {
+        "zScore": z_meta["zScore"],
+        "mean": z_meta["mean"],
+        "stdDev": z_meta["stdDev"],
+        "sampleSize": z_meta["sampleSize"],
+        "label": z_meta["label"],
+        "tone": z_meta["tone"],
+        "significance": z_meta["significance"],
+    }
     return {
         "numReturn": round(num_ret, 4),
         "denReturn": round(den_ret, 4),
@@ -260,6 +285,8 @@ def _relative_strength(
         "signal": z_meta["label"],
         "tone": z_meta["tone"],
         "windowDays": window,
+        "fixedThresholdSignal": fixed_signal,
+        "zscore": zscore_block,
         "zScore": z_meta["zScore"],
         "zMean": z_meta["mean"],
         "zStdDev": z_meta["stdDev"],
@@ -284,19 +311,40 @@ def _return_vs_spy(
     sym_ret = float(window_df["sym"].iloc[-1] / window_df["sym"].iloc[0] - 1)
     spy_ret = float(window_df["spy"].iloc[-1] / window_df["spy"].iloc[0] - 1)
     rs = sym_ret - spy_ret
+    fixed_signal, fixed_tone = _fixed_threshold_signal(rs)
 
-    if rs > 0.01:
-        tone = "hedge"
-    elif rs < -0.01:
-        tone = "risk_on"
+    spreads = _rolling_rs_spreads(close, spy_close, window)
+    z_meta = _zscore_from_spreads(spreads) if not spreads.empty else None
+    if z_meta is None:
+        zscore_block = {
+            "zScore": None,
+            "mean": None,
+            "stdDev": None,
+            "sampleSize": int(len(spreads)),
+            "label": f"{fixed_signal}（樣本不足）",
+            "tone": fixed_tone,
+            "significance": "insufficient",
+        }
+        tone = fixed_tone
     else:
-        tone = "neutral"
+        zscore_block = {
+            "zScore": z_meta["zScore"],
+            "mean": z_meta["mean"],
+            "stdDev": z_meta["stdDev"],
+            "sampleSize": z_meta["sampleSize"],
+            "label": z_meta["label"],
+            "tone": z_meta["tone"],
+            "significance": z_meta["significance"],
+        }
+        tone = z_meta["tone"]
 
     return {
         "return20d": round(sym_ret, 4),
         "spyReturn20d": round(spy_ret, 4),
         "rsSpread": round(rs, 4),
         "tone": tone,
+        "fixedThresholdSignal": fixed_signal,
+        "zscore": zscore_block,
     }
 
 

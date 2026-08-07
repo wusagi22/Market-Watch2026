@@ -395,10 +395,14 @@ class CoreSatelliteBacktest:
 
         trades_df = pd.DataFrame(self.trades)
         if not trades_df.empty:
+            win_pnls = trades_df.loc[trades_df["pnlPct"] > 0, "pnlPct"]
+            loss_pnls = trades_df.loc[trades_df["pnlPct"] <= 0, "pnlPct"]
             win_rate = float((trades_df["pnlPct"] > 0).mean() * 100)
-            avg_win = float(trades_df.loc[trades_df["pnlPct"] > 0, "pnlPct"].mean() or 0)
-            avg_loss = float(trades_df.loc[trades_df["pnlPct"] <= 0, "pnlPct"].mean() or 0)
+            avg_win = float(win_pnls.mean()) if len(win_pnls) else 0.0
+            avg_loss = float(loss_pnls.mean()) if len(loss_pnls) else 0.0
             avg_hold = float(trades_df["holdDays"].mean())
+            if np.isnan(avg_hold):
+                avg_hold = 0.0
         else:
             win_rate = avg_win = avg_loss = avg_hold = 0.0
 
@@ -503,7 +507,7 @@ def write_backtest_summary(report: dict[str, Any] | None = None) -> Path:
     payload = report if report is not None else run_decade_backtests()
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     SUMMARY_PATH.write_text(
-        f"{json.dumps(payload, ensure_ascii=False, indent=2)}\n",
+        f"{json.dumps(payload, ensure_ascii=False, indent=2, allow_nan=False)}\n",
         encoding="utf-8",
     )
     print(f"📄 {SUMMARY_PATH.relative_to(_ROOT.parent)} 已更新")
