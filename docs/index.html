@@ -809,7 +809,7 @@
           <div>
             <h2 style="margin: 0; font-size: 1.1rem">目前觀察名單與 ETF 風險簡報</h2>
             <p class="strategy-meta" style="margin:6px 0 0">
-              依「最近新增」與戰略分類分組；每檔含 MA / 價量關係 / VWAP / 開盤量 / 尾盤 Fib / 換手 / 期權 OI。
+              依「最近新增」與戰略分類分組；每檔含 MA / 價量關係 / VWAP / 開盤量 / 尾盤 Fib / 換手 / 期權 OI 百分位與壓力位。
             </p>
           </div>
           <a class="btn btn-risk" href="/etf-risk.html">開啟可讀版簡報</a>
@@ -1090,6 +1090,7 @@
         const fib = pulse.lateFib || {};
         const turn = pulse.turnover || {};
         const oi = pulse.optionsOi || {};
+        const tod = pulse.turnoverOiDynamics || {};
 
         const maCard =
           ma.status === "ok"
@@ -1208,12 +1209,11 @@
             ? `<div class="spy-pulse-card">
                 <h4>換手率動態</h4>
                 <div class="big">${
-                  turn.turnoverPct != null ? `${turn.turnoverPct}%` : "—"
+                  turn.label || (turn.turnoverPct != null ? `${turn.turnoverPct}%` : "—")
                 }</div>
-                <p style="margin:0;font-size:0.85rem;color:#475569">成交量 ${
-                  turn.volume != null ? Number(turn.volume).toLocaleString() : "—"
-                }</p>
-                <p style="margin:4px 0 0;font-size:0.85rem;color:#475569">量 / 20 日均 = ${
+                <p style="margin:0;font-size:0.85rem;color:#475569">換手 ${
+                  turn.turnoverPct != null ? `${turn.turnoverPct}%` : "—"
+                } · 量 / 20 日均 = ${
                   turn.volumeVsAvg != null ? `${turn.volumeVsAvg}x` : "—"
                 }</p>
                 <p class="hint">${turn.note || ""}</p>
@@ -1228,23 +1228,46 @@
           oi.status === "ok" && (Number(oi.callOi || 0) + Number(oi.putOi || 0) > 0)
             ? `<div class="spy-pulse-card">
                 <h4>期權未平倉 (OI)</h4>
-                <p style="margin:8px 0 0;font-weight:700;font-size:0.9rem;color:#0f172a">${
-                  oi.bias || ""
-                }</p>
+                <div class="big">${oi.oiPercentileLabel || "—"}</div>
+                <p style="margin:0;font-size:0.8rem;color:#475569">當前 OI 百分位</p>
                 <ul>
                   <li><span>Put / Call OI</span><span>${Number(
                     oi.putOi || 0,
                   ).toLocaleString()} / ${Number(oi.callOi || 0).toLocaleString()}</span></li>
-                  <li><span>PC 比率</span><span>${fmt(oi.putCallOiRatio)}</span></li>
-                  <li><span>近月</span><span style="font-size:0.7rem">${(
-                    oi.expiries || []
-                  ).join(", ")}</span></li>
+                  <li><span>P/C 比率</span><span>${fmt(oi.putCallOiRatio)}</span></li>
+                  <li><span>壓力位</span><span style="font-size:0.72rem;text-align:right;max-width:58%">${
+                    oi.pressureLevel || "—"
+                  }</span></li>
                 </ul>
+                <p style="margin:6px 0 0;font-size:0.78rem;color:#0f172a">${
+                  oi.interpretation || oi.bias || ""
+                }</p>
                 <p class="hint">${oi.note || ""}</p>
               </div>`
             : `<div class="spy-pulse-card"><h4>期權 OI</h4><p class="hint">${oiHint}</p></div>`;
 
-        return maCard + pvCard + vwapCard + orCard + fibCard + turnCard + oiCard;
+        const todTone =
+          tod.tone === "bull" ? "bull" : tod.tone === "bear" ? "bear" : "";
+        const todCard =
+          tod.status === "ok"
+            ? `<div class="spy-pulse-card ${todTone}">
+                <h4>換手率與期權未平倉動態</h4>
+                <ul>
+                  <li><span>預估日換手率</span><span style="font-size:0.75rem;text-align:right;max-width:58%">${
+                    tod.turnoverLabel || "—"
+                  }</span></li>
+                  <li><span>OI 狀態</span><span style="font-size:0.75rem;text-align:right;max-width:58%">${
+                    tod.oiStatus || "—"
+                  }</span></li>
+                  <li><span>情緒偏向 (P/C)</span><span style="font-size:0.75rem;text-align:right;max-width:58%">${
+                    tod.pcBias || "—"
+                  }</span></li>
+                </ul>
+                <p class="hint">${tod.note || ""}</p>
+              </div>`
+            : `<div class="spy-pulse-card"><h4>換手 × OI 動態</h4><p class="hint">資料不足</p></div>`;
+
+        return maCard + pvCard + vwapCard + orCard + fibCard + turnCard + oiCard + todCard;
       }
 
       function renderSpyPulse(pulse) {
