@@ -51,7 +51,6 @@ export default function CoreSatellitePanel({ report }: CoreSatellitePanelProps) 
   const regime = report?.regime;
   const allocation = report?.allocation;
   const board = sortedBoard(report?.blueLightBoard ?? []);
-  const improvements = report?.improvements ?? [];
   const pack = report?.paramPack;
 
   return (
@@ -334,58 +333,6 @@ export default function CoreSatellitePanel({ report }: CoreSatellitePanelProps) 
         </div>
       )}
 
-      <h3 className="text-sm font-medium text-gray-900">改進優先序</h3>
-      <p className="mt-1 mb-3 text-xs text-gray-500">
-        合規回測：`python -m backtest.core_satellite_bt`（於 etf-monitor）
-      </p>
-      <div className="grid gap-2">
-        {improvements.map((item) => (
-          <article
-            key={item.id}
-            className="flex flex-wrap items-start justify-between gap-2 rounded-lg border border-slate-200 px-4 py-3"
-          >
-            <div>
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded bg-slate-900 px-2 py-0.5 text-[11px] font-bold text-white">
-                  P{item.priority}
-                </span>
-                <h4 className="text-sm font-semibold text-gray-900">
-                  {item.title}
-                </h4>
-                <span
-                  className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${
-                    item.status === "live"
-                      ? "bg-emerald-50 text-emerald-700"
-                      : "bg-slate-100 text-slate-600"
-                  }`}
-                >
-                  {item.status === "live" ? "已上線監控" : "規劃中"}
-                </span>
-              </div>
-              <p className="mt-1 text-xs text-gray-500">{item.note}</p>
-            </div>
-            <p className="text-xs font-medium text-gray-700">{item.effect}</p>
-          </article>
-        ))}
-      </div>
-
-      {report?.diagnosis?.length ? (
-        <>
-          <h3 className="mt-5 text-sm font-medium text-gray-900">回測診斷</h3>
-          <div className="mt-3 grid gap-2 md:grid-cols-2">
-            {report.diagnosis.map((d) => (
-              <article
-                key={d.problem}
-                className="rounded-lg border border-slate-200 px-4 py-3"
-              >
-                <p className="text-sm font-semibold text-gray-900">{d.problem}</p>
-                <p className="mt-1 text-xs text-gray-500">{d.evidence}</p>
-                <p className="mt-1 text-xs text-gray-700">根因：{d.rootCause}</p>
-              </article>
-            ))}
-          </div>
-        </>
-      ) : null}
     </section>
   );
 }

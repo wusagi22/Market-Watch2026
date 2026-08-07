@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>策略實驗室 | Market Watch 2026</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+      body {
+        margin: 0;
+        background: #f8fafc;
+        color: #0f172a;
+      }
+      .nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px 20px;
+        background: rgba(255, 255, 255, 0.95);
+        border-bottom: 1px solid #e2e8f0;
+      }
+      .nav-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .wrap {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 32px 20px 48px;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 1.75rem;
+      }
+      .sub {
+        color: #64748b;
+        margin-bottom: 24px;
+      }
+      .btn {
+        display: inline-block;
+        padding: 10px 16px;
+        border-radius: 999px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.875rem;
+        border: 1px solid #e2e8f0;
+        background: #fff;
+        color: #0f172a;
+      }
+      .btn-primary {
+        background: #2563eb;
+        color: #fff;
+        border-color: #2563eb;
+      }
+      .card {
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        margin-bottom: 20px;
+        overflow: hidden;
+      }
+      .card-body {
+        padding: 20px;
+      }
+      .strategy-meta {
+        color: #64748b;
+        font-size: 0.85rem;
+      }
+      .cs-grid {
+        display: grid;
+        gap: 12px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        margin-top: 12px;
+      }
+      .cs-card {
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 14px;
+      }
+      .cs-card .label {
+        margin: 0;
+        font-size: 0.75rem;
+        color: #64748b;
+      }
+      .cs-card .value {
+        margin: 6px 0 0;
+        font-size: 1.25rem;
+        font-weight: 700;
+      }
+      .cs-card .note {
+        margin: 6px 0 0;
+        font-size: 0.78rem;
+        color: #64748b;
+      }
+      .improve-row {
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 12px 14px;
+        margin-bottom: 8px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: space-between;
+        align-items: flex-start;
+      }
+      .prio {
+        display: inline-block;
+        background: #0f172a;
+        color: #fff;
+        border-radius: 6px;
+        padding: 2px 8px;
+        font-size: 0.72rem;
+        font-weight: 700;
+        margin-right: 6px;
+      }
+      .diag-grid {
+        display: grid;
+        gap: 10px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin-top: 12px;
+      }
+      .diag-card {
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 12px;
+      }
+      .diag-card h4 {
+        margin: 0 0 6px;
+        font-size: 0.9rem;
+      }
+      .rs-signal {
+        display: inline-block;
+        border-radius: 999px;
+        padding: 2px 8px;
+        font-size: 0.72rem;
+        font-weight: 600;
+      }
+      .tone-risk_on {
+        background: #ecfdf5;
+        color: #047857;
+      }
+      .tone-neutral {
+        background: #f1f5f9;
+        color: #475569;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.875rem;
+      }
+      th,
+      td {
+        padding: 10px 12px;
+        border-bottom: 1px solid #f1f5f9;
+        text-align: left;
+      }
+      th {
+        background: #f8fafc;
+        font-size: 0.75rem;
+        color: #64748b;
+      }
+      .empty {
+        color: #94a3b8;
+        text-align: center;
+        padding: 24px;
+      }
+      @media (max-width: 720px) {
+        .cs-grid,
+        .diag-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="nav">
+      <strong>Market Watch 2026</strong>
+      <div class="nav-links">
+        <a class="btn" href="/">← 觀察名單</a>
+        <a class="btn" href="/etf-risk.html">ETF 風險簡報</a>
+      </div>
+    </nav>
+
+    <div class="wrap">
+      <h1>策略實驗室</h1>
+      <p class="sub">
+        改進路線圖、回測診斷與 10 年回測詳情。日常監控請用
+        <a href="/">觀察名單</a> 上的核心-衛星儀表板。
+      </p>
+
+      <div class="card">
+        <div class="card-body">
+          <h2 style="margin: 0 0 8px; font-size: 1.1rem">改進優先序</h2>
+          <p class="strategy-meta" style="margin: 0 0 12px">
+            策略迭代路線圖（P1–P5）；資料來自 core-satellite.json
+          </p>
+          <div id="cs-improvements"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <h2 style="margin: 0 0 8px; font-size: 1.1rem">回測診斷</h2>
+          <p class="strategy-meta" style="margin: 0 0 12px">
+            已知問題與根因分析，供下一輪策略調整參考
+          </p>
+          <div id="cs-diagnosis" class="diag-grid"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <h2 style="margin: 0 0 8px; font-size: 1.1rem">核心-衛星回測（10 年 + 逐年）</h2>
+          <p id="bt-meta" class="strategy-meta">載入回測中...</p>
+          <div id="bt-full" class="cs-grid"></div>
+          <h3 style="margin: 16px 0 8px; font-size: 0.95rem">逐年獨立回測（每年重置資金）</h3>
+          <div style="overflow-x: auto">
+            <table>
+              <thead>
+                <tr>
+                  <th>年</th>
+                  <th>區間</th>
+                  <th>報酬</th>
+                  <th>CAGR</th>
+                  <th>最大回撤</th>
+                  <th>夏普</th>
+                  <th>交易·勝率</th>
+                  <th>VOO B&H</th>
+                </tr>
+              </thead>
+              <tbody id="bt-yearly-body">
+                <tr><td colspan="8" class="empty">載入中...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const CS_IMPROVEMENTS = document.getElementById("cs-improvements");
+      const CS_DIAGNOSIS = document.getElementById("cs-diagnosis");
+      const BT_META = document.getElementById("bt-meta");
+      const BT_FULL = document.getElementById("bt-full");
+      const BT_YEARLY_BODY = document.getElementById("bt-yearly-body");
+
+      async function fetchJson(path) {
+        try {
+          const response = await fetch(path);
+          if (!response.ok) return null;
+          return await response.json();
+        } catch {
+          return null;
+        }
+      }
+
+      function renderImprovements(report) {
+        if (!CS_IMPROVEMENTS) return;
+        const improvements = Array.isArray(report?.improvements)
+          ? report.improvements
+          : [];
+        if (!improvements.length) {
+          CS_IMPROVEMENTS.innerHTML =
+            '<p class="empty">尚無路線圖資料。請執行報告 workflow。</p>';
+          return;
+        }
+        CS_IMPROVEMENTS.innerHTML = improvements
+          .map((item) => {
+            const badge =
+              item.status === "live"
+                ? `<span class="rs-signal tone-risk_on">已上線監控</span>`
+                : `<span class="rs-signal tone-neutral">規劃中</span>`;
+            return `<article class="improve-row">
+              <div>
+                <span class="prio">P${item.priority}</span>
+                <strong>${item.title}</strong> ${badge}
+                <p class="strategy-meta" style="margin:6px 0 0">${item.note || ""}</p>
+              </div>
+              <div style="font-size:0.82rem;font-weight:600;color:#334155">${item.effect || ""}</div>
+            </article>`;
+          })
+          .join("");
+      }
+
+      function renderDiagnosis(report) {
+        if (!CS_DIAGNOSIS) return;
+        const diagnosis = Array.isArray(report?.diagnosis) ? report.diagnosis : [];
+        if (!diagnosis.length) {
+          CS_DIAGNOSIS.innerHTML =
+            '<p class="empty">尚無診斷資料。</p>';
+          return;
+        }
+        CS_DIAGNOSIS.innerHTML = diagnosis
+          .map(
+            (d) => `<article class="diag-card">
+              <h4>${d.problem}</h4>
+              <p class="strategy-meta" style="margin:0 0 4px">${d.evidence || ""}</p>
+              <p style="margin:0;font-size:0.8rem;color:#334155">根因：${d.rootCause || ""}</p>
+            </article>`,
+          )
+          .join("");
+      }
+
+      function renderBacktest(report) {
+        if (!BT_META || !BT_FULL || !BT_YEARLY_BODY) return;
+        if (!report) {
+          BT_META.textContent =
+            "尚未產生回測。執行 python3 -m backtest.core_satellite_bt";
+          BT_FULL.innerHTML = "";
+          BT_YEARLY_BODY.innerHTML =
+            '<tr><td colspan="8" class="empty">無資料</td></tr>';
+          return;
+        }
+        BT_META.textContent = `更新 ${report.updatedAt || "—"} · ${
+          report.config?.cashProxyNote || ""
+        }`;
+        const full = report.full10y;
+        if (full) {
+          BT_FULL.innerHTML = `
+            <article class="cs-card">
+              <p class="label">① 完整 10 年連續</p>
+              <p class="value">${full.totalReturnPct > 0 ? "+" : ""}${full.totalReturnPct}%</p>
+              <p class="note">CAGR ${full.cagrPct}% · 回撤 ${full.maxDrawdownPct}% · VOO ${full.vooBuyHoldReturnPct}%</p>
+              <p class="note">${full.startDate} → ${full.endDate}</p>
+            </article>
+            <article class="cs-card">
+              <p class="label">交易 / 勝率</p>
+              <p class="value">${full.totalTrades} · ${full.winRatePct}%</p>
+              <p class="note">夏普 ${full.sharpeRatio}</p>
+            </article>
+            <article class="cs-card">
+              <p class="label">現金代理</p>
+              <p class="value">${report.config?.cashProxy || "BIL"}</p>
+              <p class="note">${report.config?.cashProxyNote || ""}</p>
+            </article>
+          `;
+        } else {
+          BT_FULL.innerHTML = "";
+        }
+        const yearly = Array.isArray(report.yearly) ? report.yearly : [];
+        if (!yearly.length) {
+          BT_YEARLY_BODY.innerHTML =
+            '<tr><td colspan="8" class="empty">無逐年資料</td></tr>';
+          return;
+        }
+        BT_YEARLY_BODY.innerHTML = yearly
+          .map((r) => {
+            const ret = `${r.totalReturnPct > 0 ? "+" : ""}${r.totalReturnPct}%`;
+            const voo = `${r.vooBuyHoldReturnPct > 0 ? "+" : ""}${r.vooBuyHoldReturnPct}%`;
+            return `<tr>
+              <td><strong>${r.year ?? r.label ?? "—"}</strong></td>
+              <td style="font-size:0.75rem;color:#64748b">${r.startDate} → ${r.endDate}</td>
+              <td><strong>${ret}</strong></td>
+              <td>${r.cagrPct}%</td>
+              <td style="color:#be123c">${r.maxDrawdownPct}%</td>
+              <td>${r.sharpeRatio}</td>
+              <td>${r.totalTrades} · ${r.winRatePct}%</td>
+              <td>${voo}</td>
+            </tr>`;
+          })
+          .join("");
+      }
+
+      async function init() {
+        const [coreSatellite, backtest] = await Promise.all([
+          fetchJson("/reports/core-satellite.json"),
+          fetchJson("/reports/core-satellite-backtest.json"),
+        ]);
+        renderImprovements(coreSatellite);
+        renderDiagnosis(coreSatellite);
+        renderBacktest(backtest);
+      }
+
+      void init();
+    </script>
+  </body>
+</html>
