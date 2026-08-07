@@ -1,3 +1,15 @@
+export interface PriceVolumeInsight {
+  status: string;
+  pattern?: string;
+  position?: string;
+  interpretation?: string;
+  tone?: string;
+  detail?: string;
+  volumeVsAvg20?: number;
+  daysAboveVolMa5?: number;
+  divergence?: string | null;
+}
+
 export interface RiskSummaryItem {
   code: string;
   name: string;
@@ -7,6 +19,7 @@ export interface RiskSummaryItem {
   scoreTotal: number | null;
   verdict: string | null;
   volumeStatus: string | null;
+  priceVolume?: PriceVolumeInsight | null;
   sentiment: string;
 }
 
