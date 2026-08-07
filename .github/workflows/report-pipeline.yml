@@ -26,7 +26,6 @@ jobs:
       # FinGPT via OpenRouter（secret 未設時 bridge 會自動退回 VADER）
       FINGPT_MODE: openrouter
       OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-      FINGPT_MODEL: ${{ vars.FINGPT_MODEL || 'openai/gpt-4o-mini' }}
       FINGPT_SITE_URL: https://new-market-watch2026.pages.dev/
       FINGPT_APP_NAME: Market-Watch2026
     steps:
@@ -35,6 +34,7 @@ jobs:
         with:
           ref: ${{ github.ref_name }}
           fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -74,6 +74,11 @@ jobs:
 
       - name: Run Market Buzz Analysis
         run: |
+          FINGPT_MODEL="${{ vars.FINGPT_MODEL }}"
+          if [ -z "${FINGPT_MODEL}" ]; then
+            FINGPT_MODEL="openai/gpt-4o-mini"
+          fi
+          export FINGPT_MODEL
           if [ -z "${OPENROUTER_API_KEY:-}" ]; then
             echo "OPENROUTER_API_KEY 未設定 → FINGPT_MODE=off（VADER）"
             export FINGPT_MODE=off
@@ -86,11 +91,10 @@ jobs:
         run: python etf-monitor/main.py
 
       - name: Commit reports
-        if: inputs.commit_reports
+        if: ${{ inputs.commit_reports }}
         run: |
-          git config pull.rebase true
+          set -e
           BRANCH="${GITHUB_REF_NAME:-main}"
-          git fetch origin "$BRANCH"
 
           git add README.md etf-monitor/README.md etf-monitor/MARKET_BUZZ.md \
             etf-monitor/data/watchlist.json docs/data/watchlist.json docs/reports/
@@ -102,17 +106,15 @@ jobs:
 
           for attempt in 1 2 3 4 5; do
             git fetch origin "$BRANCH"
-            if ! git rebase -X theirs "origin/$BRANCH"; then
+            if git rebase -X theirs "origin/$BRANCH"; then
+              if git push origin "HEAD:refs/heads/$BRANCH"; then
+                echo "Pushed report commit on attempt $attempt"
+                exit 0
+              fi
+            else
               git rebase --abort || true
-              echo "Rebase failed (attempt $attempt), retrying..."
-              sleep 3
-              continue
             fi
-            if git push origin "HEAD:refs/heads/$BRANCH"; then
-              echo "Pushed report commit on attempt $attempt"
-              exit 0
-            fi
-            echo "Push rejected (attempt $attempt), retrying..."
+            echo "Push/rebase failed (attempt $attempt), retrying..."
             sleep 3
           done
           echo "Failed to push report commit after 5 attempts"
