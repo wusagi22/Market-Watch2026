@@ -29,6 +29,9 @@ function regimeClass(state: string | undefined): string {
 
 function sortedBoard(items: BlueLightItem[]): BlueLightItem[] {
   return [...items].sort((a, b) => {
+    const aBlue = a.metrics?.blueScore ?? -1;
+    const bBlue = b.metrics?.blueScore ?? -1;
+    if (aBlue !== bBlue) return bBlue - aBlue;
     const aScore = a.metrics?.score ?? -1;
     const bScore = b.metrics?.score ?? -1;
     if (aScore !== bScore) return bScore - aScore;
@@ -47,13 +50,14 @@ export default function CoreSatellitePanel({ report }: CoreSatellitePanelProps) 
   const allocation = report?.allocation;
   const board = sortedBoard(report?.blueLightBoard ?? []);
   const improvements = report?.improvements ?? [];
+  const pack = report?.paramPack;
 
   return (
     <section className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
       <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 className="text-lg font-medium text-gray-900">
-            核心-衛星策略（均值回歸改進）
+            核心-衛星策略（v7.3 參數包）
           </h2>
           <p className="mt-1 text-xs text-gray-500">
             {report
@@ -62,7 +66,7 @@ export default function CoreSatellitePanel({ report }: CoreSatellitePanelProps) 
           </p>
           <p className="mt-1 text-xs text-gray-400">
             {report?.philosophy ??
-              "核心長持 + 衛星擇時 + 空倉收息：維持低頻低回撤，降低機會成本"}
+              "核心長持 + 衛星擇時 + 空倉收息：藍進／紅出／ATR 停損／時間停損"}
           </p>
         </div>
         <span
@@ -71,6 +75,17 @@ export default function CoreSatellitePanel({ report }: CoreSatellitePanelProps) 
           {regime?.label ?? "等待更新"}
         </span>
       </div>
+
+      {pack ? (
+        <div className="mb-4 rounded-lg border border-indigo-100 bg-indigo-50/60 px-4 py-3 text-xs text-indigo-900">
+          <span className="font-semibold">{pack.version}</span>
+          {" · "}風險 {pack.riskPerTradePct}%/筆
+          {" · "}高波 ATR%&gt;{pack.highVolThreshold} / 低波&lt;
+          {pack.lowVolThreshold}
+          {" · "}出場：{pack.exits.join(" / ")}
+          <p className="mt-1 text-indigo-700/80">{pack.executionNote}</p>
+        </div>
+      ) : null}
 
       <div className="mb-5 grid gap-3 md:grid-cols-3">
         <article className="rounded-lg border border-slate-200 bg-slate-50 px-4 py-3">
@@ -96,6 +111,9 @@ export default function CoreSatellitePanel({ report }: CoreSatellitePanelProps) 
                 className="rounded border border-slate-300 bg-white px-2 py-0.5 font-mono text-xs font-bold text-gray-900"
               >
                 {pick.symbol} {weightPct(pick.weight)}
+                {pick.suggestedShares != null
+                  ? ` · ${pick.suggestedShares}股`
+                  : ""}
               </span>
             ))}
           </div>
@@ -119,10 +137,9 @@ export default function CoreSatellitePanel({ report }: CoreSatellitePanelProps) 
         </article>
       </div>
 
-      <h3 className="text-sm font-medium text-gray-900">藍燈儀表板</h3>
+      <h3 className="text-sm font-medium text-gray-900">藍燈儀表板（含出場／定倉）</h3>
       <p className="mt-1 mb-3 text-xs text-gray-500">
-        RSI + 距 200 日均距離；門檻依相對波動率分位數自適應。分數 2 =
-        藍燈優先進場。
+        藍燈=進場；紅燈賣出=RSI greed + 站上 MA200；停損距離=ATR×倍數；定倉=風險金額÷停損距離。
       </p>
 
       {board.length === 0 ? (
@@ -135,19 +152,21 @@ export default function CoreSatellitePanel({ report }: CoreSatellitePanelProps) 
             <thead className="bg-slate-50 text-left text-xs text-gray-600">
               <tr>
                 <th className="px-3 py-2.5 font-medium">ETF</th>
-                <th className="px-3 py-2.5 font-medium">組別</th>
                 <th className="px-3 py-2.5 font-medium">RSI</th>
                 <th className="px-3 py-2.5 font-medium">距 MA200</th>
-                <th className="px-3 py-2.5 font-medium">ATR%</th>
-                <th className="px-3 py-2.5 font-medium">波動分位</th>
-                <th className="px-3 py-2.5 font-medium">分數</th>
-                <th className="px-3 py-2.5 font-medium">訊號</th>
+                <th className="px-3 py-2.5 font-medium">參數包</th>
+                <th className="px-3 py-2.5 font-medium">進場</th>
+                <th className="px-3 py-2.5 font-medium">出場</th>
+                <th className="px-3 py-2.5 font-medium">Trail Stop</th>
+                <th className="px-3 py-2.5 font-medium">定倉建議</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
               {board.map((item) => {
                 const m = item.metrics;
-                const highlight = (m?.score ?? 0) >= 2;
+                const highlight =
+                  (m?.blueScore ?? 0) > 0 || (m?.score ?? 0) >= 2;
+                const p = m?.params;
                 return (
                   <tr
                     key={item.symbol}
@@ -158,11 +177,8 @@ export default function CoreSatellitePanel({ report }: CoreSatellitePanelProps) 
                         {item.symbol}
                       </span>
                       <span className="ml-2 text-xs text-gray-500">
-                        {item.name}
+                        {item.name} · {item.group}
                       </span>
-                    </td>
-                    <td className="px-3 py-2.5 text-xs text-gray-600">
-                      {item.group}
                     </td>
                     <td className="px-3 py-2.5 font-mono text-gray-800">
                       {m ? m.rsi.toFixed(1) : "—"}
@@ -170,26 +186,65 @@ export default function CoreSatellitePanel({ report }: CoreSatellitePanelProps) 
                     <td className="px-3 py-2.5 font-mono text-gray-800">
                       {pct(m?.distFromMa200)}
                     </td>
-                    <td className="px-3 py-2.5 font-mono text-gray-600">
-                      {m?.atrPct != null ? `${m.atrPct.toFixed(2)}%` : "—"}
-                    </td>
-                    <td className="px-3 py-2.5 text-xs text-gray-600">
-                      {m?.volPercentile != null
-                        ? `${(m.volPercentile * 100).toFixed(0)}% · ${m.volBucket}`
-                        : "—"}
-                    </td>
-                    <td className="px-3 py-2.5 font-mono font-semibold text-gray-900">
-                      {m ? `${m.score}/${m.maxScore}` : "—"}
+                    <td className="px-3 py-2.5 text-[11px] text-gray-600">
+                      {p ? (
+                        <>
+                          {m?.volBucket} · panic≤{p.rsiPanic} / greed≥
+                          {p.rsiGreed}
+                          <br />
+                          dist≥{p.distPct}% · ATR×{p.atrMult} · {p.timeStop}日
+                        </>
+                      ) : (
+                        "—"
+                      )}
                     </td>
                     <td className="px-3 py-2.5">
                       {m ? (
                         <span
                           className={`inline-block rounded-full border px-2 py-0.5 text-[11px] font-semibold ${toneClass(m.tone)}`}
                         >
-                          {m.signal}
+                          {m.entrySignal ?? m.signal}
                         </span>
                       ) : (
                         <span className="text-xs text-gray-400">資料不足</span>
+                      )}
+                    </td>
+                    <td className="px-3 py-2.5">
+                      {m?.redLightExit ? (
+                        <span className="inline-block rounded-full border border-rose-200 bg-rose-50 px-2 py-0.5 text-[11px] font-semibold text-rose-700">
+                          紅燈賣出
+                        </span>
+                      ) : (
+                        <span className="text-xs text-gray-500">
+                          {m?.exitSignal ?? "—"}
+                        </span>
+                      )}
+                    </td>
+                    <td className="px-3 py-2.5 font-mono text-xs text-gray-700">
+                      {m?.trailStop != null ? (
+                        <>
+                          {m.trailStop}
+                          <span className="block text-gray-400">
+                            Δ{m.stopDistance} · {m.timeStopDays}日
+                          </span>
+                        </>
+                      ) : (
+                        "—"
+                      )}
+                    </td>
+                    <td className="px-3 py-2.5 text-xs text-gray-700">
+                      {m?.riskSizing ? (
+                        <>
+                          <span className="font-mono font-semibold">
+                            {m.riskSizing.suggestedShares} 股
+                          </span>
+                          <span className="block text-gray-400">
+                            ≈{weightPct(m.riskSizing.suggestedWeight)} ·{" "}
+                            {m.riskSizing.note}
+                          </span>
+                        </>
+                      ) : (
+                        "—"
                       )}
                     </td>
                   </tr>
@@ -202,7 +257,7 @@ export default function CoreSatellitePanel({ report }: CoreSatellitePanelProps) 
 
       <h3 className="text-sm font-medium text-gray-900">改進優先序</h3>
       <p className="mt-1 mb-3 text-xs text-gray-500">
-        解決純均值回歸的機會成本：先收息、再核心長持、再輪動與狀態切換。
+        合規回測：`python -m backtest.core_satellite_bt`（於 etf-monitor）
       </p>
       <div className="grid gap-2">
         {improvements.map((item) => (

@@ -33,7 +33,12 @@ export interface SatellitePick {
   symbol: string;
   weight: number;
   score?: number;
+  blueScore?: number;
   signal?: string;
+  suggestedShares?: number;
+  trailStop?: number;
+  timeStopDays?: number;
+  exitSignal?: string;
 }
 
 export interface SatelliteAction {
@@ -50,18 +55,46 @@ export interface CoreSatelliteAllocation {
   idleCash: IdleAllocation;
 }
 
+export interface AdaptiveParams {
+  rsiPanic: number;
+  rsiGreed: number;
+  distPct: number;
+  atrMult: number;
+  timeStop: number;
+}
+
+export interface RiskSizing {
+  riskPerTradePct: number;
+  equityRef: number;
+  suggestedShares: number;
+  suggestedNotional: number;
+  suggestedWeight: number;
+  note: string;
+}
+
 export interface BlueLightMetrics {
   rsi: number;
   distFromMa200: number;
+  atr?: number | null;
   atrPct: number | null;
+  avgAtrPct60?: number | null;
   volPercentile: number | null;
   volBucket: string;
+  params?: AdaptiveParams;
   thresholdRsi: number;
   thresholdDist: number;
   score: number;
   maxScore: number;
+  blueScore?: number;
   signal: string;
-  tone: "blue" | "yellow" | "red" | string;
+  tone: "blue" | "yellow" | "red" | "neutral" | string;
+  entrySignal?: string;
+  exitSignal?: string;
+  redLightExit?: boolean;
+  trailStop?: number;
+  stopDistance?: number;
+  timeStopDays?: number;
+  riskSizing?: RiskSizing;
   price: number;
 }
 
@@ -73,11 +106,21 @@ export interface BlueLightItem {
   metrics: BlueLightMetrics | null;
 }
 
+export interface ParamPack {
+  version: string;
+  riskPerTradePct: number;
+  highVolThreshold: number;
+  lowVolThreshold: number;
+  executionNote: string;
+  exits: string[];
+}
+
 export interface CoreSatelliteReport {
   version: number;
   updatedAt: string;
   summary: string;
   philosophy: string;
+  paramPack?: ParamPack;
   diagnosis: CoreSatelliteDiagnosis[];
   improvements: CoreSatelliteImprovement[];
   regime: CoreSatelliteRegime;
