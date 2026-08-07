@@ -28,6 +28,14 @@ import {
   type WatchlistItem,
 } from "@/services/watchlistApi";
 import { triggerRiskReport } from "@/services/reportTriggerApi";
+import {
+  badgeClass,
+  cleanStatusLabel,
+  riskTone,
+  scoreBarWidth,
+  sentimentTone,
+  verdictTone,
+} from "@/lib/riskBadges";
 
 export default function WatchListPage() {
   const [items, setItems] = useState<WatchlistItem[]>([]);
@@ -154,12 +162,21 @@ export default function WatchListPage() {
               ETF 風險簡報最後更新：{riskSummary.updatedAt}
               {" · "}
               <a
-                href="/reports/etf-risk.md"
+                href="/etf-risk.html"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-blue-600 hover:underline"
               >
-                查看完整報告
+                查看風險簡報（可讀版）
+              </a>
+              {" · "}
+              <a
+                href="/reports/etf-risk.md"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-gray-500 hover:underline"
+              >
+                原始 Markdown
               </a>
             </p>
           ) : null}
@@ -233,10 +250,23 @@ export default function WatchListPage() {
         <CoreSatelliteBacktestPanel report={backtestReport} />
 
         <section className="rounded-lg border border-gray-200 bg-white shadow-sm">
-          <div className="border-b border-gray-200 px-6 py-4">
-            <h2 className="text-lg font-medium text-gray-900">
-              目前觀察名單與 ETF 風險簡報
-            </h2>
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gray-200 px-6 py-4">
+            <div>
+              <h2 className="text-lg font-medium text-gray-900">
+                目前觀察名單與 ETF 風險簡報
+              </h2>
+              <p className="mt-1 text-xs text-gray-500">
+                風險 / 建議以顏色標籤區分；完整說明見風險簡報頁。
+              </p>
+            </div>
+            <a
+              href="/etf-risk.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-full border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700 hover:bg-blue-100"
+            >
+              開啟可讀版簡報
+            </a>
           </div>
           {loading ? (
             <p className="px-6 py-8 text-sm text-gray-500">載入中...</p>
@@ -247,45 +277,79 @@ export default function WatchListPage() {
           ) : (
             <div className="overflow-x-auto">
               <table className="min-w-full text-sm">
-                <thead className="bg-gray-50 text-left text-gray-600">
+                <thead className="bg-slate-50 text-left text-xs uppercase tracking-wide text-gray-500">
                   <tr>
-                    <th className="px-4 py-3 font-medium">代碼</th>
-                    <th className="px-4 py-3 font-medium">名稱</th>
-                    <th className="px-4 py-3 font-medium">收盤</th>
-                    <th className="px-4 py-3 font-medium">風險</th>
-                    <th className="px-4 py-3 font-medium">五層評分</th>
-                    <th className="px-4 py-3 font-medium">買入建議</th>
-                    <th className="px-4 py-3 font-medium">市場情緒</th>
-                    <th className="px-4 py-3 font-medium">操作</th>
+                    <th className="px-4 py-3 font-semibold">代碼</th>
+                    <th className="px-4 py-3 font-semibold">名稱</th>
+                    <th className="px-4 py-3 font-semibold">收盤</th>
+                    <th className="px-4 py-3 font-semibold">風險</th>
+                    <th className="px-4 py-3 font-semibold">五層評分</th>
+                    <th className="px-4 py-3 font-semibold">買入建議</th>
+                    <th className="px-4 py-3 font-semibold">市場情緒</th>
+                    <th className="px-4 py-3 font-semibold">操作</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-100">
                   {items.map((item) => {
                     const risk = riskMap.get(item.code.trim().toUpperCase());
+                    const scoreLabel =
+                      risk?.score ??
+                      (risk?.scoreTotal != null ? `${risk.scoreTotal}/5` : "—");
+                    const bar = scoreBarWidth(risk?.scoreTotal ?? null);
                     return (
-                      <tr key={item.code}>
-                        <td className="px-4 py-3 font-mono font-medium text-gray-900">
+                      <tr key={item.code} className="hover:bg-slate-50/80">
+                        <td className="px-4 py-3.5 font-mono text-[0.95rem] font-bold text-gray-900">
                           {item.code}
                         </td>
-                        <td className="px-4 py-3 text-gray-700">
+                        <td className="px-4 py-3.5 text-gray-600">
                           {item.name ?? risk?.name ?? "—"}
                         </td>
-                        <td className="px-4 py-3 text-gray-700">
+                        <td className="px-4 py-3.5 font-mono tabular-nums text-gray-800">
                           {risk?.price ?? "—"}
                         </td>
-                        <td className="px-4 py-3 text-gray-700">
-                          {risk?.risk ?? "—"}
+                        <td className="px-4 py-3.5">
+                          {risk?.risk ? (
+                            <span className={badgeClass(riskTone(risk.risk))}>
+                              {cleanStatusLabel(risk.risk)}
+                            </span>
+                          ) : (
+                            <span className="text-gray-400">—</span>
+                          )}
                         </td>
-                        <td className="px-4 py-3 text-gray-700">
-                          {risk?.score ?? "—"}
+                        <td className="px-4 py-3.5">
+                          <span className="inline-flex items-center gap-2">
+                            <span className="inline-block h-2 w-16 overflow-hidden rounded-full bg-slate-200">
+                              <span
+                                className="block h-full rounded-full bg-blue-600"
+                                style={{ width: `${bar}%` }}
+                              />
+                            </span>
+                            <span className="font-semibold text-gray-800">
+                              {scoreLabel}
+                            </span>
+                          </span>
                         </td>
-                        <td className="px-4 py-3 text-gray-700">
-                          {risk?.verdict ?? "—"}
+                        <td className="px-4 py-3.5">
+                          {risk?.verdict ? (
+                            <span className={badgeClass(verdictTone(risk.verdict))}>
+                              {cleanStatusLabel(risk.verdict)}
+                            </span>
+                          ) : (
+                            <span className="text-gray-400">—</span>
+                          )}
                         </td>
-                        <td className="px-4 py-3 text-gray-700">
-                          {risk?.sentiment ?? "—"}
+                        <td className="px-4 py-3.5">
+                          {risk?.sentiment ? (
+                            <span
+                              className={badgeClass(sentimentTone(risk.sentiment))}
+                            >
+                              {cleanStatusLabel(risk.sentiment)}
+                            </span>
+                          ) : (
+                            <span className="text-gray-400">—</span>
+                          )}
                         </td>
-                        <td className="px-4 py-3">
+                        <td className="px-4 py-3.5">
                           <button
                             type="button"
                             onClick={() => void handleDelete(item.code)}
