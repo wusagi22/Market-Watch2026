@@ -1,5 +1,6 @@
 # ============================================================
 # backtest/core_satellite_bt.py — v7.3 合規回測（T+1 open + 成本）
+# 支援：完整 10 年連續回測 + 逐年（1Y×10）獨立回測
 # ============================================================
 
 from __future__ import annotations
@@ -7,7 +8,8 @@ from __future__ import annotations
 import datetime
 import json
 import sys
-from dataclasses import dataclass
+from copy import deepcopy
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any, Optional
 
@@ -32,6 +34,9 @@ from strategy_params import (  # noqa: E402
 
 OUTPUT_DIR = _ROOT.parent / "docs" / "reports"
 SUMMARY_PATH = OUTPUT_DIR / "core-satellite-backtest.json"
+DECADE_YEARS = 10
+# SGOV 上市較晚；10 年回測改用 BIL 當現金增強代理
+DECADE_CASH_PROXY = "BIL"
 
 
 @dataclass
@@ -54,7 +59,6 @@ class PendingOrder:
     ticker: str
     signal_date: pd.Timestamp
     reason: str = ""
-    # enter fields
     atr_mult: float = 0.0
     time_stop_days: int = 0
     atr_at_signal: float = 0.0
@@ -72,6 +76,15 @@ class CoreSatelliteBacktest:
         self.equity_curve: list[float] = []
         self.dates: list[pd.Timestamp] = []
         self.trades: list[dict[str, Any]] = []
+
+    def _reset_state(self) -> None:
+        self.core_shares = 0.0
+        self.sat_sgov_shares = 0.0
+        self.sat_position = None
+        self.pending = None
+        self.equity_curve = []
+        self.dates = []
+        self.trades = []
 
     def download(self) -> None:
         tickers = list(
@@ -93,6 +106,8 @@ class CoreSatelliteBacktest:
         if raw.empty:
             raise RuntimeError("無法下載回測資料")
 
+        self.ohlc = {}
+        self.indicators = {}
         for ticker in tickers:
             try:
                 if isinstance(raw.columns, pd.MultiIndex):
@@ -115,18 +130,19 @@ class CoreSatelliteBacktest:
             raise RuntimeError(f"缺少必要標的：{sorted(missing)}")
 
     def _common_index(self) -> pd.DatetimeIndex:
-        idx: pd.DatetimeIndex | None = None
-        for df in self.ohlc.values():
-            idx = df.index if idx is None else idx.intersection(df.index)
-        if idx is None or len(idx) == 0:
+        # 核心 + 現金必須有；衛星允許缺資料日（掃描時跳過）
+        base = self.ohlc[self.cfg.core_ticker].index.intersection(
+            self.ohlc[self.cfg.cash_proxy].index
+        )
+        if len(base) == 0:
             raise RuntimeError("無共同交易日")
-        return pd.DatetimeIndex(sorted(idx))
+        return pd.DatetimeIndex(sorted(base))
 
     def _mark_equity(self, date: pd.Timestamp) -> float:
         core_px = float(self.ohlc[self.cfg.core_ticker].loc[date, "Close"])
-        sgov_px = float(self.ohlc[self.cfg.cash_proxy].loc[date, "Close"])
+        cash_px = float(self.ohlc[self.cfg.cash_proxy].loc[date, "Close"])
         core_value = self.core_shares * core_px
-        sat_value = self.sat_sgov_shares * sgov_px
+        sat_value = self.sat_sgov_shares * cash_px
         if self.sat_position is not None:
             pos = self.sat_position
             stock_px = float(self.ohlc[pos.ticker].loc[date, "Close"])
@@ -142,7 +158,7 @@ class CoreSatelliteBacktest:
         if order.kind == "enter":
             if self.sat_position is not None:
                 return
-            if order.ticker not in self.ohlc:
+            if order.ticker not in self.ohlc or date not in self.ohlc[order.ticker].index:
                 return
             open_px = float(self.ohlc[order.ticker].loc[date, "Open"])
             fill_px = apply_trade_friction(open_px, "buy", self.cfg)
@@ -151,15 +167,15 @@ class CoreSatelliteBacktest:
                 return
             stop_dist = atr * order.atr_mult
             risk_amount = total_equity * (self.cfg.risk_per_trade_pct / 100)
-            sgov_px = float(self.ohlc[self.cfg.cash_proxy].loc[date, "Open"])
-            cash = self.sat_sgov_shares * sgov_px
+            cash_px = float(self.ohlc[self.cfg.cash_proxy].loc[date, "Open"])
+            cash = self.sat_sgov_shares * cash_px
             max_by_risk = risk_amount / stop_dist
             max_by_cash = (cash / fill_px) * 0.98 if fill_px > 0 else 0.0
             shares = min(max_by_risk, max_by_cash)
             if shares <= 0:
                 return
             cost = shares * fill_px
-            self.sat_sgov_shares -= cost / sgov_px
+            self.sat_sgov_shares -= cost / cash_px
             self.sat_position = Position(
                 ticker=order.ticker,
                 entry_date=date,
@@ -174,11 +190,14 @@ class CoreSatelliteBacktest:
 
         if order.kind == "exit" and self.sat_position is not None:
             pos = self.sat_position
+            if date not in self.ohlc[pos.ticker].index:
+                self.pending = order  # retry next day
+                return
             open_px = float(self.ohlc[pos.ticker].loc[date, "Open"])
             fill_px = apply_trade_friction(open_px, "sell", self.cfg)
             proceeds = pos.shares * fill_px
-            sgov_px = float(self.ohlc[self.cfg.cash_proxy].loc[date, "Open"])
-            self.sat_sgov_shares += proceeds / sgov_px
+            cash_px = float(self.ohlc[self.cfg.cash_proxy].loc[date, "Open"])
+            self.sat_sgov_shares += proceeds / cash_px
             hold_days = (date - pos.entry_date).days
             pnl_pct = (fill_px / pos.entry_price - 1) * 100
             self.trades.append(
@@ -235,6 +254,8 @@ class CoreSatelliteBacktest:
         if self.sat_position is None or self.pending is not None:
             return
         pos = self.sat_position
+        if date not in self.indicators[pos.ticker].index:
+            return
         ind = self.indicators[pos.ticker].loc[date]
         close = float(ind["close"])
         atr = ind["atr14"]
@@ -264,27 +285,63 @@ class CoreSatelliteBacktest:
                 reason=reason,
             )
 
-    def run(self) -> dict[str, Any]:
+    def run(
+        self,
+        trade_start: datetime.date | None = None,
+        trade_end: datetime.date | None = None,
+        label: str | None = None,
+    ) -> dict[str, Any]:
+        """
+        執行回測。
+        trade_start/trade_end：實際下單區間（指標可用更早資料做 MA200 warmup）。
+        """
         if not self.ohlc:
             self.download()
 
+        self._reset_state()
         dates = self._common_index()
-        start_date = dates[0]
 
+        # warmup：trade_start 前至少保留 MA_WINDOW 根 K
+        if trade_start is not None:
+            ts = pd.Timestamp(trade_start)
+            prior = dates[dates < ts]
+            if len(prior) >= MA_WINDOW:
+                warmup_start = prior[-(MA_WINDOW)]
+            elif len(prior) > 0:
+                warmup_start = prior[0]
+            else:
+                warmup_start = dates[0]
+            dates = dates[dates >= warmup_start]
+
+        if trade_end is not None:
+            te = pd.Timestamp(trade_end)
+            dates = dates[dates <= te]
+
+        if len(dates) < MA_WINDOW + 2:
+            raise RuntimeError(f"回測有效交易日不足：{label or 'window'}")
+
+        # 實際交易日起點
+        if trade_start is not None:
+            trade_dates = dates[dates >= pd.Timestamp(trade_start)]
+        else:
+            trade_dates = dates[MA_WINDOW:]
+
+        if len(trade_dates) < 2:
+            raise RuntimeError(f"交易區間過短：{label or 'window'}")
+
+        start_date = trade_dates[0]
         core_open = float(self.ohlc[self.cfg.core_ticker].loc[start_date, "Open"])
-        sgov_open = float(self.ohlc[self.cfg.cash_proxy].loc[start_date, "Open"])
+        cash_open = float(self.ohlc[self.cfg.cash_proxy].loc[start_date, "Open"])
         core_fill = apply_trade_friction(core_open, "buy", self.cfg)
-        sgov_fill = apply_trade_friction(sgov_open, "buy", self.cfg)
+        cash_fill = apply_trade_friction(cash_open, "buy", self.cfg)
 
         self.core_shares = (self.cfg.initial_capital * self.cfg.core_weight) / core_fill
-        self.sat_sgov_shares = (self.cfg.initial_capital * self.cfg.sat_weight) / sgov_fill
+        self.sat_sgov_shares = (self.cfg.initial_capital * self.cfg.sat_weight) / cash_fill
 
-        valid_dates = dates[MA_WINDOW:]
-        if len(valid_dates) < 2:
-            raise RuntimeError("回測有效交易日不足")
+        tag = label or f"{trade_dates[0].date()}→{trade_dates[-1].date()}"
+        print(f"🚀 回測 {tag}：{trade_dates[0].date()} → {trade_dates[-1].date()}")
 
-        print(f"🚀 回測區間：{valid_dates[0].date()} → {valid_dates[-1].date()}")
-        for date in valid_dates:
+        for date in trade_dates:
             equity = self._mark_equity(date)
             self._execute_pending(date, equity)
             equity = self._mark_equity(date)
@@ -293,10 +350,35 @@ class CoreSatelliteBacktest:
             self._manage_position_signals(date)
             self._scan_entry_signal(date)
 
-        print(f"✅ 回測完成，共 {len(self.trades)} 筆交易")
-        return self._report()
+        # 年末強制平倉，讓逐年獨立績效乾淨
+        if self.sat_position is not None and len(self.dates) > 0:
+            last = self.dates[-1]
+            pos = self.sat_position
+            if last in self.ohlc[pos.ticker].index:
+                close_px = float(self.ohlc[pos.ticker].loc[last, "Close"])
+                fill_px = apply_trade_friction(close_px, "sell", self.cfg)
+                cash_px = float(self.ohlc[self.cfg.cash_proxy].loc[last, "Close"])
+                self.sat_sgov_shares += (pos.shares * fill_px) / cash_px
+                self.trades.append(
+                    {
+                        "ticker": pos.ticker,
+                        "signalDate": pos.signal_date.strftime("%Y-%m-%d"),
+                        "entryDate": pos.entry_date.strftime("%Y-%m-%d"),
+                        "exitDate": last.strftime("%Y-%m-%d"),
+                        "entryPrice": round(pos.entry_price, 4),
+                        "exitPrice": round(fill_px, 4),
+                        "pnlPct": round((fill_px / pos.entry_price - 1) * 100, 2),
+                        "exitReason": "period_end",
+                        "holdDays": (last - pos.entry_date).days,
+                    }
+                )
+                self.sat_position = None
+                self.equity_curve[-1] = self._mark_equity(last)
 
-    def _report(self) -> dict[str, Any]:
+        print(f"✅ {tag} 完成，共 {len(self.trades)} 筆交易")
+        return self._report(label=label)
+
+    def _report(self, label: str | None = None) -> dict[str, Any]:
         equity = pd.Series(self.equity_curve, index=self.dates)
         returns = equity.pct_change().dropna()
         total_return = (equity.iloc[-1] / self.cfg.initial_capital - 1) * 100
@@ -324,18 +406,9 @@ class CoreSatelliteBacktest:
         voo_ret = (float(voo.iloc[-1]) / float(voo.iloc[0]) - 1) * 100
 
         return {
-            "version": 1,
-            "updatedAt": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-            "config": {
-                "coreWeight": self.cfg.core_weight,
-                "satWeight": self.cfg.sat_weight,
-                "riskPerTradePct": self.cfg.risk_per_trade_pct,
-                "commissionRate": self.cfg.commission_rate,
-                "slippageRate": self.cfg.slippage_rate,
-                "execution": "signal_close_T_fill_open_T1",
-                "startDate": self.cfg.start_date,
-                "endDate": self.cfg.end_date or datetime.date.today().isoformat(),
-            },
+            "label": label,
+            "startDate": equity.index[0].strftime("%Y-%m-%d"),
+            "endDate": equity.index[-1].strftime("%Y-%m-%d"),
             "totalReturnPct": round(total_return, 2),
             "cagrPct": round(cagr, 2),
             "maxDrawdownPct": round(max_dd, 2),
@@ -351,11 +424,83 @@ class CoreSatelliteBacktest:
         }
 
 
+def _decade_window(end: datetime.date | None = None) -> tuple[datetime.date, datetime.date]:
+    end_d = end or datetime.date.today()
+    start_d = datetime.date(end_d.year - DECADE_YEARS, end_d.month, end_d.day)
+    return start_d, end_d
+
+
+def run_decade_backtests(config: StrategyConfig | None = None) -> dict[str, Any]:
+    """
+    回傳：
+    - full10y：連續 10 年一整段
+    - yearly：同一 10 年內，每年獨立重啟資金的 1 年回測
+    """
+    end_d = datetime.date.today()
+    if config and config.end_date:
+        end_d = datetime.date.fromisoformat(config.end_date)
+    start_d, end_d = _decade_window(end_d)
+
+    # 多抓 1 年供 MA200 warmup
+    warmup_start = datetime.date(start_d.year - 1, start_d.month, start_d.day)
+    base = config or StrategyConfig()
+    cfg = replace(
+        deepcopy(base),
+        start_date=warmup_start.isoformat(),
+        end_date=end_d.isoformat(),
+        cash_proxy=DECADE_CASH_PROXY,
+    )
+
+    engine = CoreSatelliteBacktest(cfg)
+    engine.download()
+
+    print("\n======== ① 完整 10 年連續回測 ========")
+    full = engine.run(trade_start=start_d, trade_end=end_d, label="full_10y")
+
+    print("\n======== ② 逐年獨立回測（1Y × 10）========")
+    yearly: list[dict[str, Any]] = []
+    for year in range(start_d.year, end_d.year + 1):
+        y_start = datetime.date(year, 1, 1)
+        y_end = datetime.date(year, 12, 31)
+        if y_end < start_d or y_start > end_d:
+            continue
+        y_start = max(y_start, start_d)
+        y_end = min(y_end, end_d)
+        try:
+            report = engine.run(
+                trade_start=y_start,
+                trade_end=y_end,
+                label=str(year),
+            )
+            report["year"] = year
+            yearly.append(report)
+        except Exception as exc:
+            print(f"⚠️ {year} 跳過：{exc}")
+
+    return {
+        "version": 2,
+        "updatedAt": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        "mode": "decade_full_plus_yearly",
+        "config": {
+            "coreWeight": cfg.core_weight,
+            "satWeight": cfg.sat_weight,
+            "riskPerTradePct": cfg.risk_per_trade_pct,
+            "commissionRate": cfg.commission_rate,
+            "slippageRate": cfg.slippage_rate,
+            "execution": "signal_close_T_fill_open_T1",
+            "cashProxy": cfg.cash_proxy,
+            "cashProxyNote": "10 年回測使用 BIL（SGOV 上市較晚）",
+            "decadeStart": start_d.isoformat(),
+            "decadeEnd": end_d.isoformat(),
+            "years": DECADE_YEARS,
+        },
+        "full10y": full,
+        "yearly": yearly,
+    }
+
+
 def write_backtest_summary(report: dict[str, Any] | None = None) -> Path:
-    payload = report
-    if payload is None:
-        engine = CoreSatelliteBacktest()
-        payload = engine.run()
+    payload = report if report is not None else run_decade_backtests()
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     SUMMARY_PATH.write_text(
         f"{json.dumps(payload, ensure_ascii=False, indent=2)}\n",
@@ -365,21 +510,26 @@ def write_backtest_summary(report: dict[str, Any] | None = None) -> Path:
     return SUMMARY_PATH
 
 
+def _print_block(title: str, r: dict[str, Any]) -> None:
+    print(f"\n[{title}] {r.get('startDate')} → {r.get('endDate')}")
+    print(f"  總報酬:   {r['totalReturnPct']:+.2f}%")
+    print(f"  CAGR:     {r['cagrPct']:+.2f}%")
+    print(f"  最大回撤: {r['maxDrawdownPct']:.2f}%")
+    print(f"  夏普:     {r['sharpeRatio']:.2f}")
+    print(f"  交易筆數: {r['totalTrades']} · 勝率 {r['winRatePct']:.1f}%")
+    print(f"  VOO B&H:  {r['vooBuyHoldReturnPct']:+.2f}%")
+
+
 def main() -> None:
     print("=" * 60)
-    print("  核心-衛星 v7.3 合規回測（T+1 open + 0.1% 成本）")
+    print("  核心-衛星 v7.3：10 年連續 + 逐年 1Y 回測")
     print("=" * 60)
-    engine = CoreSatelliteBacktest()
-    report = engine.run()
+    report = run_decade_backtests()
     write_backtest_summary(report)
-    print("\n績效摘要")
-    print(f"總報酬:   {report['totalReturnPct']:+.2f}%")
-    print(f"CAGR:     {report['cagrPct']:+.2f}%")
-    print(f"最大回撤: {report['maxDrawdownPct']:.2f}%")
-    print(f"夏普:     {report['sharpeRatio']:.2f}")
-    print(f"交易筆數: {report['totalTrades']}")
-    print(f"勝率:     {report['winRatePct']:.1f}%")
-    print(f"VOO B&H:  {report['vooBuyHoldReturnPct']:+.2f}%")
+    _print_block("完整 10 年", report["full10y"])
+    print("\n---- 逐年獨立 ----")
+    for y in report["yearly"]:
+        _print_block(str(y.get("year")), y)
 
 
 if __name__ == "__main__":
