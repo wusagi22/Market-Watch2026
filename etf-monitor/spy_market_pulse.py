@@ -12,9 +12,11 @@ import pandas as pd
 import yfinance as yf
 
 from price_volume_analysis import analyze_price_volume
+from strategy_params import calc_rsi
+from volume_profile import analyze_multi_tf_volume_profile
 
 SYMBOL = "SPY"
-DAILY_LOOKBACK_DAYS = 90
+DAILY_LOOKBACK_DAYS = 400
 INTRADAY_INTERVAL = "5m"
 OPENING_RANGE_MINUTES = 30
 LATE_SESSION_MINUTES = 90  # 尾盤視窗
@@ -261,6 +263,177 @@ def _find_oi_walls(
     return {"callWall": call_wall, "putWall": put_wall, "pressure": pressure}
 
 
+def _option_mid(row: pd.Series) -> float | None:
+    last = _safe_float(row.get("lastPrice"))
+    bid = _safe_float(row.get("bid"))
+    ask = _safe_float(row.get("ask"))
+    if bid is not None and ask is not None and bid > 0 and ask > 0:
+        return (bid + ask) / 2.0
+    return last
+
+
+def _atm_option_prices(
+    calls: pd.DataFrame, puts: pd.DataFrame, spot: float
+) -> dict[str, Any]:
+    """最接近現價的 Call / Put 報價。"""
+    try:
+        c = calls.copy()
+        p = puts.copy()
+        c["_dist"] = (c["strike"] - spot).abs()
+        p["_dist"] = (p["strike"] - spot).abs()
+        c_row = c.loc[c["_dist"].idxmin()]
+        p_row = p.loc[p["_dist"].idxmin()]
+        c_mid = _option_mid(c_row)
+        p_mid = _option_mid(p_row)
+        return {
+            "call": {
+                "strike": float(c_row["strike"]),
+                "price": round(c_mid, 2) if c_mid is not None else None,
+                "bid": _safe_float(c_row.get("bid")),
+                "ask": _safe_float(c_row.get("ask")),
+            },
+            "put": {
+                "strike": float(p_row["strike"]),
+                "price": round(p_mid, 2) if p_mid is not None else None,
+                "bid": _safe_float(p_row.get("bid")),
+                "ask": _safe_float(p_row.get("ask")),
+            },
+            "spot": round(spot, 2),
+        }
+    except Exception as exc:
+        print(f"⚠️ ATM 期權價格失敗：{exc}")
+        return {"call": None, "put": None, "spot": round(spot, 2)}
+
+
+def _rsi_block(daily: pd.DataFrame) -> dict[str, Any]:
+    if daily.empty or "Close" not in daily.columns or len(daily) < 20:
+        return {"status": "unavailable", "note": "RSI 資料不足"}
+    try:
+        series = calc_rsi(daily["Close"].astype("float64"), window=14)
+        value = _safe_float(series.iloc[-1])
+        if value is None:
+            return {"status": "unavailable", "note": "RSI 計算失敗"}
+        if value >= 70:
+            zone, tone = "超買區", "bear"
+        elif value <= 30:
+            zone, tone = "超賣區", "bull"
+        elif value >= 55:
+            zone, tone = "偏多", "bull"
+        elif value <= 45:
+            zone, tone = "偏空", "bear"
+        else:
+            zone, tone = "中性", "neutral"
+        return {
+            "status": "ok",
+            "value": round(value, 1),
+            "period": 14,
+            "zone": zone,
+            "tone": tone,
+            "note": "Wilder RSI(14)；≥70 超買、≤30 超賣",
+        }
+    except Exception as exc:
+        print(f"⚠️ RSI 失敗：{exc}")
+        return {"status": "unavailable", "note": "RSI 計算失敗"}
+
+
+def _technical_support_block(
+    daily: pd.DataFrame,
+    volume_profile: dict[str, Any],
+    ma: dict[str, Any],
+    rsi: dict[str, Any],
+    options: dict[str, Any],
+) -> dict[str, Any]:
+    """技術支撐位觀察：POC／均線／Put 牆／RSI 綜合。"""
+    if daily.empty or "Close" not in daily.columns:
+        return {"status": "unavailable"}
+
+    last = float(daily["Close"].iloc[-1])
+    levels: list[dict[str, Any]] = []
+
+    short_vp = (volume_profile.get("profiles") or {}).get("1m") or {}
+    if short_vp.get("status") == "ok":
+        levels.append({"name": "1M POC", "price": short_vp["poc"], "kind": "poc"})
+        levels.append({"name": "1M VAL", "price": short_vp["val"], "kind": "val"})
+        levels.append({"name": "1M VAH", "price": short_vp["vah"], "kind": "vah"})
+
+    if ma.get("status") == "ok":
+        for key, name in (("ma20", "MA20"), ("ma30", "MA30"), ("ma5", "MA5")):
+            if ma.get(key) is not None:
+                levels.append({"name": name, "price": ma[key], "kind": "ma"})
+
+    put_wall = options.get("putWall") if options.get("status") == "ok" else None
+    if put_wall and put_wall.get("strike"):
+        levels.append(
+            {
+                "name": "Put 牆",
+                "price": put_wall["strike"],
+                "kind": "put_wall",
+            }
+        )
+
+    # 只保留現價下方（支撐）與最近上方阻力
+    supports = sorted(
+        [lv for lv in levels if lv["price"] is not None and lv["price"] <= last * 1.002],
+        key=lambda x: abs(last - x["price"]),
+    )
+    resistances = sorted(
+        [lv for lv in levels if lv["price"] is not None and lv["price"] > last * 1.002],
+        key=lambda x: abs(x["price"] - last),
+    )
+
+    nearest_support = supports[0] if supports else None
+    nearest_resist = resistances[0] if resistances else None
+
+    near_high = bool(volume_profile.get("near52wHigh"))
+    rsi_val = rsi.get("value") if rsi.get("status") == "ok" else None
+
+    if near_high:
+        observation = (
+            f"現價 {last:.2f} 接近 52 週高，追價風險高；"
+            f"優先觀察回測 {nearest_support['name'] if nearest_support else '短期 POC'}"
+            f"（{nearest_support['price'] if nearest_support else '—'}）並搭配價跌量縮。"
+        )
+        tone = "warn"
+        action = "高檔觀望，等 POC／VAL 回測再分批"
+    elif nearest_support and abs(last - nearest_support["price"]) / last <= 0.012:
+        observation = (
+            f"現價貼近支撐 {nearest_support['name']} {nearest_support['price']}；"
+            f"若 RSI {rsi_val if rsi_val is not None else '—'} 未崩壞且量縮，可作第一批觀察點。"
+        )
+        tone = "bull"
+        action = "POC／支撐附近小量試單，跌破則停損觀望"
+    elif nearest_support:
+        dist = (last / nearest_support["price"] - 1) * 100
+        observation = (
+            f"最近支撐 {nearest_support['name']} {nearest_support['price']}（下方 {dist:.1f}%）；"
+            f"上方阻力 {nearest_resist['name'] + ' ' + str(nearest_resist['price']) if nearest_resist else '—'}。"
+        )
+        tone = "neutral"
+        action = "依 VP 分批：POC 第一批、VAL 第二批"
+    else:
+        observation = "支撐位資料不足"
+        tone = "neutral"
+        action = "等待更多日 K 與期權鏈"
+
+    return {
+        "status": "ok",
+        "last": round(last, 2),
+        "nearestSupport": nearest_support,
+        "nearestResistance": nearest_resist,
+        "supports": [
+            {**s, "price": round(float(s["price"]), 2)} for s in supports[:5]
+        ],
+        "resistances": [
+            {**r, "price": round(float(r["price"]), 2)} for r in resistances[:3]
+        ],
+        "observation": observation,
+        "action": action,
+        "tone": tone,
+        "rsi": rsi_val,
+        "note": "支撐綜合 1M POC/VAL、均線與 Put 牆；高檔區避免追價補倉",
+    }
+
+
 def _pressure_label(
     spot: float | None, walls: dict[str, Any], pc_ratio: float | None
 ) -> str:
@@ -396,6 +569,7 @@ def _options_oi_block(
                     wall_source = {
                         "expiry": exp,
                         "walls": _find_oi_walls(chain.calls, chain.puts, spot),
+                        "atm": _atm_option_prices(chain.calls, chain.puts, spot),
                     }
         except Exception as exc:
             print(f"⚠️ 期權鏈 {exp} 失敗：{exc}")
@@ -436,6 +610,7 @@ def _options_oi_block(
         "putWall": None,
         "pressure": None,
     }
+    atm = (wall_source or {}).get("atm") or {"call": None, "put": None}
     pressure = _pressure_label(spot, walls, pc_ratio)
     interpretation = _sentiment_interpretation(
         pc_ratio, oi_percentile, call_oi, put_oi, walls
@@ -471,6 +646,8 @@ def _options_oi_block(
         "pressureLevel": pressure,
         "callWall": walls.get("callWall"),
         "putWall": walls.get("putWall"),
+        "atmCall": atm.get("call"),
+        "atmPut": atm.get("put"),
         "wallExpiry": (wall_source or {}).get("expiry"),
         "interpretation": interpretation,
         "oiStatus": oi_status,
@@ -638,7 +815,7 @@ def _vwap_and_session(intraday: pd.DataFrame, tz: str = "America/New_York") -> d
 
 
 def build_symbol_market_pulse(symbol: str) -> dict[str, Any]:
-    """彙整單一標的：均線、量能、VWAP、開盤量、尾盤 Fib、換手、期權 OI。"""
+    """彙整單一標的：均線、量能、VWAP、開盤量、尾盤 Fib、換手、期權 OI、VP POC。"""
     sym = symbol.strip().upper()
     tz = _session_timezone(sym)
     ticker = yf.Ticker(sym)
@@ -647,6 +824,8 @@ def build_symbol_market_pulse(symbol: str) -> dict[str, Any]:
     session = _vwap_and_session(intraday, tz=tz)
     spot = _spot_price(ticker, daily)
     turnover = _turnover_block(daily, ticker)
+    ma = _ma_block(daily)
+    rsi = _rsi_block(daily)
     options = (
         _options_oi_block(ticker, spot=spot)
         if _supports_options(sym)
@@ -655,15 +834,22 @@ def build_symbol_market_pulse(symbol: str) -> dict[str, Any]:
             "note": "此市場不提供美股式期權 OI 鏈",
         }
     )
+    volume_profile = analyze_multi_tf_volume_profile(daily)
+    technical_support = _technical_support_block(
+        daily, volume_profile, ma, rsi, options
+    )
 
     return {
         "symbol": sym,
         "updatedAt": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-        "movingAverages": _ma_block(daily),
+        "movingAverages": ma,
+        "rsi": rsi,
         "priceVolume": analyze_price_volume(daily),
         "turnover": turnover,
         "optionsOi": options,
         "turnoverOiDynamics": _turnover_oi_dynamics(turnover, options),
+        "volumeProfile": volume_profile,
+        "technicalSupport": technical_support,
         "vwap": session.get("vwap", {"status": "unavailable"}),
         "openingRange": session.get("openingRange", {"status": "unavailable"}),
         "lateFib": session.get("lateFib", {"status": "unavailable"}),

@@ -809,7 +809,7 @@
           <div>
             <h2 style="margin: 0; font-size: 1.1rem">目前觀察名單與 ETF 風險簡報</h2>
             <p class="strategy-meta" style="margin:6px 0 0">
-              依「最近新增」與戰略分類分組；每檔含 MA / 價量關係 / VWAP / 開盤量 / 尾盤 Fib / 換手 / 期權 OI 百分位與壓力位。
+              依「最近新增」與戰略分類分組；每檔含 MA / RSI / 價量 / VP POC / 技術支撐 / 換手 / 期權 OI。
             </p>
           </div>
           <a class="btn btn-risk" href="/etf-risk.html">開啟可讀版簡報</a>
@@ -1091,6 +1091,9 @@
         const turn = pulse.turnover || {};
         const oi = pulse.optionsOi || {};
         const tod = pulse.turnoverOiDynamics || {};
+        const rsi = pulse.rsi || {};
+        const vp = pulse.volumeProfile || {};
+        const tech = pulse.technicalSupport || {};
 
         const maCard =
           ma.status === "ok"
@@ -1267,7 +1270,103 @@
               </div>`
             : `<div class="spy-pulse-card"><h4>換手 × OI 動態</h4><p class="hint">資料不足</p></div>`;
 
-        return maCard + pvCard + vwapCard + orCard + fibCard + turnCard + oiCard + todCard;
+        const rsiTone =
+          rsi.tone === "bull" ? "bull" : rsi.tone === "bear" ? "bear" : "";
+        const rsiCard =
+          rsi.status === "ok"
+            ? `<div class="spy-pulse-card ${rsiTone}">
+                <h4>RSI (14)</h4>
+                <div class="big">${fmt(rsi.value, 1)}</div>
+                <p style="margin:0;font-size:0.85rem">${rsi.zone || ""}</p>
+                <p class="hint">${rsi.note || ""}</p>
+              </div>`
+            : `<div class="spy-pulse-card"><h4>RSI</h4><p class="hint">${rsi.note || "資料不足"}</p></div>`;
+
+        const atmCall = oi.atmCall || {};
+        const atmPut = oi.atmPut || {};
+        const atmCard =
+          oi.status === "ok" && (atmCall.price != null || atmPut.price != null)
+            ? `<div class="spy-pulse-card">
+                <h4>ATM Call / Put 價格</h4>
+                <ul>
+                  <li><span>Call ${atmCall.strike != null ? atmCall.strike : ""}</span><span>${
+                    atmCall.price != null ? fmt(atmCall.price) : "—"
+                  }</span></li>
+                  <li><span>Put ${atmPut.strike != null ? atmPut.strike : ""}</span><span>${
+                    atmPut.price != null ? fmt(atmPut.price) : "—"
+                  }</span></li>
+                  <li><span>到期</span><span style="font-size:0.72rem">${oi.wallExpiry || (oi.expiries || [])[0] || "—"}</span></li>
+                </ul>
+                <p class="hint">最接近現價履約價的 mid／最新價</p>
+              </div>`
+            : `<div class="spy-pulse-card"><h4>ATM Call / Put</h4><p class="hint">${
+                oi.status === "unsupported" ? oi.note || "非美股期權" : "期權報價不足"
+              }</p></div>`;
+
+        const vp1 = (vp.profiles || {})["1m"] || {};
+        const vp3 = (vp.profiles || {})["3m"] || {};
+        const vpY = (vp.profiles || {})["1y"] || {};
+        const vpTone =
+          vp.tone === "bull" ? "bull" : vp.tone === "warn" || vp.tone === "bear" ? "bear" : "";
+        const vpCard =
+          vp.status === "ok"
+            ? `<div class="spy-pulse-card ${vpTone}">
+                <h4>Volume Profile · POC</h4>
+                <div class="big">${vp1.poc != null ? fmt(vp1.poc) : "—"}</div>
+                <p style="margin:0;font-size:0.8rem;color:#475569">1M POC · ${vp1.zoneLabel || ""}</p>
+                <ul>
+                  <li><span>1M VAH / VAL</span><span>${fmt(vp1.vah)} / ${fmt(vp1.val)}</span></li>
+                  <li><span>3M POC</span><span>${fmt(vp3.poc)}</span></li>
+                  <li><span>1Y POC</span><span>${fmt(vpY.poc)}</span></li>
+                  <li><span>52週高</span><span>${fmt(vp.high52w)}${
+                    vp.near52wHigh ? " · 近高點" : ""
+                  }</span></li>
+                </ul>
+                <p style="margin:6px 0 0;font-size:0.78rem;color:#0f172a">${vp.advice || ""}</p>
+                <p class="hint">${vp.note || ""}</p>
+              </div>`
+            : `<div class="spy-pulse-card"><h4>Volume Profile POC</h4><p class="hint">${
+                vp.note || "資料不足"
+              }</p></div>`;
+
+        const techTone =
+          tech.tone === "bull" ? "bull" : tech.tone === "warn" || tech.tone === "bear" ? "bear" : "";
+        const techCard =
+          tech.status === "ok"
+            ? `<div class="spy-pulse-card ${techTone}">
+                <h4>技術支撐位觀察</h4>
+                <p style="margin:8px 0 0;font-weight:700;font-size:0.9rem;color:#0f172a">${
+                  tech.nearestSupport
+                    ? `${tech.nearestSupport.name} ${fmt(tech.nearestSupport.price)}`
+                    : "—"
+                }</p>
+                <ul>
+                  <li><span>最近阻力</span><span>${
+                    tech.nearestResistance
+                      ? `${tech.nearestResistance.name} ${fmt(tech.nearestResistance.price)}`
+                      : "—"
+                  }</span></li>
+                  <li><span>RSI</span><span>${tech.rsi != null ? fmt(tech.rsi, 1) : "—"}</span></li>
+                </ul>
+                <p style="margin:6px 0 0;font-size:0.78rem;color:#0f172a">${tech.observation || ""}</p>
+                <p class="hint">${tech.action || ""}</p>
+              </div>`
+            : `<div class="spy-pulse-card"><h4>技術支撐位</h4><p class="hint">資料不足</p></div>`;
+
+        return (
+          maCard +
+          rsiCard +
+          pvCard +
+          vwapCard +
+          orCard +
+          fibCard +
+          turnCard +
+          oiCard +
+          atmCard +
+          todCard +
+          vpCard +
+          techCard
+        );
       }
 
       function renderSpyPulse(pulse) {
