@@ -11,6 +11,8 @@ import numpy as np
 import pandas as pd
 import yfinance as yf
 
+from price_volume_analysis import analyze_price_volume
+
 SYMBOL = "SPY"
 DAILY_LOOKBACK_DAYS = 90
 INTRADAY_INTERVAL = "5m"
@@ -365,6 +367,7 @@ def build_symbol_market_pulse(symbol: str) -> dict[str, Any]:
         "symbol": sym,
         "updatedAt": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "movingAverages": _ma_block(daily),
+        "priceVolume": analyze_price_volume(daily),
         "turnover": _turnover_block(daily, ticker),
         "optionsOi": options,
         "vwap": session.get("vwap", {"status": "unavailable"}),
