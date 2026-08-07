@@ -19,6 +19,16 @@
 
 若 Neon 連線失敗，會回退讀取本地 `watchlist.json`。名單為空或格式錯誤時，workflow 會在分析前失敗。
 
+## FinGPT / OpenRouter（市場情緒）
+
+`market_buzz.py` 可選用 OpenRouter（FinGPT 指令風格）。在 repo 設定：
+
+1. [Settings → Secrets and variables → Actions](https://github.com/wusagi22/Market-Watch2026/settings/secrets/actions)
+2. 新增 secret：`OPENROUTER_API_KEY`（從 https://openrouter.ai/keys 取得）
+3. （可選）Variables 新增 `FINGPT_MODEL`，例如 `openai/gpt-4o-mini`
+
+未設定 key 時會自動退回 VADER，不影響整條 pipeline。
+
 ## 手動執行報告
 
 1. 前往 GitHub **Actions**

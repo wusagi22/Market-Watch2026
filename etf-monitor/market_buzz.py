@@ -14,6 +14,26 @@ from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer
 # 新增這兩行
 from googletrans import Translator
 
+try:
+    from fingpt_bridge import (
+        enrich_headlines,
+        fingpt_mode,
+        format_brief_section,
+        generate_daily_brief,
+    )
+except ImportError:  # pragma: no cover
+    def fingpt_mode() -> str:
+        return "off"
+
+    def enrich_headlines(headlines, limit=40):
+        return headlines
+
+    def generate_daily_brief(*_args, **_kwargs):
+        return None
+
+    def format_brief_section(*_args, **_kwargs):
+        return []
+
 _analyzer = SentimentIntensityAnalyzer()
 # 初始化翻譯器
 translator = Translator()
@@ -202,11 +222,18 @@ def write_market_buzz(
     hot_tickers: list[tuple],
     headlines: list[dict],
     total_count: int,
+    fingpt_brief: str | None = None,
 ) -> None:
     """輸出每日市場討論表到 MARKET_BUZZ.md"""
 
     now = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     max_count = max((v["count"] for v in topics.values()), default=1)
+    engine = fingpt_mode()
+    sentiment_note = (
+        "FinGPT 金融情緒（FINGPT_MODE=" + engine + "）"
+        if engine not in ("", "off", "0", "false", "vader")
+        else "VADER NLP（可用 FINGPT_MODE=openrouter 或 openai 升級為 FinGPT）"
+    )
 
     lines = [
         "# 📰 每日市場討論表",
@@ -233,9 +260,11 @@ def write_market_buzz(
         "> **💡 指標定義說明：**",
         "> * **熱度 (🔥)**：根據當日新聞出現頻率加權計算 (🔥 ≥15%, 🔥🔥 ≥40%, 🔥🔥🔥 ≥70%)。",
         "> * **則數**：該主題相關的新聞報導總篇數。",
-        "> * **市場情緒**：透過 NLP 模型分析新聞標題情感 (平均得分 >0.05 為 📈偏多, < -0.05 為 📉偏空)。",
+        f"> * **市場情緒**：{sentiment_note}；平均得分 >0.05 為偏多, < -0.05 為偏空。",
         "",
     ]
+
+    lines += format_brief_section(fingpt_brief, engine if engine not in ("off",) else "—")
 
     # Fear & Greed
     fg = fear_greed
@@ -368,13 +397,26 @@ def print_buzz_summary(topics: dict, fear_greed: dict, hot_tickers: list[tuple])
 
 def run_market_buzz() -> None:
     print("正在抓取市場討論資料，請稍候...")
-    headlines   = fetch_all_headlines()
-    fear_greed  = fetch_fear_greed()
-    topics      = classify_topics(headlines)
+    headlines = fetch_all_headlines()
+    mode = fingpt_mode()
+    if mode not in ("", "off", "0", "false", "vader"):
+        print(f"FinGPT 橋接啟用：FINGPT_MODE={mode}")
+        headlines = enrich_headlines(headlines)
+
+    fear_greed = fetch_fear_greed()
+    topics = classify_topics(headlines)
     hot_tickers = extract_hot_tickers(headlines)
+    brief = generate_daily_brief(topics, fear_greed, hot_tickers, headlines)
 
     print_buzz_summary(topics, fear_greed, hot_tickers)
-    write_market_buzz(topics, fear_greed, hot_tickers, headlines, len(headlines))
+    write_market_buzz(
+        topics,
+        fear_greed,
+        hot_tickers,
+        headlines,
+        len(headlines),
+        fingpt_brief=brief,
+    )
 
 
 if __name__ == "__main__":
