@@ -476,6 +476,50 @@
         color: #475569;
         font-size: 0.8rem;
       }
+      .fund-flow-wrap {
+        overflow-x: auto;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        margin-bottom: 18px;
+      }
+      .fund-flow-wrap table {
+        margin: 0;
+        min-width: 640px;
+      }
+      .fund-flow-wrap tr.active-flow {
+        background: #fff7ed;
+      }
+      .defense-chart {
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 12px 14px 8px;
+        background: #fff;
+        margin-bottom: 18px;
+      }
+      .defense-chart svg {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      .defense-chart-legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 16px;
+        margin-top: 8px;
+        font-size: 0.75rem;
+        color: #64748b;
+      }
+      .defense-chart-legend span {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .defense-chart-legend i {
+        display: inline-block;
+        width: 18px;
+        height: 3px;
+        border-radius: 999px;
+      }
       .rs-grid {
         display: grid;
         gap: 12px;
@@ -730,12 +774,30 @@
 
           <div id="scenario-tree" class="scenario-tree"></div>
 
+          <h3 style="margin: 0 0 6px; font-size: 0.95rem">資金流向 vs SPY（近 20 交易日）</h3>
+          <p class="strategy-meta" style="margin: 0 0 8px">
+            各避險標的報酬與 S&amp;P 500 比較；相對 SPY 為正代表資金正在輪入該避險資產。
+          </p>
+          <div id="fund-flow-wrap" class="fund-flow-wrap"></div>
+
+          <h3 style="margin: 0 0 6px; font-size: 0.95rem">相對強度走勢（近 60 交易日）</h3>
+          <p class="strategy-meta" style="margin: 0 0 8px">
+            XLU/SPY、TLT/SPY、GLD/SPY、SH/SPY 指數化比值；高於 100 表示避險資產相對走強。
+          </p>
+          <div id="defense-flow-chart" class="defense-chart"></div>
+
           <h3 style="margin: 0 0 10px; font-size: 0.95rem">相對強度確認（近 20 交易日 · 滾動 Z-score）</h3>
           <p class="strategy-meta" style="margin: 0 0 8px">
             Z = (目前 RS 價差 − 近 120 日均值) / 標準差；|Z|≥2 為顯著訊號。
           </p>
           <div id="z-guide" class="z-guide"></div>
           <div id="rs-grid" class="rs-grid"></div>
+          <p class="strategy-meta" style="margin: 14px 0 0">
+            價量關係判讀與各標的 ETF 風險簡報 →
+            <a href="/etf-risk.html">開啟可讀版簡報</a>
+            ·
+            <a href="/reports/defense-rotation.json" target="_blank" rel="noopener noreferrer">原始 JSON</a>
+          </p>
         </div>
       </div>
 
@@ -788,7 +850,7 @@
           <div>
             <h2 style="margin: 0; font-size: 1.1rem">目前觀察名單與 ETF 風險簡報</h2>
             <p class="strategy-meta" style="margin:6px 0 0">
-              依「最近新增」與戰略分類分組；每檔含 MA / 量能 / VWAP / 開盤量 / 尾盤 Fib / 換手 / 期權 OI。
+              依「最近新增」與戰略分類分組；每檔含 MA / 價量關係 / VWAP / 開盤量 / 尾盤 Fib / 換手 / 期權 OI。
             </p>
           </div>
           <a class="btn btn-risk" href="/etf-risk.html">開啟可讀版簡報</a>
@@ -807,6 +869,8 @@
       const STRATEGY_META = document.getElementById("strategy-meta");
       const REGIME_PILL = document.getElementById("regime-pill");
       const SCENARIO_TREE = document.getElementById("scenario-tree");
+      const FUND_FLOW_WRAP = document.getElementById("fund-flow-wrap");
+      const DEFENSE_FLOW_CHART = document.getElementById("defense-flow-chart");
       const SPY_PULSE_GRID = document.getElementById("spy-pulse-grid");
       const SPY_PULSE_META = document.getElementById("spy-pulse-meta");
       const RS_GRID = document.getElementById("rs-grid");
@@ -984,6 +1048,23 @@
       function scoreFill(scoreTotal) {
         if (typeof scoreTotal !== "number" || Number.isNaN(scoreTotal)) return 0;
         return Math.max(0, Math.min(100, (scoreTotal / 5) * 100));
+      }
+
+      function tonePriceVolumeBadge(tone) {
+        if (tone === "bull") return "badge-low";
+        if (tone === "bear") return "badge-high";
+        if (tone === "warn") return "badge-mid";
+        return "badge-neutral";
+      }
+      function priceVolumeBadge(pv, fallbackText) {
+        if (pv?.status === "ok" && pv.pattern) {
+          const label = `${pv.pattern} · ${pv.position || ""}`;
+          return `<span class="status-badge ${tonePriceVolumeBadge(pv.tone)}">${cleanStatusLabel(label)}</span>`;
+        }
+        if (fallbackText) {
+          return statusBadge(fallbackText, toneSentiment);
+        }
+        return "";
       }
 
       function statusBadge(text, toneFn) {
@@ -1237,6 +1318,190 @@
           .join("");
       }
 
+      const SCENARIO_LABEL = {
+        cyclical_pullback: "週期性",
+        systemic_crash: "系統性",
+        stock_bond_selloff: "股債雙殺",
+      };
+
+      const CHART_SERIES = {
+        xlu_spy: { label: "XLU / SPY", color: "#ea580c" },
+        tlt_spy: { label: "TLT / SPY", color: "#2563eb" },
+        gld_spy: { label: "GLD / SPY", color: "#ca8a04" },
+        sh_spy: { label: "SH / SPY", color: "#dc2626" },
+      };
+
+      function toneFlowClass(tone) {
+        if (tone === "hedge") return "rs-signal tone-hedge";
+        if (tone === "risk_on") return "rs-signal tone-risk_on";
+        return "rs-signal tone-neutral";
+      }
+
+      function toneFlowLabel(tone) {
+        if (tone === "hedge") return "相對走強";
+        if (tone === "risk_on") return "相對走弱";
+        return "中性";
+      }
+
+      function renderFundFlowTable(items, scenarios, activeScenarioId) {
+        if (!FUND_FLOW_WRAP) return;
+        if (!Array.isArray(items) || items.length === 0) {
+          FUND_FLOW_WRAP.innerHTML =
+            '<p class="empty" style="padding:16px;margin:0">尚未產生資金流向比較資料。點「更新風險數據」後重新整理。</p>';
+          return;
+        }
+
+        const activeFlows = new Set(
+          (scenarios || []).find((s) => s.id === activeScenarioId)?.flows ?? [],
+        );
+        const sorted = [...items].sort((a, b) => {
+          const aActive = activeFlows.has(a.symbol) ? 0 : 1;
+          const bActive = activeFlows.has(b.symbol) ? 0 : 1;
+          if (aActive !== bActive) return aActive - bActive;
+          return (b.metrics?.rsSpread ?? -Infinity) - (a.metrics?.rsSpread ?? -Infinity);
+        });
+
+        const rows = sorted
+          .map((item) => {
+            const m = item.metrics;
+            const isActive = activeFlows.has(item.symbol);
+            const scenarioText = (item.scenarios || [])
+              .map((id) => SCENARIO_LABEL[id] || id)
+              .join(" · ");
+            return `<tr class="${isActive ? "active-flow" : ""}">
+              <td>
+                <span class="symbol">${item.symbol}</span>
+                ${isActive ? '<span class="rs-signal tone-hedge" style="margin-left:6px">目前情境</span>' : ""}
+              </td>
+              <td style="font-size:0.8rem;color:#64748b">${scenarioText || "—"}</td>
+              <td>${pct(m?.return20d)}</td>
+              <td style="color:#64748b">${pct(m?.spyReturn20d)}</td>
+              <td><strong>${pct(m?.rsSpread)}</strong></td>
+              <td>${
+                m
+                  ? `<span class="${toneFlowClass(m.tone)}">${toneFlowLabel(m.tone)}</span>`
+                  : "—"
+              }</td>
+            </tr>`;
+          })
+          .join("");
+
+        FUND_FLOW_WRAP.innerHTML = `
+          <table>
+            <thead>
+              <tr>
+                <th>ETF</th>
+                <th>適用情境</th>
+                <th>20日報酬</th>
+                <th>SPY 20日</th>
+                <th>相對 SPY</th>
+                <th>訊號</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        `;
+      }
+
+      function renderDefenseFlowChart(ratioSeries) {
+        if (!DEFENSE_FLOW_CHART) return;
+        if (!ratioSeries || typeof ratioSeries !== "object") {
+          DEFENSE_FLOW_CHART.innerHTML =
+            '<p class="hint" style="margin:0">尚未產生走勢資料。點「更新風險數據」後重新整理。</p>';
+          return;
+        }
+
+        const seriesIds = Object.keys(CHART_SERIES).filter(
+          (id) => Array.isArray(ratioSeries[id]) && ratioSeries[id].length > 0,
+        );
+        if (!seriesIds.length) {
+          DEFENSE_FLOW_CHART.innerHTML =
+            '<p class="hint" style="margin:0">尚未產生相對強度走勢資料。</p>';
+          return;
+        }
+
+        const dateSet = new Set();
+        for (const id of seriesIds) {
+          for (const point of ratioSeries[id]) dateSet.add(point.date);
+        }
+        const dates = [...dateSet].sort();
+        const width = 720;
+        const height = 240;
+        const pad = { top: 16, right: 12, bottom: 28, left: 44 };
+        const plotW = width - pad.left - pad.right;
+        const plotH = height - pad.top - pad.bottom;
+
+        let minY = Infinity;
+        let maxY = -Infinity;
+        for (const id of seriesIds) {
+          for (const point of ratioSeries[id]) {
+            if (typeof point.indexed === "number") {
+              minY = Math.min(minY, point.indexed);
+              maxY = Math.max(maxY, point.indexed);
+            }
+          }
+        }
+        if (!Number.isFinite(minY) || !Number.isFinite(maxY)) {
+          DEFENSE_FLOW_CHART.innerHTML =
+            '<p class="hint" style="margin:0">走勢資料格式異常。</p>';
+          return;
+        }
+        minY = Math.min(minY, 100);
+        maxY = Math.max(maxY, 100);
+        const yPad = (maxY - minY) * 0.08 || 1;
+        minY -= yPad;
+        maxY += yPad;
+
+        const xAt = (idx) => pad.left + (idx / Math.max(dates.length - 1, 1)) * plotW;
+        const yAt = (val) =>
+          pad.top + plotH - ((val - minY) / (maxY - minY)) * plotH;
+
+        const refY = yAt(100);
+        const lines = seriesIds
+          .map((id) => {
+            const points = dates
+              .map((date, idx) => {
+                const hit = ratioSeries[id].find((p) => p.date === date);
+                if (!hit || typeof hit.indexed !== "number") return null;
+                return `${xAt(idx)},${yAt(hit.indexed)}`;
+              })
+              .filter(Boolean)
+              .join(" ");
+            if (!points) return "";
+            return `<polyline fill="none" stroke="${CHART_SERIES[id].color}" stroke-width="2" points="${points}" />`;
+          })
+          .join("");
+
+        const tickCount = Math.min(5, dates.length);
+        const xTicks = [];
+        for (let i = 0; i < tickCount; i++) {
+          const idx = Math.round((i / Math.max(tickCount - 1, 1)) * (dates.length - 1));
+          const date = dates[idx];
+          const label = date ? date.slice(5).replace("-", "/") : "";
+          xTicks.push(
+            `<text x="${xAt(idx)}" y="${height - 8}" text-anchor="middle" font-size="10" fill="#64748b">${label}</text>`,
+          );
+        }
+
+        const legend = seriesIds
+          .map(
+            (id) =>
+              `<span><i style="background:${CHART_SERIES[id].color}"></i>${CHART_SERIES[id].label}</span>`,
+          )
+          .join("");
+
+        DEFENSE_FLOW_CHART.innerHTML = `
+          <svg viewBox="0 0 ${width} ${height}" role="img" aria-label="相對強度走勢">
+            <line x1="${pad.left}" y1="${refY}" x2="${width - pad.right}" y2="${refY}" stroke="#94a3b8" stroke-dasharray="4 4" />
+            <text x="${pad.left - 6}" y="${refY + 4}" text-anchor="end" font-size="10" fill="#64748b">100</text>
+            ${lines}
+            ${xTicks.join("")}
+          </svg>
+          <div class="defense-chart-legend">${legend}</div>
+          <p class="hint" style="margin:6px 0 0">指數化比值（起點=100）：高於 100 表示避險資產相對 SPY 走強。</p>
+        `;
+      }
+
       function renderRelativeStrength(items, guide) {
         if (Z_GUIDE) {
           const lookback = guide?.lookback ?? 120;
@@ -1335,6 +1600,7 @@
           v === "above" ? "上方" : v === "below" ? "下方" : v === "flat" ? "貼近" : "—";
 
         const ma = pulse.movingAverages || {};
+        const pv = pulse.priceVolume || {};
         const vwap = pulse.vwap || {};
         const orv = pulse.openingRange || {};
         const fib = pulse.lateFib || {};
@@ -1358,6 +1624,39 @@
                 </ul>
               </div>`
             : `<div class="spy-pulse-card"><h4>收盤 / 均線</h4><p class="hint">資料不足</p></div>`;
+
+        const pvTone =
+          pv.tone === "bull" ? "bull" : pv.tone === "bear" ? "bear" : pv.tone === "warn" ? "bear" : "";
+        const pvCrossLabel =
+          pv.volMaCross === "golden"
+            ? "5 均量 > 20 均量"
+            : pv.volMaCross === "death"
+              ? "5 均量 < 20 均量"
+              : "均量糾結";
+        const pvCard =
+          pv.status === "ok"
+            ? `<div class="spy-pulse-card ${pvTone}">
+                <h4>價量關係</h4>
+                <div class="big">${pv.pattern || "—"}</div>
+                <p style="margin:0;font-size:0.85rem;color:#475569">${pv.position || ""} · 60 日區間 ${
+                  pv.positionPct != null ? `${(pv.positionPct * 100).toFixed(0)}%` : "—"
+                }</p>
+                <ul>
+                  <li><span>漲跌</span><span>${
+                    pv.priceChangePct != null
+                      ? `${pv.priceChangePct > 0 ? "+" : ""}${pv.priceChangePct}%`
+                      : "—"
+                  }</span></li>
+                  <li><span>量 / 20 均</span><span>${
+                    pv.volumeVsAvg20 != null ? `${pv.volumeVsAvg20}x` : "—"
+                  }</span></li>
+                  <li><span>連超 5 均量</span><span>${pv.daysAboveVolMa5 ?? 0} 日</span></li>
+                  <li><span>均量交叉</span><span>${pvCrossLabel}</span></li>
+                </ul>
+                <p style="margin:6px 0 0;font-size:0.8rem;color:#0f172a">${pv.interpretation || ""}</p>
+                <p class="hint">${pv.divergence ? `${pv.divergence} · ` : ""}${pv.note || ""}</p>
+              </div>`
+            : `<div class="spy-pulse-card"><h4>價量關係</h4><p class="hint">${pv.detail || "資料不足"}</p></div>`;
 
         const vwapTone =
           vwap.tone === "bull" ? "bull" : vwap.tone === "bear" ? "bear" : "";
@@ -1461,7 +1760,7 @@
               </div>`
             : `<div class="spy-pulse-card"><h4>期權 OI</h4><p class="hint">${oiHint}</p></div>`;
 
-        return maCard + vwapCard + orCard + fibCard + turnCard + oiCard;
+        return maCard + pvCard + vwapCard + orCard + fibCard + turnCard + oiCard;
       }
 
       function renderSpyPulse(pulse) {
@@ -1469,7 +1768,7 @@
         if (!pulse) {
           if (SPY_PULSE_META) {
             SPY_PULSE_META.textContent =
-              "尚未載入。更新風險數據後可看到均線、VWAP、開盤量、尾盤 Fib、換手與期權 OI。";
+              "尚未載入。更新風險數據後可看到均線、價量關係、VWAP、開盤量、尾盤 Fib、換手與期權 OI。";
           }
           SPY_PULSE_GRID.innerHTML =
             '<div class="spy-pulse-card"><p class="hint" style="margin:0">等待 SPY 盤面脈搏資料…</p></div>';
@@ -1491,6 +1790,8 @@
           REGIME_PILL.className = "regime-pill";
           renderSpyPulse(null);
           renderScenarios(FALLBACK_SCENARIOS);
+          renderFundFlowTable([], FALLBACK_SCENARIOS, null);
+          renderDefenseFlowChart(null);
           renderRelativeStrength([], null);
           return;
         }
@@ -1511,6 +1812,12 @@
 
         renderSpyPulse(report.spyPulse);
         renderScenarios(report.scenarios);
+        renderFundFlowTable(
+          report.fundFlowComparison,
+          report.scenarios,
+          spy.activeScenarioId ?? null,
+        );
+        renderDefenseFlowChart(report.ratioSeries);
         renderRelativeStrength(report.relativeStrength, report.zScoreGuide);
       }
 
@@ -1595,6 +1902,7 @@
           scoreTotal: risk?.scoreTotal,
           verdict: risk?.verdict,
           volumeStatus: risk?.volumeStatus,
+          priceVolume: risk?.priceVolume || risk?.pulse?.priceVolume || null,
           sentiment: risk?.sentiment,
           pulse: risk?.pulse || null,
         };
@@ -1633,6 +1941,8 @@
         const sessionNote = row.pulse?.sessionDate
           ? `盤中日 ${row.pulse.sessionDate}`
           : "盤面資料待更新";
+        const pv = row.priceVolume || row.pulse?.priceVolume;
+        const pvBadge = priceVolumeBadge(pv, row.volumeStatus);
         return `
           <article class="wl-card${row.isNew ? " is-new" : ""}">
             <div class="wl-head">
@@ -1654,6 +1964,7 @@
               </span>
               ${statusBadge(row.verdict, toneVerdict)}
               ${statusBadge(row.sentiment, toneSentiment)}
+              ${pvBadge}
             </div>
             <div class="wl-pulse-grid">${buildPulseGridHtml(row.pulse)}</div>
           </article>

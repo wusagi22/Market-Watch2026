@@ -210,11 +210,23 @@
         border-radius: 999px;
       }
       .vol {
-        max-width: 220px;
+        max-width: 260px;
         color: #64748b;
         font-size: 0.78rem;
         line-height: 1.4;
       }
+      .pv-main {
+        font-weight: 700;
+        color: #0f172a;
+        margin-bottom: 4px;
+      }
+      .pv-sub {
+        color: #64748b;
+        font-size: 0.72rem;
+      }
+      .pv-bull { color: #047857; }
+      .pv-bear { color: #c2410c; }
+      .pv-warn { color: #b45309; }
       .legend {
         margin-top: 18px;
         display: grid;
@@ -246,7 +258,7 @@
       @media (max-width: 800px) {
         .stats { grid-template-columns: 1fr 1fr; }
         .legend { grid-template-columns: 1fr; }
-        .vol { max-width: 140px; }
+        .vol { max-width: 180px; }
       }
     </style>
   </head>
@@ -280,7 +292,7 @@
                 <th>五層評分</th>
                 <th>買入建議</th>
                 <th>情緒</th>
-                <th>量價</th>
+                <th>價量關係</th>
               </tr>
             </thead>
             <tbody id="tbody">
@@ -298,6 +310,13 @@
         <article>
           <h3>五層評分 / 建議</h3>
           <p>滿分 5（均線動能 + MACD）。≥4 積極買入 · ≥2 觀望 · 低於 2 謹慎迴避。</p>
+        </article>
+        <article>
+          <h3>價量關係</h3>
+          <p>
+            四大型態：價漲量增 / 價漲量縮 / 價跌量增 / 價跌量縮。搭配 60 日高低位置（低檔 / 盤整 / 高檔）、
+            5 均量 vs 20 均量交叉、連續超 5 均量天數與量價背離解讀。
+          </p>
         </article>
       </div>
     </div>
@@ -337,6 +356,36 @@
       function scorePct(scoreTotal) {
         if (typeof scoreTotal !== "number" || Number.isNaN(scoreTotal)) return 0;
         return Math.max(0, Math.min(100, (scoreTotal / 5) * 100));
+      }
+
+      function tonePriceVolume(pv) {
+        const tone = String(pv?.tone || "");
+        if (tone === "bull") return "pv-bull";
+        if (tone === "bear") return "pv-bear";
+        if (tone === "warn") return "pv-warn";
+        return "";
+      }
+      function renderPriceVolumeCell(item) {
+        const pv = item.priceVolume || item.pulse?.priceVolume;
+        if (pv?.status === "ok") {
+          const tone = tonePriceVolume(pv);
+          const cross =
+            pv.volMaCross === "golden"
+              ? "5均>20均"
+              : pv.volMaCross === "death"
+                ? "5均<20均"
+                : "";
+          return `<div class="vol">
+            <div class="pv-main ${tone}">${pv.pattern || "—"} · ${pv.position || ""}</div>
+            <div class="pv-sub">${pv.interpretation || pv.detail || ""}</div>
+            <div class="pv-sub">量/20均 ${
+              pv.volumeVsAvg20 != null ? `${pv.volumeVsAvg20}x` : "—"
+            } · 連${pv.daysAboveVolMa5 ?? 0}日超5均${cross ? ` · ${cross}` : ""}${
+              pv.divergence ? ` · ${pv.divergence}` : ""
+            }</div>
+          </div>`;
+        }
+        return `<div class="vol">${item.volumeStatus || pv?.detail || "—"}</div>`;
       }
 
       function matchesFilter(item) {
@@ -407,7 +456,7 @@
               </td>
               <td><span class="badge ${toneVerdict(item.verdict)}">${cleanLabel(item.verdict)}</span></td>
               <td><span class="badge ${toneSentiment(item.sentiment)}">${cleanLabel(item.sentiment)}</span></td>
-              <td class="vol">${item.volumeStatus || "—"}</td>
+              <td>${renderPriceVolumeCell(item)}</td>
             </tr>`;
           })
           .join("");
