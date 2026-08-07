@@ -1,5 +1,5 @@
 # 📰 每日市場討論表
-更新時間：2026-08-07 09:33:45 ｜ 共抓取 40 條標題
+更新時間：2026-08-07 09:36:04 ｜ 共抓取 40 條標題
 
 ---
 
@@ -8,8 +8,8 @@
 | 主題 | 熱度 | 則數 | 市場情緒 | 代表標題 |
 |------|:----:|:----:|:--------:|---------|
 | 🤖 AI / 科技 | 🔥🔥🔥 | 11 | 😟 偏空 | ‘Her bank accounts were stripped bare by Medicaid’: My … |
-| 🌍 地緣政治 | 🔥🔥🔥 | 11 | 😟 偏空 | Wholesale prices unexpectedly declined 0.3% in June on … |
-| 📈 利率 / Fed | 🔥🔥🔥 | 10 | 😟 偏空 | U.S. economy slowed to 1.5% growth rate in Q2; June cor… |
+| 🌍 地緣政治 | 🔥🔥🔥 | 11 | 😟 偏空 | World Cup gave bars and restaurants a needed boost as c… |
+| 📈 利率 / Fed | 🔥🔥🔥 | 10 | 😟 偏空 | World Cup gave bars and restaurants a needed boost as c… |
 | ⚡ 能源 / 大宗 | 🔥🔥 | 6 | 😟 偏空 | Wholesale prices unexpectedly declined 0.3% in June on … |
 | 🏦 財報 / 企業 | 🔥 | 3 | 😟 偏空 | Trade Desk shares tumble on earnings miss and weak outl… |
 | ₿ 加密貨幣 | 🔥 | 2 | 😟 偏空 | Renewed Hormuz hostilities drive ECB rates rethink amid… |
@@ -30,16 +30,16 @@
 # 今日市場簡報
 
 ## 今日市場主軸
-1. 市場情緒偏向恐懼，Fear&Greed指數為29。
-2. 美國經濟增長放緩至1.5%，第二季核心通脹為3.3%。
-3. 企業財報表現不佳，Trade Desk股價因業績不及預期而大幅下跌。
+1. 市場情緒偏向恐懼，Fear & Greed 指數為 29。
+2. 地緣政治及利率風險持續影響市場情緒，特別是與能源價格相關的波動。
+3. 科技股表現疲弱，特別是 Micron 的財報不佳，影響整體科技板塊。
 
 ## 風險／機會
-- **風險**：地緣政治緊張局勢加劇，可能影響市場穩定性。
-- **機會**：AI及科技領域仍具長期增長潛力，值得關注。
+- **風險**：地緣政治緊張局勢可能導致市場進一步波動，特別是在能源價格上升的背景下。
+- **機會**：若市場能夠吸收近期的負面消息，可能會出現短期反彈，特別是在財報季節中。
 
 ## 行動建議
-對於VOO及大盤投資人，建議保持警惕，密切關注經濟數據及企業財報表現。
+對於 VOO 和大盤投資人，建議密切關注即將公布的經濟數據，並評估市場反應。
 
 
 ---
@@ -69,9 +69,9 @@
 
 ### 🌍 地緣政治 😟 偏空 (11 則)
 - 📈 **[CNBC Markets]** As Warsh’s Fed faces pressure to act on inflation, these indicators show it’s at its lowest in years / 由於沃什領導的聯準會面臨對通膨採取行動的壓力，這些指標顯示通膨處於多年來的最低水平
+- 📈 **[CNBC Markets]** World Cup gave bars and restaurants a needed boost as consumers flash warning signs, Fed says / 聯準會表示，消費者發出警告信號，世界盃為酒吧和餐廳帶來了必要的提振
 - 📈 **[CNBC Markets]** Wholesale prices unexpectedly declined 0.3% in June on big drop in gasoline / 由於汽油大幅下跌，6 月批發價格意外下降 0.3%
 - ➖ **[CNBC Markets]** Kevin Warsh has homed in on three key phrases. How Fed watchers interpret them / 凱文沃什 (Kevin Warsh) 重點關注了三個關鍵短語。聯準會觀察家如何解讀它們
-- ➖ **[CNBC Markets]** World Cup gave bars and restaurants a needed boost as consumers flash warning signs, Fed says / 聯準會表示，消費者發出警告信號，世界盃為酒吧和餐廳帶來了必要的提振
 - 📉 **[CNBC Markets]** China's factory activity unexpectedly contracts in July on demand slump, typhoons / 由於需求下滑和颱風，中國 7 月工廠活動意外收縮
 - 📉 **[CNBC Markets]** Trump's new global tariff draws rebukes from trade partners over forced labor justification / 川普新的全球關稅因強迫勞動理由而遭到貿易夥伴的譴責
 - 📉 **[CNBC Markets]** Trump plans generic drug tariffs from 2028 with two-year delay testing U.S. onshoring push / 川普計劃從 2028 年起對仿製藥徵收關稅，並推遲兩年測試美國本土化進程
@@ -82,9 +82,9 @@
 
 ### 📈 利率 / Fed 😟 偏空 (10 則)
 - 📈 **[CNBC Markets]** As Warsh’s Fed faces pressure to act on inflation, these indicators show it’s at its lowest in years / 由於沃什領導的聯準會面臨對通膨採取行動的壓力，這些指標顯示通膨處於多年來的最低水平
+- 📈 **[CNBC Markets]** World Cup gave bars and restaurants a needed boost as consumers flash warning signs, Fed says / 聯準會表示，消費者發出警告信號，世界盃為酒吧和餐廳帶來了必要的提振
 - ➖ **[CNBC Markets]** What a divided Fed means for investors / 分裂的聯準會對投資者意味著什麼
 - ➖ **[CNBC Markets]** Kevin Warsh has homed in on three key phrases. How Fed watchers interpret them / 凱文沃什 (Kevin Warsh) 重點關注了三個關鍵短語。聯準會觀察家如何解讀它們
-- ➖ **[CNBC Markets]** World Cup gave bars and restaurants a needed boost as consumers flash warning signs, Fed says / 聯準會表示，消費者發出警告信號，世界盃為酒吧和餐廳帶來了必要的提振
 - 📉 **[MarketWatch]** As Alphabet burns through cash on AI, it’s turning back to the bond market / 隨著 Alphabet 在人工智慧上燒光現金，它正在轉向債券市場
 - 📉 **[CNBC Markets]** Manufacturing survey shows inflation worries 'worse than pandemic era,' adding to Fed pressure / 製造業調查顯示通膨擔憂“比大流行時代更嚴重”，增加了聯準會的壓力
 - 📉 **[CNBC Markets]** U.S. economy slowed to 1.5% growth rate in Q2; June core inflation at 3.3% / 美國第二季經濟成長放緩至1.5%；6 月核心通膨率為 3.3%
@@ -130,12 +130,12 @@
 
 ### CNBC Markets (20 則)
 - 📈 As Warsh’s Fed faces pressure to act on inflation, these indicators show it’s at its lowest in years / 由於沃什領導的聯準會面臨對通膨採取行動的壓力，這些指標顯示通膨處於多年來的最低水平
+- 📈 World Cup gave bars and restaurants a needed boost as consumers flash warning signs, Fed says / 聯準會表示，消費者發出警告信號，世界盃為酒吧和餐廳帶來了必要的提振
 - 📈 Wholesale prices unexpectedly declined 0.3% in June on big drop in gasoline / 由於汽油大幅下跌，6 月批發價格意外下降 0.3%
 - 📈 Consumer prices rose 3.5% annually in June, less than expected as energy prices eased / 由於能源價格回落，6 月消費者物價年增 3.5%，低於預期
 - ➖ The July jobs numbers are due out Friday. Here's what to expect / 七月就業數據將於週五公佈。這是值得期待的
 - ➖ What a divided Fed means for investors / 分裂的聯準會對投資者意味著什麼
 - ➖ Kevin Warsh has homed in on three key phrases. How Fed watchers interpret them / 凱文沃什 (Kevin Warsh) 重點關注了三個關鍵短語。聯準會觀察家如何解讀它們
-- ➖ World Cup gave bars and restaurants a needed boost as consumers flash warning signs, Fed says / 聯準會表示，消費者發出警告信號，世界盃為酒吧和餐廳帶來了必要的提振
 - 📉 Private companies added just 44,000 workers in July, below expectations, ADP reports / ADP 報告稱，7 月私人企業僅新增 44,000 名員工，低於預期
 - 📉 Europe is blowing up riverbeds as an extreme drought wreaks havoc on its economy / 由於極端乾旱對其經濟造成嚴重破壞，歐洲正在炸毀河床
 - 📉 Manufacturing survey shows inflation worries 'worse than pandemic era,' adding to Fed pressure / 製造業調查顯示通膨擔憂“比大流行時代更嚴重”，增加了聯準會的壓力
