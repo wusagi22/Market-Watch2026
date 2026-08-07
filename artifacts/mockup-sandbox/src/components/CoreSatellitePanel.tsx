@@ -23,6 +23,8 @@ function toneClass(tone: string | undefined): string {
 
 function regimeClass(state: string | undefined): string {
   if (state === "bull") return "bg-emerald-50 text-emerald-700 border-emerald-200";
+  if (state === "transition")
+    return "bg-amber-50 text-amber-800 border-amber-200";
   if (state === "bear") return "bg-orange-50 text-orange-700 border-orange-200";
   return "bg-slate-100 text-slate-600 border-slate-200";
 }
@@ -57,7 +59,7 @@ export default function CoreSatellitePanel({ report }: CoreSatellitePanelProps) 
       <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 className="text-lg font-medium text-gray-900">
-            核心-衛星策略（v7.3 參數包）
+            核心-衛星策略（v7.3 + 多時間框架政權）
           </h2>
           <p className="mt-1 text-xs text-gray-500">
             {report
@@ -87,20 +89,71 @@ export default function CoreSatellitePanel({ report }: CoreSatellitePanelProps) 
         </div>
       ) : null}
 
+      {regime?.weekly || regime?.warnings || regime?.execution ? (
+        <div className="mb-5 grid gap-3 md:grid-cols-3">
+          <article className="rounded-lg border border-slate-200 p-3">
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-gray-500">
+              週線大方向
+            </p>
+            <p className="mt-1 text-sm font-semibold text-gray-900">
+              {regime?.weekly?.label ?? "—"}
+            </p>
+            <p className="mt-1 font-mono text-xs text-gray-600">
+              close {regime?.weekly?.close ?? "—"} · MA
+              {regime?.weekly?.maFast ?? "—"}/
+              {regime?.weekly?.maSlow ?? "—"}
+            </p>
+          </article>
+          <article className="rounded-lg border border-slate-200 p-3">
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-gray-500">
+              轉折預警
+            </p>
+            <p className="mt-1 text-sm font-semibold text-gray-900">
+              {regime?.warnings?.label ?? "—"}
+            </p>
+            <ul className="mt-2 space-y-1 text-xs text-gray-600">
+              {(regime?.warnings?.items ?? []).map((item) => (
+                <li key={item.id} className="flex justify-between gap-2">
+                  <span>{item.label}</span>
+                  <span className="font-mono">score {item.score ?? 0}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
+          <article className="rounded-lg border border-slate-200 p-3">
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-gray-500">
+              動態執行
+            </p>
+            <p className="mt-1 text-sm font-semibold text-gray-900">
+              曝險 {weightPct(regime?.execution?.equityPct)} · stop×
+              {regime?.execution?.stopMult ?? "—"}
+            </p>
+            <p className="mt-1 text-xs text-gray-600">
+              {regime?.execution?.entryNote ?? "—"}
+            </p>
+            <p className="mt-2 text-[10px] text-gray-400">
+              {regime?.execution?.floorNote}
+            </p>
+          </article>
+        </div>
+      ) : null}
+
       <div className="mb-5 grid gap-3 md:grid-cols-3">
         <article className="rounded-lg border border-slate-200 bg-slate-50 px-4 py-3">
           <p className="text-xs text-gray-500">核心倉</p>
           <p className="mt-1 font-mono text-lg font-bold text-gray-900">
             {allocation
               ? `${weightPct(allocation.core.weight)} ${allocation.core.symbol}`
-              : "60% VOO"}
+              : "—"}
           </p>
           <p className="mt-1 text-xs text-gray-500">
-            {allocation?.core.note ?? "長期持有，不擇時"}
+            {allocation?.core.note ?? "依政權動態調整"}
           </p>
         </article>
         <article className="rounded-lg border border-slate-200 bg-slate-50 px-4 py-3">
-          <p className="text-xs text-gray-500">衛星倉（40%）</p>
+          <p className="text-xs text-gray-500">
+            衛星倉（{weightPct(allocation?.satelliteWeight)}）
+          </p>
           <p className="mt-1 text-sm font-semibold text-gray-900">
             {allocation?.satellite.label ?? "—"}
           </p>
@@ -122,15 +175,41 @@ export default function CoreSatellitePanel({ report }: CoreSatellitePanelProps) 
           </p>
         </article>
         <article className="rounded-lg border border-slate-200 bg-slate-50 px-4 py-3">
-          <p className="text-xs text-gray-500">空倉收息 · VIX</p>
-          <p className="mt-1 font-mono text-lg font-bold text-gray-900">
-            {allocation?.idleCash.vix != null
-              ? allocation.idleCash.vix.toFixed(1)
-              : "—"}
+          <p className="text-xs text-gray-500">
+            {allocation?.defenseSleeve
+              ? `防禦袖套（${weightPct(allocation.defenseSleeve.weight)}）`
+              : "空倉收息 · VIX"}
           </p>
-          <p className="mt-1 text-xs text-gray-500">
-            {allocation?.idleCash.note ?? "—"}
-          </p>
+          {allocation?.defenseSleeve ? (
+            <>
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {Object.entries(allocation.defenseSleeve.weights).map(
+                  ([sym, w]) => (
+                    <span
+                      key={sym}
+                      className="rounded border border-slate-300 bg-white px-2 py-0.5 font-mono text-xs font-bold text-gray-900"
+                    >
+                      {sym} {weightPct(w)}
+                    </span>
+                  ),
+                )}
+              </div>
+              <p className="mt-2 text-xs text-gray-500">
+                {allocation.defenseSleeve.note}
+              </p>
+            </>
+          ) : (
+            <>
+              <p className="mt-1 font-mono text-lg font-bold text-gray-900">
+                {allocation?.idleCash.vix != null
+                  ? allocation.idleCash.vix.toFixed(1)
+                  : "—"}
+              </p>
+              <p className="mt-1 text-xs text-gray-500">
+                {allocation?.idleCash.note ?? "—"}
+              </p>
+            </>
+          )}
           <p className="mt-2 text-xs text-gray-600">
             出場規則：{regime?.exitRule ?? "—"}
           </p>

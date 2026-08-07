@@ -478,6 +478,11 @@
         color: #047857;
         border-color: #a7f3d0;
       }
+      .regime-transition {
+        background: #fffbeb;
+        color: #b45309;
+        border-color: #fde68a;
+      }
       .regime-bear {
         background: #fff7ed;
         color: #c2410c;
@@ -622,7 +627,7 @@
         <div class="card-body">
           <div class="strategy-head">
             <div>
-              <h2 style="margin: 0; font-size: 1.1rem">核心-衛星策略（v7.3 參數包）</h2>
+              <h2 style="margin: 0; font-size: 1.1rem">核心-衛星策略（v7.3 + 多時間框架政權）</h2>
               <p id="cs-meta" class="strategy-meta">載入藍燈儀表板中...</p>
               <p id="cs-philosophy" class="strategy-meta" style="margin-top: 4px"></p>
               <p id="cs-param-pack" class="strategy-meta" style="margin-top: 6px"></p>
@@ -960,12 +965,19 @@
         CS_REGIME_PILL.textContent = regime.label || "—";
         CS_REGIME_PILL.className = "regime-pill";
         if (regime.state === "bull") CS_REGIME_PILL.classList.add("regime-bull");
+        else if (regime.state === "transition")
+          CS_REGIME_PILL.classList.add("regime-transition");
         else if (regime.state === "bear") CS_REGIME_PILL.classList.add("regime-bear");
 
         const allocation = report.allocation || {};
         const core = allocation.core || {};
         const satellite = allocation.satellite || {};
         const idle = allocation.idleCash || {};
+        const defense = allocation.defenseSleeve || null;
+        const exec = regime.execution || allocation.execution || {};
+        const weekly = regime.weekly || {};
+        const warnings = regime.warnings || {};
+        const warnItems = Array.isArray(warnings.items) ? warnings.items : [];
         const picks = Array.isArray(satellite.picks) ? satellite.picks : [];
         const pickTags = picks
           .map((p) => {
@@ -974,23 +986,65 @@
             return `<span class="flow-tag">${p.symbol} ${weightPct(p.weight)}${shares}</span>`;
           })
           .join(" ");
+        const defenseTags = defense
+          ? Object.entries(defense.weights || {})
+              .map(
+                ([sym, w]) =>
+                  `<span class="flow-tag">${sym} ${weightPct(w)}</span>`,
+              )
+              .join(" ")
+          : "";
+        const warnList = warnItems
+          .map(
+            (i) =>
+              `<li style="display:flex;justify-content:space-between;gap:8px"><span>${
+                i.label || i.id
+              }</span><span style="font-family:ui-monospace,monospace">score ${
+                i.score ?? 0
+              }</span></li>`,
+          )
+          .join("");
 
         CS_ALLOC.innerHTML = `
           <article class="cs-card">
-            <p class="label">核心倉</p>
-            <p class="value">${weightPct(core.weight)} ${core.symbol || "VOO"}</p>
-            <p class="note">${core.note || "長期持有，不擇時"}</p>
+            <p class="label">週線大方向</p>
+            <p class="value" style="font-size:0.95rem">${weekly.label || "—"}</p>
+            <p class="note">close ${weekly.close ?? "—"} · MA ${weekly.maFast ?? "—"}/${weekly.maSlow ?? "—"}</p>
           </article>
           <article class="cs-card">
-            <p class="label">衛星倉（40%）</p>
+            <p class="label">轉折預警 · ${warnings.label || "—"}</p>
+            <ul style="margin:8px 0 0;padding:0;list-style:none;font-size:0.8rem;color:#475569">${warnList || "<li>—</li>"}</ul>
+          </article>
+          <article class="cs-card">
+            <p class="label">動態執行</p>
+            <p class="value" style="font-size:0.95rem">曝險 ${weightPct(exec.equityPct)} · stop×${exec.stopMult ?? "—"}</p>
+            <p class="note">${exec.entryNote || "—"}</p>
+            <p class="note">${exec.floorNote || "永不空手"}</p>
+          </article>
+          <article class="cs-card">
+            <p class="label">核心倉</p>
+            <p class="value">${weightPct(core.weight)} ${core.symbol || "VOO"}</p>
+            <p class="note">${core.note || "依政權動態調整"}</p>
+          </article>
+          <article class="cs-card">
+            <p class="label">衛星倉（${weightPct(allocation.satelliteWeight)}）</p>
             <p class="value">${satellite.label || "—"}</p>
             <div class="flow-tags" style="margin-top:8px">${pickTags}</div>
             <p class="note">${satellite.note || "—"}</p>
           </article>
           <article class="cs-card">
-            <p class="label">空倉收息 · VIX</p>
-            <p class="value">${idle.vix != null ? Number(idle.vix).toFixed(1) : "—"}</p>
-            <p class="note">${idle.note || "—"}</p>
+            <p class="label">${
+              defense
+                ? `防禦袖套（${weightPct(defense.weight)}）`
+                : "空倉收息 · VIX"
+            }</p>
+            ${
+              defense
+                ? `<div class="flow-tags" style="margin-top:8px">${defenseTags}</div>
+                   <p class="note">${defense.note || "—"}</p>`
+                : `<p class="value">${idle.vix != null ? Number(idle.vix).toFixed(1) : "—"}</p>
+                   <p class="note">${idle.note || "—"}</p>`
+            }
             <p class="note">出場規則：${regime.exitRule || "—"}</p>
           </article>
         `;
