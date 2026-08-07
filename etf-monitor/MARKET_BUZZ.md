@@ -1,5 +1,5 @@
 # 📰 每日市場討論表
-更新時間：2026-08-07 09:38:22 ｜ 共抓取 32 條標題
+更新時間：2026-08-07 09:47:13 ｜ 共抓取 32 條標題
 
 ---
 
@@ -30,16 +30,16 @@
 # 今日市場簡報
 
 ## 今日市場主軸
-1. 市場情緒偏向恐懼，Fear & Greed 指數為 29。
-2. 地緣政治及利率上升的擔憂持續影響投資者信心。
-3. 科技股表現疲弱，特別是記憶體芯片相關公司如 Micron。
+1. 市場情緒偏向恐懼，Fear & Greed指數為29。
+2. 地緣政治及利率上升的擔憂持續影響市場情緒。
+3. 企業財報表現不佳，特別是Trade Desk的財報未達預期，導致股價大幅下跌。
 
 ## 風險／機會
-- **風險**：持續的地緣政治緊張及利率上升可能進一步壓制市場情緒，導致資金流出。
-- **機會**：若企業財報能超出預期，可能為市場帶來短期反彈的機會。
+- **風險**：持續的地緣政治緊張及利率上升可能進一步壓制市場信心，影響消費者支出。
+- **機會**：若企業能在困難環境中展現韌性，可能吸引長期投資者的注意，特別是在科技領域。
 
 ## 行動建議
-對於 VOO／大盤投資人，建議密切關注即將公布的經濟數據，並評估市場反應。
+對於VOO及大盤投資人，建議密切關注即將公布的經濟數據及企業財報，以評估市場走勢。
 
 
 ---
@@ -69,20 +69,20 @@
 
 ### 🌍 地緣政治 😟 偏空 (11 則)
 - 📈 **[CNBC Markets]** As Warsh’s Fed faces pressure to act on inflation, these indicators show it’s at its lowest in years / 由於沃什領導的聯準會面臨對通膨採取行動的壓力，這些指標顯示通膨處於多年來的最低水平
-- 📈 **[CNBC Markets]** World Cup gave bars and restaurants a needed boost as consumers flash warning signs, Fed says / 聯準會表示，消費者發出警告信號，世界盃為酒吧和餐廳帶來了必要的提振
+- 📈 **[CNBC Markets]** World Cup gave bars and restaurants a needed boost as consumers flash warning signs, Fed says / 聯準會表示，世界盃為酒吧和餐廳帶來了必要的提振，因為消費者發出了警告信號
 - 📈 **[CNBC Markets]** Wholesale prices unexpectedly declined 0.3% in June on big drop in gasoline / 由於汽油大幅下跌，6 月批發價格意外下降 0.3%
 - ➖ **[CNBC Markets]** Kevin Warsh has homed in on three key phrases. How Fed watchers interpret them / 凱文沃什 (Kevin Warsh) 重點關注了三個關鍵短語。聯準會觀察家如何解讀它們
 - 📉 **[CNBC Markets]** China's factory activity unexpectedly contracts in July on demand slump, typhoons / 由於需求下滑和颱風，中國 7 月工廠活動意外收縮
 - 📉 **[CNBC Markets]** Trump's new global tariff draws rebukes from trade partners over forced labor justification / 川普新的全球關稅因強迫勞動理由而遭到貿易夥伴的譴責
-- 📉 **[CNBC Markets]** Trump plans generic drug tariffs from 2028 with two-year delay testing U.S. onshoring push / 川普計劃從 2028 年起對仿製藥徵收關稅，並推遲兩年測試美國本土化進程
+- 📉 **[CNBC Markets]** Trump plans generic drug tariffs from 2028 with two-year delay testing U.S. onshoring push / 川普計劃從 2028 年起徵收仿製藥關稅，並延遲兩年測試美國本土化進程
 - 📉 **[CNBC Markets]** Import prices post surprise gain as costs of goods from China hit highest since 2008 / 由於中國商品成本創 2008 年以來最高水平，進口價格意外上漲
 - 📉 **[CNBC Markets]** Renewed Hormuz hostilities drive ECB rates rethink amid ‘extremely volatile’ outlook / 霍爾木茲新一輪敵對行動促使歐洲央行在前景「極度波動」的情況下重新考慮利率
-- 📉 **[CNBC Markets]** China posts slowest quarterly growth since 2022 as investment slumps, fanning stimulus calls / 由於投資下滑，刺激呼聲高漲，中國季度經濟成長為2022年以來最慢
+- 📉 **[CNBC Markets]** China posts slowest quarterly growth since 2022 as investment slumps, fanning stimulus calls / 投資下滑引發刺激呼聲，華季經濟成長率2022年以來最慢
 - 📉 **[CNBC Markets]** India's inflation accelerates to 4.38% in June, exceeding forecasts / 印度6月通膨加速至4.38%，超乎預期
 
 ### 📈 利率 / Fed 😟 偏空 (10 則)
 - 📈 **[CNBC Markets]** As Warsh’s Fed faces pressure to act on inflation, these indicators show it’s at its lowest in years / 由於沃什領導的聯準會面臨對通膨採取行動的壓力，這些指標顯示通膨處於多年來的最低水平
-- 📈 **[CNBC Markets]** World Cup gave bars and restaurants a needed boost as consumers flash warning signs, Fed says / 聯準會表示，消費者發出警告信號，世界盃為酒吧和餐廳帶來了必要的提振
+- 📈 **[CNBC Markets]** World Cup gave bars and restaurants a needed boost as consumers flash warning signs, Fed says / 聯準會表示，世界盃為酒吧和餐廳帶來了必要的提振，因為消費者發出了警告信號
 - ➖ **[CNBC Markets]** What a divided Fed means for investors / 分裂的聯準會對投資者意味著什麼
 - ➖ **[CNBC Markets]** Kevin Warsh has homed in on three key phrases. How Fed watchers interpret them / 凱文沃什 (Kevin Warsh) 重點關注了三個關鍵短語。聯準會觀察家如何解讀它們
 - 📉 **[MarketWatch]** As Alphabet burns through cash on AI, it’s turning back to the bond market / 隨著 Alphabet 在人工智慧上燒光現金，它正在轉向債券市場
@@ -103,7 +103,7 @@
 ### 🏦 財報 / 企業 😟 偏空 (3 則)
 - ➖ **[MarketWatch]** Micron’s stock falls but is spared the worst of the memory-chip selloff / 美光科技股價下跌，但倖免於內存晶片拋售最嚴重的打擊
 - 📉 **[MarketWatch]** Trade Desk shares tumble on earnings miss and weak outlook / Trade Desk 股價因獲利不佳和前景疲軟而下跌
-- 📉 **[CNBC Markets]** China posts slowest quarterly growth since 2022 as investment slumps, fanning stimulus calls / 由於投資下滑，刺激呼聲高漲，中國季度經濟成長為2022年以來最慢
+- 📉 **[CNBC Markets]** China posts slowest quarterly growth since 2022 as investment slumps, fanning stimulus calls / 投資下滑引發刺激呼聲，華季經濟成長率2022年以來最慢
 
 ### ₿ 加密貨幣 😟 偏空 (2 則)
 - 📉 **[CNBC Markets]** Renewed Hormuz hostilities drive ECB rates rethink amid ‘extremely volatile’ outlook / 霍爾木茲新一輪敵對行動促使歐洲央行在前景「極度波動」的情況下重新考慮利率
@@ -117,7 +117,7 @@
 ## 📋 所有標題（依來源）
 
 ### MarketWatch (10 則)
-- ➖ My brother asked me to sign as his executor, but wouldn’t let me read the document. Should I have refused? / 我哥哥要求我以他的遺囑執行人身分簽字，但不讓我閱讀該文件。我該拒絕嗎？
+- ➖ My brother asked me to sign as his executor, but wouldn’t let me read the document. Should I have refused? / 我哥哥要求我作为他的遗嘱执行人签字，但不让我阅读该文件。我該拒絕嗎？
 - ➖ Micron’s stock falls but is spared the worst of the memory-chip selloff / 美光科技股價下跌，但倖免於內存晶片拋售最嚴重的打擊
 - ➖ ‘He’s never been good with money’: If I set up an annuity for my brother, 65, would it jeopardize his Supplemental Security Income? / 「他從來不善於理財」：如果我為 65 歲的兄弟設立年金，會危及他的補充保障收入嗎？
 - ➖ ‘I’m easing into retirement’: I’m getting an $80,000 pension payout. Where can I invest it safely? / 「我正在慢慢退休」：我將領取 8 萬美元的退休金。我可以在哪裡安全地投資？
@@ -130,7 +130,7 @@
 
 ### CNBC Markets (20 則)
 - 📈 As Warsh’s Fed faces pressure to act on inflation, these indicators show it’s at its lowest in years / 由於沃什領導的聯準會面臨對通膨採取行動的壓力，這些指標顯示通膨處於多年來的最低水平
-- 📈 World Cup gave bars and restaurants a needed boost as consumers flash warning signs, Fed says / 聯準會表示，消費者發出警告信號，世界盃為酒吧和餐廳帶來了必要的提振
+- 📈 World Cup gave bars and restaurants a needed boost as consumers flash warning signs, Fed says / 聯準會表示，世界盃為酒吧和餐廳帶來了必要的提振，因為消費者發出了警告信號
 - 📈 Wholesale prices unexpectedly declined 0.3% in June on big drop in gasoline / 由於汽油大幅下跌，6 月批發價格意外下降 0.3%
 - 📈 Consumer prices rose 3.5% annually in June, less than expected as energy prices eased / 由於能源價格回落，6 月消費者物價年增 3.5%，低於預期
 - ➖ The July jobs numbers are due out Friday. Here's what to expect / 七月就業數據將於週五公佈。這是值得期待的
@@ -143,10 +143,10 @@
 - 📉 U.S. economy slowed to 1.5% growth rate in Q2; June core inflation at 3.3% / 美國第二季經濟成長放緩至1.5%；6 月核心通膨率為 3.3%
 - 📉 Singapore tightens monetary policy in surprise move as rising oil prices rekindle inflation risk / 油價上漲重燃通膨風險 新加坡意外收緊貨幣政策
 - 📉 Trump's new global tariff draws rebukes from trade partners over forced labor justification / 川普新的全球關稅因強迫勞動理由而遭到貿易夥伴的譴責
-- 📉 Trump plans generic drug tariffs from 2028 with two-year delay testing U.S. onshoring push / 川普計劃從 2028 年起對仿製藥徵收關稅，並推遲兩年測試美國本土化進程
+- 📉 Trump plans generic drug tariffs from 2028 with two-year delay testing U.S. onshoring push / 川普計劃從 2028 年起徵收仿製藥關稅，並延遲兩年測試美國本土化進程
 - 📉 Import prices post surprise gain as costs of goods from China hit highest since 2008 / 由於中國商品成本創 2008 年以來最高水平，進口價格意外上漲
 - 📉 Renewed Hormuz hostilities drive ECB rates rethink amid ‘extremely volatile’ outlook / 霍爾木茲新一輪敵對行動促使歐洲央行在前景「極度波動」的情況下重新考慮利率
-- 📉 China posts slowest quarterly growth since 2022 as investment slumps, fanning stimulus calls / 由於投資下滑，刺激呼聲高漲，中國季度經濟成長為2022年以來最慢
+- 📉 China posts slowest quarterly growth since 2022 as investment slumps, fanning stimulus calls / 投資下滑引發刺激呼聲，華季經濟成長率2022年以來最慢
 - 📉 India's inflation accelerates to 4.38% in June, exceeding forecasts / 印度6月通膨加速至4.38%，超乎預期
 - 📉 'Funflation' hits home: Why staying in isn't the cost-saver it used to be / 「Funflation」擊中要害：為什麼待在家裡並不能像以前那樣節省成本
 
