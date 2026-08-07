@@ -1,6 +1,6 @@
 {
   "version": 4,
-  "updatedAt": "2026-08-07 10:11:14",
+  "updatedAt": "2026-08-07 11:02:24",
   "spy": {
     "price": 768.56,
     "drawdownFromHigh": 0.0036,
@@ -10,7 +10,7 @@
   "regime": "訊號中性（正常波動）",
   "spyPulse": {
     "symbol": "SPY",
-    "updatedAt": "2026-08-07 10:11:14",
+    "updatedAt": "2026-08-07 11:02:24",
     "movingAverages": {
       "status": "ok",
       "price": 768.56,
@@ -22,6 +22,25 @@
       "vsMa30": "above",
       "structure": "多頭排列",
       "distMa20Pct": 2.58
+    },
+    "priceVolume": {
+      "status": "ok",
+      "pattern": "價跌量縮",
+      "patternCode": "down_vol_down",
+      "position": "高檔",
+      "positionPct": 0.942,
+      "priceChangePct": -0.16,
+      "volumeVsAvg20": 0.77,
+      "volMa5": 54900820,
+      "volMa20": 49642585,
+      "volMaCross": "golden",
+      "daysAboveVolMa5": 0,
+      "divergence": null,
+      "interpretation": "高檔量縮陰跌，多頭乏力",
+      "tone": "bear",
+      "score": -1,
+      "detail": "價跌量縮 · 高檔",
+      "note": "以 20 日均量判斷量增縮；位置為近 60 日高低區間；連 3 日超 5 均量較具參考性"
     },
     "turnover": {
       "status": "ok",
@@ -38,28 +57,28 @@
         "2026-08-07",
         "2026-08-10"
       ],
-      "callOi": 0,
-      "putOi": 0,
-      "totalOi": 0,
-      "putCallOiRatio": null,
+      "callOi": 437464,
+      "putOi": 195551,
+      "totalOi": 633015,
+      "putCallOiRatio": 0.45,
       "callVolume": 944471,
       "putVolume": 1129250,
-      "bias": "資料不足",
+      "bias": "Call 偏多（追漲／看多情緒）",
       "byExpiry": [
         {
           "expiry": "2026-08-07",
-          "callOi": 0,
-          "putOi": 0,
-          "putCallOiRatio": null
+          "callOi": 416893,
+          "putOi": 149949,
+          "putCallOiRatio": 0.36
         },
         {
           "expiry": "2026-08-10",
-          "callOi": 0,
-          "putOi": 0,
-          "putCallOiRatio": null
+          "callOi": 20571,
+          "putOi": 45602,
+          "putCallOiRatio": 2.22
         }
       ],
-      "note": "近月期權未平倉合計；PC>1.2 偏避險，PC<0.8 偏追漲"
+      "note": "近月有 OI 的到期日合計；PC>1.2 偏避險，PC<0.8 偏追漲"
     },
     "vwap": {
       "status": "ok",
