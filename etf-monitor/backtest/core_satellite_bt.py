@@ -24,6 +24,7 @@ if str(_ROOT) not in sys.path:
 
 from strategy_params import (  # noqa: E402
     MA_WINDOW,
+    SATELLITE_META,
     StrategyConfig,
     apply_trade_friction,
     blue_score_at_row,
@@ -31,12 +32,16 @@ from strategy_params import (  # noqa: E402
     get_adaptive_params,
     is_red_light_exit,
 )
+from trend_regime import build_trend_regime  # noqa: E402
 
 OUTPUT_DIR = _ROOT.parent / "docs" / "reports"
 SUMMARY_PATH = OUTPUT_DIR / "core-satellite-backtest.json"
 DECADE_YEARS = 10
 # SGOV 上市較晚；10 年回測改用 BIL 當現金增強代理
 DECADE_CASH_PROXY = "BIL"
+# 歷史回測不做即時防禦 RS（避免用「未來／靜態 JSON」污染）
+_EMPTY_DEFENSE: dict[str, Any] = {"regime": "", "relativeStrength": []}
+DEFENSE_GROUPS = {"防禦"}
 
 
 @dataclass
@@ -76,6 +81,13 @@ class CoreSatelliteBacktest:
         self.equity_curve: list[float] = []
         self.dates: list[pd.Timestamp] = []
         self.trades: list[dict[str, Any]] = []
+        # MTF 政權狀態（預設偏多，開盤後第一個週五會覆寫）
+        self.regime_state: str = "bull"
+        self.regime_stop_mult: float = 1.25
+        self.regime_core_weight: float = 0.75
+        self.regime_sat_weight: float = 0.25
+        self.regime_allow_offense: bool = True
+        self.regime_quality_only: bool = False
 
     def _reset_state(self) -> None:
         self.core_shares = 0.0
@@ -85,11 +97,22 @@ class CoreSatelliteBacktest:
         self.equity_curve = []
         self.dates = []
         self.trades = []
+        self.regime_state = "bull"
+        self.regime_stop_mult = 1.25
+        self.regime_core_weight = 0.75
+        self.regime_sat_weight = 0.25
+        self.regime_allow_offense = True
+        self.regime_quality_only = False
 
     def download(self) -> None:
         tickers = list(
             dict.fromkeys(
-                [self.cfg.core_ticker, self.cfg.cash_proxy, *self.cfg.sat_tickers]
+                [
+                    self.cfg.core_ticker,
+                    self.cfg.cash_proxy,
+                    "^VIX",
+                    *self.cfg.sat_tickers,
+                ]
             )
         )
         end = self.cfg.end_date or datetime.date.today().isoformat()
@@ -116,6 +139,12 @@ class CoreSatelliteBacktest:
                     df = raw.copy()
                 df = df[["Open", "High", "Low", "Close"]].dropna()
                 df = df.astype("float64")
+                if ticker == "^VIX":
+                    if len(df) < 30:
+                        print(f"⚠️ {ticker} 資料不足，跳過")
+                        continue
+                    self.ohlc[ticker] = df
+                    continue
                 if len(df) < MA_WINDOW + 5:
                     print(f"⚠️ {ticker} 資料不足，跳過")
                     continue
@@ -128,6 +157,8 @@ class CoreSatelliteBacktest:
         missing = required - set(self.ohlc)
         if missing:
             raise RuntimeError(f"缺少必要標的：{sorted(missing)}")
+        if "^VIX" not in self.ohlc:
+            print("⚠️ 無 VIX，政權預警將缺少波動維度")
 
     def _common_index(self) -> pd.DatetimeIndex:
         # 核心 + 現金必須有；衛星允許缺資料日（掃描時跳過）
@@ -148,6 +179,82 @@ class CoreSatelliteBacktest:
             stock_px = float(self.ohlc[pos.ticker].loc[date, "Close"])
             sat_value += pos.shares * stock_px
         return core_value + sat_value
+
+    def _apply_regime(self, date: pd.Timestamp) -> None:
+        """週五更新政權；依 coreWeight 再平衡核心 vs 現金袖套（衛星持倉不動）。"""
+        voo = self.ohlc[self.cfg.core_ticker].loc[:date]
+        if len(voo) < MA_WINDOW:
+            return
+
+        vix_level: float | None = None
+        vix_series: pd.Series | None = None
+        vix_df = self.ohlc.get("^VIX")
+        if vix_df is not None:
+            vix_hist = vix_df.loc[:date]
+            if not vix_hist.empty:
+                vix_series = vix_hist["Close"].astype(float)
+                try:
+                    vix_level = float(vix_series.iloc[-1])
+                except (TypeError, ValueError, IndexError):
+                    vix_level = None
+
+        try:
+            regime = build_trend_regime(
+                voo,
+                vix_level=vix_level,
+                vix_series=vix_series,
+                defense_report=_EMPTY_DEFENSE,
+            )
+        except Exception as exc:
+            print(f"⚠️ 政權計算失敗 {date.date()}：{exc}")
+            return
+
+        plan = regime.get("execution") or {}
+        self.regime_state = str(regime.get("state") or "unknown")
+        self.regime_stop_mult = float(plan.get("stopMult") or 1.0)
+        self.regime_core_weight = float(plan.get("coreWeight", self.cfg.core_weight))
+        self.regime_sat_weight = float(plan.get("satWeight", self.cfg.sat_weight))
+        self.regime_allow_offense = bool(plan.get("allowOffense", True))
+        self.regime_quality_only = bool(plan.get("qualityOnly", False))
+
+        # 有衛星股票倉時不強平；只調核心 vs 現金
+        if self.sat_position is not None or self.pending is not None:
+            return
+
+        equity = self._mark_equity(date)
+        if equity <= 0:
+            return
+        core_px = float(self.ohlc[self.cfg.core_ticker].loc[date, "Close"])
+        cash_px = float(self.ohlc[self.cfg.cash_proxy].loc[date, "Close"])
+        if core_px <= 0 or cash_px <= 0:
+            return
+
+        target_core = equity * self.regime_core_weight
+        current_core = self.core_shares * core_px
+        delta = target_core - current_core
+        # 忽略過小再平衡（減少摩擦噪音）
+        if abs(delta) < equity * 0.02:
+            return
+
+        if delta > 0:
+            # 買核心：現金換 VOO
+            buy_notional = min(delta, self.sat_sgov_shares * cash_px * 0.98)
+            if buy_notional <= 0:
+                return
+            fill = apply_trade_friction(core_px, "buy", self.cfg)
+            shares = buy_notional / fill
+            self.core_shares += shares
+            self.sat_sgov_shares -= (shares * fill) / cash_px
+        else:
+            # 賣核心：VOO 換現金
+            sell_notional = min(-delta, current_core * 0.98)
+            if sell_notional <= 0:
+                return
+            fill = apply_trade_friction(core_px, "sell", self.cfg)
+            shares = sell_notional / fill
+            shares = min(shares, self.core_shares)
+            self.core_shares -= shares
+            self.sat_sgov_shares += (shares * fill) / cash_px
 
     def _execute_pending(self, date: pd.Timestamp, total_equity: float) -> None:
         if self.pending is None:
@@ -218,12 +325,18 @@ class CoreSatelliteBacktest:
     def _scan_entry_signal(self, date: pd.Timestamp) -> None:
         if self.sat_position is not None or self.pending is not None:
             return
+        if self.regime_sat_weight <= 0.01:
+            return
+
         best_score = 0.0
         best_ticker: str | None = None
         best_params: dict[str, Any] | None = None
         best_atr = 0.0
 
         for ticker in self.cfg.sat_tickers:
+            group = (SATELLITE_META.get(ticker) or {}).get("group", "")
+            if not self.regime_allow_offense and group not in DEFENSE_GROUPS:
+                continue
             ind = self.indicators.get(ticker)
             if ind is None or date not in ind.index:
                 continue
@@ -234,6 +347,8 @@ class CoreSatelliteBacktest:
                 continue
             params = get_adaptive_params(float(avg_atr), self.cfg)
             score = blue_score_at_row(row, params)
+            if self.regime_quality_only and score <= 0:
+                continue
             if score > best_score:
                 best_score = score
                 best_ticker = ticker
@@ -245,7 +360,7 @@ class CoreSatelliteBacktest:
                 kind="enter",
                 ticker=best_ticker,
                 signal_date=date,
-                atr_mult=float(best_params["atrMult"]),
+                atr_mult=float(best_params["atrMult"]) * self.regime_stop_mult,
                 time_stop_days=int(best_params["timeStop"]),
                 atr_at_signal=best_atr,
             )
@@ -330,16 +445,24 @@ class CoreSatelliteBacktest:
             raise RuntimeError(f"交易區間過短：{label or 'window'}")
 
         start_date = trade_dates[0]
+        # 開倉前先套用當日政權權重
+        self._apply_regime(start_date)
+        core_w = self.regime_core_weight
+        sat_w = max(0.0, 1.0 - core_w)
+
         core_open = float(self.ohlc[self.cfg.core_ticker].loc[start_date, "Open"])
         cash_open = float(self.ohlc[self.cfg.cash_proxy].loc[start_date, "Open"])
         core_fill = apply_trade_friction(core_open, "buy", self.cfg)
         cash_fill = apply_trade_friction(cash_open, "buy", self.cfg)
 
-        self.core_shares = (self.cfg.initial_capital * self.cfg.core_weight) / core_fill
-        self.sat_sgov_shares = (self.cfg.initial_capital * self.cfg.sat_weight) / cash_fill
+        self.core_shares = (self.cfg.initial_capital * core_w) / core_fill
+        self.sat_sgov_shares = (self.cfg.initial_capital * sat_w) / cash_fill
 
         tag = label or f"{trade_dates[0].date()}→{trade_dates[-1].date()}"
-        print(f"🚀 回測 {tag}：{trade_dates[0].date()} → {trade_dates[-1].date()}")
+        print(
+            f"🚀 回測 {tag}：{trade_dates[0].date()} → {trade_dates[-1].date()}"
+            f"（開倉政權 {self.regime_state} · core {core_w:.0%}）"
+        )
 
         for date in trade_dates:
             equity = self._mark_equity(date)
@@ -347,6 +470,9 @@ class CoreSatelliteBacktest:
             equity = self._mark_equity(date)
             self.equity_curve.append(equity)
             self.dates.append(date)
+            # 週五（或首日）更新多時間框架政權並再平衡
+            if date == trade_dates[0] or date.weekday() == 4:
+                self._apply_regime(date)
             self._manage_position_signals(date)
             self._scan_entry_signal(date)
 
@@ -482,7 +608,7 @@ def run_decade_backtests(config: StrategyConfig | None = None) -> dict[str, Any]
             print(f"⚠️ {year} 跳過：{exc}")
 
     return {
-        "version": 2,
+        "version": 3,
         "updatedAt": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "mode": "decade_full_plus_yearly",
         "config": {
@@ -492,6 +618,11 @@ def run_decade_backtests(config: StrategyConfig | None = None) -> dict[str, Any]
             "commissionRate": cfg.commission_rate,
             "slippageRate": cfg.slippage_rate,
             "execution": "signal_close_T_fill_open_T1",
+            "regime": "mtf_weekly_friday_rebalance",
+            "regimeNote": (
+                "週線→日線 Bull/Transition/Bear；週五再平衡核心%；"
+                "停損×stopMult；永不空手；歷史回測不含即時防禦 RS"
+            ),
             "cashProxy": cfg.cash_proxy,
             "cashProxyNote": "10 年回測使用 BIL（SGOV 上市較晚）",
             "decadeStart": start_d.isoformat(),
@@ -526,7 +657,7 @@ def _print_block(title: str, r: dict[str, Any]) -> None:
 
 def main() -> None:
     print("=" * 60)
-    print("  核心-衛星 v7.3：10 年連續 + 逐年 1Y 回測")
+    print("  核心-衛星 v7.3+MTF：10 年連續 + 逐年 1Y 回測")
     print("=" * 60)
     report = run_decade_backtests()
     write_backtest_summary(report)
