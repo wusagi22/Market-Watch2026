@@ -1,7 +1,12 @@
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 
 import AppNav from "@/components/AppNav";
+import CoreSatellitePanel from "@/components/CoreSatellitePanel";
 import DefenseStrategyPanel from "@/components/DefenseStrategyPanel";
+import {
+  fetchCoreSatellite,
+  type CoreSatelliteReport,
+} from "@/services/coreSatelliteApi";
 import {
   fetchDefenseRotation,
   type DefenseRotationReport,
@@ -24,6 +29,8 @@ export default function WatchListPage() {
   const [riskSummary, setRiskSummary] = useState<RiskSummary | null>(null);
   const [defenseReport, setDefenseReport] =
     useState<DefenseRotationReport | null>(null);
+  const [coreSatelliteReport, setCoreSatelliteReport] =
+    useState<CoreSatelliteReport | null>(null);
   const [code, setCode] = useState("");
   const [name, setName] = useState("");
   const [loading, setLoading] = useState(true);
@@ -36,14 +43,16 @@ export default function WatchListPage() {
     setLoading(true);
     setError(null);
     try {
-      const [watchlist, summary, defense] = await Promise.all([
+      const [watchlist, summary, defense, coreSatellite] = await Promise.all([
         fetchWatchlist(),
         fetchRiskSummary(),
         fetchDefenseRotation(),
+        fetchCoreSatellite(),
       ]);
       setItems(watchlist);
       setRiskSummary(summary);
       setDefenseReport(defense);
+      setCoreSatelliteReport(coreSatellite);
     } catch (err) {
       setError(err instanceof Error ? err.message : "載入失敗");
     } finally {
@@ -208,6 +217,8 @@ export default function WatchListPage() {
         ) : null}
 
         <DefenseStrategyPanel report={defenseReport} />
+
+        <CoreSatellitePanel report={coreSatelliteReport} />
 
         <section className="rounded-lg border border-gray-200 bg-white shadow-sm">
           <div className="border-b border-gray-200 px-6 py-4">
