@@ -22,6 +22,7 @@
 | **CLR.SI** | CapitaLand Ascendas |
 | **HST.SI** | CapitaLand Ascott |
 | **NVDA** | NVDA |
+| **STI** | STI |
 
 👉 **[開啟管理介面 (UI)](https://new-market-watch2026.pages.dev/)** ｜ [直接編輯 JSON](https://github.com/wusagi22/Market-Watch2026/edit/main/etf-monitor/data/watchlist.json)
 
@@ -38,6 +39,6 @@
 
 ### ℹ️ 關於本專案
 * **自動更新時間**：每天 UTC 00:00 (新加坡時間上午 8:00)
-* **最後更新時間**：`2026-08-07 02:56:41`
+* **最後更新時間**：`2026-08-07 07:26:02`
 
 > *本系統僅作為投資參考，不構成任何財務建議。*

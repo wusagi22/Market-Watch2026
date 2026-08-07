@@ -1,5 +1,5 @@
 # 📰 每日市場討論表
-更新時間：2026-08-07 02:55:38 ｜ 共抓取 40 條標題
+更新時間：2026-08-07 07:25:21 ｜ 共抓取 40 條標題
 
 ---
 
@@ -48,7 +48,7 @@
 
 ### 📈 利率 / Fed 😟 偏空 (11 則)
 - 📈 **[CNBC Markets]** U.S. economy slowed to 1.5% growth rate in Q2; June core inflation at 3.3% / 美國第二季經濟成長放緩至1.5%；6 月核心通膨率為 3.3%
-- 📈 **[MarketWatch]** Gold prices are breaking higher after a tough stretch. Could fresh records be within reach? / 經過一段艱難的時期後，金價正在突破走高。新纪录能否触手可及？
+- 📈 **[MarketWatch]** Gold prices are breaking higher after a tough stretch. Could fresh records be within reach? / 經過一段艱難的時期後，金價正在突破走高。新紀錄能否觸手可及？
 - 📈 **[CNBC Markets]** World Cup gave bars and restaurants a needed boost as consumers flash warning signs, Fed says / 聯準會表示，消費者發出警告信號，世界盃為酒吧和餐廳帶來了必要的提振
 - ➖ **[MarketWatch]** As Alphabet burns through cash on AI, it’s turning back to the bond market / 隨著 Alphabet 在人工智慧上燒光現金，它正在轉向債券市場
 - ➖ **[CNBC Markets]** What a divided Fed means for investors / 分裂的聯準會對投資者意味著什麼
@@ -56,7 +56,7 @@
 - ➖ **[CNBC Markets]** Kevin Warsh has homed in on three key phrases. How Fed watchers interpret them / 凱文沃什 (Kevin Warsh) 重點關注了三個關鍵短語。聯準會觀察家如何解讀它們
 - ➖ **[CNBC Markets]** India's inflation accelerates to 4.38% in June, exceeding forecasts / 印度6月通膨加速至4.38%，超乎預期
 - 📉 **[CNBC Markets]** Renewed Hormuz hostilities drive ECB rates rethink amid ‘extremely volatile’ outlook / 霍爾木茲新一輪敵對行動促使歐洲央行在前景「極度波動」的情況下重新考慮利率
-- 📉 **[CNBC Markets]** As Warsh’s Fed faces pressure to act on inflation, these indicators show it’s at its lowest in years
+- 📉 **[CNBC Markets]** As Warsh’s Fed faces pressure to act on inflation, these indicators show it’s at its lowest in years / 由於沃什領導的聯準會面臨對通膨採取行動的壓力，這些指標顯示通膨處於多年來的最低水平
 - 📉 **[CNBC Markets]** Manufacturing survey shows inflation worries 'worse than pandemic era,' adding to Fed pressure / 製造業調查顯示通膨擔憂“比大流行時代更嚴重”，增加了聯準會的壓力
 
 ### 🌍 地緣政治 😟 偏空 (11 則)
