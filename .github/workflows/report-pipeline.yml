@@ -32,6 +32,9 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -85,6 +88,10 @@ jobs:
       - name: Commit reports
         if: inputs.commit_reports
         run: |
+          git config pull.rebase true
+          BRANCH="${GITHUB_REF_NAME:-main}"
+          git fetch origin "$BRANCH"
+
           git add README.md etf-monitor/README.md etf-monitor/MARKET_BUZZ.md \
             etf-monitor/data/watchlist.json docs/data/watchlist.json docs/reports/
           if git diff --cached --quiet; then
@@ -92,15 +99,21 @@ jobs:
             exit 0
           fi
           git commit -m "chore: update all reports $(date +'%Y-%m-%d')"
-          BRANCH="${GITHUB_REF_NAME:-main}"
-          for attempt in 1 2 3; do
-            git pull --rebase -X theirs origin "$BRANCH"
-            if git push origin "HEAD:$BRANCH"; then
+
+          for attempt in 1 2 3 4 5; do
+            git fetch origin "$BRANCH"
+            if ! git rebase -X theirs "origin/$BRANCH"; then
+              git rebase --abort || true
+              echo "Rebase failed (attempt $attempt), retrying..."
+              sleep 3
+              continue
+            fi
+            if git push origin "HEAD:refs/heads/$BRANCH"; then
               echo "Pushed report commit on attempt $attempt"
               exit 0
             fi
-            echo "Push rejected (attempt $attempt), rebasing and retrying..."
-            sleep 2
+            echo "Push rejected (attempt $attempt), retrying..."
+            sleep 3
           done
-          echo "Failed to push report commit after 3 attempts"
+          echo "Failed to push report commit after 5 attempts"
           exit 1

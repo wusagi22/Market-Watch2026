@@ -488,42 +488,6 @@
         color: #c2410c;
         border-color: #fed7aa;
       }
-      .improve-row {
-        border: 1px solid #e2e8f0;
-        border-radius: 10px;
-        padding: 12px 14px;
-        margin-bottom: 8px;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        justify-content: space-between;
-        align-items: flex-start;
-      }
-      .prio {
-        display: inline-block;
-        background: #0f172a;
-        color: #fff;
-        border-radius: 6px;
-        padding: 2px 8px;
-        font-size: 0.72rem;
-        font-weight: 700;
-        margin-right: 6px;
-      }
-      .diag-grid {
-        display: grid;
-        gap: 10px;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        margin-top: 12px;
-      }
-      .diag-card {
-        border: 1px solid #e2e8f0;
-        border-radius: 10px;
-        padding: 12px;
-      }
-      .diag-card h4 {
-        margin: 0 0 6px;
-        font-size: 0.9rem;
-      }
       @media (max-width: 720px) {
         .form-grid {
           grid-template-columns: 1fr;
@@ -531,8 +495,7 @@
         .rs-grid {
           grid-template-columns: 1fr;
         }
-        .cs-grid,
-        .diag-grid {
+        .cs-grid {
           grid-template-columns: 1fr;
         }
       }
@@ -556,6 +519,7 @@
         >
           ETF 風險簡報
         </a>
+        <a class="btn" href="/strategy-lab.html">策略實驗室</a>
       </div>
     </nav>
 
@@ -660,40 +624,10 @@
               </tbody>
             </table>
           </div>
-
-          <h3 style="margin: 20px 0 8px; font-size: 0.95rem">改進優先序</h3>
-          <div id="cs-improvements"></div>
-
-          <h3 style="margin: 16px 0 0; font-size: 0.95rem">回測診斷</h3>
-          <div id="cs-diagnosis" class="diag-grid"></div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-body">
-          <h2 style="margin: 0 0 8px; font-size: 1.1rem">核心-衛星回測（10 年 + 逐年）</h2>
-          <p id="bt-meta" class="strategy-meta">載入回測中...</p>
-          <div id="bt-full" class="cs-grid" style="margin-top:12px"></div>
-          <h3 style="margin: 16px 0 8px; font-size: 0.95rem">逐年獨立回測（每年重置資金）</h3>
-          <div style="overflow-x:auto">
-            <table>
-              <thead>
-                <tr>
-                  <th>年</th>
-                  <th>區間</th>
-                  <th>報酬</th>
-                  <th>CAGR</th>
-                  <th>最大回撤</th>
-                  <th>夏普</th>
-                  <th>交易·勝率</th>
-                  <th>VOO B&H</th>
-                </tr>
-              </thead>
-              <tbody id="bt-yearly-body">
-                <tr><td colspan="8" class="empty">載入中...</td></tr>
-              </tbody>
-            </table>
-          </div>
+          <p class="strategy-meta" style="margin: 14px 0 0">
+            改進路線圖、回測診斷與 10 年回測詳情 →
+            <a href="/strategy-lab.html">策略實驗室</a>
+          </p>
         </div>
       </div>
 
@@ -744,12 +678,7 @@
       const CS_REGIME_PILL = document.getElementById("cs-regime-pill");
       const CS_ALLOC = document.getElementById("cs-alloc");
       const CS_BOARD_BODY = document.getElementById("cs-board-body");
-      const CS_IMPROVEMENTS = document.getElementById("cs-improvements");
-      const CS_DIAGNOSIS = document.getElementById("cs-diagnosis");
       const CS_PARAM_PACK = document.getElementById("cs-param-pack");
-      const BT_META = document.getElementById("bt-meta");
-      const BT_FULL = document.getElementById("bt-full");
-      const BT_YEARLY_BODY = document.getElementById("bt-yearly-body");
 
       const FALLBACK_SCENARIOS = [
         {
@@ -859,75 +788,6 @@
         }
       }
 
-      async function fetchCoreSatelliteBacktest() {
-        try {
-          const response = await fetch("/reports/core-satellite-backtest.json");
-          if (!response.ok) return null;
-          return await response.json();
-        } catch {
-          return null;
-        }
-      }
-
-      function renderBacktest(report) {
-        if (!BT_META || !BT_FULL || !BT_YEARLY_BODY) return;
-        if (!report) {
-          BT_META.textContent = "尚未產生回測。執行 python3 -m backtest.core_satellite_bt";
-          BT_FULL.innerHTML = "";
-          BT_YEARLY_BODY.innerHTML =
-            '<tr><td colspan="8" class="empty">無資料</td></tr>';
-          return;
-        }
-        BT_META.textContent = `更新 ${report.updatedAt || "—"} · ${
-          report.config?.cashProxyNote || ""
-        }`;
-        const full = report.full10y;
-        if (full) {
-          BT_FULL.innerHTML = `
-            <article class="cs-card">
-              <p class="label">① 完整 10 年連續</p>
-              <p class="value">${full.totalReturnPct > 0 ? "+" : ""}${full.totalReturnPct}%</p>
-              <p class="note">CAGR ${full.cagrPct}% · 回撤 ${full.maxDrawdownPct}% · VOO ${full.vooBuyHoldReturnPct}%</p>
-              <p class="note">${full.startDate} → ${full.endDate}</p>
-            </article>
-            <article class="cs-card">
-              <p class="label">交易 / 勝率</p>
-              <p class="value">${full.totalTrades} · ${full.winRatePct}%</p>
-              <p class="note">夏普 ${full.sharpeRatio}</p>
-            </article>
-            <article class="cs-card">
-              <p class="label">現金代理</p>
-              <p class="value">${report.config?.cashProxy || "BIL"}</p>
-              <p class="note">${report.config?.cashProxyNote || ""}</p>
-            </article>
-          `;
-        } else {
-          BT_FULL.innerHTML = "";
-        }
-        const yearly = Array.isArray(report.yearly) ? report.yearly : [];
-        if (!yearly.length) {
-          BT_YEARLY_BODY.innerHTML =
-            '<tr><td colspan="8" class="empty">無逐年資料</td></tr>';
-          return;
-        }
-        BT_YEARLY_BODY.innerHTML = yearly
-          .map((r) => {
-            const ret = `${r.totalReturnPct > 0 ? "+" : ""}${r.totalReturnPct}%`;
-            const voo = `${r.vooBuyHoldReturnPct > 0 ? "+" : ""}${r.vooBuyHoldReturnPct}%`;
-            return `<tr>
-              <td><strong>${r.year ?? r.label ?? "—"}</strong></td>
-              <td style="font-size:0.75rem;color:#64748b">${r.startDate} → ${r.endDate}</td>
-              <td><strong>${ret}</strong></td>
-              <td>${r.cagrPct}%</td>
-              <td style="color:#be123c">${r.maxDrawdownPct}%</td>
-              <td>${r.sharpeRatio}</td>
-              <td>${r.totalTrades} · ${r.winRatePct}%</td>
-              <td>${voo}</td>
-            </tr>`;
-          })
-          .join("");
-      }
-
       function weightPct(value) {
         if (typeof value !== "number" || Number.isNaN(value)) return "—";
         return `${(value * 100).toFixed(0)}%`;
@@ -945,8 +805,6 @@
           CS_ALLOC.innerHTML = "";
           CS_BOARD_BODY.innerHTML =
             '<tr><td colspan="8" class="empty">尚未產生藍燈資料。</td></tr>';
-          CS_IMPROVEMENTS.innerHTML = "";
-          CS_DIAGNOSIS.innerHTML = "";
           return;
         }
 
@@ -1114,37 +972,6 @@
             })
             .join("");
         }
-
-        const improvements = Array.isArray(report.improvements)
-          ? report.improvements
-          : [];
-        CS_IMPROVEMENTS.innerHTML = improvements
-          .map((item) => {
-            const badge =
-              item.status === "live"
-                ? `<span class="rs-signal tone-risk_on">已上線監控</span>`
-                : `<span class="rs-signal tone-neutral">規劃中</span>`;
-            return `<article class="improve-row">
-              <div>
-                <span class="prio">P${item.priority}</span>
-                <strong>${item.title}</strong> ${badge}
-                <p class="strategy-meta" style="margin:6px 0 0">${item.note || ""}</p>
-              </div>
-              <div style="font-size:0.82rem;font-weight:600;color:#334155">${item.effect || ""}</div>
-            </article>`;
-          })
-          .join("");
-
-        const diagnosis = Array.isArray(report.diagnosis) ? report.diagnosis : [];
-        CS_DIAGNOSIS.innerHTML = diagnosis
-          .map(
-            (d) => `<article class="diag-card">
-              <h4>${d.problem}</h4>
-              <p class="strategy-meta" style="margin:0 0 4px">${d.evidence || ""}</p>
-              <p style="margin:0;font-size:0.8rem;color:#334155">根因：${d.rootCause || ""}</p>
-            </article>`,
-          )
-          .join("");
       }
 
       function renderScenarios(scenarios) {
@@ -1500,19 +1327,17 @@
         tbody.innerHTML =
           '<tr><td colspan="8" class="empty">載入中...</td></tr>';
         try {
-          const [items, summary, defense, coreSatellite, backtest] =
+          const [items, summary, defense, coreSatellite] =
             await Promise.all([
               fetchWatchlistData(),
               fetchRiskSummary(),
               fetchDefenseRotation(),
               fetchCoreSatellite(),
-              fetchCoreSatelliteBacktest(),
             ]);
           riskByCode = buildRiskMap(summary);
           renderReportMeta(summary);
           renderDefenseStrategy(defense);
           renderCoreSatellite(coreSatellite);
-          renderBacktest(backtest);
 
           if (!summary) {
             RISK_WARNING.style.display = "block";
