@@ -279,11 +279,101 @@
         font-size: 0.82rem;
         color: #334155;
       }
+      .cs-grid {
+        display: grid;
+        gap: 12px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        margin-bottom: 20px;
+      }
+      .cs-card {
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 14px;
+        background: #f8fafc;
+      }
+      .cs-card .label {
+        color: #64748b;
+        font-size: 0.78rem;
+        margin: 0 0 6px;
+      }
+      .cs-card .value {
+        margin: 0;
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: #0f172a;
+      }
+      .cs-card .note {
+        margin: 8px 0 0;
+        color: #64748b;
+        font-size: 0.78rem;
+      }
+      .tone-blue {
+        background: #f0f9ff;
+        color: #0369a1;
+      }
+      .tone-yellow {
+        background: #fffbeb;
+        color: #b45309;
+      }
+      .tone-red {
+        background: #fff1f2;
+        color: #be123c;
+      }
+      .regime-bull {
+        background: #ecfdf5;
+        color: #047857;
+        border-color: #a7f3d0;
+      }
+      .regime-bear {
+        background: #fff7ed;
+        color: #c2410c;
+        border-color: #fed7aa;
+      }
+      .improve-row {
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 12px 14px;
+        margin-bottom: 8px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: space-between;
+        align-items: flex-start;
+      }
+      .prio {
+        display: inline-block;
+        background: #0f172a;
+        color: #fff;
+        border-radius: 6px;
+        padding: 2px 8px;
+        font-size: 0.72rem;
+        font-weight: 700;
+        margin-right: 6px;
+      }
+      .diag-grid {
+        display: grid;
+        gap: 10px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin-top: 12px;
+      }
+      .diag-card {
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 12px;
+      }
+      .diag-card h4 {
+        margin: 0 0 6px;
+        font-size: 0.9rem;
+      }
       @media (max-width: 720px) {
         .form-grid {
           grid-template-columns: 1fr;
         }
         .rs-grid {
+          grid-template-columns: 1fr;
+        }
+        .cs-grid,
+        .diag-grid {
           grid-template-columns: 1fr;
         }
       }
@@ -372,6 +462,51 @@
       </div>
 
       <div class="card">
+        <div class="card-body">
+          <div class="strategy-head">
+            <div>
+              <h2 style="margin: 0; font-size: 1.1rem">核心-衛星策略（均值回歸改進）</h2>
+              <p id="cs-meta" class="strategy-meta">載入藍燈儀表板中...</p>
+              <p id="cs-philosophy" class="strategy-meta" style="margin-top: 4px"></p>
+            </div>
+            <span id="cs-regime-pill" class="regime-pill">—</span>
+          </div>
+
+          <div id="cs-alloc" class="cs-grid"></div>
+
+          <h3 style="margin: 0 0 8px; font-size: 0.95rem">藍燈儀表板</h3>
+          <p class="strategy-meta" style="margin: 0 0 12px">
+            RSI + 距 200 日均距離；門檻依相對波動率分位數自適應。分數 2 = 藍燈優先進場。
+          </p>
+          <div style="overflow-x: auto">
+            <table>
+              <thead>
+                <tr>
+                  <th>ETF</th>
+                  <th>組別</th>
+                  <th>RSI</th>
+                  <th>距 MA200</th>
+                  <th>ATR%</th>
+                  <th>波動分位</th>
+                  <th>分數</th>
+                  <th>訊號</th>
+                </tr>
+              </thead>
+              <tbody id="cs-board-body">
+                <tr><td colspan="8" class="empty">載入中...</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 style="margin: 20px 0 8px; font-size: 0.95rem">改進優先序</h3>
+          <div id="cs-improvements"></div>
+
+          <h3 style="margin: 16px 0 0; font-size: 0.95rem">回測診斷</h3>
+          <div id="cs-diagnosis" class="diag-grid"></div>
+        </div>
+      </div>
+
+      <div class="card">
         <div class="card-body" style="border-bottom: 1px solid #e2e8f0">
           <h2 style="margin: 0; font-size: 1.1rem">目前觀察名單與 ETF 風險簡報</h2>
         </div>
@@ -406,6 +541,13 @@
       const REGIME_PILL = document.getElementById("regime-pill");
       const SCENARIO_TREE = document.getElementById("scenario-tree");
       const RS_GRID = document.getElementById("rs-grid");
+      const CS_META = document.getElementById("cs-meta");
+      const CS_PHILOSOPHY = document.getElementById("cs-philosophy");
+      const CS_REGIME_PILL = document.getElementById("cs-regime-pill");
+      const CS_ALLOC = document.getElementById("cs-alloc");
+      const CS_BOARD_BODY = document.getElementById("cs-board-body");
+      const CS_IMPROVEMENTS = document.getElementById("cs-improvements");
+      const CS_DIAGNOSIS = document.getElementById("cs-diagnosis");
 
       const FALLBACK_SCENARIOS = [
         {
@@ -470,6 +612,151 @@
         } catch {
           return null;
         }
+      }
+
+      async function fetchCoreSatellite() {
+        try {
+          const response = await fetch("/reports/core-satellite.json");
+          if (!response.ok) return null;
+          return response.json();
+        } catch {
+          return null;
+        }
+      }
+
+      function weightPct(value) {
+        if (typeof value !== "number" || Number.isNaN(value)) return "—";
+        return `${(value * 100).toFixed(0)}%`;
+      }
+
+      function renderCoreSatellite(report) {
+        if (!report) {
+          CS_META.textContent =
+            "尚未載入策略資料。點「更新風險數據」後可看到藍燈儀表板。";
+          CS_PHILOSOPHY.textContent =
+            "核心長持 + 衛星擇時 + 空倉收息：維持低頻低回撤，降低機會成本";
+          CS_REGIME_PILL.textContent = "等待更新";
+          CS_REGIME_PILL.className = "regime-pill";
+          CS_ALLOC.innerHTML = "";
+          CS_BOARD_BODY.innerHTML =
+            '<tr><td colspan="8" class="empty">尚未產生藍燈資料。</td></tr>';
+          CS_IMPROVEMENTS.innerHTML = "";
+          CS_DIAGNOSIS.innerHTML = "";
+          return;
+        }
+
+        CS_META.textContent = `${report.summary || "—"} · 更新 ${report.updatedAt || "—"}`;
+        CS_PHILOSOPHY.textContent = report.philosophy || "";
+
+        const regime = report.regime || {};
+        CS_REGIME_PILL.textContent = regime.label || "—";
+        CS_REGIME_PILL.className = "regime-pill";
+        if (regime.state === "bull") CS_REGIME_PILL.classList.add("regime-bull");
+        else if (regime.state === "bear") CS_REGIME_PILL.classList.add("regime-bear");
+
+        const allocation = report.allocation || {};
+        const core = allocation.core || {};
+        const satellite = allocation.satellite || {};
+        const idle = allocation.idleCash || {};
+        const picks = Array.isArray(satellite.picks) ? satellite.picks : [];
+        const pickTags = picks
+          .map(
+            (p) =>
+              `<span class="flow-tag">${p.symbol} ${weightPct(p.weight)}</span>`,
+          )
+          .join(" ");
+
+        CS_ALLOC.innerHTML = `
+          <article class="cs-card">
+            <p class="label">核心倉</p>
+            <p class="value">${weightPct(core.weight)} ${core.symbol || "VOO"}</p>
+            <p class="note">${core.note || "長期持有，不擇時"}</p>
+          </article>
+          <article class="cs-card">
+            <p class="label">衛星倉（40%）</p>
+            <p class="value">${satellite.label || "—"}</p>
+            <div class="flow-tags" style="margin-top:8px">${pickTags}</div>
+            <p class="note">${satellite.note || "—"}</p>
+          </article>
+          <article class="cs-card">
+            <p class="label">空倉收息 · VIX</p>
+            <p class="value">${idle.vix != null ? Number(idle.vix).toFixed(1) : "—"}</p>
+            <p class="note">${idle.note || "—"}</p>
+            <p class="note">出場規則：${regime.exitRule || "—"}</p>
+          </article>
+        `;
+
+        const board = Array.isArray(report.blueLightBoard)
+          ? [...report.blueLightBoard].sort((a, b) => {
+              const as = a.metrics?.score ?? -1;
+              const bs = b.metrics?.score ?? -1;
+              if (as !== bs) return bs - as;
+              return (a.metrics?.rsi ?? 999) - (b.metrics?.rsi ?? 999);
+            })
+          : [];
+
+        if (!board.length) {
+          CS_BOARD_BODY.innerHTML =
+            '<tr><td colspan="8" class="empty">尚未產生藍燈資料。</td></tr>';
+        } else {
+          CS_BOARD_BODY.innerHTML = board
+            .map((item) => {
+              const m = item.metrics;
+              if (!m) {
+                return `<tr>
+                  <td><strong>${item.symbol}</strong> ${item.name || ""}</td>
+                  <td>${item.group || "—"}</td>
+                  <td colspan="6" class="empty">資料不足</td>
+                </tr>`;
+              }
+              const vol =
+                m.volPercentile != null
+                  ? `${(m.volPercentile * 100).toFixed(0)}% · ${m.volBucket || ""}`
+                  : "—";
+              return `<tr style="${m.score >= 2 ? "background:#f0f9ff" : ""}">
+                <td><strong>${item.symbol}</strong> <span style="color:#64748b;font-size:0.8rem">${item.name || ""}</span></td>
+                <td>${item.group || "—"}</td>
+                <td>${Number(m.rsi).toFixed(1)}</td>
+                <td>${typeof m.distFromMa200 === "number" ? `${m.distFromMa200 > 0 ? "+" : ""}${Number(m.distFromMa200).toFixed(1)}%` : "—"}</td>
+                <td>${m.atrPct != null ? `${Number(m.atrPct).toFixed(2)}%` : "—"}</td>
+                <td>${vol}</td>
+                <td><strong>${m.score}/${m.maxScore}</strong></td>
+                <td><span class="rs-signal tone-${m.tone || "neutral"}">${m.signal}</span></td>
+              </tr>`;
+            })
+            .join("");
+        }
+
+        const improvements = Array.isArray(report.improvements)
+          ? report.improvements
+          : [];
+        CS_IMPROVEMENTS.innerHTML = improvements
+          .map((item) => {
+            const badge =
+              item.status === "live"
+                ? `<span class="rs-signal tone-risk_on">已上線監控</span>`
+                : `<span class="rs-signal tone-neutral">規劃中</span>`;
+            return `<article class="improve-row">
+              <div>
+                <span class="prio">P${item.priority}</span>
+                <strong>${item.title}</strong> ${badge}
+                <p class="strategy-meta" style="margin:6px 0 0">${item.note || ""}</p>
+              </div>
+              <div style="font-size:0.82rem;font-weight:600;color:#334155">${item.effect || ""}</div>
+            </article>`;
+          })
+          .join("");
+
+        const diagnosis = Array.isArray(report.diagnosis) ? report.diagnosis : [];
+        CS_DIAGNOSIS.innerHTML = diagnosis
+          .map(
+            (d) => `<article class="diag-card">
+              <h4>${d.problem}</h4>
+              <p class="strategy-meta" style="margin:0 0 4px">${d.evidence || ""}</p>
+              <p style="margin:0;font-size:0.8rem;color:#334155">根因：${d.rootCause || ""}</p>
+            </article>`,
+          )
+          .join("");
       }
 
       function renderScenarios(scenarios) {
@@ -632,14 +919,16 @@
         tbody.innerHTML =
           '<tr><td colspan="8" class="empty">載入中...</td></tr>';
         try {
-          const [items, summary, defense] = await Promise.all([
+          const [items, summary, defense, coreSatellite] = await Promise.all([
             fetchWatchlistData(),
             fetchRiskSummary(),
             fetchDefenseRotation(),
+            fetchCoreSatellite(),
           ]);
           riskByCode = buildRiskMap(summary);
           renderReportMeta(summary);
           renderDefenseStrategy(defense);
+          renderCoreSatellite(coreSatellite);
 
           if (!summary) {
             RISK_WARNING.style.display = "block";
