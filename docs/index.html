@@ -70,6 +70,40 @@
         color: #1d4ed8;
         border-color: #bfdbfe;
       }
+      .status-badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        border: 1px solid transparent;
+        white-space: nowrap;
+      }
+      .badge-low { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+      .badge-mid { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+      .badge-high { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+      .badge-neutral { background: #f1f5f9; color: #475569; border-color: #e2e8f0; }
+      .score-bar {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .score-track {
+        width: 64px;
+        height: 8px;
+        border-radius: 999px;
+        background: #e2e8f0;
+        overflow: hidden;
+      }
+      .score-fill {
+        height: 100%;
+        background: #2563eb;
+        border-radius: 999px;
+      }
+      table tbody tr:hover td {
+        background: #f8fafc;
+      }
       .btn-report {
         background: #eef2ff;
         color: #4338ca;
@@ -441,11 +475,9 @@
         </a>
         <a
           class="btn btn-risk"
-          href="/reports/etf-risk.md"
-          target="_blank"
-          rel="noopener noreferrer"
+          href="/etf-risk.html"
         >
-          ETF 風險報告
+          ETF 風險簡報
         </a>
       </div>
     </nav>
@@ -585,8 +617,12 @@
       </div>
 
       <div class="card">
-        <div class="card-body" style="border-bottom: 1px solid #e2e8f0">
-          <h2 style="margin: 0; font-size: 1.1rem">目前觀察名單與 ETF 風險簡報</h2>
+        <div class="card-body" style="border-bottom: 1px solid #e2e8f0; display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:center">
+          <div>
+            <h2 style="margin: 0; font-size: 1.1rem">目前觀察名單與 ETF 風險簡報</h2>
+            <p class="strategy-meta" style="margin:6px 0 0">風險 / 建議以顏色標籤區分，較易掃讀。</p>
+          </div>
+          <a class="btn btn-risk" href="/etf-risk.html">開啟可讀版簡報</a>
         </div>
         <table>
           <thead>
@@ -675,6 +711,39 @@
         if (typeof value !== "number" || Number.isNaN(value)) return "—";
         const sign = value > 0 ? "+" : "";
         return `${sign}${(value * 100).toFixed(1)}%`;
+      }
+
+      function cleanStatusLabel(text) {
+        return String(text || "—").replace(/^[^\w\u4e00-\u9fff]+/, "").trim() || "—";
+      }
+      function toneRisk(text) {
+        const t = String(text || "");
+        if (t.includes("低")) return "badge-low";
+        if (t.includes("中")) return "badge-mid";
+        if (t.includes("高")) return "badge-high";
+        return "badge-neutral";
+      }
+      function toneVerdict(text) {
+        const t = String(text || "");
+        if (t.includes("積極") || t.includes("買入")) return "badge-low";
+        if (t.includes("觀望")) return "badge-mid";
+        if (t.includes("迴避") || t.includes("謹慎")) return "badge-high";
+        return "badge-neutral";
+      }
+      function toneSentiment(text) {
+        const t = String(text || "");
+        if (t.includes("正面") || t.includes("偏多")) return "badge-low";
+        if (t.includes("負面") || t.includes("偏空")) return "badge-high";
+        return "badge-neutral";
+      }
+      function scoreFill(scoreTotal) {
+        if (typeof scoreTotal !== "number" || Number.isNaN(scoreTotal)) return 0;
+        return Math.max(0, Math.min(100, (scoreTotal / 5) * 100));
+      }
+
+      function statusBadge(text, toneFn) {
+        if (!text) return "—";
+        return `<span class="status-badge ${toneFn(text)}">${cleanStatusLabel(text)}</span>`;
       }
 
       async function fetchRiskSummary() {
@@ -1106,7 +1175,7 @@
           REPORT_META.textContent = "";
           return;
         }
-        REPORT_META.innerHTML = `ETF 風險簡報最後更新：${summary.updatedAt} · <a href="/reports/etf-risk.md" target="_blank" rel="noopener noreferrer">查看完整報告</a>`;
+        REPORT_META.innerHTML = `ETF 風險簡報最後更新：${summary.updatedAt} · <a href="/etf-risk.html">可讀版簡報</a> · <a href="/reports/etf-risk.md" target="_blank" rel="noopener noreferrer">原始 Markdown</a>`;
       }
 
       const codeInput = document.getElementById("code-input");
@@ -1181,15 +1250,24 @@
           tbody.innerHTML = items
             .map((item) => {
               const risk = riskByCode.get(normalizeCode(item.code));
+              const score =
+                risk?.score ||
+                (risk?.scoreTotal != null ? `${risk.scoreTotal}/5` : "—");
+              const fill = scoreFill(risk?.scoreTotal);
               return `
                 <tr>
                   <td class="symbol">${item.code}</td>
                   <td>${item.name || risk?.name || "—"}</td>
                   <td>${risk?.price ?? "—"}</td>
-                  <td>${risk?.risk ?? "—"}</td>
-                  <td>${risk?.score ?? "—"}</td>
-                  <td>${risk?.verdict ?? "—"}</td>
-                  <td>${risk?.sentiment ?? "—"}</td>
+                  <td>${statusBadge(risk?.risk, toneRisk)}</td>
+                  <td>
+                    <span class="score-bar">
+                      <span class="score-track"><span class="score-fill" style="width:${fill}%"></span></span>
+                      <strong>${score}</strong>
+                    </span>
+                  </td>
+                  <td>${statusBadge(risk?.verdict, toneVerdict)}</td>
+                  <td>${statusBadge(risk?.sentiment, toneSentiment)}</td>
                   <td>
                     <button class="btn btn-danger" data-code="${item.code}" type="button">
                       移除
