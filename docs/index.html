@@ -793,11 +793,28 @@
           <div id="z-guide" class="z-guide"></div>
           <div id="rs-grid" class="rs-grid"></div>
           <p class="strategy-meta" style="margin: 14px 0 0">
-            價量關係判讀與各標的 ETF 風險簡報 →
-            <a href="/etf-risk.html">開啟可讀版簡報</a>
-            ·
-            <a href="/reports/defense-rotation.json" target="_blank" rel="noopener noreferrer">原始 JSON</a>
+            <a href="#price-volume-section">價量關係 →</a>
           </p>
+        </div>
+      </div>
+
+      <div class="card" id="price-volume-section">
+        <div class="card-body" style="border-bottom: 1px solid #e2e8f0; display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:flex-start">
+          <div>
+            <h2 style="margin: 0; font-size: 1.1rem">價量關係</h2>
+            <p class="strategy-meta" style="margin:6px 0 0">
+              四大組合（價漲量增／價漲量縮／價跌量增／價跌量縮）搭配低檔・盤整・高檔位置判讀；
+              參考 5／20 日均量與連續量增天數。
+            </p>
+            <p id="pv-section-meta" class="strategy-meta" style="margin:6px 0 0">載入 SPY 價量中…</p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px">
+            <a class="btn btn-risk" href="/etf-risk.html">開啟可讀版簡報</a>
+            <a class="btn" href="/reports/defense-rotation.json" target="_blank" rel="noopener noreferrer">原始 JSON</a>
+          </div>
+        </div>
+        <div class="card-body">
+          <div id="pv-section-grid" class="spy-pulse-grid" style="margin-bottom:0"></div>
         </div>
       </div>
 
@@ -873,6 +890,8 @@
       const DEFENSE_FLOW_CHART = document.getElementById("defense-flow-chart");
       const SPY_PULSE_GRID = document.getElementById("spy-pulse-grid");
       const SPY_PULSE_META = document.getElementById("spy-pulse-meta");
+      const PV_SECTION_META = document.getElementById("pv-section-meta");
+      const PV_SECTION_GRID = document.getElementById("pv-section-grid");
       const RS_GRID = document.getElementById("rs-grid");
       const Z_GUIDE = document.getElementById("z-guide");
       const CS_META = document.getElementById("cs-meta");
@@ -1772,6 +1791,7 @@
           }
           SPY_PULSE_GRID.innerHTML =
             '<div class="spy-pulse-card"><p class="hint" style="margin:0">等待 SPY 盤面脈搏資料…</p></div>';
+          renderPriceVolumeSection(null);
           return;
         }
         if (SPY_PULSE_META) {
@@ -1780,6 +1800,67 @@
           }更新 ${pulse.updatedAt || "—"}`;
         }
         SPY_PULSE_GRID.innerHTML = buildPulseGridHtml(pulse);
+        renderPriceVolumeSection(pulse);
+      }
+
+      function renderPriceVolumeSection(pulse) {
+        if (!PV_SECTION_GRID) return;
+        const pv = pulse?.priceVolume;
+        if (!pv || pv.status !== "ok") {
+          if (PV_SECTION_META) {
+            PV_SECTION_META.textContent =
+              "等待報告更新後顯示 SPY 價量型態；各標的詳情見可讀版簡報。";
+          }
+          PV_SECTION_GRID.innerHTML =
+            '<div class="spy-pulse-card"><p class="hint" style="margin:0">價量資料尚未產生，請更新風險數據。</p></div>';
+          return;
+        }
+        if (PV_SECTION_META) {
+          PV_SECTION_META.textContent = `SPY · ${pv.pattern || "—"} · ${
+            pv.position || ""
+          } · 更新 ${pulse.updatedAt || "—"}`;
+        }
+        const tone =
+          pv.tone === "bull" ? "bull" : pv.tone === "bear" || pv.tone === "warn" ? "bear" : "";
+        const crossLabel =
+          pv.volMaCross === "golden"
+            ? "5 均量 > 20 均量"
+            : pv.volMaCross === "death"
+              ? "5 均量 < 20 均量"
+              : "均量糾結";
+        PV_SECTION_GRID.innerHTML = `
+          <div class="spy-pulse-card ${tone}">
+            <h4>SPY 價量關係</h4>
+            <div class="big">${pv.pattern || "—"}</div>
+            <p style="margin:0;font-size:0.85rem;color:#475569">${pv.position || ""} · 60 日區間 ${
+              pv.positionPct != null ? `${(pv.positionPct * 100).toFixed(0)}%` : "—"
+            }</p>
+            <ul>
+              <li><span>漲跌</span><span>${
+                pv.priceChangePct != null
+                  ? `${pv.priceChangePct > 0 ? "+" : ""}${pv.priceChangePct}%`
+                  : "—"
+              }</span></li>
+              <li><span>量 / 20 均</span><span>${
+                pv.volumeVsAvg20 != null ? `${pv.volumeVsAvg20}x` : "—"
+              }</span></li>
+              <li><span>連超 5 均量</span><span>${pv.daysAboveVolMa5 ?? 0} 日</span></li>
+              <li><span>均量交叉</span><span>${crossLabel}</span></li>
+            </ul>
+            <p style="margin:6px 0 0;font-size:0.8rem;color:#0f172a">${pv.interpretation || ""}</p>
+            <p class="hint">${pv.divergence ? `${pv.divergence} · ` : ""}${pv.note || ""}</p>
+          </div>
+          <div class="spy-pulse-card">
+            <h4>判讀原則</h4>
+            <ul>
+              <li><span>低檔量增</span><span>偏多／籌碼轉強</span></li>
+              <li><span>高檔量增</span><span>慎防出貨</span></li>
+              <li><span>盤整量增</span><span>變盤前兆</span></li>
+              <li><span>連續確認</span><span>3～5 日超 5 均量</span></li>
+            </ul>
+            <p class="hint">量增只是「有人在動作」；位置決定誰在動作。完整各標的見右側簡報。</p>
+          </div>
+        `;
       }
 
       function renderDefenseStrategy(report) {
