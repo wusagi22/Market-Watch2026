@@ -17,6 +17,22 @@ export interface RelativeStrengthMetrics {
   signal: string;
   tone: "hedge" | "risk_on" | "neutral";
   windowDays: number;
+  zScore?: number | null;
+  zMean?: number | null;
+  zStdDev?: number | null;
+  zSampleSize?: number;
+  zLookback?: number;
+  significance?: "strong" | "mild" | "normal" | "none" | "insufficient" | string;
+  zHistory?: Array<{ date: string; spread: number; zScore: number }>;
+  thresholds?: { mild: number; strong: number };
+}
+
+export interface ZScoreGuide {
+  lookback: number;
+  rsWindow: number;
+  mild: number;
+  strong: number;
+  note: string;
 }
 
 export interface RelativeStrengthItem {
@@ -65,6 +81,7 @@ export interface DefenseRotationReport {
     activeScenarioId: string | null;
   };
   regime: string;
+  zScoreGuide?: ZScoreGuide;
   scenarios: DefenseScenario[];
   relativeStrength: RelativeStrengthItem[];
   fundFlowComparison?: FundFlowItem[];

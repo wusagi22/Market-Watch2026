@@ -279,6 +279,54 @@
         font-size: 0.82rem;
         color: #334155;
       }
+      .z-guide {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin: 0 0 12px;
+      }
+      .z-chip {
+        font-size: 0.72rem;
+        padding: 3px 8px;
+        border-radius: 999px;
+        background: #f1f5f9;
+        color: #475569;
+      }
+      .z-gauge-wrap {
+        margin-top: 10px;
+      }
+      .z-gauge-meta {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.7rem;
+        color: #64748b;
+        margin-bottom: 4px;
+      }
+      .z-gauge {
+        position: relative;
+        height: 12px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #a7f3d0, #f1f5f9, #fed7aa);
+      }
+      .z-pin {
+        position: absolute;
+        top: 50%;
+        width: 12px;
+        height: 12px;
+        margin-left: -6px;
+        margin-top: -6px;
+        border-radius: 50%;
+        background: #0f172a;
+        border: 2px solid #fff;
+        box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+      }
+      .z-gauge-labels {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.65rem;
+        color: #94a3b8;
+        margin-top: 4px;
+      }
       .cs-grid {
         display: grid;
         gap: 12px;
@@ -453,10 +501,11 @@
 
           <div id="scenario-tree" class="scenario-tree"></div>
 
-          <h3 style="margin: 0 0 10px; font-size: 0.95rem">相對強度確認（近 20 交易日）</h3>
-          <p class="strategy-meta" style="margin: 0 0 12px">
-            用避險資產相對 SPY 的強弱，確認資金是否真的在避險。
+          <h3 style="margin: 0 0 10px; font-size: 0.95rem">相對強度確認（近 20 交易日 · 滾動 Z-score）</h3>
+          <p class="strategy-meta" style="margin: 0 0 8px">
+            Z = (目前 RS 價差 − 近 120 日均值) / 標準差；|Z|≥2 為顯著訊號。
           </p>
+          <div id="z-guide" class="z-guide"></div>
           <div id="rs-grid" class="rs-grid"></div>
         </div>
       </div>
@@ -542,6 +591,7 @@
       const REGIME_PILL = document.getElementById("regime-pill");
       const SCENARIO_TREE = document.getElementById("scenario-tree");
       const RS_GRID = document.getElementById("rs-grid");
+      const Z_GUIDE = document.getElementById("z-guide");
       const CS_META = document.getElementById("cs-meta");
       const CS_PHILOSOPHY = document.getElementById("cs-philosophy");
       const CS_REGIME_PILL = document.getElementById("cs-regime-pill");
@@ -826,7 +876,18 @@
           .join("");
       }
 
-      function renderRelativeStrength(items) {
+      function renderRelativeStrength(items, guide) {
+        if (Z_GUIDE) {
+          const lookback = guide?.lookback ?? 120;
+          const rsWindow = guide?.rsWindow ?? 20;
+          Z_GUIDE.innerHTML = `
+            <span class="z-chip">|Z|&lt;1 正常波動</span>
+            <span class="z-chip" style="background:#fffbeb;color:#b45309">1≤|Z|&lt;2 輕度異常</span>
+            <span class="z-chip" style="background:#fff7ed;color:#c2410c">|Z|≥2 顯著訊號</span>
+            <span class="z-chip">滾動 ${lookback} 日 · RS 窗 ${rsWindow} 日</span>
+          `;
+        }
+
         if (!Array.isArray(items) || items.length === 0) {
           RS_GRID.innerHTML =
             `<div class="rs-card"><p class="meaning" style="margin:0">尚未產生相對強度資料。點「更新風險數據」後約 2–5 分鐘可看到最新訊號。</p></div>`;
@@ -852,20 +913,54 @@
                     volume.spike ? " · 量能暴增" : ""
                   }</div>`
                 : "";
+            const z = metrics.zScore;
+            let zBlock = `<p class="strategy-meta" style="margin-top:8px">Z-score 樣本不足</p>`;
+            if (typeof z === "number" && !Number.isNaN(z)) {
+              const clamped = Math.max(-2.5, Math.min(2.5, z));
+              const left = ((clamped + 2.5) / 5) * 100;
+              const zSign = z > 0 ? "+" : "";
+              const meanPct =
+                typeof metrics.zMean === "number"
+                  ? `${(metrics.zMean * 100).toFixed(1)}%`
+                  : "—";
+              const stdPct =
+                typeof metrics.zStdDev === "number"
+                  ? `${(metrics.zStdDev * 100).toFixed(1)}%`
+                  : "—";
+              zBlock = `
+                <div class="z-gauge-wrap">
+                  <div class="z-gauge-meta">
+                    <span>Z = ${zSign}${z.toFixed(2)}</span>
+                    <span>μ ${meanPct} · σ ${stdPct}</span>
+                  </div>
+                  <div class="z-gauge"><div class="z-pin" style="left:${left}%"></div></div>
+                  <div class="z-gauge-labels"><span>−2σ 風險偏好</span><span>0</span><span>+2σ 避險</span></div>
+                </div>
+                <div class="rs-metric" style="color:#94a3b8;font-size:0.72rem">
+                  樣本 n=${metrics.zSampleSize ?? "—"} · 滾動窗 ${metrics.zLookback ?? lookbackFromGuide(guide)} 日
+                </div>
+              `;
+            }
             return `
               <article class="rs-card">
                 <p class="label">${item.label}</p>
                 <p class="meaning">${item.meaning || ""}</p>
                 <span class="rs-signal tone-${metrics.tone || "neutral"}">${metrics.signal}</span>
+                ${typeof z === "number" ? `<span class="rs-metric" style="display:inline;margin-left:8px">Z = ${z > 0 ? "+" : ""}${z.toFixed(2)}</span>` : ""}
                 <div class="rs-metric">
                   RS 價差：${pct(metrics.rsSpread)}
                   （${item.numerator} ${pct(metrics.numReturn)} / ${item.denominator} ${pct(metrics.denReturn)}）
                 </div>
+                ${zBlock}
                 ${volLine}
               </article>
             `;
           })
           .join("");
+      }
+
+      function lookbackFromGuide(guide) {
+        return guide?.lookback ?? 120;
       }
 
       function renderDefenseStrategy(report) {
@@ -875,7 +970,7 @@
           REGIME_PILL.textContent = "等待更新";
           REGIME_PILL.className = "regime-pill";
           renderScenarios(FALLBACK_SCENARIOS);
-          renderRelativeStrength([]);
+          renderRelativeStrength([], null);
           return;
         }
 
@@ -894,7 +989,7 @@
         }
 
         renderScenarios(report.scenarios);
-        renderRelativeStrength(report.relativeStrength);
+        renderRelativeStrength(report.relativeStrength, report.zScoreGuide);
       }
 
       function buildRiskMap(summary) {
