@@ -1,6 +1,6 @@
 const REPORT_LINKS = {
   buzz: "/reports/market-buzz.md",
-  risk: "/reports/etf-risk.md",
+  risk: "/etf-risk.html",
 } as const;
 
 export default function AppNav() {

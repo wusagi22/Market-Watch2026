@@ -1,6 +1,6 @@
 {
-  "version": 3,
-  "updatedAt": "2026-08-07 11:09:26",
+  "version": 4,
+  "updatedAt": "2026-08-07 11:33:22",
   "spy": {
     "price": 768.56,
     "drawdownFromHigh": 0.0036,
@@ -8,6 +8,99 @@
     "activeScenarioId": null
   },
   "regime": "訊號中性（正常波動）",
+  "spyPulse": {
+    "symbol": "SPY",
+    "updatedAt": "2026-08-07 11:33:22",
+    "movingAverages": {
+      "status": "ok",
+      "price": 768.56,
+      "ma5": 762.88,
+      "ma20": 749.26,
+      "ma30": 747.43,
+      "vsMa5": "above",
+      "vsMa20": "above",
+      "vsMa30": "above",
+      "structure": "多頭排列",
+      "distMa20Pct": 2.58
+    },
+    "turnover": {
+      "status": "ok",
+      "volume": 33043052,
+      "avgVolume20d": 49380397,
+      "volumeVsAvg": 0.67,
+      "sharesOutstanding": 917782016,
+      "turnoverPct": 3.6003,
+      "note": "換手約 3.600% · 日量相對 20 日均 0.67x"
+    },
+    "optionsOi": {
+      "status": "ok",
+      "expiries": [
+        "2026-08-07",
+        "2026-08-10"
+      ],
+      "callOi": 434093,
+      "putOi": 1073162,
+      "totalOi": 1507255,
+      "putCallOiRatio": 2.47,
+      "callVolume": 944471,
+      "putVolume": 1129250,
+      "bias": "Put 偏多（避險／看空情緒升溫）",
+      "byExpiry": [
+        {
+          "expiry": "2026-08-07",
+          "callOi": 351632,
+          "putOi": 954659,
+          "putCallOiRatio": 2.71
+        },
+        {
+          "expiry": "2026-08-10",
+          "callOi": 82461,
+          "putOi": 118503,
+          "putCallOiRatio": 1.44
+        }
+      ],
+      "note": "近月期權未平倉合計；PC>1.2 偏避險，PC<0.8 偏追漲"
+    },
+    "vwap": {
+      "status": "ok",
+      "value": 769.14,
+      "last": 768.53,
+      "biasPct": -0.079,
+      "bias": "價在 VWAP 下方（盤中偏空）",
+      "tone": "bear"
+    },
+    "openingRange": {
+      "status": "ok",
+      "minutes": 30,
+      "high": 771.53,
+      "low": 769.06,
+      "volume": 3824044,
+      "volumeSharePct": 11.6,
+      "breakout": "向下跌破開盤區間",
+      "note": "前 30 分鐘高低與量能佔全日比；量能過高常伴隨方向選擇"
+    },
+    "lateFib": {
+      "status": "ok",
+      "windowMinutes": 90,
+      "high": 769.79,
+      "low": 767.7,
+      "levels": {
+        "0": 769.79,
+        "0.236": 769.3,
+        "0.382": 768.99,
+        "0.5": 768.74,
+        "0.618": 768.5,
+        "1": 767.7
+      },
+      "retracementFromHigh": 0.603,
+      "nearest": {
+        "level": "0.618",
+        "price": 768.5
+      },
+      "note": "尾盤區間由高點回撤比例；接近 0.382/0.618 常成短線攻防"
+    },
+    "sessionDate": "2026-08-06"
+  },
   "zScoreGuide": {
     "lookback": 120,
     "rsWindow": 20,

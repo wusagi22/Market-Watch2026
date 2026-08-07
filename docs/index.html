@@ -70,6 +70,40 @@
         color: #1d4ed8;
         border-color: #bfdbfe;
       }
+      .status-badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        border: 1px solid transparent;
+        white-space: nowrap;
+      }
+      .badge-low { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+      .badge-mid { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+      .badge-high { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+      .badge-neutral { background: #f1f5f9; color: #475569; border-color: #e2e8f0; }
+      .score-bar {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .score-track {
+        width: 64px;
+        height: 8px;
+        border-radius: 999px;
+        background: #e2e8f0;
+        overflow: hidden;
+      }
+      .score-fill {
+        height: 100%;
+        background: #2563eb;
+        border-radius: 999px;
+      }
+      table tbody tr:hover td {
+        background: #f8fafc;
+      }
       .btn-report {
         background: #eef2ff;
         color: #4338ca;
@@ -192,6 +226,78 @@
         display: grid;
         gap: 12px;
         margin-bottom: 20px;
+      }
+      .spy-pulse-grid {
+        display: grid;
+        gap: 10px;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        margin-bottom: 18px;
+      }
+      .spy-pulse-card {
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 12px 14px;
+        background: #fff;
+      }
+      .spy-pulse-card.bull {
+        background: #ecfdf5;
+        border-color: #a7f3d0;
+        color: #047857;
+      }
+      .spy-pulse-card.bear {
+        background: #fff7ed;
+        border-color: #fed7aa;
+        color: #c2410c;
+      }
+      .spy-pulse-card h4 {
+        margin: 0;
+        font-size: 0.7rem;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: #64748b;
+        font-weight: 700;
+      }
+      .spy-pulse-card.bull h4,
+      .spy-pulse-card.bear h4 {
+        opacity: 0.75;
+        color: inherit;
+      }
+      .spy-pulse-card .big {
+        margin: 6px 0 4px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 1.25rem;
+        font-weight: 700;
+      }
+      .spy-pulse-card ul {
+        margin: 8px 0 0;
+        padding: 0;
+        list-style: none;
+        font-size: 0.8rem;
+      }
+      .spy-pulse-card li {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 4px;
+      }
+      .spy-pulse-card .hint {
+        margin: 8px 0 0;
+        font-size: 0.7rem;
+        color: #94a3b8;
+      }
+      .fib-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        margin-top: 8px;
+      }
+      .fib-chips span {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.68rem;
+        background: #f8fafc;
+        border-radius: 4px;
+        padding: 2px 6px;
+        color: #475569;
       }
       .scenario {
         border: 1px solid #e2e8f0;
@@ -441,11 +547,9 @@
         </a>
         <a
           class="btn btn-risk"
-          href="/reports/etf-risk.md"
-          target="_blank"
-          rel="noopener noreferrer"
+          href="/etf-risk.html"
         >
-          ETF 風險報告
+          ETF 風險簡報
         </a>
       </div>
     </nav>
@@ -498,6 +602,10 @@
             </div>
             <span id="regime-pill" class="regime-pill">—</span>
           </div>
+
+          <h3 style="margin: 0 0 6px; font-size: 0.95rem">SPY 盤面脈搏 · 指標看板</h3>
+          <p id="spy-pulse-meta" class="strategy-meta" style="margin: 0 0 10px"></p>
+          <div id="spy-pulse-grid" class="spy-pulse-grid"></div>
 
           <div id="scenario-tree" class="scenario-tree"></div>
 
@@ -585,8 +693,12 @@
       </div>
 
       <div class="card">
-        <div class="card-body" style="border-bottom: 1px solid #e2e8f0">
-          <h2 style="margin: 0; font-size: 1.1rem">目前觀察名單與 ETF 風險簡報</h2>
+        <div class="card-body" style="border-bottom: 1px solid #e2e8f0; display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:center">
+          <div>
+            <h2 style="margin: 0; font-size: 1.1rem">目前觀察名單與 ETF 風險簡報</h2>
+            <p class="strategy-meta" style="margin:6px 0 0">風險 / 建議以顏色標籤區分，較易掃讀。</p>
+          </div>
+          <a class="btn btn-risk" href="/etf-risk.html">開啟可讀版簡報</a>
         </div>
         <table>
           <thead>
@@ -618,6 +730,8 @@
       const STRATEGY_META = document.getElementById("strategy-meta");
       const REGIME_PILL = document.getElementById("regime-pill");
       const SCENARIO_TREE = document.getElementById("scenario-tree");
+      const SPY_PULSE_GRID = document.getElementById("spy-pulse-grid");
+      const SPY_PULSE_META = document.getElementById("spy-pulse-meta");
       const RS_GRID = document.getElementById("rs-grid");
       const Z_GUIDE = document.getElementById("z-guide");
       const CS_META = document.getElementById("cs-meta");
@@ -677,11 +791,44 @@
         return `${sign}${(value * 100).toFixed(1)}%`;
       }
 
+      function cleanStatusLabel(text) {
+        return String(text || "—").replace(/^[^\w\u4e00-\u9fff]+/, "").trim() || "—";
+      }
+      function toneRisk(text) {
+        const t = String(text || "");
+        if (t.includes("低")) return "badge-low";
+        if (t.includes("中")) return "badge-mid";
+        if (t.includes("高")) return "badge-high";
+        return "badge-neutral";
+      }
+      function toneVerdict(text) {
+        const t = String(text || "");
+        if (t.includes("積極") || t.includes("買入")) return "badge-low";
+        if (t.includes("觀望")) return "badge-mid";
+        if (t.includes("迴避") || t.includes("謹慎")) return "badge-high";
+        return "badge-neutral";
+      }
+      function toneSentiment(text) {
+        const t = String(text || "");
+        if (t.includes("正面") || t.includes("偏多")) return "badge-low";
+        if (t.includes("負面") || t.includes("偏空")) return "badge-high";
+        return "badge-neutral";
+      }
+      function scoreFill(scoreTotal) {
+        if (typeof scoreTotal !== "number" || Number.isNaN(scoreTotal)) return 0;
+        return Math.max(0, Math.min(100, (scoreTotal / 5) * 100));
+      }
+
+      function statusBadge(text, toneFn) {
+        if (!text) return "—";
+        return `<span class="status-badge ${toneFn(text)}">${cleanStatusLabel(text)}</span>`;
+      }
+
       async function fetchRiskSummary() {
         try {
           const response = await fetch("/reports/risk-summary.json");
           if (!response.ok) return null;
-          return response.json();
+          return await response.json();
         } catch {
           return null;
         }
@@ -691,7 +838,7 @@
         try {
           const response = await fetch("/reports/defense-rotation.json");
           if (!response.ok) return null;
-          return response.json();
+          return await response.json();
         } catch {
           return null;
         }
@@ -701,7 +848,7 @@
         try {
           const response = await fetch("/reports/core-satellite.json");
           if (!response.ok) return null;
-          return response.json();
+          return await response.json();
         } catch {
           return null;
         }
@@ -711,7 +858,7 @@
         try {
           const response = await fetch("/reports/core-satellite-backtest.json");
           if (!response.ok) return null;
-          return response.json();
+          return await response.json();
         } catch {
           return null;
         }
@@ -1063,12 +1210,159 @@
         return guide?.lookback ?? 120;
       }
 
+      function renderSpyPulse(pulse) {
+        if (!SPY_PULSE_GRID) return;
+        if (!pulse) {
+          if (SPY_PULSE_META) {
+            SPY_PULSE_META.textContent =
+              "尚未載入。更新風險數據後可看到均線、VWAP、開盤量、尾盤 Fib、換手與期權 OI。";
+          }
+          SPY_PULSE_GRID.innerHTML =
+            '<div class="spy-pulse-card"><p class="hint" style="margin:0">等待 SPY 盤面脈搏資料…</p></div>';
+          return;
+        }
+        if (SPY_PULSE_META) {
+          SPY_PULSE_META.textContent = `${
+            pulse.sessionDate ? `盤中日 ${pulse.sessionDate} · ` : ""
+          }更新 ${pulse.updatedAt || "—"}`;
+        }
+
+        const fmt = (n, d = 2) =>
+          typeof n === "number" && !Number.isNaN(n) ? n.toFixed(d) : "—";
+        const vs = (v) =>
+          v === "above" ? "上方" : v === "below" ? "下方" : v === "flat" ? "貼近" : "—";
+
+        const ma = pulse.movingAverages || {};
+        const vwap = pulse.vwap || {};
+        const orv = pulse.openingRange || {};
+        const fib = pulse.lateFib || {};
+        const turn = pulse.turnover || {};
+        const oi = pulse.optionsOi || {};
+
+        const maCard =
+          ma.status === "ok"
+            ? `<div class="spy-pulse-card">
+                <h4>收盤 / 均線</h4>
+                <div class="big">${fmt(ma.price)}</div>
+                <p style="margin:0;font-size:0.8rem;color:#475569">${ma.structure || ""}</p>
+                <ul>
+                  <li><span>MA5</span><span>${fmt(ma.ma5)} · ${vs(ma.vsMa5)}</span></li>
+                  <li><span>MA20</span><span>${fmt(ma.ma20)} · ${vs(ma.vsMa20)}${
+                    ma.distMa20Pct != null
+                      ? ` (${ma.distMa20Pct > 0 ? "+" : ""}${ma.distMa20Pct}%)`
+                      : ""
+                  }</span></li>
+                  <li><span>MA30</span><span>${fmt(ma.ma30)} · ${vs(ma.vsMa30)}</span></li>
+                </ul>
+              </div>`
+            : `<div class="spy-pulse-card"><h4>收盤 / 均線</h4><p class="hint">資料不足</p></div>`;
+
+        const vwapTone =
+          vwap.tone === "bull" ? "bull" : vwap.tone === "bear" ? "bear" : "";
+        const vwapCard =
+          vwap.status === "ok"
+            ? `<div class="spy-pulse-card ${vwapTone}">
+                <h4>VWAP · 盤中偏向</h4>
+                <div class="big">${fmt(vwap.value)}</div>
+                <p style="margin:0;font-size:0.85rem">${vwap.bias || ""}</p>
+                <p class="hint">現價 ${fmt(vwap.last)} · 偏離 ${
+                  vwap.biasPct != null
+                    ? `${vwap.biasPct > 0 ? "+" : ""}${vwap.biasPct}%`
+                    : "—"
+                }</p>
+              </div>`
+            : `<div class="spy-pulse-card"><h4>VWAP · 盤中偏向</h4><p class="hint">需盤中 5 分 K</p></div>`;
+
+        const orCard =
+          orv.status === "ok"
+            ? `<div class="spy-pulse-card">
+                <h4>前 ${orv.minutes || 30} 分鐘成交分佈</h4>
+                <p style="margin:8px 0 0;font-weight:700;font-size:0.9rem;color:#0f172a">${orv.breakout || ""}</p>
+                <ul>
+                  <li><span>區間</span><span>${fmt(orv.low)} – ${fmt(orv.high)}</span></li>
+                  <li><span>開盤量佔比</span><span>${
+                    orv.volumeSharePct != null ? `${orv.volumeSharePct}%` : "—"
+                  }</span></li>
+                </ul>
+                <p class="hint">${orv.note || ""}</p>
+              </div>`
+            : `<div class="spy-pulse-card"><h4>Opening Range</h4><p class="hint">資料不足</p></div>`;
+
+        const fibLevels = fib.levels || {};
+        const fibCard =
+          fib.status === "ok"
+            ? `<div class="spy-pulse-card">
+                <h4>尾盤斐波那契回測</h4>
+                <p style="margin:8px 0 0;font-size:0.8rem;color:#475569">尾盤 ${
+                  fib.windowMinutes || 90
+                } 分 · 高 ${fmt(fib.high)} / 低 ${fmt(fib.low)}</p>
+                <p style="margin:6px 0 0;font-weight:700;color:#0f172a">${
+                  fib.nearest
+                    ? `最近 ${fib.nearest.level} → ${fmt(fib.nearest.price)}`
+                    : ""
+                }</p>
+                <p style="margin:4px 0 0;font-family:ui-monospace,monospace;font-size:0.8rem;color:#334155">${
+                  fib.retracementFromHigh != null
+                    ? `自高點回撤 ${(fib.retracementFromHigh * 100).toFixed(1)}%`
+                    : ""
+                }</p>
+                <div class="fib-chips">
+                  ${["0.236", "0.382", "0.5", "0.618"]
+                    .map(
+                      (k) =>
+                        `<span>${k}:${fmt(fibLevels[k])}</span>`,
+                    )
+                    .join("")}
+                </div>
+                <p class="hint">${fib.note || ""}</p>
+              </div>`
+            : `<div class="spy-pulse-card"><h4>尾盤 Fib</h4><p class="hint">資料不足</p></div>`;
+
+        const turnCard =
+          turn.status === "ok"
+            ? `<div class="spy-pulse-card">
+                <h4>換手率動態</h4>
+                <div class="big">${
+                  turn.turnoverPct != null ? `${turn.turnoverPct}%` : "—"
+                }</div>
+                <p style="margin:0;font-size:0.85rem;color:#475569">量 / 20 日均 = ${
+                  turn.volumeVsAvg != null ? `${turn.volumeVsAvg}x` : "—"
+                }</p>
+                <p class="hint">${turn.note || ""}</p>
+              </div>`
+            : `<div class="spy-pulse-card"><h4>換手率</h4><p class="hint">資料不足</p></div>`;
+
+        const oiCard =
+          oi.status === "ok"
+            ? `<div class="spy-pulse-card">
+                <h4>期權未平倉 (OI)</h4>
+                <p style="margin:8px 0 0;font-weight:700;font-size:0.9rem;color:#0f172a">${
+                  oi.bias || ""
+                }</p>
+                <ul>
+                  <li><span>Put / Call OI</span><span>${Number(
+                    oi.putOi || 0,
+                  ).toLocaleString()} / ${Number(oi.callOi || 0).toLocaleString()}</span></li>
+                  <li><span>PC 比率</span><span>${fmt(oi.putCallOiRatio)}</span></li>
+                  <li><span>近月</span><span style="font-size:0.7rem">${(
+                    oi.expiries || []
+                  ).join(", ")}</span></li>
+                </ul>
+                <p class="hint">${oi.note || ""}</p>
+              </div>`
+            : `<div class="spy-pulse-card"><h4>期權 OI</h4><p class="hint">期權鏈暫不可用</p></div>`;
+
+        SPY_PULSE_GRID.innerHTML =
+          maCard + vwapCard + orCard + fibCard + turnCard + oiCard;
+      }
+
       function renderDefenseStrategy(report) {
         if (!report) {
           STRATEGY_META.textContent =
             "尚未載入策略資料。策略架構可先參考下方情境；相對強度需等報告更新。";
           REGIME_PILL.textContent = "等待更新";
           REGIME_PILL.className = "regime-pill";
+          renderSpyPulse(null);
           renderScenarios(FALLBACK_SCENARIOS);
           renderRelativeStrength([], null);
           return;
@@ -1088,6 +1382,7 @@
           REGIME_PILL.classList.add("regime-risk");
         }
 
+        renderSpyPulse(report.spyPulse);
         renderScenarios(report.scenarios);
         renderRelativeStrength(report.relativeStrength, report.zScoreGuide);
       }
@@ -1106,7 +1401,7 @@
           REPORT_META.textContent = "";
           return;
         }
-        REPORT_META.innerHTML = `ETF 風險簡報最後更新：${summary.updatedAt} · <a href="/reports/etf-risk.md" target="_blank" rel="noopener noreferrer">查看完整報告</a>`;
+        REPORT_META.innerHTML = `ETF 風險簡報最後更新：${summary.updatedAt} · <a href="/etf-risk.html">可讀版簡報</a> · <a href="/reports/etf-risk.md" target="_blank" rel="noopener noreferrer">原始 Markdown</a>`;
       }
 
       const codeInput = document.getElementById("code-input");
@@ -1132,7 +1427,7 @@
             `API 回傳非 JSON（可能未部署 Pages Functions）。Content: ${preview}`,
           );
         }
-        return response.json();
+        return await response.json();
       }
 
       async function fetchWatchlistData() {
@@ -1181,15 +1476,24 @@
           tbody.innerHTML = items
             .map((item) => {
               const risk = riskByCode.get(normalizeCode(item.code));
+              const score =
+                risk?.score ||
+                (risk?.scoreTotal != null ? `${risk.scoreTotal}/5` : "—");
+              const fill = scoreFill(risk?.scoreTotal);
               return `
                 <tr>
                   <td class="symbol">${item.code}</td>
                   <td>${item.name || risk?.name || "—"}</td>
                   <td>${risk?.price ?? "—"}</td>
-                  <td>${risk?.risk ?? "—"}</td>
-                  <td>${risk?.score ?? "—"}</td>
-                  <td>${risk?.verdict ?? "—"}</td>
-                  <td>${risk?.sentiment ?? "—"}</td>
+                  <td>${statusBadge(risk?.risk, toneRisk)}</td>
+                  <td>
+                    <span class="score-bar">
+                      <span class="score-track"><span class="score-fill" style="width:${fill}%"></span></span>
+                      <strong>${score}</strong>
+                    </span>
+                  </td>
+                  <td>${statusBadge(risk?.verdict, toneVerdict)}</td>
+                  <td>${statusBadge(risk?.sentiment, toneSentiment)}</td>
                   <td>
                     <button class="btn btn-danger" data-code="${item.code}" type="button">
                       移除

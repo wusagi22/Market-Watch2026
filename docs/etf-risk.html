@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ETF 風險簡報 | Market Watch 2026</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f1f5f9;
+        --card: #ffffff;
+        --ink: #0f172a;
+        --muted: #64748b;
+        --line: #e2e8f0;
+        --low: #047857;
+        --low-bg: #ecfdf5;
+        --mid: #b45309;
+        --mid-bg: #fffbeb;
+        --high: #b91c1c;
+        --high-bg: #fef2f2;
+        --buy: #047857;
+        --buy-bg: #ecfdf5;
+        --hold: #b45309;
+        --hold-bg: #fffbeb;
+        --avoid: #b91c1c;
+        --avoid-bg: #fef2f2;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Songti TC",
+          "Noto Serif TC", Georgia, serif;
+        background:
+          radial-gradient(1200px 500px at 10% -10%, #dbeafe 0%, transparent 55%),
+          radial-gradient(900px 400px at 100% 0%, #ecfdf5 0%, transparent 50%),
+          var(--bg);
+        color: var(--ink);
+        line-height: 1.55;
+      }
+      .nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: space-between;
+        align-items: center;
+        padding: 14px 20px;
+        background: rgba(255, 255, 255, 0.92);
+        border-bottom: 1px solid var(--line);
+        backdrop-filter: blur(8px);
+        position: sticky;
+        top: 0;
+        z-index: 10;
+      }
+      .nav a {
+        text-decoration: none;
+        font-family: ui-sans-serif, system-ui, sans-serif;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: #1e293b;
+      }
+      .nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
+      .chip-link {
+        padding: 8px 14px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: #fff;
+      }
+      .wrap {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 28px 20px 56px;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: clamp(1.75rem, 3vw, 2.25rem);
+        letter-spacing: -0.02em;
+      }
+      .lede {
+        margin: 0 0 20px;
+        color: var(--muted);
+        font-family: ui-sans-serif, system-ui, sans-serif;
+        font-size: 0.95rem;
+      }
+      .meta {
+        font-family: ui-sans-serif, system-ui, sans-serif;
+        font-size: 0.8rem;
+        color: var(--muted);
+        margin-bottom: 20px;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+        margin-bottom: 20px;
+      }
+      .stat {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 14px 16px;
+      }
+      .stat .k {
+        font-family: ui-sans-serif, system-ui, sans-serif;
+        font-size: 0.75rem;
+        color: var(--muted);
+        margin: 0 0 6px;
+      }
+      .stat .v {
+        margin: 0;
+        font-size: 1.4rem;
+        font-weight: 700;
+        font-family: ui-sans-serif, system-ui, sans-serif;
+      }
+      .filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 14px;
+        font-family: ui-sans-serif, system-ui, sans-serif;
+      }
+      .filter-btn {
+        border: 1px solid var(--line);
+        background: #fff;
+        border-radius: 999px;
+        padding: 7px 12px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        cursor: pointer;
+        color: #334155;
+      }
+      .filter-btn.active {
+        background: #0f172a;
+        color: #fff;
+        border-color: #0f172a;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+      }
+      .table-wrap { overflow-x: auto; }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-family: ui-sans-serif, system-ui, sans-serif;
+        font-size: 0.9rem;
+      }
+      th {
+        text-align: left;
+        padding: 12px 14px;
+        background: #f8fafc;
+        color: #475569;
+        font-size: 0.75rem;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        border-bottom: 1px solid var(--line);
+        white-space: nowrap;
+      }
+      td {
+        padding: 14px;
+        border-bottom: 1px solid #f1f5f9;
+        vertical-align: middle;
+      }
+      tr:hover td { background: #f8fafc; }
+      .code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-weight: 700;
+        font-size: 0.95rem;
+      }
+      .name { color: #475569; font-size: 0.82rem; }
+      .price {
+        font-variant-numeric: tabular-nums;
+        font-weight: 600;
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        white-space: nowrap;
+        border: 1px solid transparent;
+      }
+      .badge-low { background: var(--low-bg); color: var(--low); border-color: #a7f3d0; }
+      .badge-mid { background: var(--mid-bg); color: var(--mid); border-color: #fde68a; }
+      .badge-high { background: var(--high-bg); color: var(--high); border-color: #fecaca; }
+      .badge-buy { background: var(--buy-bg); color: var(--buy); border-color: #a7f3d0; }
+      .badge-hold { background: var(--hold-bg); color: var(--hold); border-color: #fde68a; }
+      .badge-avoid { background: var(--avoid-bg); color: var(--avoid); border-color: #fecaca; }
+      .badge-neutral { background: #f1f5f9; color: #475569; border-color: #e2e8f0; }
+      .score-bar {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .score-track {
+        width: 72px;
+        height: 8px;
+        border-radius: 999px;
+        background: #e2e8f0;
+        overflow: hidden;
+      }
+      .score-fill {
+        height: 100%;
+        background: #2563eb;
+        border-radius: 999px;
+      }
+      .vol {
+        max-width: 220px;
+        color: #64748b;
+        font-size: 0.78rem;
+        line-height: 1.4;
+      }
+      .legend {
+        margin-top: 18px;
+        display: grid;
+        gap: 10px;
+        grid-template-columns: 1fr 1fr;
+        font-family: ui-sans-serif, system-ui, sans-serif;
+      }
+      .legend article {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 14px 16px;
+      }
+      .legend h3 {
+        margin: 0 0 8px;
+        font-size: 0.9rem;
+      }
+      .legend p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.8rem;
+      }
+      .empty {
+        padding: 28px;
+        text-align: center;
+        color: var(--muted);
+        font-family: ui-sans-serif, system-ui, sans-serif;
+      }
+      @media (max-width: 800px) {
+        .stats { grid-template-columns: 1fr 1fr; }
+        .legend { grid-template-columns: 1fr; }
+        .vol { max-width: 140px; }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="nav">
+      <a href="/">← 觀察名單</a>
+      <div class="nav-links">
+        <a class="chip-link" href="/reports/market-buzz.md" target="_blank" rel="noopener noreferrer">市場情緒 Markdown</a>
+        <a class="chip-link" href="/reports/etf-risk.md" target="_blank" rel="noopener noreferrer">原始 Markdown</a>
+      </div>
+    </nav>
+
+    <div class="wrap">
+      <h1>ETF 風險簡報</h1>
+      <p class="lede">
+        用燈號快速掃描風險、五層評分與買入建議。資料來自每日 etf-monitor 量化規則。
+      </p>
+      <p id="meta" class="meta">載入中...</p>
+
+      <div class="stats" id="stats"></div>
+      <div class="filters" id="filters"></div>
+
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>標的</th>
+                <th>收盤</th>
+                <th>風險</th>
+                <th>五層評分</th>
+                <th>買入建議</th>
+                <th>情緒</th>
+                <th>量價</th>
+              </tr>
+            </thead>
+            <tbody id="tbody">
+              <tr><td colspan="7" class="empty">載入中...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="legend">
+        <article>
+          <h3>風險燈號</h3>
+          <p>低：波動與回撤可控 · 中：需控部位 · 高：波動大或回撤深，槓桿標的常見。</p>
+        </article>
+        <article>
+          <h3>五層評分 / 建議</h3>
+          <p>滿分 5（均線動能 + MACD）。≥4 積極買入 · ≥2 觀望 · 低於 2 謹慎迴避。</p>
+        </article>
+      </div>
+    </div>
+
+    <script>
+      const META = document.getElementById("meta");
+      const STATS = document.getElementById("stats");
+      const FILTERS = document.getElementById("filters");
+      const TBODY = document.getElementById("tbody");
+
+      let items = [];
+      let activeFilter = "all";
+
+      function toneRisk(text) {
+        const t = String(text || "");
+        if (t.includes("低")) return "badge-low";
+        if (t.includes("中")) return "badge-mid";
+        if (t.includes("高")) return "badge-high";
+        return "badge-neutral";
+      }
+      function toneVerdict(text) {
+        const t = String(text || "");
+        if (t.includes("積極") || t.includes("買入")) return "badge-buy";
+        if (t.includes("觀望")) return "badge-hold";
+        if (t.includes("迴避") || t.includes("謹慎")) return "badge-avoid";
+        return "badge-neutral";
+      }
+      function toneSentiment(text) {
+        const t = String(text || "");
+        if (t.includes("正面") || t.includes("偏多")) return "badge-buy";
+        if (t.includes("負面") || t.includes("偏空")) return "badge-avoid";
+        return "badge-neutral";
+      }
+      function cleanLabel(text) {
+        return String(text || "—").replace(/^[^\w\u4e00-\u9fff]+/, "").trim() || "—";
+      }
+      function scorePct(scoreTotal) {
+        if (typeof scoreTotal !== "number" || Number.isNaN(scoreTotal)) return 0;
+        return Math.max(0, Math.min(100, (scoreTotal / 5) * 100));
+      }
+
+      function matchesFilter(item) {
+        if (activeFilter === "all") return true;
+        if (activeFilter === "high") return String(item.risk || "").includes("高");
+        if (activeFilter === "buy") return String(item.verdict || "").includes("積極");
+        if (activeFilter === "avoid") return String(item.verdict || "").includes("迴避") || String(item.verdict || "").includes("謹慎");
+        return true;
+      }
+
+      function renderStats(list) {
+        const high = list.filter((i) => String(i.risk || "").includes("高")).length;
+        const buy = list.filter((i) => String(i.verdict || "").includes("積極")).length;
+        const avoid = list.filter(
+          (i) => String(i.verdict || "").includes("迴避") || String(i.verdict || "").includes("謹慎"),
+        ).length;
+        STATS.innerHTML = `
+          <div class="stat"><p class="k">監測標的</p><p class="v">${list.length}</p></div>
+          <div class="stat"><p class="k">高風險</p><p class="v" style="color:var(--high)">${high}</p></div>
+          <div class="stat"><p class="k">積極買入</p><p class="v" style="color:var(--buy)">${buy}</p></div>
+          <div class="stat"><p class="k">謹慎迴避</p><p class="v" style="color:var(--avoid)">${avoid}</p></div>
+        `;
+      }
+
+      function renderFilters() {
+        const opts = [
+          ["all", "全部"],
+          ["high", "只看高風險"],
+          ["buy", "只看積極買入"],
+          ["avoid", "只看謹慎迴避"],
+        ];
+        FILTERS.innerHTML = opts
+          .map(
+            ([id, label]) =>
+              `<button type="button" class="filter-btn${activeFilter === id ? " active" : ""}" data-filter="${id}">${label}</button>`,
+          )
+          .join("");
+        FILTERS.querySelectorAll("button").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeFilter = btn.getAttribute("data-filter");
+            render();
+          });
+        });
+      }
+
+      function renderTable(list) {
+        const rows = list.filter(matchesFilter);
+        if (!rows.length) {
+          TBODY.innerHTML = `<tr><td colspan="7" class="empty">此篩選沒有標的</td></tr>`;
+          return;
+        }
+        TBODY.innerHTML = rows
+          .map((item) => {
+            const score = item.score || (item.scoreTotal != null ? `${item.scoreTotal}/5` : "—");
+            const fill = scorePct(item.scoreTotal);
+            return `<tr>
+              <td>
+                <div class="code">${item.code}</div>
+                <div class="name">${item.name || ""}</div>
+              </td>
+              <td class="price">${item.price ?? "—"}</td>
+              <td><span class="badge ${toneRisk(item.risk)}">${cleanLabel(item.risk)}</span></td>
+              <td>
+                <span class="score-bar">
+                  <span class="score-track"><span class="score-fill" style="width:${fill}%"></span></span>
+                  <strong>${score}</strong>
+                </span>
+              </td>
+              <td><span class="badge ${toneVerdict(item.verdict)}">${cleanLabel(item.verdict)}</span></td>
+              <td><span class="badge ${toneSentiment(item.sentiment)}">${cleanLabel(item.sentiment)}</span></td>
+              <td class="vol">${item.volumeStatus || "—"}</td>
+            </tr>`;
+          })
+          .join("");
+      }
+
+      function render() {
+        renderFilters();
+        renderStats(items);
+        renderTable(items);
+      }
+
+      async function main() {
+        try {
+          const res = await fetch("/reports/risk-summary.json");
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          items = Array.isArray(data.items) ? data.items : [];
+          META.textContent = `最後更新：${data.updatedAt || "—"} · 共 ${items.length} 檔`;
+          render();
+        } catch (err) {
+          META.textContent = "無法載入風險簡報資料";
+          TBODY.innerHTML = `<tr><td colspan="7" class="empty">${err instanceof Error ? err.message : "載入失敗"}</td></tr>`;
+        }
+      }
+
+      main();
+    </script>
+  </body>
+</html>

@@ -71,6 +71,85 @@ export interface RatioSeriesPoint {
   indexed: number;
 }
 
+export interface SpyMovingAverages {
+  status: string;
+  price?: number;
+  ma5?: number | null;
+  ma20?: number | null;
+  ma30?: number | null;
+  vsMa5?: string | null;
+  vsMa20?: string | null;
+  vsMa30?: string | null;
+  structure?: string;
+  distMa20Pct?: number | null;
+}
+
+export interface SpyVwap {
+  status: string;
+  value?: number | null;
+  last?: number;
+  biasPct?: number | null;
+  bias?: string;
+  tone?: "bull" | "bear" | "neutral" | string;
+}
+
+export interface SpyOpeningRange {
+  status: string;
+  minutes?: number;
+  high?: number;
+  low?: number;
+  volume?: number;
+  volumeSharePct?: number | null;
+  breakout?: string;
+  note?: string;
+}
+
+export interface SpyLateFib {
+  status: string;
+  windowMinutes?: number;
+  high?: number;
+  low?: number;
+  levels?: Record<string, number>;
+  retracementFromHigh?: number | null;
+  nearest?: { level: string; price: number } | null;
+  note?: string;
+}
+
+export interface SpyTurnover {
+  status: string;
+  volume?: number;
+  avgVolume20d?: number | null;
+  volumeVsAvg?: number | null;
+  sharesOutstanding?: number | null;
+  turnoverPct?: number | null;
+  note?: string;
+}
+
+export interface SpyOptionsOi {
+  status: string;
+  expiries?: string[];
+  callOi?: number;
+  putOi?: number;
+  totalOi?: number;
+  putCallOiRatio?: number | null;
+  callVolume?: number;
+  putVolume?: number;
+  bias?: string;
+  note?: string;
+}
+
+export interface SpyMarketPulse {
+  symbol: string;
+  updatedAt: string;
+  sessionDate?: string | null;
+  movingAverages: SpyMovingAverages;
+  turnover: SpyTurnover;
+  optionsOi: SpyOptionsOi;
+  vwap: SpyVwap;
+  openingRange: SpyOpeningRange;
+  lateFib: SpyLateFib;
+}
+
 export interface DefenseRotationReport {
   version: number;
   updatedAt: string;
@@ -81,6 +160,7 @@ export interface DefenseRotationReport {
     activeScenarioId: string | null;
   };
   regime: string;
+  spyPulse?: SpyMarketPulse | null;
   zScoreGuide?: ZScoreGuide;
   scenarios: DefenseScenario[];
   relativeStrength: RelativeStrengthItem[];
