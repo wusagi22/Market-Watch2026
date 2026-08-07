@@ -7,6 +7,8 @@
 
 import re
 import datetime
+import json
+from pathlib import Path
 import requests
 import feedparser
 from collections import Counter
@@ -367,6 +369,55 @@ def write_market_buzz(
     print("📰 MARKET_BUZZ.md 已更新")
 
 
+def write_market_buzz_json(
+    topics: dict,
+    fear_greed: dict,
+    hot_tickers: list[tuple],
+    total_count: int,
+    fingpt_brief: str | None = None,
+) -> None:
+    """輸出 market-buzz.json 供 Pages UI 讀取 FinGPT 解讀。"""
+    engine = fingpt_mode()
+    active = engine not in ("", "off", "0", "false", "vader")
+    payload = {
+        "version": 1,
+        "updatedAt": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        "headlineCount": total_count,
+        "fingpt": {
+            "engine": engine if active else "off",
+            "available": bool(fingpt_brief),
+            "brief": fingpt_brief,
+            "hint": (
+                None
+                if fingpt_brief
+                else (
+                    "FinGPT 未產出：請在 GitHub Secrets 設定 OPENROUTER_API_KEY，"
+                    "或本地 export FINGPT_MODE=openrouter"
+                )
+            ),
+        },
+        "fearGreed": fear_greed,
+        "topTopics": [
+            {
+                "name": name,
+                "count": data.get("count"),
+                "sentiment": data.get("sentiment"),
+            }
+            for name, data in list(topics.items())[:8]
+        ],
+        "hotTickers": [{"symbol": t, "count": c} for t, c in hot_tickers[:10]],
+    }
+    out_paths = [
+        Path("etf-monitor/data/market-buzz.json"),
+        Path("docs/reports/market-buzz.json"),
+    ]
+    text = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
+    for path in out_paths:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+    print("📰 market-buzz.json 已更新")
+
+
 def print_buzz_summary(topics: dict, fear_greed: dict, hot_tickers: list[tuple]) -> None:
     """終端機快速摘要"""
     now = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
@@ -414,6 +465,13 @@ def run_market_buzz() -> None:
         fear_greed,
         hot_tickers,
         headlines,
+        len(headlines),
+        fingpt_brief=brief,
+    )
+    write_market_buzz_json(
+        topics,
+        fear_greed,
+        hot_tickers,
         len(headlines),
         fingpt_brief=brief,
     )

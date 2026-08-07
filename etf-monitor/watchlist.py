@@ -124,9 +124,10 @@ KNOWN_META: dict[str, dict[str, str]] = {
 }
 
 
-class WatchlistItem(TypedDict):
+class WatchlistItem(TypedDict, total=False):
     symbol: str
     name: str
+    createdAt: str | None
 
 
 def _normalize_symbol(symbol: str) -> str:
@@ -152,7 +153,11 @@ def _coerce_items(raw_items: list[object]) -> list[WatchlistItem]:
         if not symbol or symbol in seen:
             continue
         seen.add(symbol)
-        result.append({"symbol": symbol, "name": name})
+        row: WatchlistItem = {"symbol": symbol, "name": name}
+        created = item.get("createdAt") or item.get("created_at")
+        if created:
+            row["createdAt"] = str(created)
+        result.append(row)
 
     return result
 
@@ -183,15 +188,21 @@ def _load_watchlist_items_from_neon() -> list[WatchlistItem] | None:
 
         with psycopg.connect(database_url) as conn:
             with conn.cursor() as cur:
-                cur.execute("SELECT code, name FROM watchlist ORDER BY id ASC")
+                cur.execute(
+                    "SELECT code, name, created_at FROM watchlist ORDER BY id ASC"
+                )
                 rows = cur.fetchall()
     except Exception as exc:
         print(f"⚠️ 無法從 Neon 讀取監測名單，改用本地 JSON：{exc}")
         return None
 
     raw_items: list[object] = [
-        {"code": str(code or ""), "name": name}
-        for code, name in rows
+        {
+            "code": str(code or ""),
+            "name": name,
+            "created_at": created_at.isoformat() if created_at else None,
+        }
+        for code, name, created_at in rows
     ]
     return _coerce_items(raw_items)
 
@@ -272,6 +283,7 @@ def sync_pages_reports() -> None:
     mappings = {
         report_dir / "README.md": PAGES_REPORTS_DIR / "etf-risk.md",
         report_dir / "MARKET_BUZZ.md": PAGES_REPORTS_DIR / "market-buzz.md",
+        report_dir / "data" / "market-buzz.json": PAGES_REPORTS_DIR / "market-buzz.json",
     }
     for src, dest in mappings.items():
         if src.exists():
