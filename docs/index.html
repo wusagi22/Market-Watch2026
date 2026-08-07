@@ -788,7 +788,7 @@
           <div>
             <h2 style="margin: 0; font-size: 1.1rem">目前觀察名單與 ETF 風險簡報</h2>
             <p class="strategy-meta" style="margin:6px 0 0">
-              依「最近新增」與戰略分類分組；每檔含 MA / 量能 / VWAP / 開盤量 / 尾盤 Fib / 換手 / 期權 OI。
+              依「最近新增」與戰略分類分組；每檔含 MA / 價量關係 / VWAP / 開盤量 / 尾盤 Fib / 換手 / 期權 OI。
             </p>
           </div>
           <a class="btn btn-risk" href="/etf-risk.html">開啟可讀版簡報</a>
@@ -984,6 +984,23 @@
       function scoreFill(scoreTotal) {
         if (typeof scoreTotal !== "number" || Number.isNaN(scoreTotal)) return 0;
         return Math.max(0, Math.min(100, (scoreTotal / 5) * 100));
+      }
+
+      function tonePriceVolumeBadge(tone) {
+        if (tone === "bull") return "badge-low";
+        if (tone === "bear") return "badge-high";
+        if (tone === "warn") return "badge-mid";
+        return "badge-neutral";
+      }
+      function priceVolumeBadge(pv, fallbackText) {
+        if (pv?.status === "ok" && pv.pattern) {
+          const label = `${pv.pattern} · ${pv.position || ""}`;
+          return `<span class="status-badge ${tonePriceVolumeBadge(pv.tone)}">${cleanStatusLabel(label)}</span>`;
+        }
+        if (fallbackText) {
+          return statusBadge(fallbackText, toneSentiment);
+        }
+        return "";
       }
 
       function statusBadge(text, toneFn) {
@@ -1335,6 +1352,7 @@
           v === "above" ? "上方" : v === "below" ? "下方" : v === "flat" ? "貼近" : "—";
 
         const ma = pulse.movingAverages || {};
+        const pv = pulse.priceVolume || {};
         const vwap = pulse.vwap || {};
         const orv = pulse.openingRange || {};
         const fib = pulse.lateFib || {};
@@ -1358,6 +1376,39 @@
                 </ul>
               </div>`
             : `<div class="spy-pulse-card"><h4>收盤 / 均線</h4><p class="hint">資料不足</p></div>`;
+
+        const pvTone =
+          pv.tone === "bull" ? "bull" : pv.tone === "bear" ? "bear" : pv.tone === "warn" ? "bear" : "";
+        const pvCrossLabel =
+          pv.volMaCross === "golden"
+            ? "5 均量 > 20 均量"
+            : pv.volMaCross === "death"
+              ? "5 均量 < 20 均量"
+              : "均量糾結";
+        const pvCard =
+          pv.status === "ok"
+            ? `<div class="spy-pulse-card ${pvTone}">
+                <h4>價量關係</h4>
+                <div class="big">${pv.pattern || "—"}</div>
+                <p style="margin:0;font-size:0.85rem;color:#475569">${pv.position || ""} · 60 日區間 ${
+                  pv.positionPct != null ? `${(pv.positionPct * 100).toFixed(0)}%` : "—"
+                }</p>
+                <ul>
+                  <li><span>漲跌</span><span>${
+                    pv.priceChangePct != null
+                      ? `${pv.priceChangePct > 0 ? "+" : ""}${pv.priceChangePct}%`
+                      : "—"
+                  }</span></li>
+                  <li><span>量 / 20 均</span><span>${
+                    pv.volumeVsAvg20 != null ? `${pv.volumeVsAvg20}x` : "—"
+                  }</span></li>
+                  <li><span>連超 5 均量</span><span>${pv.daysAboveVolMa5 ?? 0} 日</span></li>
+                  <li><span>均量交叉</span><span>${pvCrossLabel}</span></li>
+                </ul>
+                <p style="margin:6px 0 0;font-size:0.8rem;color:#0f172a">${pv.interpretation || ""}</p>
+                <p class="hint">${pv.divergence ? `${pv.divergence} · ` : ""}${pv.note || ""}</p>
+              </div>`
+            : `<div class="spy-pulse-card"><h4>價量關係</h4><p class="hint">${pv.detail || "資料不足"}</p></div>`;
 
         const vwapTone =
           vwap.tone === "bull" ? "bull" : vwap.tone === "bear" ? "bear" : "";
@@ -1461,7 +1512,7 @@
               </div>`
             : `<div class="spy-pulse-card"><h4>期權 OI</h4><p class="hint">${oiHint}</p></div>`;
 
-        return maCard + vwapCard + orCard + fibCard + turnCard + oiCard;
+        return maCard + pvCard + vwapCard + orCard + fibCard + turnCard + oiCard;
       }
 
       function renderSpyPulse(pulse) {
@@ -1469,7 +1520,7 @@
         if (!pulse) {
           if (SPY_PULSE_META) {
             SPY_PULSE_META.textContent =
-              "尚未載入。更新風險數據後可看到均線、VWAP、開盤量、尾盤 Fib、換手與期權 OI。";
+              "尚未載入。更新風險數據後可看到均線、價量關係、VWAP、開盤量、尾盤 Fib、換手與期權 OI。";
           }
           SPY_PULSE_GRID.innerHTML =
             '<div class="spy-pulse-card"><p class="hint" style="margin:0">等待 SPY 盤面脈搏資料…</p></div>';
@@ -1595,6 +1646,7 @@
           scoreTotal: risk?.scoreTotal,
           verdict: risk?.verdict,
           volumeStatus: risk?.volumeStatus,
+          priceVolume: risk?.priceVolume || risk?.pulse?.priceVolume || null,
           sentiment: risk?.sentiment,
           pulse: risk?.pulse || null,
         };
@@ -1633,6 +1685,8 @@
         const sessionNote = row.pulse?.sessionDate
           ? `盤中日 ${row.pulse.sessionDate}`
           : "盤面資料待更新";
+        const pv = row.priceVolume || row.pulse?.priceVolume;
+        const pvBadge = priceVolumeBadge(pv, row.volumeStatus);
         return `
           <article class="wl-card${row.isNew ? " is-new" : ""}">
             <div class="wl-head">
@@ -1654,6 +1708,7 @@
               </span>
               ${statusBadge(row.verdict, toneVerdict)}
               ${statusBadge(row.sentiment, toneSentiment)}
+              ${pvBadge}
             </div>
             <div class="wl-pulse-grid">${buildPulseGridHtml(row.pulse)}</div>
           </article>

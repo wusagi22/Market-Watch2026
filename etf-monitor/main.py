@@ -488,6 +488,11 @@ def write_risk_summary_json(results: list[dict], watchlist_items: list[dict]) ->
                 "scoreTotal": sc["total"] if sc else None,
                 "verdict": sc["verdict"] if sc else None,
                 "volumeStatus": vol["detail"] if vol else None,
+                "priceVolume": (
+                    vol.get("priceVolume")
+                    if vol and vol.get("priceVolume")
+                    else (pulse or {}).get("priceVolume")
+                ),
                 "sentiment": sent["label"] if sent else "⚠️ 無資料",
                 "pulse": pulse,
             }
