@@ -4,6 +4,7 @@ import type {
 } from "@/services/defenseRotationApi";
 import DefenseFlowChart from "@/components/DefenseFlowChart";
 import FundFlowComparisonTable from "@/components/FundFlowComparisonTable";
+import ZScoreGauge from "@/components/ZScoreGauge";
 
 const FALLBACK_SCENARIOS = [
   {
@@ -156,11 +157,27 @@ export default function DefenseStrategyPanel({
       )}
 
       <h3 className="mt-6 text-sm font-medium text-gray-900">
-        相對強度確認（近 20 交易日）
+        相對強度確認（近 20 交易日 · 滾動 Z-score）
       </h3>
       <p className="mt-1 mb-3 text-xs text-gray-500">
-        用避險資產相對 SPY 的強弱，確認資金是否真的在避險。
+        {report?.zScoreGuide?.note ??
+          "用避險資產相對 SPY 的強弱，確認資金是否真的在避險。訊號改以滾動歷史標準差（Z-score）判定顯著性。"}
       </p>
+      <div className="mb-3 flex flex-wrap gap-2 text-[11px] text-gray-500">
+        <span className="rounded-full bg-slate-100 px-2 py-0.5">|Z|&lt;1 正常波動</span>
+        <span className="rounded-full bg-amber-50 px-2 py-0.5 text-amber-700">
+          1≤|Z|&lt;2 輕度異常
+        </span>
+        <span className="rounded-full bg-orange-50 px-2 py-0.5 text-orange-700">
+          |Z|≥2 顯著訊號
+        </span>
+        {report?.zScoreGuide ? (
+          <span className="rounded-full border border-slate-200 px-2 py-0.5">
+            滾動 {report.zScoreGuide.lookback} 日 · RS 窗{" "}
+            {report.zScoreGuide.rsWindow} 日
+          </span>
+        ) : null}
+      </div>
 
       <div className="grid gap-3 md:grid-cols-2">
         {(report?.relativeStrength ?? []).length === 0 ? (
@@ -181,16 +198,44 @@ export default function DefenseStrategyPanel({
               </p>
               {item.metrics ? (
                 <>
-                  <span
-                    className={`inline-block rounded-full px-2 py-0.5 text-[11px] font-semibold ${toneClass(item.metrics.tone)}`}
-                  >
-                    {item.metrics.signal}
-                  </span>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span
+                      className={`inline-block rounded-full px-2 py-0.5 text-[11px] font-semibold ${toneClass(item.metrics.tone)}`}
+                    >
+                      {item.metrics.signal}
+                    </span>
+                    {typeof item.metrics.zScore === "number" ? (
+                      <span className="font-mono text-[11px] text-gray-600">
+                        Z = {item.metrics.zScore > 0 ? "+" : ""}
+                        {item.metrics.zScore.toFixed(2)}
+                        {item.metrics.significance === "strong"
+                          ? " · 顯著"
+                          : item.metrics.significance === "mild"
+                            ? " · 輕度"
+                            : ""}
+                      </span>
+                    ) : null}
+                  </div>
                   <p className="mt-2 text-xs text-gray-700">
                     RS 價差：{pct(item.metrics.rsSpread)}（{item.numerator}{" "}
                     {pct(item.metrics.numReturn)} / {item.denominator}{" "}
                     {pct(item.metrics.denReturn)}）
                   </p>
+                  <ZScoreGauge
+                    zScore={item.metrics.zScore}
+                    mean={item.metrics.zMean}
+                    stdDev={item.metrics.zStdDev}
+                    mild={item.metrics.thresholds?.mild ?? 1}
+                    strong={item.metrics.thresholds?.strong ?? 2}
+                  />
+                  {item.metrics.zSampleSize ? (
+                    <p className="mt-1 text-[10px] text-gray-400">
+                      樣本 n={item.metrics.zSampleSize}
+                      {item.metrics.zLookback
+                        ? ` · 滾動窗 ${item.metrics.zLookback} 日`
+                        : ""}
+                    </p>
+                  ) : null}
                   {item.volume ? (
                     <p className="mt-1 text-xs text-gray-700">
                       SH 成交量：近值 / 20日均 = {item.volume.multiple.toFixed(2)}
