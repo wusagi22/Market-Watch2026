@@ -1,0 +1,296 @@
+{
+  "version": 1,
+  "updatedAt": "2026-08-07 09:27:13",
+  "summary": "核心 60% VOO · 衛星空倉收息 · 多頭狀態",
+  "philosophy": "核心長持 + 衛星擇時 + 空倉收息：維持低頻低回撤，降低機會成本",
+  "diagnosis": [
+    {
+      "problem": "信號過少",
+      "evidence": "單標的藍燈在牛市極少觸發",
+      "rootCause": "RSI+跌深門檻過嚴"
+    },
+    {
+      "problem": "機會成本致命",
+      "evidence": "空手時間過長，現金無收益",
+      "rootCause": "全進全出導致資金閒置"
+    },
+    {
+      "problem": "中波標的尷尬",
+      "evidence": "固定 ATR 閾值不夠極致",
+      "rootCause": "應用相對波動率分位數"
+    },
+    {
+      "problem": "缺乏趨勢參與",
+      "evidence": "純均值回歸抓不到主升浪",
+      "rootCause": "需 regime 切換出場邏輯"
+    }
+  ],
+  "improvements": [
+    {
+      "priority": 1,
+      "id": "idle_sgov",
+      "title": "空倉轉 SGOV",
+      "effect": "VOO 策略約 +15~20%（5年複利）",
+      "difficulty": 1,
+      "status": "live",
+      "note": "無藍燈時持有短債收息；VIX 升高時部分轉 TLT"
+    },
+    {
+      "priority": 2,
+      "id": "core_satellite",
+      "title": "核心-衛星 60/40",
+      "effect": "報酬接近 B&H，回撤約減半",
+      "difficulty": 2,
+      "status": "live",
+      "note": "核心 VOO 長持；衛星只在極端恐慌加碼"
+    },
+    {
+      "priority": 3,
+      "id": "multi_rotation",
+      "title": "多標的藍燈輪動",
+      "effect": "交易次數 2→約 10 次，資金效率↑",
+      "difficulty": 3,
+      "status": "live",
+      "note": "每日掃描籃子，只交易藍燈分數最高的前 2 名"
+    },
+    {
+      "priority": 4,
+      "id": "regime_switch",
+      "title": "趨勢狀態切換",
+      "effect": "牛市參與度大幅提升",
+      "difficulty": 4,
+      "status": "live",
+      "note": "多頭：寬移動停損讓獲利奔跑；空頭：維持藍進紅出"
+    },
+    {
+      "priority": 5,
+      "id": "garch_sizing",
+      "title": "GARCH 動態倉位",
+      "effect": "風險調整後報酬提升",
+      "difficulty": 5,
+      "status": "planned",
+      "note": "需 arch 模組；以波動聚集預測動態加減碼"
+    }
+  ],
+  "regime": {
+    "state": "bull",
+    "label": "多頭狀態",
+    "aboveMa200": true,
+    "vix": 15.15,
+    "exitRule": "藍燈進場後改用寬移動停損，讓獲利奔跑"
+  },
+  "allocation": {
+    "core": {
+      "symbol": "VOO",
+      "weight": 0.6,
+      "note": "長期持有，不擇時"
+    },
+    "satelliteWeight": 0.4,
+    "satellite": {
+      "mode": "idle",
+      "label": "衛星空倉收息",
+      "picks": [
+        {
+          "symbol": "SGOV",
+          "weight": 0.4
+        },
+        {
+          "symbol": "TLT",
+          "weight": 0.0
+        }
+      ],
+      "note": "平常市況：空倉全部轉入 SGOV 收息"
+    },
+    "idleCash": {
+      "vix": 15.15,
+      "mode": "calm",
+      "weights": {
+        "SGOV": 1.0,
+        "TLT": 0.0
+      },
+      "note": "平常市況：空倉全部轉入 SGOV 收息"
+    }
+  },
+  "blueLightBoard": [
+    {
+      "symbol": "XLK",
+      "name": "科技",
+      "group": "進攻",
+      "status": "ok",
+      "metrics": {
+        "rsi": 56.6,
+        "distFromMa200": 18.84,
+        "atrPct": 2.97,
+        "volPercentile": 0.87,
+        "volBucket": "high",
+        "thresholdRsi": 35.0,
+        "thresholdDist": -8.0,
+        "score": 0,
+        "maxScore": 2,
+        "signal": "紅燈",
+        "tone": "red",
+        "price": 185.33
+      }
+    },
+    {
+      "symbol": "SMH",
+      "name": "半導體",
+      "group": "進攻",
+      "status": "ok",
+      "metrics": {
+        "rsi": 50.2,
+        "distFromMa200": 25.66,
+        "atrPct": 4.41,
+        "volPercentile": 0.85,
+        "volBucket": "high",
+        "thresholdRsi": 35.0,
+        "thresholdDist": -8.0,
+        "score": 0,
+        "maxScore": 2,
+        "signal": "紅燈",
+        "tone": "red",
+        "price": 571.48
+      }
+    },
+    {
+      "symbol": "VOO",
+      "name": "S&P 500",
+      "group": "大盤",
+      "status": "ok",
+      "metrics": {
+        "rsi": 63.9,
+        "distFromMa200": 9.88,
+        "atrPct": 1.2,
+        "volPercentile": 0.65,
+        "volBucket": "mid",
+        "thresholdRsi": 30.0,
+        "thresholdDist": -5.0,
+        "score": 0,
+        "maxScore": 2,
+        "signal": "紅燈",
+        "tone": "red",
+        "price": 706.4
+      }
+    },
+    {
+      "symbol": "QQQ",
+      "name": "Nasdaq 100",
+      "group": "大盤",
+      "status": "ok",
+      "metrics": {
+        "rsi": 54.4,
+        "distFromMa200": 10.6,
+        "atrPct": 2.11,
+        "volPercentile": 0.87,
+        "volBucket": "high",
+        "thresholdRsi": 35.0,
+        "thresholdDist": -8.0,
+        "score": 0,
+        "maxScore": 2,
+        "signal": "紅燈",
+        "tone": "red",
+        "price": 714.65
+      }
+    },
+    {
+      "symbol": "IWM",
+      "name": "羅素 2000",
+      "group": "大盤",
+      "status": "ok",
+      "metrics": {
+        "rsi": 55.6,
+        "distFromMa200": 12.12,
+        "atrPct": 1.45,
+        "volPercentile": 0.22,
+        "volBucket": "low",
+        "thresholdRsi": 25.0,
+        "thresholdDist": -3.0,
+        "score": 0,
+        "maxScore": 2,
+        "signal": "紅燈",
+        "tone": "red",
+        "price": 298.25
+      }
+    },
+    {
+      "symbol": "XLU",
+      "name": "公用事業",
+      "group": "防禦",
+      "status": "ok",
+      "metrics": {
+        "rsi": 32.9,
+        "distFromMa200": -2.2,
+        "atrPct": 1.82,
+        "volPercentile": 0.98,
+        "volBucket": "high",
+        "thresholdRsi": 35.0,
+        "thresholdDist": -8.0,
+        "score": 1,
+        "maxScore": 2,
+        "signal": "黃燈",
+        "tone": "yellow",
+        "price": 43.38
+      }
+    },
+    {
+      "symbol": "SCHD",
+      "name": "高股息",
+      "group": "防禦",
+      "status": "ok",
+      "metrics": {
+        "rsi": 62.7,
+        "distFromMa200": 12.57,
+        "atrPct": 1.29,
+        "volPercentile": 0.95,
+        "volBucket": "high",
+        "thresholdRsi": 35.0,
+        "thresholdDist": -8.0,
+        "score": 0,
+        "maxScore": 2,
+        "signal": "紅燈",
+        "tone": "red",
+        "price": 33.7
+      }
+    },
+    {
+      "symbol": "XLP",
+      "name": "必需消費",
+      "group": "防禦",
+      "status": "ok",
+      "metrics": {
+        "rsi": 51.6,
+        "distFromMa200": 4.26,
+        "atrPct": 1.81,
+        "volPercentile": 0.98,
+        "volBucket": "high",
+        "thresholdRsi": 35.0,
+        "thresholdDist": -8.0,
+        "score": 0,
+        "maxScore": 2,
+        "signal": "紅燈",
+        "tone": "red",
+        "price": 85.11
+      }
+    },
+    {
+      "symbol": "TLT",
+      "name": "長債",
+      "group": "防禦",
+      "status": "ok",
+      "metrics": {
+        "rsi": 40.5,
+        "distFromMa200": -3.4,
+        "atrPct": 0.74,
+        "volPercentile": 0.54,
+        "volBucket": "mid",
+        "thresholdRsi": 30.0,
+        "thresholdDist": -5.0,
+        "score": 0,
+        "maxScore": 2,
+        "signal": "紅燈",
+        "tone": "red",
+        "price": 82.52
+      }
+    }
+  ]
+}
