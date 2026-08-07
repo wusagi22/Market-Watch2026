@@ -4,6 +4,7 @@ import type {
 } from "@/services/defenseRotationApi";
 import DefenseFlowChart from "@/components/DefenseFlowChart";
 import FundFlowComparisonTable from "@/components/FundFlowComparisonTable";
+import SpyMarketPulsePanel from "@/components/SpyMarketPulsePanel";
 import ZScoreGauge from "@/components/ZScoreGauge";
 
 const FALLBACK_SCENARIOS = [
@@ -87,6 +88,8 @@ export default function DefenseStrategyPanel({
           {regime}
         </span>
       </div>
+
+      <SpyMarketPulsePanel pulse={report?.spyPulse} />
 
       <div className="mb-5 grid gap-3">
         {scenarios.map((sc) => (
