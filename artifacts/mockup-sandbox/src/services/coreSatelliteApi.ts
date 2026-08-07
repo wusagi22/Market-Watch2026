@@ -15,11 +15,46 @@ export interface CoreSatelliteImprovement {
 }
 
 export interface CoreSatelliteRegime {
-  state: "bull" | "bear" | "unknown" | string;
+  state: "bull" | "bear" | "transition" | "unknown" | string;
   label: string;
   aboveMa200: boolean | null;
   vix: number | null;
   exitRule: string;
+  weekly?: {
+    direction?: string;
+    label?: string;
+    close?: number | null;
+    maFast?: number | null;
+    maSlow?: number | null;
+  };
+  daily?: {
+    state?: string;
+    label?: string;
+    aboveMa200?: boolean | null;
+    distMa200Pct?: number | null;
+  };
+  warnings?: {
+    score?: number;
+    severity?: string;
+    label?: string;
+    items?: Array<{
+      id: string;
+      label?: string;
+      score?: number;
+      status?: string;
+    }>;
+  };
+  execution?: {
+    equityPct?: number;
+    coreWeight?: number;
+    satWeight?: number;
+    defenseWeight?: number;
+    stopMult?: number;
+    entryMode?: string;
+    entryNote?: string;
+    floorNote?: string;
+  };
+  pipeline?: string[];
 }
 
 export interface IdleAllocation {
@@ -48,11 +83,25 @@ export interface SatelliteAction {
   note: string;
 }
 
+export interface DefenseSleeve {
+  weight: number;
+  weights: Record<string, number>;
+  note: string;
+}
+
 export interface CoreSatelliteAllocation {
   core: { symbol: string; weight: number; note: string };
   satelliteWeight: number;
   satellite: SatelliteAction;
+  defenseSleeve?: DefenseSleeve | null;
   idleCash: IdleAllocation;
+  equityPct?: number;
+  execution?: {
+    stopMult?: number;
+    entryMode?: string;
+    neverFlat?: boolean;
+    floorNote?: string;
+  };
 }
 
 export interface AdaptiveParams {
