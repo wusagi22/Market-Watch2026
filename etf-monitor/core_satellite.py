@@ -1,5 +1,5 @@
 # ============================================================
-# core_satellite.py — 核心-衛星 + 藍燈儀表板 + 空倉收息
+# core_satellite.py — 核心-衛星 live 儀表板（對齊 v7.3 參數包）
 # ============================================================
 
 from __future__ import annotations
@@ -13,28 +13,19 @@ import numpy as np
 import pandas as pd
 import yfinance as yf
 
-LOOKBACK_CALENDAR_DAYS = 400  # need ~252 trading days for MA200 / vol percentile
-RSI_WINDOW = 14
-ATR_WINDOW = 14
-MA_WINDOW = 200
+from strategy_params import (
+    MA_WINDOW,
+    SATELLITE_META,
+    StrategyConfig,
+    blue_score_at_row,
+    build_indicator_frame,
+    get_adaptive_params,
+    is_red_light_exit,
+)
 
-# 衛星籃子：進攻 / 大盤 / 防禦
-SATELLITE_BASKET: list[dict[str, str]] = [
-    {"symbol": "XLK", "group": "進攻", "name": "科技"},
-    {"symbol": "SMH", "group": "進攻", "name": "半導體"},
-    {"symbol": "VOO", "group": "大盤", "name": "S&P 500"},
-    {"symbol": "QQQ", "group": "大盤", "name": "Nasdaq 100"},
-    {"symbol": "IWM", "group": "大盤", "name": "羅素 2000"},
-    {"symbol": "XLU", "group": "防禦", "name": "公用事業"},
-    {"symbol": "SCHD", "group": "防禦", "name": "高股息"},
-    {"symbol": "XLP", "group": "防禦", "name": "必需消費"},
-    {"symbol": "TLT", "group": "防禦", "name": "長債"},
-]
-
-CORE_SYMBOL = "VOO"
-CORE_WEIGHT = 0.60
-SATELLITE_WEIGHT = 0.40
+LOOKBACK_CALENDAR_DAYS = 400
 TOP_N_BLUE = 2
+DEFAULT_CFG = StrategyConfig()
 
 IMPROVEMENTS: list[dict[str, Any]] = [
     {
@@ -59,19 +50,19 @@ IMPROVEMENTS: list[dict[str, Any]] = [
         "priority": 3,
         "id": "multi_rotation",
         "title": "多標的藍燈輪動",
-        "effect": "交易次數 2→約 10 次，資金效率↑",
+        "effect": "交易次數提升、資金效率↑",
         "difficulty": 3,
         "status": "live",
-        "note": "每日掃描籃子，只交易藍燈分數最高的前 2 名",
+        "note": "每日掃描籃子，只交易藍燈分數最高標的",
     },
     {
         "priority": 4,
-        "id": "regime_switch",
-        "title": "趨勢狀態切換",
-        "effect": "牛市參與度大幅提升",
-        "difficulty": 4,
+        "id": "v73_exits",
+        "title": "v7.3 出場包",
+        "effect": "紅燈賣出 + ATR 移動停損 + 時間停損",
+        "difficulty": 3,
         "status": "live",
-        "note": "多頭：寬移動停損讓獲利奔跑；空頭：維持藍進紅出",
+        "note": "與合規回測共用參數；風險定倉 1.5%",
     },
     {
         "priority": 5,
@@ -98,12 +89,12 @@ DIAGNOSIS: list[dict[str, str]] = [
     {
         "problem": "中波標的尷尬",
         "evidence": "固定 ATR 閾值不夠極致",
-        "rootCause": "應用相對波動率分位數",
+        "rootCause": "v7.3 高/中/低波參數包 + 分位數參考",
     },
     {
         "problem": "缺乏趨勢參與",
         "evidence": "純均值回歸抓不到主升浪",
-        "rootCause": "需 regime 切換出場邏輯",
+        "rootCause": "核心 60% 長持 + 寬 ATR 移動停損",
     },
 ]
 
@@ -123,93 +114,9 @@ def _fetch_ohlcv(symbol: str, days: int) -> pd.DataFrame:
 
     if df.empty:
         return pd.DataFrame()
-    cols = [c for c in ("High", "Low", "Close") if c in df.columns]
-    return df[cols].dropna()
-
-
-def _rsi(close: pd.Series, window: int = RSI_WINDOW) -> pd.Series:
-    delta = close.diff()
-    gain = delta.clip(lower=0)
-    loss = (-delta).clip(lower=0)
-    avg_gain = gain.ewm(alpha=1 / window, min_periods=window, adjust=False).mean()
-    avg_loss = loss.ewm(alpha=1 / window, min_periods=window, adjust=False).mean()
-    rs = avg_gain / avg_loss.replace(0, np.nan)
-    return 100 - (100 / (1 + rs))
-
-
-def _atr_pct(df: pd.DataFrame, window: int = ATR_WINDOW) -> pd.Series:
-    high = df["High"]
-    low = df["Low"]
-    close = df["Close"]
-    prev_close = close.shift(1)
-    tr = pd.concat(
-        [(high - low), (high - prev_close).abs(), (low - prev_close).abs()],
-        axis=1,
-    ).max(axis=1)
-    atr = tr.rolling(window).mean()
-    return (atr / close) * 100
-
-
-def _blue_score(df: pd.DataFrame) -> dict[str, Any] | None:
-    if len(df) < MA_WINDOW + 5:
-        return None
-
-    close = df["Close"]
-    rsi = _rsi(close)
-    ma = close.rolling(MA_WINDOW).mean()
-    dist_pct = (close / ma - 1) * 100
-    atr_pct = _atr_pct(df)
-    vol_pctile = atr_pct.rolling(252).apply(
-        lambda x: float(pd.Series(x).rank(pct=True).iloc[-1]),
-        raw=False,
-    )
-
-    rsi_now = float(rsi.iloc[-1])
-    dist_now = float(dist_pct.iloc[-1])
-    atr_now = float(atr_pct.iloc[-1]) if not np.isnan(atr_pct.iloc[-1]) else None
-    vol_p = float(vol_pctile.iloc[-1]) if not np.isnan(vol_pctile.iloc[-1]) else None
-
-    # 相對波動率分位數：高波放寬、低波收緊
-    if vol_p is not None and vol_p > 0.7:
-        vol_bucket = "high"
-        thr_rsi, thr_dist = 35.0, -8.0
-    elif vol_p is not None and vol_p < 0.3:
-        vol_bucket = "low"
-        thr_rsi, thr_dist = 25.0, -3.0
-    else:
-        vol_bucket = "mid"
-        thr_rsi, thr_dist = 30.0, -5.0
-
-    score = 0
-    if rsi_now < thr_rsi:
-        score += 1
-    if dist_now < thr_dist:
-        score += 1
-
-    if score >= 2:
-        signal = "藍燈"
-        tone = "blue"
-    elif score == 1:
-        signal = "黃燈"
-        tone = "yellow"
-    else:
-        signal = "紅燈"
-        tone = "red"
-
-    return {
-        "rsi": round(rsi_now, 1),
-        "distFromMa200": round(dist_now, 2),
-        "atrPct": round(atr_now, 2) if atr_now is not None else None,
-        "volPercentile": round(vol_p, 2) if vol_p is not None else None,
-        "volBucket": vol_bucket,
-        "thresholdRsi": thr_rsi,
-        "thresholdDist": thr_dist,
-        "score": score,
-        "maxScore": 2,
-        "signal": signal,
-        "tone": tone,
-        "price": round(float(close.iloc[-1]), 2),
-    }
+    cols = [c for c in ("Open", "High", "Low", "Close") if c in df.columns]
+    out = df[cols].dropna()
+    return out.astype("float64") if not out.empty else pd.DataFrame()
 
 
 def _idle_allocation(vix: float | None) -> dict[str, Any]:
@@ -249,7 +156,7 @@ def _regime(voo: pd.DataFrame, vix_level: float | None) -> dict[str, Any]:
             "label": "資料不足",
             "aboveMa200": None,
             "vix": vix_level,
-            "exitRule": "維持原紅綠燈邏輯",
+            "exitRule": "紅燈賣出 / ATR 移動停損 / 時間停損",
         }
 
     close = voo["Close"]
@@ -257,26 +164,138 @@ def _regime(voo: pd.DataFrame, vix_level: float | None) -> dict[str, Any]:
     above = bool(float(close.iloc[-1]) > float(ma.iloc[-1]))
     vix_ok = vix_level is not None and vix_level < 20
 
+    exit_rule = (
+        "藍燈進場 → 紅燈賣出 或 ATR×倍數移動停損 或 時間停損；"
+        "成交假設 T+1 open（與回測一致）"
+    )
     if above and vix_ok:
         return {
             "state": "bull",
             "label": "多頭狀態",
             "aboveMa200": True,
             "vix": round(vix_level, 2) if vix_level is not None else None,
-            "exitRule": "藍燈進場後改用寬移動停損，讓獲利奔跑",
+            "exitRule": f"多頭偏移動停損讓利奔跑；{exit_rule}",
         }
     return {
         "state": "bear",
         "label": "空頭／震盪",
         "aboveMa200": above,
         "vix": round(vix_level, 2) if vix_level is not None else None,
-        "exitRule": "維持原紅綠燈：藍進紅出",
+        "exitRule": f"震盪偏紅燈出場；{exit_rule}",
     }
 
 
-def build_core_satellite_report() -> dict[str, Any]:
-    """計算核心-衛星配置、藍燈儀表板與空倉建議。"""
-    symbols = sorted({CORE_SYMBOL, "^VIX", "SGOV", "TLT", *[b["symbol"] for b in SATELLITE_BASKET]})
+def _metrics_for_symbol(ohlc: pd.DataFrame, cfg: StrategyConfig) -> dict[str, Any] | None:
+    try:
+        ind = build_indicator_frame(ohlc)
+    except Exception:
+        return None
+    if len(ind) < MA_WINDOW + 5:
+        return None
+
+    row = ind.iloc[-1]
+    avg_atr = row["avg_atr_pct"]
+    atr = row["atr14"]
+    if pd.isna(avg_atr) or pd.isna(atr):
+        return None
+
+    params = get_adaptive_params(float(avg_atr), cfg)
+    score_raw = blue_score_at_row(row, params)
+    rsi_now = float(row["rsi"])
+    ma200 = float(row["ma200"])
+    close = float(row["close"])
+    dist_now = (close / ma200 - 1) * 100 if ma200 else 0.0
+    atr_now = float(atr)
+    atr_pct = float(row["atr_pct"]) if not pd.isna(row["atr_pct"]) else None
+    vol_p = (
+        float(row["vol_percentile"]) if not pd.isna(row["vol_percentile"]) else None
+    )
+
+    # 儀表板 0–2 分（與 UI 相容）+ v7.3 連續分數
+    discrete = 0
+    if rsi_now <= params["rsiPanic"]:
+        discrete += 1
+    if dist_now <= -params["distPct"] and close < ma200:
+        discrete += 1
+
+    if score_raw > 0 or discrete >= 2:
+        entry_signal = "藍燈"
+        tone = "blue"
+    elif discrete == 1:
+        entry_signal = "黃燈"
+        tone = "yellow"
+    else:
+        entry_signal = "觀望"
+        tone = "neutral"
+
+    red_exit = is_red_light_exit(row, params)
+    exit_signal = "紅燈賣出" if red_exit else "持有／未觸發"
+    stop_dist = atr_now * float(params["atrMult"])
+    trail_stop = close - stop_dist
+
+    # 風險定倉建議（假設總資金 100k，對標回測預設）
+    equity_ref = cfg.initial_capital
+    risk_amount = equity_ref * (cfg.risk_per_trade_pct / 100)
+    sat_cash = equity_ref * cfg.sat_weight
+    shares_by_risk = risk_amount / stop_dist if stop_dist > 0 else 0.0
+    shares_by_cash = (sat_cash / close) * 0.98 if close > 0 else 0.0
+    suggested_shares = min(shares_by_risk, shares_by_cash)
+    suggested_notional = suggested_shares * close
+    suggested_weight = suggested_notional / equity_ref if equity_ref else 0.0
+
+    return {
+        "rsi": round(rsi_now, 1),
+        "distFromMa200": round(dist_now, 2),
+        "atr": round(atr_now, 4),
+        "atrPct": round(atr_pct, 2) if atr_pct is not None else None,
+        "avgAtrPct60": round(float(avg_atr), 2),
+        "volPercentile": round(vol_p, 2) if vol_p is not None else None,
+        "volBucket": params["volRegime"],
+        "params": {
+            "rsiPanic": params["rsiPanic"],
+            "rsiGreed": params["rsiGreed"],
+            "distPct": params["distPct"],
+            "atrMult": params["atrMult"],
+            "timeStop": params["timeStop"],
+        },
+        # legacy aliases for older UI
+        "thresholdRsi": params["rsiPanic"],
+        "thresholdDist": -params["distPct"],
+        "score": discrete,
+        "maxScore": 2,
+        "blueScore": round(float(score_raw), 2),
+        "signal": entry_signal,
+        "tone": tone,
+        "entrySignal": entry_signal,
+        "exitSignal": exit_signal,
+        "redLightExit": red_exit,
+        "trailStop": round(trail_stop, 2),
+        "stopDistance": round(stop_dist, 2),
+        "timeStopDays": params["timeStop"],
+        "riskSizing": {
+            "riskPerTradePct": cfg.risk_per_trade_pct,
+            "equityRef": equity_ref,
+            "suggestedShares": round(suggested_shares, 2),
+            "suggestedNotional": round(suggested_notional, 2),
+            "suggestedWeight": round(suggested_weight, 4),
+            "note": f"風險 {cfg.risk_per_trade_pct}% ÷ (ATR×{params['atrMult']})",
+        },
+        "price": round(close, 2),
+    }
+
+
+def build_core_satellite_report(cfg: StrategyConfig | None = None) -> dict[str, Any]:
+    """計算核心-衛星配置、藍燈儀表板與 v7.3 出場／定倉建議。"""
+    cfg = cfg or DEFAULT_CFG
+    symbols = sorted(
+        {
+            cfg.core_ticker,
+            "^VIX",
+            cfg.cash_proxy,
+            "TLT",
+            *cfg.sat_tickers,
+        }
+    )
     histories: dict[str, pd.DataFrame] = {
         sym: _fetch_ohlcv(sym, LOOKBACK_CALENDAR_DAYS) for sym in symbols
     }
@@ -289,80 +308,118 @@ def build_core_satellite_report() -> dict[str, Any]:
         except (TypeError, ValueError, IndexError):
             vix_level = None
 
-    voo = histories.get(CORE_SYMBOL, pd.DataFrame())
+    voo = histories.get(cfg.core_ticker, pd.DataFrame())
     regime = _regime(voo, vix_level)
     idle = _idle_allocation(vix_level)
 
     board: list[dict[str, Any]] = []
-    for item in SATELLITE_BASKET:
-        sym = item["symbol"]
+    for sym in cfg.sat_tickers:
+        meta = SATELLITE_META.get(sym, {"group": "其他", "name": sym})
         df = histories.get(sym, pd.DataFrame())
-        metrics = _blue_score(df) if not df.empty else None
+        metrics = _metrics_for_symbol(df, cfg) if not df.empty else None
         board.append(
             {
                 "symbol": sym,
-                "name": item["name"],
-                "group": item["group"],
+                "name": meta["name"],
+                "group": meta["group"],
                 "status": "ok" if metrics else "unavailable",
                 "metrics": metrics,
             }
         )
 
     scored = [b for b in board if b.get("metrics")]
-    scored.sort(key=lambda x: (-x["metrics"]["score"], x["metrics"]["rsi"]))
-    top = scored[:TOP_N_BLUE]
-    has_blue = any(b["metrics"]["score"] >= 2 for b in scored)
+    scored.sort(
+        key=lambda x: (
+            -(x["metrics"]["blueScore"] or 0),
+            -(x["metrics"]["score"] or 0),
+            x["metrics"]["rsi"],
+        )
+    )
+    has_blue = any(
+        (b["metrics"]["blueScore"] or 0) > 0 or b["metrics"]["score"] >= 2
+        for b in scored
+    )
 
-    satellite_action: dict[str, Any]
     if has_blue:
-        picks = [b for b in top if b["metrics"]["score"] >= 2]
+        picks = [
+            b
+            for b in scored
+            if (b["metrics"]["blueScore"] or 0) > 0 or b["metrics"]["score"] >= 2
+        ][:TOP_N_BLUE]
         if not picks:
-            picks = top[:1]
+            picks = scored[:1]
         n = len(picks)
-        per = round(SATELLITE_WEIGHT / n, 4) if n else 0
-        satellite_action = {
+        satellite_action: dict[str, Any] = {
             "mode": "deploy",
             "label": "衛星進場",
-            "picks": [
+            "picks": [],
+            "note": "藍燈觸發：依風險定倉建議配置衛星資金（T+1 open）",
+        }
+        for p in picks:
+            rs = p["metrics"]["riskSizing"]
+            w = round(min(rs["suggestedWeight"], cfg.sat_weight / max(n, 1)), 4)
+            satellite_action["picks"].append(
                 {
                     "symbol": p["symbol"],
-                    "weight": per,
+                    "weight": w,
                     "score": p["metrics"]["score"],
-                    "signal": p["metrics"]["signal"],
+                    "blueScore": p["metrics"]["blueScore"],
+                    "signal": p["metrics"]["entrySignal"],
+                    "suggestedShares": rs["suggestedShares"],
+                    "trailStop": p["metrics"]["trailStop"],
+                    "timeStopDays": p["metrics"]["timeStopDays"],
+                    "exitSignal": p["metrics"]["exitSignal"],
                 }
-                for p in picks
-            ],
-            "note": "藍燈觸發：衛星資金配置給分數最高標的",
-        }
+            )
     else:
         satellite_action = {
             "mode": "idle",
             "label": "衛星空倉收息",
             "picks": [
-                {"symbol": "SGOV", "weight": round(SATELLITE_WEIGHT * idle["weights"]["SGOV"], 4)},
-                {"symbol": "TLT", "weight": round(SATELLITE_WEIGHT * idle["weights"]["TLT"], 4)},
+                {
+                    "symbol": "SGOV",
+                    "weight": round(cfg.sat_weight * idle["weights"]["SGOV"], 4),
+                },
+                {
+                    "symbol": "TLT",
+                    "weight": round(cfg.sat_weight * idle["weights"]["TLT"], 4),
+                },
             ],
             "note": idle["note"],
         }
 
     allocation = {
-        "core": {"symbol": CORE_SYMBOL, "weight": CORE_WEIGHT, "note": "長期持有，不擇時"},
-        "satelliteWeight": SATELLITE_WEIGHT,
+        "core": {
+            "symbol": cfg.core_ticker,
+            "weight": cfg.core_weight,
+            "note": "長期持有，不擇時",
+        },
+        "satelliteWeight": cfg.sat_weight,
         "satellite": satellite_action,
         "idleCash": idle,
     }
 
+    param_card = {
+        "version": "v7.3",
+        "riskPerTradePct": cfg.risk_per_trade_pct,
+        "highVolThreshold": cfg.high_vol_threshold,
+        "lowVolThreshold": cfg.low_vol_threshold,
+        "executionNote": "訊號用 T 收盤；回測成交用 T+1 open + 0.1% 成本",
+        "exits": ["red_light", "trailing_atr_stop", "time_stop"],
+    }
+
     summary = (
-        f"核心 {int(CORE_WEIGHT * 100)}% {CORE_SYMBOL} · "
+        f"核心 {int(cfg.core_weight * 100)}% {cfg.core_ticker} · "
         f"{satellite_action['label']} · "
         f"{regime['label']}"
     )
 
     return {
-        "version": 1,
+        "version": 2,
         "updatedAt": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "summary": summary,
-        "philosophy": "核心長持 + 衛星擇時 + 空倉收息：維持低頻低回撤，降低機會成本",
+        "philosophy": "核心長持 + 衛星擇時 + 空倉收息：v7.3 參數包（藍進／紅出／ATR 停損／時間停損）",
+        "paramPack": param_card,
         "diagnosis": DIAGNOSIS,
         "improvements": IMPROVEMENTS,
         "regime": regime,

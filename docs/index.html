@@ -279,6 +279,54 @@
         font-size: 0.82rem;
         color: #334155;
       }
+      .z-guide {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin: 0 0 12px;
+      }
+      .z-chip {
+        font-size: 0.72rem;
+        padding: 3px 8px;
+        border-radius: 999px;
+        background: #f1f5f9;
+        color: #475569;
+      }
+      .z-gauge-wrap {
+        margin-top: 10px;
+      }
+      .z-gauge-meta {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.7rem;
+        color: #64748b;
+        margin-bottom: 4px;
+      }
+      .z-gauge {
+        position: relative;
+        height: 12px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #a7f3d0, #f1f5f9, #fed7aa);
+      }
+      .z-pin {
+        position: absolute;
+        top: 50%;
+        width: 12px;
+        height: 12px;
+        margin-left: -6px;
+        margin-top: -6px;
+        border-radius: 50%;
+        background: #0f172a;
+        border: 2px solid #fff;
+        box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+      }
+      .z-gauge-labels {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.65rem;
+        color: #94a3b8;
+        margin-top: 4px;
+      }
       .cs-grid {
         display: grid;
         gap: 12px;
@@ -453,10 +501,11 @@
 
           <div id="scenario-tree" class="scenario-tree"></div>
 
-          <h3 style="margin: 0 0 10px; font-size: 0.95rem">相對強度確認（近 20 交易日）</h3>
-          <p class="strategy-meta" style="margin: 0 0 12px">
-            用避險資產相對 SPY 的強弱，確認資金是否真的在避險。
+          <h3 style="margin: 0 0 10px; font-size: 0.95rem">相對強度確認（近 20 交易日 · 滾動 Z-score）</h3>
+          <p class="strategy-meta" style="margin: 0 0 8px">
+            Z = (目前 RS 價差 − 近 120 日均值) / 標準差；|Z|≥2 為顯著訊號。
           </p>
+          <div id="z-guide" class="z-guide"></div>
           <div id="rs-grid" class="rs-grid"></div>
         </div>
       </div>
@@ -465,31 +514,32 @@
         <div class="card-body">
           <div class="strategy-head">
             <div>
-              <h2 style="margin: 0; font-size: 1.1rem">核心-衛星策略（均值回歸改進）</h2>
+              <h2 style="margin: 0; font-size: 1.1rem">核心-衛星策略（v7.3 參數包）</h2>
               <p id="cs-meta" class="strategy-meta">載入藍燈儀表板中...</p>
               <p id="cs-philosophy" class="strategy-meta" style="margin-top: 4px"></p>
+              <p id="cs-param-pack" class="strategy-meta" style="margin-top: 6px"></p>
             </div>
             <span id="cs-regime-pill" class="regime-pill">—</span>
           </div>
 
           <div id="cs-alloc" class="cs-grid"></div>
 
-          <h3 style="margin: 0 0 8px; font-size: 0.95rem">藍燈儀表板</h3>
+          <h3 style="margin: 0 0 8px; font-size: 0.95rem">藍燈儀表板（含出場／定倉）</h3>
           <p class="strategy-meta" style="margin: 0 0 12px">
-            RSI + 距 200 日均距離；門檻依相對波動率分位數自適應。分數 2 = 藍燈優先進場。
+            藍燈=進場；紅燈賣出=RSI greed + 站上 MA200；停損=ATR×倍數；定倉=風險金額÷停損距離。
           </p>
           <div style="overflow-x: auto">
             <table>
               <thead>
                 <tr>
                   <th>ETF</th>
-                  <th>組別</th>
                   <th>RSI</th>
                   <th>距 MA200</th>
-                  <th>ATR%</th>
-                  <th>波動分位</th>
-                  <th>分數</th>
-                  <th>訊號</th>
+                  <th>參數包</th>
+                  <th>進場</th>
+                  <th>出場</th>
+                  <th>Trail Stop</th>
+                  <th>定倉建議</th>
                 </tr>
               </thead>
               <tbody id="cs-board-body">
@@ -503,6 +553,34 @@
 
           <h3 style="margin: 16px 0 0; font-size: 0.95rem">回測診斷</h3>
           <div id="cs-diagnosis" class="diag-grid"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <h2 style="margin: 0 0 8px; font-size: 1.1rem">核心-衛星回測（10 年 + 逐年）</h2>
+          <p id="bt-meta" class="strategy-meta">載入回測中...</p>
+          <div id="bt-full" class="cs-grid" style="margin-top:12px"></div>
+          <h3 style="margin: 16px 0 8px; font-size: 0.95rem">逐年獨立回測（每年重置資金）</h3>
+          <div style="overflow-x:auto">
+            <table>
+              <thead>
+                <tr>
+                  <th>年</th>
+                  <th>區間</th>
+                  <th>報酬</th>
+                  <th>CAGR</th>
+                  <th>最大回撤</th>
+                  <th>夏普</th>
+                  <th>交易·勝率</th>
+                  <th>VOO B&H</th>
+                </tr>
+              </thead>
+              <tbody id="bt-yearly-body">
+                <tr><td colspan="8" class="empty">載入中...</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
 
@@ -541,6 +619,7 @@
       const REGIME_PILL = document.getElementById("regime-pill");
       const SCENARIO_TREE = document.getElementById("scenario-tree");
       const RS_GRID = document.getElementById("rs-grid");
+      const Z_GUIDE = document.getElementById("z-guide");
       const CS_META = document.getElementById("cs-meta");
       const CS_PHILOSOPHY = document.getElementById("cs-philosophy");
       const CS_REGIME_PILL = document.getElementById("cs-regime-pill");
@@ -548,6 +627,10 @@
       const CS_BOARD_BODY = document.getElementById("cs-board-body");
       const CS_IMPROVEMENTS = document.getElementById("cs-improvements");
       const CS_DIAGNOSIS = document.getElementById("cs-diagnosis");
+      const CS_PARAM_PACK = document.getElementById("cs-param-pack");
+      const BT_META = document.getElementById("bt-meta");
+      const BT_FULL = document.getElementById("bt-full");
+      const BT_YEARLY_BODY = document.getElementById("bt-yearly-body");
 
       const FALLBACK_SCENARIOS = [
         {
@@ -624,6 +707,75 @@
         }
       }
 
+      async function fetchCoreSatelliteBacktest() {
+        try {
+          const response = await fetch("/reports/core-satellite-backtest.json");
+          if (!response.ok) return null;
+          return response.json();
+        } catch {
+          return null;
+        }
+      }
+
+      function renderBacktest(report) {
+        if (!BT_META || !BT_FULL || !BT_YEARLY_BODY) return;
+        if (!report) {
+          BT_META.textContent = "尚未產生回測。執行 python3 -m backtest.core_satellite_bt";
+          BT_FULL.innerHTML = "";
+          BT_YEARLY_BODY.innerHTML =
+            '<tr><td colspan="8" class="empty">無資料</td></tr>';
+          return;
+        }
+        BT_META.textContent = `更新 ${report.updatedAt || "—"} · ${
+          report.config?.cashProxyNote || ""
+        }`;
+        const full = report.full10y;
+        if (full) {
+          BT_FULL.innerHTML = `
+            <article class="cs-card">
+              <p class="label">① 完整 10 年連續</p>
+              <p class="value">${full.totalReturnPct > 0 ? "+" : ""}${full.totalReturnPct}%</p>
+              <p class="note">CAGR ${full.cagrPct}% · 回撤 ${full.maxDrawdownPct}% · VOO ${full.vooBuyHoldReturnPct}%</p>
+              <p class="note">${full.startDate} → ${full.endDate}</p>
+            </article>
+            <article class="cs-card">
+              <p class="label">交易 / 勝率</p>
+              <p class="value">${full.totalTrades} · ${full.winRatePct}%</p>
+              <p class="note">夏普 ${full.sharpeRatio}</p>
+            </article>
+            <article class="cs-card">
+              <p class="label">現金代理</p>
+              <p class="value">${report.config?.cashProxy || "BIL"}</p>
+              <p class="note">${report.config?.cashProxyNote || ""}</p>
+            </article>
+          `;
+        } else {
+          BT_FULL.innerHTML = "";
+        }
+        const yearly = Array.isArray(report.yearly) ? report.yearly : [];
+        if (!yearly.length) {
+          BT_YEARLY_BODY.innerHTML =
+            '<tr><td colspan="8" class="empty">無逐年資料</td></tr>';
+          return;
+        }
+        BT_YEARLY_BODY.innerHTML = yearly
+          .map((r) => {
+            const ret = `${r.totalReturnPct > 0 ? "+" : ""}${r.totalReturnPct}%`;
+            const voo = `${r.vooBuyHoldReturnPct > 0 ? "+" : ""}${r.vooBuyHoldReturnPct}%`;
+            return `<tr>
+              <td><strong>${r.year ?? r.label ?? "—"}</strong></td>
+              <td style="font-size:0.75rem;color:#64748b">${r.startDate} → ${r.endDate}</td>
+              <td><strong>${ret}</strong></td>
+              <td>${r.cagrPct}%</td>
+              <td style="color:#be123c">${r.maxDrawdownPct}%</td>
+              <td>${r.sharpeRatio}</td>
+              <td>${r.totalTrades} · ${r.winRatePct}%</td>
+              <td>${voo}</td>
+            </tr>`;
+          })
+          .join("");
+      }
+
       function weightPct(value) {
         if (typeof value !== "number" || Number.isNaN(value)) return "—";
         return `${(value * 100).toFixed(0)}%`;
@@ -634,7 +786,8 @@
           CS_META.textContent =
             "尚未載入策略資料。點「更新風險數據」後可看到藍燈儀表板。";
           CS_PHILOSOPHY.textContent =
-            "核心長持 + 衛星擇時 + 空倉收息：維持低頻低回撤，降低機會成本";
+            "核心長持 + 衛星擇時 + 空倉收息：v7.3 藍進／紅出／ATR 停損／時間停損";
+          if (CS_PARAM_PACK) CS_PARAM_PACK.textContent = "";
           CS_REGIME_PILL.textContent = "等待更新";
           CS_REGIME_PILL.className = "regime-pill";
           CS_ALLOC.innerHTML = "";
@@ -647,6 +800,14 @@
 
         CS_META.textContent = `${report.summary || "—"} · 更新 ${report.updatedAt || "—"}`;
         CS_PHILOSOPHY.textContent = report.philosophy || "";
+        const pack = report.paramPack;
+        if (CS_PARAM_PACK) {
+          CS_PARAM_PACK.textContent = pack
+            ? `${pack.version} · 風險 ${pack.riskPerTradePct}%/筆 · 出場 ${
+                (pack.exits || []).join(" / ")
+              } · ${pack.executionNote || ""}`
+            : "";
+        }
 
         const regime = report.regime || {};
         CS_REGIME_PILL.textContent = regime.label || "—";
@@ -660,10 +821,11 @@
         const idle = allocation.idleCash || {};
         const picks = Array.isArray(satellite.picks) ? satellite.picks : [];
         const pickTags = picks
-          .map(
-            (p) =>
-              `<span class="flow-tag">${p.symbol} ${weightPct(p.weight)}</span>`,
-          )
+          .map((p) => {
+            const shares =
+              p.suggestedShares != null ? ` · ${p.suggestedShares}股` : "";
+            return `<span class="flow-tag">${p.symbol} ${weightPct(p.weight)}${shares}</span>`;
+          })
           .join(" ");
 
         CS_ALLOC.innerHTML = `
@@ -688,6 +850,9 @@
 
         const board = Array.isArray(report.blueLightBoard)
           ? [...report.blueLightBoard].sort((a, b) => {
+              const ab = a.metrics?.blueScore ?? -1;
+              const bb = b.metrics?.blueScore ?? -1;
+              if (ab !== bb) return bb - ab;
               const as = a.metrics?.score ?? -1;
               const bs = b.metrics?.score ?? -1;
               if (as !== bs) return bs - as;
@@ -705,23 +870,45 @@
               if (!m) {
                 return `<tr>
                   <td><strong>${item.symbol}</strong> ${item.name || ""}</td>
-                  <td>${item.group || "—"}</td>
-                  <td colspan="6" class="empty">資料不足</td>
+                  <td colspan="7" class="empty">資料不足</td>
                 </tr>`;
               }
-              const vol =
-                m.volPercentile != null
-                  ? `${(m.volPercentile * 100).toFixed(0)}% · ${m.volBucket || ""}`
+              const p = m.params || {};
+              const paramText = `${m.volBucket || "—"} · panic≤${
+                p.rsiPanic ?? m.thresholdRsi ?? "—"
+              } / greed≥${p.rsiGreed ?? "—"}<br/>dist≥${
+                p.distPct ?? "—"
+              }% · ATR×${p.atrMult ?? "—"} · ${p.timeStop ?? m.timeStopDays ?? "—"}日`;
+              const entry = m.entrySignal || m.signal || "—";
+              const exitBadge = m.redLightExit
+                ? `<span class="rs-signal tone-red">紅燈賣出</span>`
+                : `<span style="color:#64748b;font-size:0.8rem">${m.exitSignal || "—"}</span>`;
+              const trail =
+                m.trailStop != null
+                  ? `${m.trailStop}<br/><span style="color:#94a3b8">Δ${m.stopDistance} · ${m.timeStopDays}日</span>`
                   : "—";
-              return `<tr style="${m.score >= 2 ? "background:#f0f9ff" : ""}">
-                <td><strong>${item.symbol}</strong> <span style="color:#64748b;font-size:0.8rem">${item.name || ""}</span></td>
-                <td>${item.group || "—"}</td>
+              const sizing = m.riskSizing
+                ? `<strong>${m.riskSizing.suggestedShares}</strong> 股<br/><span style="color:#94a3b8">${weightPct(
+                    m.riskSizing.suggestedWeight,
+                  )} · ${m.riskSizing.note || ""}</span>`
+                : "—";
+              const highlight =
+                (m.blueScore || 0) > 0 || (m.score || 0) >= 2
+                  ? "background:#f0f9ff"
+                  : "";
+              const dist =
+                typeof m.distFromMa200 === "number"
+                  ? `${m.distFromMa200 > 0 ? "+" : ""}${Number(m.distFromMa200).toFixed(1)}%`
+                  : "—";
+              return `<tr style="${highlight}">
+                <td><strong>${item.symbol}</strong> <span style="color:#64748b;font-size:0.8rem">${item.name || ""} · ${item.group || ""}</span></td>
                 <td>${Number(m.rsi).toFixed(1)}</td>
-                <td>${typeof m.distFromMa200 === "number" ? `${m.distFromMa200 > 0 ? "+" : ""}${Number(m.distFromMa200).toFixed(1)}%` : "—"}</td>
-                <td>${m.atrPct != null ? `${Number(m.atrPct).toFixed(2)}%` : "—"}</td>
-                <td>${vol}</td>
-                <td><strong>${m.score}/${m.maxScore}</strong></td>
-                <td><span class="rs-signal tone-${m.tone || "neutral"}">${m.signal}</span></td>
+                <td>${dist}</td>
+                <td style="font-size:0.75rem;color:#475569">${paramText}</td>
+                <td><span class="rs-signal tone-${m.tone || "neutral"}">${entry}</span></td>
+                <td>${exitBadge}</td>
+                <td style="font-size:0.8rem">${trail}</td>
+                <td style="font-size:0.8rem">${sizing}</td>
               </tr>`;
             })
             .join("");
@@ -789,7 +976,18 @@
           .join("");
       }
 
-      function renderRelativeStrength(items) {
+      function renderRelativeStrength(items, guide) {
+        if (Z_GUIDE) {
+          const lookback = guide?.lookback ?? 120;
+          const rsWindow = guide?.rsWindow ?? 20;
+          Z_GUIDE.innerHTML = `
+            <span class="z-chip">|Z|&lt;1 正常波動</span>
+            <span class="z-chip" style="background:#fffbeb;color:#b45309">1≤|Z|&lt;2 輕度異常</span>
+            <span class="z-chip" style="background:#fff7ed;color:#c2410c">|Z|≥2 顯著訊號</span>
+            <span class="z-chip">滾動 ${lookback} 日 · RS 窗 ${rsWindow} 日</span>
+          `;
+        }
+
         if (!Array.isArray(items) || items.length === 0) {
           RS_GRID.innerHTML =
             `<div class="rs-card"><p class="meaning" style="margin:0">尚未產生相對強度資料。點「更新風險數據」後約 2–5 分鐘可看到最新訊號。</p></div>`;
@@ -815,20 +1013,54 @@
                     volume.spike ? " · 量能暴增" : ""
                   }</div>`
                 : "";
+            const z = metrics.zScore;
+            let zBlock = `<p class="strategy-meta" style="margin-top:8px">Z-score 樣本不足</p>`;
+            if (typeof z === "number" && !Number.isNaN(z)) {
+              const clamped = Math.max(-2.5, Math.min(2.5, z));
+              const left = ((clamped + 2.5) / 5) * 100;
+              const zSign = z > 0 ? "+" : "";
+              const meanPct =
+                typeof metrics.zMean === "number"
+                  ? `${(metrics.zMean * 100).toFixed(1)}%`
+                  : "—";
+              const stdPct =
+                typeof metrics.zStdDev === "number"
+                  ? `${(metrics.zStdDev * 100).toFixed(1)}%`
+                  : "—";
+              zBlock = `
+                <div class="z-gauge-wrap">
+                  <div class="z-gauge-meta">
+                    <span>Z = ${zSign}${z.toFixed(2)}</span>
+                    <span>μ ${meanPct} · σ ${stdPct}</span>
+                  </div>
+                  <div class="z-gauge"><div class="z-pin" style="left:${left}%"></div></div>
+                  <div class="z-gauge-labels"><span>−2σ 風險偏好</span><span>0</span><span>+2σ 避險</span></div>
+                </div>
+                <div class="rs-metric" style="color:#94a3b8;font-size:0.72rem">
+                  樣本 n=${metrics.zSampleSize ?? "—"} · 滾動窗 ${metrics.zLookback ?? lookbackFromGuide(guide)} 日
+                </div>
+              `;
+            }
             return `
               <article class="rs-card">
                 <p class="label">${item.label}</p>
                 <p class="meaning">${item.meaning || ""}</p>
                 <span class="rs-signal tone-${metrics.tone || "neutral"}">${metrics.signal}</span>
+                ${typeof z === "number" ? `<span class="rs-metric" style="display:inline;margin-left:8px">Z = ${z > 0 ? "+" : ""}${z.toFixed(2)}</span>` : ""}
                 <div class="rs-metric">
                   RS 價差：${pct(metrics.rsSpread)}
                   （${item.numerator} ${pct(metrics.numReturn)} / ${item.denominator} ${pct(metrics.denReturn)}）
                 </div>
+                ${zBlock}
                 ${volLine}
               </article>
             `;
           })
           .join("");
+      }
+
+      function lookbackFromGuide(guide) {
+        return guide?.lookback ?? 120;
       }
 
       function renderDefenseStrategy(report) {
@@ -838,7 +1070,7 @@
           REGIME_PILL.textContent = "等待更新";
           REGIME_PILL.className = "regime-pill";
           renderScenarios(FALLBACK_SCENARIOS);
-          renderRelativeStrength([]);
+          renderRelativeStrength([], null);
           return;
         }
 
@@ -857,7 +1089,7 @@
         }
 
         renderScenarios(report.scenarios);
-        renderRelativeStrength(report.relativeStrength);
+        renderRelativeStrength(report.relativeStrength, report.zScoreGuide);
       }
 
       function buildRiskMap(summary) {
@@ -919,16 +1151,19 @@
         tbody.innerHTML =
           '<tr><td colspan="8" class="empty">載入中...</td></tr>';
         try {
-          const [items, summary, defense, coreSatellite] = await Promise.all([
-            fetchWatchlistData(),
-            fetchRiskSummary(),
-            fetchDefenseRotation(),
-            fetchCoreSatellite(),
-          ]);
+          const [items, summary, defense, coreSatellite, backtest] =
+            await Promise.all([
+              fetchWatchlistData(),
+              fetchRiskSummary(),
+              fetchDefenseRotation(),
+              fetchCoreSatellite(),
+              fetchCoreSatelliteBacktest(),
+            ]);
           riskByCode = buildRiskMap(summary);
           renderReportMeta(summary);
           renderDefenseStrategy(defense);
           renderCoreSatellite(coreSatellite);
+          renderBacktest(backtest);
 
           if (!summary) {
             RISK_WARNING.style.display = "block";

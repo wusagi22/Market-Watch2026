@@ -12,9 +12,12 @@ from typing import Any
 import pandas as pd
 import yfinance as yf
 
-LOOKBACK_CALENDAR_DAYS = 180
+LOOKBACK_CALENDAR_DAYS = 400  # ~252 trading days for Z-score lookback
 RS_WINDOW = 20  # trading days for relative strength
 RATIO_SERIES_DAYS = 60  # trading days exported for charts
+Z_LOOKBACK = 120  # rolling window of daily 20d RS spreads for mean/std
+Z_HISTORY_EXPORT = 60  # recent Z path for UI sparkline
+Z_MIN_SAMPLES = 30
 
 SCENARIOS: list[dict[str, Any]] = [
     {
@@ -121,41 +124,150 @@ def _classify_scenario(drawdown: float | None) -> str | None:
     return None
 
 
+def _rolling_rs_spreads(
+    num: pd.Series,
+    den: pd.Series,
+    window: int = RS_WINDOW,
+) -> pd.Series:
+    """每日計算一次 window 日 RS 價差（num 報酬 − den 報酬）。"""
+    aligned = pd.concat([num.rename("num"), den.rename("den")], axis=1).dropna()
+    if len(aligned) < window + 1:
+        return pd.Series(dtype=float)
+    num_ret = aligned["num"].pct_change(window)
+    den_ret = aligned["den"].pct_change(window)
+    return (num_ret - den_ret).dropna()
+
+
+def _zscore_from_spreads(
+    spreads: pd.Series,
+    lookback: int = Z_LOOKBACK,
+) -> dict[str, Any] | None:
+    """
+    用最近 lookback 筆 RS 價差建立滾動分佈，回傳目前值的 Z-score。
+    |Z|<1 正常；1≤|Z|<2 輕度；|Z|≥2 顯著。
+    """
+    if len(spreads) < Z_MIN_SAMPLES:
+        return None
+
+    hist = spreads.iloc[-lookback:] if len(spreads) >= lookback else spreads
+    current = float(hist.iloc[-1])
+    mean = float(hist.mean())
+    std = float(hist.std(ddof=1))
+    sample_n = int(len(hist))
+
+    if std == 0 or pd.isna(std):
+        z_score = 0.0
+        label = "無波動"
+        tone = "neutral"
+        significance = "none"
+    else:
+        z_score = (current - mean) / std
+        abs_z = abs(z_score)
+        if abs_z >= 2:
+            if z_score > 0:
+                label, tone, significance = "顯著避險", "hedge", "strong"
+            else:
+                label, tone, significance = "顯著風險偏好", "risk_on", "strong"
+        elif abs_z >= 1:
+            if z_score > 0:
+                label, tone, significance = "輕度避險", "hedge", "mild"
+            else:
+                label, tone, significance = "輕度風險偏好", "risk_on", "mild"
+        else:
+            label, tone, significance = "中性(正常波動)", "neutral", "normal"
+
+    # 滾動 Z 路徑（每點相對同一 lookback 末端視窗會太重；改為 expand 最近 lookback 內逐日 Z）
+    z_path: list[dict[str, Any]] = []
+    if len(hist) >= Z_MIN_SAMPLES and std > 0:
+        # 用固定視窗 hist 的 mean/std 標註近期路徑，避免每點重算過重
+        tail = hist.iloc[-Z_HISTORY_EXPORT:] if len(hist) >= Z_HISTORY_EXPORT else hist
+        for idx, value in tail.items():
+            date_str = (
+                idx.strftime("%Y-%m-%d") if hasattr(idx, "strftime") else str(idx)[:10]
+            )
+            z_path.append(
+                {
+                    "date": date_str,
+                    "spread": round(float(value), 4),
+                    "zScore": round((float(value) - mean) / std, 2),
+                }
+            )
+
+    return {
+        "zScore": round(z_score, 2),
+        "mean": round(mean, 4),
+        "stdDev": round(std, 4),
+        "sampleSize": sample_n,
+        "lookbackDays": lookback,
+        "label": label,
+        "tone": tone,
+        "significance": significance,
+        "thresholds": {"mild": 1.0, "strong": 2.0},
+        "history": z_path,
+    }
+
+
 def _relative_strength(
     num: pd.Series,
     den: pd.Series,
     window: int = RS_WINDOW,
 ) -> dict[str, Any] | None:
-    aligned = pd.concat([num.rename("num"), den.rename("den")], axis=1).dropna()
-    if len(aligned) < window + 1:
+    spreads = _rolling_rs_spreads(num, den, window)
+    if spreads.empty:
         return None
 
+    current = float(spreads.iloc[-1])
+    aligned = pd.concat([num.rename("num"), den.rename("den")], axis=1).dropna()
     window_df = aligned.iloc[-(window + 1) :]
     num_ret = float(window_df["num"].iloc[-1] / window_df["num"].iloc[0] - 1)
     den_ret = float(window_df["den"].iloc[-1] / window_df["den"].iloc[0] - 1)
-    rs = num_ret - den_ret
     ratio_now = float(window_df["num"].iloc[-1] / window_df["den"].iloc[-1])
     ratio_then = float(window_df["num"].iloc[0] / window_df["den"].iloc[0])
     ratio_chg = (ratio_now / ratio_then - 1) if ratio_then else None
 
-    if rs > 0.01:
-        signal = "避險偏強"
-        tone = "hedge"
-    elif rs < -0.01:
-        signal = "風險偏好"
-        tone = "risk_on"
-    else:
-        signal = "中性"
-        tone = "neutral"
+    z_meta = _zscore_from_spreads(spreads)
+    if z_meta is None:
+        # fallback：樣本不足時沿用絕對門檻
+        if current > 0.01:
+            signal, tone = "避險偏強", "hedge"
+        elif current < -0.01:
+            signal, tone = "風險偏好", "risk_on"
+        else:
+            signal, tone = "中性", "neutral"
+        return {
+            "numReturn": round(num_ret, 4),
+            "denReturn": round(den_ret, 4),
+            "rsSpread": round(current, 4),
+            "ratioChange": round(ratio_chg, 4) if ratio_chg is not None else None,
+            "signal": signal,
+            "tone": tone,
+            "windowDays": window,
+            "zScore": None,
+            "zMean": None,
+            "zStdDev": None,
+            "zSampleSize": len(spreads),
+            "zLookback": Z_LOOKBACK,
+            "significance": "insufficient",
+            "zHistory": [],
+            "thresholds": {"mild": 1.0, "strong": 2.0},
+        }
 
     return {
         "numReturn": round(num_ret, 4),
         "denReturn": round(den_ret, 4),
-        "rsSpread": round(rs, 4),
+        "rsSpread": round(current, 4),
         "ratioChange": round(ratio_chg, 4) if ratio_chg is not None else None,
-        "signal": signal,
-        "tone": tone,
+        "signal": z_meta["label"],
+        "tone": z_meta["tone"],
         "windowDays": window,
+        "zScore": z_meta["zScore"],
+        "zMean": z_meta["mean"],
+        "zStdDev": z_meta["stdDev"],
+        "zSampleSize": z_meta["sampleSize"],
+        "zLookback": z_meta["lookbackDays"],
+        "significance": z_meta["significance"],
+        "zHistory": z_meta["history"],
+        "thresholds": z_meta["thresholds"],
     }
 
 
@@ -301,12 +413,29 @@ def build_defense_rotation_report() -> dict[str, Any]:
     hedge_count = sum(
         1
         for item in rs_out
-        if item.get("metrics") and item["metrics"].get("tone") == "hedge"
+        if item.get("metrics")
+        and item["metrics"].get("tone") == "hedge"
+        and item["metrics"].get("significance") in ("mild", "strong")
     )
-    if hedge_count >= 3:
+    risk_count = sum(
+        1
+        for item in rs_out
+        if item.get("metrics")
+        and item["metrics"].get("tone") == "risk_on"
+        and item["metrics"].get("significance") in ("mild", "strong")
+    )
+    strong_hedge = sum(
+        1
+        for item in rs_out
+        if item.get("metrics") and item["metrics"].get("significance") == "strong"
+        and item["metrics"].get("tone") == "hedge"
+    )
+    if strong_hedge >= 2 or hedge_count >= 3:
         regime = "避險情緒偏強"
-    elif hedge_count == 0:
+    elif risk_count >= 3 and hedge_count == 0:
         regime = "風險偏好偏強"
+    elif hedge_count == 0 and risk_count == 0:
+        regime = "訊號中性（正常波動）"
     else:
         regime = "訊號分歧"
 
@@ -350,7 +479,7 @@ def build_defense_rotation_report() -> dict[str, Any]:
             ratio_series_out[pair["id"]] = series
 
     return {
-        "version": 2,
+        "version": 3,
         "updatedAt": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "spy": {
             "price": round(float(spy_close.iloc[-1]), 2) if len(spy_close) else None,
@@ -359,6 +488,13 @@ def build_defense_rotation_report() -> dict[str, Any]:
             "activeScenarioId": active,
         },
         "regime": regime,
+        "zScoreGuide": {
+            "lookback": Z_LOOKBACK,
+            "rsWindow": RS_WINDOW,
+            "mild": 1.0,
+            "strong": 2.0,
+            "note": "Z = (目前RS價差 − 近120日均值) / 標準差；|Z|≥2 約為 5% 尾端顯著訊號",
+        },
         "scenarios": scenarios_out,
         "relativeStrength": rs_out,
         "fundFlowComparison": fund_flow_out,
