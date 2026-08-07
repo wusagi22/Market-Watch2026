@@ -135,6 +135,45 @@ def _ma_block(daily: pd.DataFrame) -> dict[str, Any]:
     }
 
 
+def _spot_price(ticker: yf.Ticker, daily: pd.DataFrame | None = None) -> float | None:
+    try:
+        fast = getattr(ticker, "fast_info", None)
+        if fast is not None:
+            px = _safe_float(fast.get("lastPrice") or fast.get("last_price"))
+            if px and px > 0:
+                return px
+    except Exception:
+        pass
+    try:
+        info = ticker.info or {}
+        px = _safe_float(
+            info.get("regularMarketPrice")
+            or info.get("currentPrice")
+            or info.get("previousClose")
+        )
+        if px and px > 0:
+            return px
+    except Exception:
+        pass
+    if daily is not None and not daily.empty and "Close" in daily.columns:
+        return float(daily["Close"].iloc[-1])
+    return None
+
+
+def _turnover_label(volume_vs_avg: float | None, turnover_pct: float | None) -> str:
+    if volume_vs_avg is None:
+        return "資料不足"
+    if volume_vs_avg >= 3.0:
+        return "極高"
+    if volume_vs_avg >= 2.0:
+        return "脈衝型"
+    if volume_vs_avg >= 1.3:
+        return "偏高"
+    if volume_vs_avg >= 0.85:
+        return "穩定"
+    return "穩定（低）"
+
+
 def _turnover_block(daily: pd.DataFrame, ticker: yf.Ticker) -> dict[str, Any]:
     if daily.empty or "Volume" not in daily.columns:
         return {"status": "unavailable"}
@@ -155,6 +194,7 @@ def _turnover_block(daily: pd.DataFrame, ticker: yf.Ticker) -> dict[str, Any]:
     if avg20 and avg20 > 0:
         rel = vol / avg20
 
+    label = _turnover_label(rel, turnover_pct)
     note = (
         f"日量相對 20 日均 {rel:.2f}x" if rel is not None else "量能資料不足"
     )
@@ -168,11 +208,142 @@ def _turnover_block(daily: pd.DataFrame, ticker: yf.Ticker) -> dict[str, Any]:
         "volumeVsAvg": round(rel, 2) if rel is not None else None,
         "sharesOutstanding": int(shares) if shares is not None else None,
         "turnoverPct": round(turnover_pct, 4) if turnover_pct is not None else None,
+        "label": label,
         "note": note,
     }
 
 
-def _options_oi_block(ticker: yf.Ticker) -> dict[str, Any]:
+def _find_oi_walls(
+    calls: pd.DataFrame, puts: pd.DataFrame, spot: float
+) -> dict[str, Any]:
+    """找出現價上下方最大 OI 的 Call / Put 牆。"""
+    call_wall = put_wall = None
+    try:
+        c = calls.copy()
+        p = puts.copy()
+        c["openInterest"] = c["openInterest"].fillna(0)
+        p["openInterest"] = p["openInterest"].fillna(0)
+        above = c[c["strike"] >= spot]
+        below = p[p["strike"] <= spot]
+        if not above.empty:
+            row = above.loc[above["openInterest"].idxmax()]
+            call_wall = {
+                "strike": float(row["strike"]),
+                "oi": int(row["openInterest"]),
+            }
+        if not below.empty:
+            row = below.loc[below["openInterest"].idxmax()]
+            put_wall = {
+                "strike": float(row["strike"]),
+                "oi": int(row["openInterest"]),
+            }
+        # ATM 附近最大總 OI 壓力位
+        band = 0.05  # ±5%
+        c_near = c[(c["strike"] >= spot * (1 - band)) & (c["strike"] <= spot * (1 + band))]
+        p_near = p[(p["strike"] >= spot * (1 - band)) & (p["strike"] <= spot * (1 + band))]
+        pressure = None
+        if not c_near.empty or not p_near.empty:
+            # 合併同 strike 的 call+put OI
+            strikes: dict[float, int] = {}
+            for _, r in c_near.iterrows():
+                k = float(r["strike"])
+                strikes[k] = strikes.get(k, 0) + int(r["openInterest"])
+            for _, r in p_near.iterrows():
+                k = float(r["strike"])
+                strikes[k] = strikes.get(k, 0) + int(r["openInterest"])
+            if strikes:
+                best = max(strikes.items(), key=lambda kv: kv[1])
+                pressure = {"strike": best[0], "oi": best[1]}
+    except Exception as exc:
+        print(f"⚠️ OI 壓力位計算失敗：{exc}")
+        return {"callWall": None, "putWall": None, "pressure": None}
+
+    return {"callWall": call_wall, "putWall": put_wall, "pressure": pressure}
+
+
+def _pressure_label(
+    spot: float | None, walls: dict[str, Any], pc_ratio: float | None
+) -> str:
+    if spot is None:
+        return "現價不足，無法定位壓力位"
+    call_wall = walls.get("callWall")
+    put_wall = walls.get("putWall")
+    pressure = walls.get("pressure")
+    parts: list[str] = []
+    if call_wall and call_wall["oi"] > 0:
+        dist = (call_wall["strike"] / spot - 1) * 100
+        parts.append(
+            f"上方 Call 堡壘 {call_wall['strike']:.0f}（OI {call_wall['oi']:,} · +{dist:.1f}%）"
+        )
+    if put_wall and put_wall["oi"] > 0:
+        dist = (put_wall["strike"] / spot - 1) * 100
+        parts.append(
+            f"下方 Put 牆 {put_wall['strike']:.0f}（OI {put_wall['oi']:,} · {dist:.1f}%）"
+        )
+    if pressure and pressure["oi"] > 0 and not parts:
+        parts.append(f"窄幅區間多空對峙 @ {pressure['strike']:.0f}")
+    if not parts:
+        return "近月 OI 分佈分散，無明顯單點壓力"
+    return "；".join(parts)
+
+
+def _oi_percentile_label(pct: float | None) -> str:
+    if pct is None:
+        return "—"
+    if pct >= 90:
+        return f"{pct:.0f}%（極高）"
+    if pct >= 70:
+        return f"{pct:.0f}%（偏高）"
+    if pct >= 40:
+        return f"{pct:.0f}%（中軸）"
+    return f"{pct:.0f}%（偏低）"
+
+
+def _sentiment_interpretation(
+    pc_ratio: float | None,
+    oi_pct: float | None,
+    call_oi: int,
+    put_oi: int,
+    walls: dict[str, Any],
+) -> str:
+    bits: list[str] = []
+    if pc_ratio is None:
+        bits.append("P/C 資料不足")
+    elif pc_ratio <= 0.5:
+        bits.append(f"P/C {pc_ratio:.2f} 極低，情緒偏極端樂觀／警惕")
+    elif pc_ratio <= 0.8:
+        bits.append(f"P/C {pc_ratio:.2f} 偏低，Call 籌碼偏多、防守看漲")
+    elif pc_ratio >= 1.5:
+        bits.append(f"P/C {pc_ratio:.2f} 偏高，避險／Put 需求強")
+    elif pc_ratio >= 1.2:
+        bits.append(f"P/C {pc_ratio:.2f}，偏審慎避險")
+    else:
+        bits.append(f"P/C {pc_ratio:.2f}，多空相對均衡")
+
+    if oi_pct is not None:
+        if oi_pct >= 90:
+            bits.append("OI 接近鏈內最高百分位，突破任一方向可能引發 Gamma 擠壓")
+        elif oi_pct >= 70:
+            bits.append("OI 處於偏高區，籌碼密集")
+        elif oi_pct < 40:
+            bits.append("OI 相對偏低，選擇權參與度一般")
+        else:
+            bits.append("OI 處於鏈內中軸附近")
+
+    call_wall = walls.get("callWall")
+    put_wall = walls.get("putWall")
+    if call_wall and put_wall and call_wall["oi"] and put_wall["oi"]:
+        if call_wall["oi"] > put_wall["oi"] * 1.3:
+            bits.append("上方 Call 牆較厚，短線阻力明顯")
+        elif put_wall["oi"] > call_wall["oi"] * 1.3:
+            bits.append("下方 Put 牆較厚，下跌有緩衝／支撐")
+
+    return "。".join(bits) + "。"
+
+
+def _options_oi_block(
+    ticker: yf.Ticker, spot: float | None = None
+) -> dict[str, Any]:
     try:
         expiries = list(ticker.options or [])
     except Exception as exc:
@@ -182,17 +353,20 @@ def _options_oi_block(ticker: yf.Ticker) -> dict[str, Any]:
     if not expiries:
         return {"status": "unavailable", "note": "無期權到期日"}
 
-    # 近月（含 0DTE）常回傳 OI=0；往後掃到期日直到找到有 OI 的合約
+    if spot is None:
+        spot = _spot_price(ticker)
+
+    # 掃近月到期，略過 OI=0；保留最多 2 檔合計，並記錄各到期 OI 以估百分位
     call_oi = put_oi = 0
     call_vol = put_vol = 0
     details: list[dict[str, Any]] = []
     use: list[str] = []
+    expiry_totals: list[int] = []
+    wall_source: dict[str, Any] | None = None
     scanned = 0
     for exp in expiries:
-        if len(use) >= 2:
-            break
         scanned += 1
-        if scanned > 8:
+        if scanned > 12:
             break
         try:
             chain = ticker.option_chain(exp)
@@ -200,22 +374,29 @@ def _options_oi_block(ticker: yf.Ticker) -> dict[str, Any]:
             p_oi = int(chain.puts["openInterest"].fillna(0).sum())
             c_vol = int(chain.calls["volume"].fillna(0).sum())
             p_vol = int(chain.puts["volume"].fillna(0).sum())
-            # 跳過 OI 全 0（常見於當日到期或 Yahoo 延遲）
-            if c_oi + p_oi <= 0:
+            total_exp = c_oi + p_oi
+            if total_exp <= 0:
                 continue
-            use.append(exp)
-            call_oi += c_oi
-            put_oi += p_oi
-            call_vol += c_vol
-            put_vol += p_vol
-            details.append(
-                {
-                    "expiry": exp,
-                    "callOi": c_oi,
-                    "putOi": p_oi,
-                    "putCallOiRatio": round(p_oi / c_oi, 2) if c_oi else None,
-                }
-            )
+            expiry_totals.append(total_exp)
+            if len(use) < 2:
+                use.append(exp)
+                call_oi += c_oi
+                put_oi += p_oi
+                call_vol += c_vol
+                put_vol += p_vol
+                details.append(
+                    {
+                        "expiry": exp,
+                        "callOi": c_oi,
+                        "putOi": p_oi,
+                        "putCallOiRatio": round(p_oi / c_oi, 2) if c_oi else None,
+                    }
+                )
+                if wall_source is None and spot is not None:
+                    wall_source = {
+                        "expiry": exp,
+                        "walls": _find_oi_walls(chain.calls, chain.puts, spot),
+                    }
         except Exception as exc:
             print(f"⚠️ 期權鏈 {exp} 失敗：{exc}")
 
@@ -230,12 +411,48 @@ def _options_oi_block(ticker: yf.Ticker) -> dict[str, Any]:
     pc_ratio = (put_oi / call_oi) if call_oi else None
     if pc_ratio is None:
         bias = "資料不足"
+        bias_tone = "neutral"
     elif pc_ratio >= 1.2:
         bias = "Put 偏多（避險／看空情緒升溫）"
+        bias_tone = "bear"
     elif pc_ratio <= 0.8:
         bias = "Call 偏多（追漲／看多情緒）"
+        bias_tone = "bull"
     else:
         bias = "多空相對均衡"
+        bias_tone = "neutral"
+
+    # 鏈內百分位：近月合計相對所有可掃到期日 OI 分佈（非真 52 週，但可用）
+    oi_percentile = None
+    if expiry_totals:
+        ranked = sorted(expiry_totals)
+        # 用近月合計 vs 單到期分佈：改以「最大單到期」對齊比較
+        front_total = details[0]["callOi"] + details[0]["putOi"] if details else total
+        below = sum(1 for x in ranked if x <= front_total)
+        oi_percentile = round(below / len(ranked) * 100, 1)
+
+    walls = (wall_source or {}).get("walls") or {
+        "callWall": None,
+        "putWall": None,
+        "pressure": None,
+    }
+    pressure = _pressure_label(spot, walls, pc_ratio)
+    interpretation = _sentiment_interpretation(
+        pc_ratio, oi_percentile, call_oi, put_oi, walls
+    )
+    oi_status = (
+        "OI 接近鏈內最高百分位"
+        if oi_percentile is not None and oi_percentile >= 90
+        else (
+            "OI 總量偏高"
+            if oi_percentile is not None and oi_percentile >= 70
+            else (
+                "OI 處於鏈內中軸"
+                if oi_percentile is not None and oi_percentile >= 40
+                else "OI 總量維持常態／偏低水準"
+            )
+        )
+    )
 
     return {
         "status": "ok",
@@ -247,8 +464,65 @@ def _options_oi_block(ticker: yf.Ticker) -> dict[str, Any]:
         "callVolume": call_vol,
         "putVolume": put_vol,
         "bias": bias,
+        "biasTone": bias_tone,
+        "spot": round(spot, 2) if spot is not None else None,
+        "oiPercentile": oi_percentile,
+        "oiPercentileLabel": _oi_percentile_label(oi_percentile),
+        "pressureLevel": pressure,
+        "callWall": walls.get("callWall"),
+        "putWall": walls.get("putWall"),
+        "wallExpiry": (wall_source or {}).get("expiry"),
+        "interpretation": interpretation,
+        "oiStatus": oi_status,
         "byExpiry": details,
-        "note": "近月有 OI 的到期日合計；PC>1.2 偏避險，PC<0.8 偏追漲",
+        "note": "OI 百分位為近月相對可掃到期日鏈內排名（非完整 52 週）；壓力位取最大 Call/Put OI 牆",
+    }
+
+
+def _turnover_oi_dynamics(
+    turnover: dict[str, Any], options: dict[str, Any]
+) -> dict[str, Any]:
+    """換手率與期權未平倉動態分析（對照研究表欄位）。"""
+    if turnover.get("status") != "ok" and options.get("status") not in (
+        "ok",
+        "unsupported",
+        "unavailable",
+    ):
+        return {"status": "unavailable"}
+
+    turn_label = turnover.get("label") or "資料不足"
+    turn_detail = turnover.get("note") or ""
+    if turnover.get("turnoverPct") is not None:
+        turn_label = f"{turn_label} · {turnover['turnoverPct']}%"
+
+    if options.get("status") == "unsupported":
+        oi_status = options.get("note") or "非美股期權標的"
+        pc_bias = "—"
+        tone = "neutral"
+    elif options.get("status") != "ok":
+        oi_status = options.get("note") or "期權鏈暫不可用"
+        pc_bias = "—"
+        tone = "neutral"
+    else:
+        oi_status = options.get("oiStatus") or options.get("bias") or "—"
+        if options.get("totalOi") is not None:
+            oi_status = f"{oi_status}（總 OI {options['totalOi']:,}）"
+        pc = options.get("putCallOiRatio")
+        pc_bias = options.get("bias") or "—"
+        if pc is not None:
+            pc_bias = f"{pc_bias} · P/C {pc}"
+        tone = options.get("biasTone") or "neutral"
+
+    return {
+        "status": "ok",
+        "turnoverLabel": turn_label,
+        "turnoverDetail": turn_detail,
+        "volumeVsAvg": turnover.get("volumeVsAvg"),
+        "turnoverPct": turnover.get("turnoverPct"),
+        "oiStatus": oi_status,
+        "pcBias": pc_bias,
+        "tone": tone,
+        "note": "預估日換手＝日量/流通股；OI 狀態與 P/C 來自近月期權鏈",
     }
 
 
@@ -371,8 +645,10 @@ def build_symbol_market_pulse(symbol: str) -> dict[str, Any]:
     daily = _fetch_daily(sym)
     intraday = _fetch_intraday(sym)
     session = _vwap_and_session(intraday, tz=tz)
+    spot = _spot_price(ticker, daily)
+    turnover = _turnover_block(daily, ticker)
     options = (
-        _options_oi_block(ticker)
+        _options_oi_block(ticker, spot=spot)
         if _supports_options(sym)
         else {
             "status": "unsupported",
@@ -385,8 +661,9 @@ def build_symbol_market_pulse(symbol: str) -> dict[str, Any]:
         "updatedAt": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "movingAverages": _ma_block(daily),
         "priceVolume": analyze_price_volume(daily),
-        "turnover": _turnover_block(daily, ticker),
+        "turnover": turnover,
         "optionsOi": options,
+        "turnoverOiDynamics": _turnover_oi_dynamics(turnover, options),
         "vwap": session.get("vwap", {"status": "unavailable"}),
         "openingRange": session.get("openingRange", {"status": "unavailable"}),
         "lateFib": session.get("lateFib", {"status": "unavailable"}),
