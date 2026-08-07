@@ -182,18 +182,28 @@ def _options_oi_block(ticker: yf.Ticker) -> dict[str, Any]:
     if not expiries:
         return {"status": "unavailable", "note": "無期權到期日"}
 
-    # 取最近 1～2 個到期，合計 OI
-    use = expiries[:2]
+    # 近月（含 0DTE）常回傳 OI=0；往後掃到期日直到找到有 OI 的合約
     call_oi = put_oi = 0
     call_vol = put_vol = 0
     details: list[dict[str, Any]] = []
-    for exp in use:
+    use: list[str] = []
+    scanned = 0
+    for exp in expiries:
+        if len(use) >= 2:
+            break
+        scanned += 1
+        if scanned > 8:
+            break
         try:
             chain = ticker.option_chain(exp)
             c_oi = int(chain.calls["openInterest"].fillna(0).sum())
             p_oi = int(chain.puts["openInterest"].fillna(0).sum())
             c_vol = int(chain.calls["volume"].fillna(0).sum())
             p_vol = int(chain.puts["volume"].fillna(0).sum())
+            # 跳過 OI 全 0（常見於當日到期或 Yahoo 延遲）
+            if c_oi + p_oi <= 0:
+                continue
+            use.append(exp)
             call_oi += c_oi
             put_oi += p_oi
             call_vol += c_vol
@@ -208,6 +218,13 @@ def _options_oi_block(ticker: yf.Ticker) -> dict[str, Any]:
             )
         except Exception as exc:
             print(f"⚠️ 期權鏈 {exp} 失敗：{exc}")
+
+    if not use:
+        return {
+            "status": "unavailable",
+            "note": "近月期權 OI 暫為 0（Yahoo 延遲／0DTE），請稍後重跑報告",
+            "expiries": expiries[:2],
+        }
 
     total = call_oi + put_oi
     pc_ratio = (put_oi / call_oi) if call_oi else None
@@ -231,7 +248,7 @@ def _options_oi_block(ticker: yf.Ticker) -> dict[str, Any]:
         "putVolume": put_vol,
         "bias": bias,
         "byExpiry": details,
-        "note": "近月期權未平倉合計；PC>1.2 偏避險，PC<0.8 偏追漲",
+        "note": "近月有 OI 的到期日合計；PC>1.2 偏避險，PC<0.8 偏追漲",
     }
 
 

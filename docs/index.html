@@ -701,6 +701,7 @@
           ETF 風險簡報
         </a>
         <a class="btn" href="/strategy-lab.html">策略實驗室</a>
+        <a class="btn" href="/defense-detail.html">下跌策略詳情</a>
       </div>
     </nav>
 
@@ -774,26 +775,11 @@
 
           <div id="scenario-tree" class="scenario-tree"></div>
 
-          <h3 style="margin: 0 0 6px; font-size: 0.95rem">資金流向 vs SPY（近 20 交易日）</h3>
-          <p class="strategy-meta" style="margin: 0 0 8px">
-            各避險標的報酬與 S&amp;P 500 比較；相對 SPY 為正代表資金正在輪入該避險資產。
-          </p>
-          <div id="fund-flow-wrap" class="fund-flow-wrap"></div>
-
-          <h3 style="margin: 0 0 6px; font-size: 0.95rem">相對強度走勢（近 60 交易日）</h3>
-          <p class="strategy-meta" style="margin: 0 0 8px">
-            XLU/SPY、TLT/SPY、GLD/SPY、SH/SPY 指數化比值；高於 100 表示避險資產相對走強。
-          </p>
-          <div id="defense-flow-chart" class="defense-chart"></div>
-
-          <h3 style="margin: 0 0 10px; font-size: 0.95rem">相對強度確認（近 20 交易日 · 滾動 Z-score）</h3>
-          <p class="strategy-meta" style="margin: 0 0 8px">
-            Z = (目前 RS 價差 − 近 120 日均值) / 標準差；|Z|≥2 為顯著訊號。
-          </p>
-          <div id="z-guide" class="z-guide"></div>
-          <div id="rs-grid" class="rs-grid"></div>
           <p class="strategy-meta" style="margin: 14px 0 0">
-            <a href="#price-volume-section">價量關係 →</a>
+            資金流向 · 相對強度 · 核心-衛星 · 藍燈儀表板 →
+            <a href="/defense-detail.html">下跌策略詳細分析</a>
+            ·
+            <a href="#price-volume-section">價量關係</a>
           </p>
         </div>
       </div>
@@ -815,50 +801,6 @@
         </div>
         <div class="card-body">
           <div id="pv-section-grid" class="spy-pulse-grid" style="margin-bottom:0"></div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-body">
-          <div class="strategy-head">
-            <div>
-              <h2 style="margin: 0; font-size: 1.1rem">核心-衛星策略（v7.3 + 多時間框架政權）</h2>
-              <p id="cs-meta" class="strategy-meta">載入藍燈儀表板中...</p>
-              <p id="cs-philosophy" class="strategy-meta" style="margin-top: 4px"></p>
-              <p id="cs-param-pack" class="strategy-meta" style="margin-top: 6px"></p>
-            </div>
-            <span id="cs-regime-pill" class="regime-pill">—</span>
-          </div>
-
-          <div id="cs-alloc" class="cs-grid"></div>
-
-          <h3 style="margin: 0 0 8px; font-size: 0.95rem">藍燈儀表板（含出場／定倉）</h3>
-          <p class="strategy-meta" style="margin: 0 0 12px">
-            藍燈=進場；紅燈賣出=RSI greed + 站上 MA200；停損=ATR×倍數；定倉=風險金額÷停損距離。
-          </p>
-          <div style="overflow-x: auto">
-            <table>
-              <thead>
-                <tr>
-                  <th>ETF</th>
-                  <th>RSI</th>
-                  <th>距 MA200</th>
-                  <th>參數包</th>
-                  <th>進場</th>
-                  <th>出場</th>
-                  <th>Trail Stop</th>
-                  <th>定倉建議</th>
-                </tr>
-              </thead>
-              <tbody id="cs-board-body">
-                <tr><td colspan="8" class="empty">載入中...</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="strategy-meta" style="margin: 14px 0 0">
-            改進路線圖、回測診斷與 10 年回測詳情 →
-            <a href="/strategy-lab.html">策略實驗室</a>
-          </p>
         </div>
       </div>
 
@@ -886,20 +828,10 @@
       const STRATEGY_META = document.getElementById("strategy-meta");
       const REGIME_PILL = document.getElementById("regime-pill");
       const SCENARIO_TREE = document.getElementById("scenario-tree");
-      const FUND_FLOW_WRAP = document.getElementById("fund-flow-wrap");
-      const DEFENSE_FLOW_CHART = document.getElementById("defense-flow-chart");
       const SPY_PULSE_GRID = document.getElementById("spy-pulse-grid");
       const SPY_PULSE_META = document.getElementById("spy-pulse-meta");
       const PV_SECTION_META = document.getElementById("pv-section-meta");
       const PV_SECTION_GRID = document.getElementById("pv-section-grid");
-      const RS_GRID = document.getElementById("rs-grid");
-      const Z_GUIDE = document.getElementById("z-guide");
-      const CS_META = document.getElementById("cs-meta");
-      const CS_PHILOSOPHY = document.getElementById("cs-philosophy");
-      const CS_REGIME_PILL = document.getElementById("cs-regime-pill");
-      const CS_ALLOC = document.getElementById("cs-alloc");
-      const CS_BOARD_BODY = document.getElementById("cs-board-body");
-      const CS_PARAM_PACK = document.getElementById("cs-param-pack");
       const FINGPT_META = document.getElementById("fingpt-meta");
       const FINGPT_BRIEF = document.getElementById("fingpt-brief");
 
@@ -1111,202 +1043,6 @@
         }
       }
 
-      async function fetchCoreSatellite() {
-        try {
-          const response = await fetch("/reports/core-satellite.json");
-          if (!response.ok) return null;
-          return await response.json();
-        } catch {
-          return null;
-        }
-      }
-
-      function weightPct(value) {
-        if (typeof value !== "number" || Number.isNaN(value)) return "—";
-        return `${(value * 100).toFixed(0)}%`;
-      }
-
-      function renderCoreSatellite(report) {
-        if (!report) {
-          CS_META.textContent =
-            "尚未載入策略資料。點「更新風險數據」後可看到藍燈儀表板。";
-          CS_PHILOSOPHY.textContent =
-            "核心長持 + 衛星擇時 + 空倉收息：v7.3 藍進／紅出／ATR 停損／時間停損";
-          if (CS_PARAM_PACK) CS_PARAM_PACK.textContent = "";
-          CS_REGIME_PILL.textContent = "等待更新";
-          CS_REGIME_PILL.className = "regime-pill";
-          CS_ALLOC.innerHTML = "";
-          CS_BOARD_BODY.innerHTML =
-            '<tr><td colspan="8" class="empty">尚未產生藍燈資料。</td></tr>';
-          return;
-        }
-
-        CS_META.textContent = `${report.summary || "—"} · 更新 ${report.updatedAt || "—"}`;
-        CS_PHILOSOPHY.textContent = report.philosophy || "";
-        const pack = report.paramPack;
-        if (CS_PARAM_PACK) {
-          CS_PARAM_PACK.textContent = pack
-            ? `${pack.version} · 風險 ${pack.riskPerTradePct}%/筆 · 出場 ${
-                (pack.exits || []).join(" / ")
-              } · ${pack.executionNote || ""}`
-            : "";
-        }
-
-        const regime = report.regime || {};
-        CS_REGIME_PILL.textContent = regime.label || "—";
-        CS_REGIME_PILL.className = "regime-pill";
-        if (regime.state === "bull") CS_REGIME_PILL.classList.add("regime-bull");
-        else if (regime.state === "transition")
-          CS_REGIME_PILL.classList.add("regime-transition");
-        else if (regime.state === "bear") CS_REGIME_PILL.classList.add("regime-bear");
-
-        const allocation = report.allocation || {};
-        const core = allocation.core || {};
-        const satellite = allocation.satellite || {};
-        const idle = allocation.idleCash || {};
-        const defense = allocation.defenseSleeve || null;
-        const exec = regime.execution || allocation.execution || {};
-        const weekly = regime.weekly || {};
-        const warnings = regime.warnings || {};
-        const warnItems = Array.isArray(warnings.items) ? warnings.items : [];
-        const picks = Array.isArray(satellite.picks) ? satellite.picks : [];
-        const pickTags = picks
-          .map((p) => {
-            const shares =
-              p.suggestedShares != null ? ` · ${p.suggestedShares}股` : "";
-            return `<span class="flow-tag">${p.symbol} ${weightPct(p.weight)}${shares}</span>`;
-          })
-          .join(" ");
-        const defenseTags = defense
-          ? Object.entries(defense.weights || {})
-              .map(
-                ([sym, w]) =>
-                  `<span class="flow-tag">${sym} ${weightPct(w)}</span>`,
-              )
-              .join(" ")
-          : "";
-        const warnList = warnItems
-          .map(
-            (i) =>
-              `<li style="display:flex;justify-content:space-between;gap:8px"><span>${
-                i.label || i.id
-              }</span><span style="font-family:ui-monospace,monospace">score ${
-                i.score ?? 0
-              }</span></li>`,
-          )
-          .join("");
-
-        CS_ALLOC.innerHTML = `
-          <article class="cs-card">
-            <p class="label">週線大方向</p>
-            <p class="value" style="font-size:0.95rem">${weekly.label || "—"}</p>
-            <p class="note">close ${weekly.close ?? "—"} · MA ${weekly.maFast ?? "—"}/${weekly.maSlow ?? "—"}</p>
-          </article>
-          <article class="cs-card">
-            <p class="label">轉折預警 · ${warnings.label || "—"}</p>
-            <ul style="margin:8px 0 0;padding:0;list-style:none;font-size:0.8rem;color:#475569">${warnList || "<li>—</li>"}</ul>
-          </article>
-          <article class="cs-card">
-            <p class="label">動態執行</p>
-            <p class="value" style="font-size:0.95rem">曝險 ${weightPct(exec.equityPct)} · stop×${exec.stopMult ?? "—"}</p>
-            <p class="note">${exec.entryNote || "—"}</p>
-            <p class="note">${exec.floorNote || "永不空手"}</p>
-          </article>
-          <article class="cs-card">
-            <p class="label">核心倉</p>
-            <p class="value">${weightPct(core.weight)} ${core.symbol || "VOO"}</p>
-            <p class="note">${core.note || "依政權動態調整"}</p>
-          </article>
-          <article class="cs-card">
-            <p class="label">衛星倉（${weightPct(allocation.satelliteWeight)}）</p>
-            <p class="value">${satellite.label || "—"}</p>
-            <div class="flow-tags" style="margin-top:8px">${pickTags}</div>
-            <p class="note">${satellite.note || "—"}</p>
-          </article>
-          <article class="cs-card">
-            <p class="label">${
-              defense
-                ? `防禦袖套（${weightPct(defense.weight)}）`
-                : "空倉收息 · VIX"
-            }</p>
-            ${
-              defense
-                ? `<div class="flow-tags" style="margin-top:8px">${defenseTags}</div>
-                   <p class="note">${defense.note || "—"}</p>`
-                : `<p class="value">${idle.vix != null ? Number(idle.vix).toFixed(1) : "—"}</p>
-                   <p class="note">${idle.note || "—"}</p>`
-            }
-            <p class="note">出場規則：${regime.exitRule || "—"}</p>
-          </article>
-        `;
-
-        const board = Array.isArray(report.blueLightBoard)
-          ? [...report.blueLightBoard].sort((a, b) => {
-              const ab = a.metrics?.blueScore ?? -1;
-              const bb = b.metrics?.blueScore ?? -1;
-              if (ab !== bb) return bb - ab;
-              const as = a.metrics?.score ?? -1;
-              const bs = b.metrics?.score ?? -1;
-              if (as !== bs) return bs - as;
-              return (a.metrics?.rsi ?? 999) - (b.metrics?.rsi ?? 999);
-            })
-          : [];
-
-        if (!board.length) {
-          CS_BOARD_BODY.innerHTML =
-            '<tr><td colspan="8" class="empty">尚未產生藍燈資料。</td></tr>';
-        } else {
-          CS_BOARD_BODY.innerHTML = board
-            .map((item) => {
-              const m = item.metrics;
-              if (!m) {
-                return `<tr>
-                  <td><strong>${item.symbol}</strong> ${item.name || ""}</td>
-                  <td colspan="7" class="empty">資料不足</td>
-                </tr>`;
-              }
-              const p = m.params || {};
-              const paramText = `${m.volBucket || "—"} · panic≤${
-                p.rsiPanic ?? m.thresholdRsi ?? "—"
-              } / greed≥${p.rsiGreed ?? "—"}<br/>dist≥${
-                p.distPct ?? "—"
-              }% · ATR×${p.atrMult ?? "—"} · ${p.timeStop ?? m.timeStopDays ?? "—"}日`;
-              const entry = m.entrySignal || m.signal || "—";
-              const exitBadge = m.redLightExit
-                ? `<span class="rs-signal tone-red">紅燈賣出</span>`
-                : `<span style="color:#64748b;font-size:0.8rem">${m.exitSignal || "—"}</span>`;
-              const trail =
-                m.trailStop != null
-                  ? `${m.trailStop}<br/><span style="color:#94a3b8">Δ${m.stopDistance} · ${m.timeStopDays}日</span>`
-                  : "—";
-              const sizing = m.riskSizing
-                ? `<strong>${m.riskSizing.suggestedShares}</strong> 股<br/><span style="color:#94a3b8">${weightPct(
-                    m.riskSizing.suggestedWeight,
-                  )} · ${m.riskSizing.note || ""}</span>`
-                : "—";
-              const highlight =
-                (m.blueScore || 0) > 0 || (m.score || 0) >= 2
-                  ? "background:#f0f9ff"
-                  : "";
-              const dist =
-                typeof m.distFromMa200 === "number"
-                  ? `${m.distFromMa200 > 0 ? "+" : ""}${Number(m.distFromMa200).toFixed(1)}%`
-                  : "—";
-              return `<tr style="${highlight}">
-                <td><strong>${item.symbol}</strong> <span style="color:#64748b;font-size:0.8rem">${item.name || ""} · ${item.group || ""}</span></td>
-                <td>${Number(m.rsi).toFixed(1)}</td>
-                <td>${dist}</td>
-                <td style="font-size:0.75rem;color:#475569">${paramText}</td>
-                <td><span class="rs-signal tone-${m.tone || "neutral"}">${entry}</span></td>
-                <td>${exitBadge}</td>
-                <td style="font-size:0.8rem">${trail}</td>
-                <td style="font-size:0.8rem">${sizing}</td>
-              </tr>`;
-            })
-            .join("");
-        }
-      }
-
       function renderScenarios(scenarios) {
         const list = Array.isArray(scenarios) && scenarios.length
           ? scenarios
@@ -1335,277 +1071,6 @@
             `;
           })
           .join("");
-      }
-
-      const SCENARIO_LABEL = {
-        cyclical_pullback: "週期性",
-        systemic_crash: "系統性",
-        stock_bond_selloff: "股債雙殺",
-      };
-
-      const CHART_SERIES = {
-        xlu_spy: { label: "XLU / SPY", color: "#ea580c" },
-        tlt_spy: { label: "TLT / SPY", color: "#2563eb" },
-        gld_spy: { label: "GLD / SPY", color: "#ca8a04" },
-        sh_spy: { label: "SH / SPY", color: "#dc2626" },
-      };
-
-      function toneFlowClass(tone) {
-        if (tone === "hedge") return "rs-signal tone-hedge";
-        if (tone === "risk_on") return "rs-signal tone-risk_on";
-        return "rs-signal tone-neutral";
-      }
-
-      function toneFlowLabel(tone) {
-        if (tone === "hedge") return "相對走強";
-        if (tone === "risk_on") return "相對走弱";
-        return "中性";
-      }
-
-      function renderFundFlowTable(items, scenarios, activeScenarioId) {
-        if (!FUND_FLOW_WRAP) return;
-        if (!Array.isArray(items) || items.length === 0) {
-          FUND_FLOW_WRAP.innerHTML =
-            '<p class="empty" style="padding:16px;margin:0">尚未產生資金流向比較資料。點「更新風險數據」後重新整理。</p>';
-          return;
-        }
-
-        const activeFlows = new Set(
-          (scenarios || []).find((s) => s.id === activeScenarioId)?.flows ?? [],
-        );
-        const sorted = [...items].sort((a, b) => {
-          const aActive = activeFlows.has(a.symbol) ? 0 : 1;
-          const bActive = activeFlows.has(b.symbol) ? 0 : 1;
-          if (aActive !== bActive) return aActive - bActive;
-          return (b.metrics?.rsSpread ?? -Infinity) - (a.metrics?.rsSpread ?? -Infinity);
-        });
-
-        const rows = sorted
-          .map((item) => {
-            const m = item.metrics;
-            const isActive = activeFlows.has(item.symbol);
-            const scenarioText = (item.scenarios || [])
-              .map((id) => SCENARIO_LABEL[id] || id)
-              .join(" · ");
-            return `<tr class="${isActive ? "active-flow" : ""}">
-              <td>
-                <span class="symbol">${item.symbol}</span>
-                ${isActive ? '<span class="rs-signal tone-hedge" style="margin-left:6px">目前情境</span>' : ""}
-              </td>
-              <td style="font-size:0.8rem;color:#64748b">${scenarioText || "—"}</td>
-              <td>${pct(m?.return20d)}</td>
-              <td style="color:#64748b">${pct(m?.spyReturn20d)}</td>
-              <td><strong>${pct(m?.rsSpread)}</strong></td>
-              <td>${
-                m
-                  ? `<span class="${toneFlowClass(m.tone)}">${toneFlowLabel(m.tone)}</span>`
-                  : "—"
-              }</td>
-            </tr>`;
-          })
-          .join("");
-
-        FUND_FLOW_WRAP.innerHTML = `
-          <table>
-            <thead>
-              <tr>
-                <th>ETF</th>
-                <th>適用情境</th>
-                <th>20日報酬</th>
-                <th>SPY 20日</th>
-                <th>相對 SPY</th>
-                <th>訊號</th>
-              </tr>
-            </thead>
-            <tbody>${rows}</tbody>
-          </table>
-        `;
-      }
-
-      function renderDefenseFlowChart(ratioSeries) {
-        if (!DEFENSE_FLOW_CHART) return;
-        if (!ratioSeries || typeof ratioSeries !== "object") {
-          DEFENSE_FLOW_CHART.innerHTML =
-            '<p class="hint" style="margin:0">尚未產生走勢資料。點「更新風險數據」後重新整理。</p>';
-          return;
-        }
-
-        const seriesIds = Object.keys(CHART_SERIES).filter(
-          (id) => Array.isArray(ratioSeries[id]) && ratioSeries[id].length > 0,
-        );
-        if (!seriesIds.length) {
-          DEFENSE_FLOW_CHART.innerHTML =
-            '<p class="hint" style="margin:0">尚未產生相對強度走勢資料。</p>';
-          return;
-        }
-
-        const dateSet = new Set();
-        for (const id of seriesIds) {
-          for (const point of ratioSeries[id]) dateSet.add(point.date);
-        }
-        const dates = [...dateSet].sort();
-        const width = 720;
-        const height = 240;
-        const pad = { top: 16, right: 12, bottom: 28, left: 44 };
-        const plotW = width - pad.left - pad.right;
-        const plotH = height - pad.top - pad.bottom;
-
-        let minY = Infinity;
-        let maxY = -Infinity;
-        for (const id of seriesIds) {
-          for (const point of ratioSeries[id]) {
-            if (typeof point.indexed === "number") {
-              minY = Math.min(minY, point.indexed);
-              maxY = Math.max(maxY, point.indexed);
-            }
-          }
-        }
-        if (!Number.isFinite(minY) || !Number.isFinite(maxY)) {
-          DEFENSE_FLOW_CHART.innerHTML =
-            '<p class="hint" style="margin:0">走勢資料格式異常。</p>';
-          return;
-        }
-        minY = Math.min(minY, 100);
-        maxY = Math.max(maxY, 100);
-        const yPad = (maxY - minY) * 0.08 || 1;
-        minY -= yPad;
-        maxY += yPad;
-
-        const xAt = (idx) => pad.left + (idx / Math.max(dates.length - 1, 1)) * plotW;
-        const yAt = (val) =>
-          pad.top + plotH - ((val - minY) / (maxY - minY)) * plotH;
-
-        const refY = yAt(100);
-        const lines = seriesIds
-          .map((id) => {
-            const points = dates
-              .map((date, idx) => {
-                const hit = ratioSeries[id].find((p) => p.date === date);
-                if (!hit || typeof hit.indexed !== "number") return null;
-                return `${xAt(idx)},${yAt(hit.indexed)}`;
-              })
-              .filter(Boolean)
-              .join(" ");
-            if (!points) return "";
-            return `<polyline fill="none" stroke="${CHART_SERIES[id].color}" stroke-width="2" points="${points}" />`;
-          })
-          .join("");
-
-        const tickCount = Math.min(5, dates.length);
-        const xTicks = [];
-        for (let i = 0; i < tickCount; i++) {
-          const idx = Math.round((i / Math.max(tickCount - 1, 1)) * (dates.length - 1));
-          const date = dates[idx];
-          const label = date ? date.slice(5).replace("-", "/") : "";
-          xTicks.push(
-            `<text x="${xAt(idx)}" y="${height - 8}" text-anchor="middle" font-size="10" fill="#64748b">${label}</text>`,
-          );
-        }
-
-        const legend = seriesIds
-          .map(
-            (id) =>
-              `<span><i style="background:${CHART_SERIES[id].color}"></i>${CHART_SERIES[id].label}</span>`,
-          )
-          .join("");
-
-        DEFENSE_FLOW_CHART.innerHTML = `
-          <svg viewBox="0 0 ${width} ${height}" role="img" aria-label="相對強度走勢">
-            <line x1="${pad.left}" y1="${refY}" x2="${width - pad.right}" y2="${refY}" stroke="#94a3b8" stroke-dasharray="4 4" />
-            <text x="${pad.left - 6}" y="${refY + 4}" text-anchor="end" font-size="10" fill="#64748b">100</text>
-            ${lines}
-            ${xTicks.join("")}
-          </svg>
-          <div class="defense-chart-legend">${legend}</div>
-          <p class="hint" style="margin:6px 0 0">指數化比值（起點=100）：高於 100 表示避險資產相對 SPY 走強。</p>
-        `;
-      }
-
-      function renderRelativeStrength(items, guide) {
-        if (Z_GUIDE) {
-          const lookback = guide?.lookback ?? 120;
-          const rsWindow = guide?.rsWindow ?? 20;
-          Z_GUIDE.innerHTML = `
-            <span class="z-chip">|Z|&lt;1 正常波動</span>
-            <span class="z-chip" style="background:#fffbeb;color:#b45309">1≤|Z|&lt;2 輕度異常</span>
-            <span class="z-chip" style="background:#fff7ed;color:#c2410c">|Z|≥2 顯著訊號</span>
-            <span class="z-chip">滾動 ${lookback} 日 · RS 窗 ${rsWindow} 日</span>
-          `;
-        }
-
-        if (!Array.isArray(items) || items.length === 0) {
-          RS_GRID.innerHTML =
-            `<div class="rs-card"><p class="meaning" style="margin:0">尚未產生相對強度資料。點「更新風險數據」後約 2–5 分鐘可看到最新訊號。</p></div>`;
-          return;
-        }
-
-        RS_GRID.innerHTML = items
-          .map((item) => {
-            const metrics = item.metrics;
-            const volume = item.volume;
-            if (!metrics) {
-              return `
-                <article class="rs-card">
-                  <p class="label">${item.label}</p>
-                  <p class="meaning">${item.meaning || ""}</p>
-                  <span class="rs-signal tone-neutral">資料不足</span>
-                </article>
-              `;
-            }
-            const volLine =
-              volume && typeof volume.multiple === "number"
-                ? `<div class="rs-metric">SH 成交量：近值 / 20日均 = ${volume.multiple.toFixed(2)}x${
-                    volume.spike ? " · 量能暴增" : ""
-                  }</div>`
-                : "";
-            const z = metrics.zScore;
-            let zBlock = `<p class="strategy-meta" style="margin-top:8px">Z-score 樣本不足</p>`;
-            if (typeof z === "number" && !Number.isNaN(z)) {
-              const clamped = Math.max(-2.5, Math.min(2.5, z));
-              const left = ((clamped + 2.5) / 5) * 100;
-              const zSign = z > 0 ? "+" : "";
-              const meanPct =
-                typeof metrics.zMean === "number"
-                  ? `${(metrics.zMean * 100).toFixed(1)}%`
-                  : "—";
-              const stdPct =
-                typeof metrics.zStdDev === "number"
-                  ? `${(metrics.zStdDev * 100).toFixed(1)}%`
-                  : "—";
-              zBlock = `
-                <div class="z-gauge-wrap">
-                  <div class="z-gauge-meta">
-                    <span>Z = ${zSign}${z.toFixed(2)}</span>
-                    <span>μ ${meanPct} · σ ${stdPct}</span>
-                  </div>
-                  <div class="z-gauge"><div class="z-pin" style="left:${left}%"></div></div>
-                  <div class="z-gauge-labels"><span>−2σ 風險偏好</span><span>0</span><span>+2σ 避險</span></div>
-                </div>
-                <div class="rs-metric" style="color:#94a3b8;font-size:0.72rem">
-                  樣本 n=${metrics.zSampleSize ?? "—"} · 滾動窗 ${metrics.zLookback ?? lookbackFromGuide(guide)} 日
-                </div>
-              `;
-            }
-            return `
-              <article class="rs-card">
-                <p class="label">${item.label}</p>
-                <p class="meaning">${item.meaning || ""}</p>
-                <span class="rs-signal tone-${metrics.tone || "neutral"}">${metrics.signal}</span>
-                ${typeof z === "number" ? `<span class="rs-metric" style="display:inline;margin-left:8px">Z = ${z > 0 ? "+" : ""}${z.toFixed(2)}</span>` : ""}
-                <div class="rs-metric">
-                  RS 價差：${pct(metrics.rsSpread)}
-                  （${item.numerator} ${pct(metrics.numReturn)} / ${item.denominator} ${pct(metrics.denReturn)}）
-                </div>
-                ${zBlock}
-                ${volLine}
-              </article>
-            `;
-          })
-          .join("");
-      }
-
-      function lookbackFromGuide(guide) {
-        return guide?.lookback ?? 120;
       }
 
       function buildPulseGridHtml(pulse) {
@@ -1758,9 +1223,9 @@
         const oiHint =
           oi.status === "unsupported"
             ? oi.note || "非美股期權標的"
-            : "期權鏈暫不可用";
+            : oi.note || "期權鏈暫不可用";
         const oiCard =
-          oi.status === "ok"
+          oi.status === "ok" && (Number(oi.callOi || 0) + Number(oi.putOi || 0) > 0)
             ? `<div class="spy-pulse-card">
                 <h4>期權未平倉 (OI)</h4>
                 <p style="margin:8px 0 0;font-weight:700;font-size:0.9rem;color:#0f172a">${
@@ -1866,14 +1331,11 @@
       function renderDefenseStrategy(report) {
         if (!report) {
           STRATEGY_META.textContent =
-            "尚未載入策略資料。策略架構可先參考下方情境；相對強度需等報告更新。";
+            "尚未載入策略資料。策略架構可先參考下方情境；詳細分析見連結頁。";
           REGIME_PILL.textContent = "等待更新";
           REGIME_PILL.className = "regime-pill";
           renderSpyPulse(null);
           renderScenarios(FALLBACK_SCENARIOS);
-          renderFundFlowTable([], FALLBACK_SCENARIOS, null);
-          renderDefenseFlowChart(null);
-          renderRelativeStrength([], null);
           return;
         }
 
@@ -1893,13 +1355,6 @@
 
         renderSpyPulse(report.spyPulse);
         renderScenarios(report.scenarios);
-        renderFundFlowTable(
-          report.fundFlowComparison,
-          report.scenarios,
-          spy.activeScenarioId ?? null,
-        );
-        renderDefenseFlowChart(report.ratioSeries);
-        renderRelativeStrength(report.relativeStrength, report.zScoreGuide);
       }
 
       function buildRiskMap(summary) {
@@ -2056,17 +1511,14 @@
         if (!WL_GROUPS) return;
         WL_GROUPS.innerHTML = '<p class="empty" style="padding:24px">載入中...</p>';
         try {
-          const [items, summary, defense, coreSatellite] =
-            await Promise.all([
+          const [items, summary, defense] = await Promise.all([
               fetchWatchlistData(),
               fetchRiskSummary(),
               fetchDefenseRotation(),
-              fetchCoreSatellite(),
             ]);
           riskByCode = buildRiskMap(summary);
           renderReportMeta(summary);
           renderDefenseStrategy(defense);
-          renderCoreSatellite(coreSatellite);
 
           if (!summary) {
             RISK_WARNING.style.display = "block";
