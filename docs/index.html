@@ -828,7 +828,7 @@
         try {
           const response = await fetch("/reports/risk-summary.json");
           if (!response.ok) return null;
-          return response.json();
+          return await response.json();
         } catch {
           return null;
         }
@@ -838,7 +838,7 @@
         try {
           const response = await fetch("/reports/defense-rotation.json");
           if (!response.ok) return null;
-          return response.json();
+          return await response.json();
         } catch {
           return null;
         }
@@ -848,7 +848,7 @@
         try {
           const response = await fetch("/reports/core-satellite.json");
           if (!response.ok) return null;
-          return response.json();
+          return await response.json();
         } catch {
           return null;
         }
@@ -858,7 +858,7 @@
         try {
           const response = await fetch("/reports/core-satellite-backtest.json");
           if (!response.ok) return null;
-          return response.json();
+          return await response.json();
         } catch {
           return null;
         }
@@ -1427,7 +1427,7 @@
             `API 回傳非 JSON（可能未部署 Pages Functions）。Content: ${preview}`,
           );
         }
-        return response.json();
+        return await response.json();
       }
 
       async function fetchWatchlistData() {
