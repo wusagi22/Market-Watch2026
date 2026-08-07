@@ -227,6 +227,78 @@
         gap: 12px;
         margin-bottom: 20px;
       }
+      .spy-pulse-grid {
+        display: grid;
+        gap: 10px;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        margin-bottom: 18px;
+      }
+      .spy-pulse-card {
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 12px 14px;
+        background: #fff;
+      }
+      .spy-pulse-card.bull {
+        background: #ecfdf5;
+        border-color: #a7f3d0;
+        color: #047857;
+      }
+      .spy-pulse-card.bear {
+        background: #fff7ed;
+        border-color: #fed7aa;
+        color: #c2410c;
+      }
+      .spy-pulse-card h4 {
+        margin: 0;
+        font-size: 0.7rem;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: #64748b;
+        font-weight: 700;
+      }
+      .spy-pulse-card.bull h4,
+      .spy-pulse-card.bear h4 {
+        opacity: 0.75;
+        color: inherit;
+      }
+      .spy-pulse-card .big {
+        margin: 6px 0 4px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 1.25rem;
+        font-weight: 700;
+      }
+      .spy-pulse-card ul {
+        margin: 8px 0 0;
+        padding: 0;
+        list-style: none;
+        font-size: 0.8rem;
+      }
+      .spy-pulse-card li {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 4px;
+      }
+      .spy-pulse-card .hint {
+        margin: 8px 0 0;
+        font-size: 0.7rem;
+        color: #94a3b8;
+      }
+      .fib-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        margin-top: 8px;
+      }
+      .fib-chips span {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.68rem;
+        background: #f8fafc;
+        border-radius: 4px;
+        padding: 2px 6px;
+        color: #475569;
+      }
       .scenario {
         border: 1px solid #e2e8f0;
         border-radius: 10px;
@@ -531,6 +603,10 @@
             <span id="regime-pill" class="regime-pill">—</span>
           </div>
 
+          <h3 style="margin: 0 0 6px; font-size: 0.95rem">SPY 盤面脈搏 · 指標看板</h3>
+          <p id="spy-pulse-meta" class="strategy-meta" style="margin: 0 0 10px"></p>
+          <div id="spy-pulse-grid" class="spy-pulse-grid"></div>
+
           <div id="scenario-tree" class="scenario-tree"></div>
 
           <h3 style="margin: 0 0 10px; font-size: 0.95rem">相對強度確認（近 20 交易日 · 滾動 Z-score）</h3>
@@ -654,6 +730,8 @@
       const STRATEGY_META = document.getElementById("strategy-meta");
       const REGIME_PILL = document.getElementById("regime-pill");
       const SCENARIO_TREE = document.getElementById("scenario-tree");
+      const SPY_PULSE_GRID = document.getElementById("spy-pulse-grid");
+      const SPY_PULSE_META = document.getElementById("spy-pulse-meta");
       const RS_GRID = document.getElementById("rs-grid");
       const Z_GUIDE = document.getElementById("z-guide");
       const CS_META = document.getElementById("cs-meta");
@@ -1132,12 +1210,159 @@
         return guide?.lookback ?? 120;
       }
 
+      function renderSpyPulse(pulse) {
+        if (!SPY_PULSE_GRID) return;
+        if (!pulse) {
+          if (SPY_PULSE_META) {
+            SPY_PULSE_META.textContent =
+              "尚未載入。更新風險數據後可看到均線、VWAP、開盤量、尾盤 Fib、換手與期權 OI。";
+          }
+          SPY_PULSE_GRID.innerHTML =
+            '<div class="spy-pulse-card"><p class="hint" style="margin:0">等待 SPY 盤面脈搏資料…</p></div>';
+          return;
+        }
+        if (SPY_PULSE_META) {
+          SPY_PULSE_META.textContent = `${
+            pulse.sessionDate ? `盤中日 ${pulse.sessionDate} · ` : ""
+          }更新 ${pulse.updatedAt || "—"}`;
+        }
+
+        const fmt = (n, d = 2) =>
+          typeof n === "number" && !Number.isNaN(n) ? n.toFixed(d) : "—";
+        const vs = (v) =>
+          v === "above" ? "上方" : v === "below" ? "下方" : v === "flat" ? "貼近" : "—";
+
+        const ma = pulse.movingAverages || {};
+        const vwap = pulse.vwap || {};
+        const orv = pulse.openingRange || {};
+        const fib = pulse.lateFib || {};
+        const turn = pulse.turnover || {};
+        const oi = pulse.optionsOi || {};
+
+        const maCard =
+          ma.status === "ok"
+            ? `<div class="spy-pulse-card">
+                <h4>收盤 / 均線</h4>
+                <div class="big">${fmt(ma.price)}</div>
+                <p style="margin:0;font-size:0.8rem;color:#475569">${ma.structure || ""}</p>
+                <ul>
+                  <li><span>MA5</span><span>${fmt(ma.ma5)} · ${vs(ma.vsMa5)}</span></li>
+                  <li><span>MA20</span><span>${fmt(ma.ma20)} · ${vs(ma.vsMa20)}${
+                    ma.distMa20Pct != null
+                      ? ` (${ma.distMa20Pct > 0 ? "+" : ""}${ma.distMa20Pct}%)`
+                      : ""
+                  }</span></li>
+                  <li><span>MA30</span><span>${fmt(ma.ma30)} · ${vs(ma.vsMa30)}</span></li>
+                </ul>
+              </div>`
+            : `<div class="spy-pulse-card"><h4>收盤 / 均線</h4><p class="hint">資料不足</p></div>`;
+
+        const vwapTone =
+          vwap.tone === "bull" ? "bull" : vwap.tone === "bear" ? "bear" : "";
+        const vwapCard =
+          vwap.status === "ok"
+            ? `<div class="spy-pulse-card ${vwapTone}">
+                <h4>VWAP · 盤中偏向</h4>
+                <div class="big">${fmt(vwap.value)}</div>
+                <p style="margin:0;font-size:0.85rem">${vwap.bias || ""}</p>
+                <p class="hint">現價 ${fmt(vwap.last)} · 偏離 ${
+                  vwap.biasPct != null
+                    ? `${vwap.biasPct > 0 ? "+" : ""}${vwap.biasPct}%`
+                    : "—"
+                }</p>
+              </div>`
+            : `<div class="spy-pulse-card"><h4>VWAP · 盤中偏向</h4><p class="hint">需盤中 5 分 K</p></div>`;
+
+        const orCard =
+          orv.status === "ok"
+            ? `<div class="spy-pulse-card">
+                <h4>前 ${orv.minutes || 30} 分鐘成交分佈</h4>
+                <p style="margin:8px 0 0;font-weight:700;font-size:0.9rem;color:#0f172a">${orv.breakout || ""}</p>
+                <ul>
+                  <li><span>區間</span><span>${fmt(orv.low)} – ${fmt(orv.high)}</span></li>
+                  <li><span>開盤量佔比</span><span>${
+                    orv.volumeSharePct != null ? `${orv.volumeSharePct}%` : "—"
+                  }</span></li>
+                </ul>
+                <p class="hint">${orv.note || ""}</p>
+              </div>`
+            : `<div class="spy-pulse-card"><h4>Opening Range</h4><p class="hint">資料不足</p></div>`;
+
+        const fibLevels = fib.levels || {};
+        const fibCard =
+          fib.status === "ok"
+            ? `<div class="spy-pulse-card">
+                <h4>尾盤斐波那契回測</h4>
+                <p style="margin:8px 0 0;font-size:0.8rem;color:#475569">尾盤 ${
+                  fib.windowMinutes || 90
+                } 分 · 高 ${fmt(fib.high)} / 低 ${fmt(fib.low)}</p>
+                <p style="margin:6px 0 0;font-weight:700;color:#0f172a">${
+                  fib.nearest
+                    ? `最近 ${fib.nearest.level} → ${fmt(fib.nearest.price)}`
+                    : ""
+                }</p>
+                <p style="margin:4px 0 0;font-family:ui-monospace,monospace;font-size:0.8rem;color:#334155">${
+                  fib.retracementFromHigh != null
+                    ? `自高點回撤 ${(fib.retracementFromHigh * 100).toFixed(1)}%`
+                    : ""
+                }</p>
+                <div class="fib-chips">
+                  ${["0.236", "0.382", "0.5", "0.618"]
+                    .map(
+                      (k) =>
+                        `<span>${k}:${fmt(fibLevels[k])}</span>`,
+                    )
+                    .join("")}
+                </div>
+                <p class="hint">${fib.note || ""}</p>
+              </div>`
+            : `<div class="spy-pulse-card"><h4>尾盤 Fib</h4><p class="hint">資料不足</p></div>`;
+
+        const turnCard =
+          turn.status === "ok"
+            ? `<div class="spy-pulse-card">
+                <h4>換手率動態</h4>
+                <div class="big">${
+                  turn.turnoverPct != null ? `${turn.turnoverPct}%` : "—"
+                }</div>
+                <p style="margin:0;font-size:0.85rem;color:#475569">量 / 20 日均 = ${
+                  turn.volumeVsAvg != null ? `${turn.volumeVsAvg}x` : "—"
+                }</p>
+                <p class="hint">${turn.note || ""}</p>
+              </div>`
+            : `<div class="spy-pulse-card"><h4>換手率</h4><p class="hint">資料不足</p></div>`;
+
+        const oiCard =
+          oi.status === "ok"
+            ? `<div class="spy-pulse-card">
+                <h4>期權未平倉 (OI)</h4>
+                <p style="margin:8px 0 0;font-weight:700;font-size:0.9rem;color:#0f172a">${
+                  oi.bias || ""
+                }</p>
+                <ul>
+                  <li><span>Put / Call OI</span><span>${Number(
+                    oi.putOi || 0,
+                  ).toLocaleString()} / ${Number(oi.callOi || 0).toLocaleString()}</span></li>
+                  <li><span>PC 比率</span><span>${fmt(oi.putCallOiRatio)}</span></li>
+                  <li><span>近月</span><span style="font-size:0.7rem">${(
+                    oi.expiries || []
+                  ).join(", ")}</span></li>
+                </ul>
+                <p class="hint">${oi.note || ""}</p>
+              </div>`
+            : `<div class="spy-pulse-card"><h4>期權 OI</h4><p class="hint">期權鏈暫不可用</p></div>`;
+
+        SPY_PULSE_GRID.innerHTML =
+          maCard + vwapCard + orCard + fibCard + turnCard + oiCard;
+      }
+
       function renderDefenseStrategy(report) {
         if (!report) {
           STRATEGY_META.textContent =
             "尚未載入策略資料。策略架構可先參考下方情境；相對強度需等報告更新。";
           REGIME_PILL.textContent = "等待更新";
           REGIME_PILL.className = "regime-pill";
+          renderSpyPulse(null);
           renderScenarios(FALLBACK_SCENARIOS);
           renderRelativeStrength([], null);
           return;
@@ -1157,6 +1382,7 @@
           REGIME_PILL.classList.add("regime-risk");
         }
 
+        renderSpyPulse(report.spyPulse);
         renderScenarios(report.scenarios);
         renderRelativeStrength(report.relativeStrength, report.zScoreGuide);
       }
