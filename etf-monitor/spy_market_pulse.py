@@ -18,6 +18,31 @@ OPENING_RANGE_MINUTES = 30
 LATE_SESSION_MINUTES = 90  # 尾盤視窗
 
 
+def _session_timezone(symbol: str) -> str:
+    s = symbol.upper()
+    if s.endswith(".TW"):
+        return "Asia/Taipei"
+    if s.endswith(".SI"):
+        return "Asia/Singapore"
+    return "America/New_York"
+
+
+def _supports_options(symbol: str) -> bool:
+    """期權鏈以美股為主。"""
+    upper = symbol.upper()
+    return not (upper.endswith(".TW") or upper.endswith(".SI"))
+
+
+def _index_dates(idx: pd.Index, tz: str) -> pd.Index:
+    try:
+        return idx.tz_convert(tz).date
+    except Exception:
+        try:
+            return idx.tz_localize("UTC").tz_convert(tz).date
+        except Exception:
+            return pd.Index([i.date() for i in idx])
+
+
 def _safe_float(value: Any) -> float | None:
     try:
         if value is None or (isinstance(value, float) and np.isnan(value)):
@@ -35,7 +60,7 @@ def _fetch_daily(symbol: str = SYMBOL) -> pd.DataFrame:
             start=str(start), end=str(end), auto_adjust=True
         )
     except Exception as exc:
-        print(f"⚠️ SPY 日線抓取失敗：{exc}")
+        print(f"⚠️ {symbol} 日線抓取失敗：{exc}")
         return pd.DataFrame()
     if df.empty:
         return pd.DataFrame()
@@ -45,12 +70,13 @@ def _fetch_daily(symbol: str = SYMBOL) -> pd.DataFrame:
 
 def _fetch_intraday(symbol: str = SYMBOL) -> pd.DataFrame:
     """近數日 5 分鐘 K，取最後一個有成交的交易日。"""
+    tz = _session_timezone(symbol)
     try:
         df = yf.Ticker(symbol).history(
             period="5d", interval=INTRADAY_INTERVAL, auto_adjust=True
         )
     except Exception as exc:
-        print(f"⚠️ SPY 盤中資料抓取失敗：{exc}")
+        print(f"⚠️ {symbol} 盤中資料抓取失敗：{exc}")
         return pd.DataFrame()
     if df.empty:
         return pd.DataFrame()
@@ -58,15 +84,7 @@ def _fetch_intraday(symbol: str = SYMBOL) -> pd.DataFrame:
     df = df[cols].dropna().astype("float64")
     if df.empty:
         return df
-    # 正規化時區後依日期分組，取最後交易日
-    idx = df.index
-    try:
-        dates = idx.tz_convert("America/New_York").date
-    except Exception:
-        try:
-            dates = idx.tz_localize("UTC").tz_convert("America/New_York").date
-        except Exception:
-            dates = pd.Index([i.date() for i in idx])
+    dates = _index_dates(df.index, tz)
     last_day = dates[-1]
     mask = np.array([d == last_day for d in dates])
     return df.loc[mask].copy()
@@ -215,7 +233,7 @@ def _options_oi_block(ticker: yf.Ticker) -> dict[str, Any]:
     }
 
 
-def _vwap_and_session(intraday: pd.DataFrame) -> dict[str, Any]:
+def _vwap_and_session(intraday: pd.DataFrame, tz: str = "America/New_York") -> dict[str, Any]:
     if intraday.empty or len(intraday) < 3:
         return {
             "vwap": {"status": "unavailable"},
@@ -289,7 +307,7 @@ def _vwap_and_session(intraday: pd.DataFrame) -> dict[str, Any]:
 
     session_date = None
     try:
-        session_date = str(intraday.index[-1].tz_convert("America/New_York").date())
+        session_date = str(intraday.index[-1].tz_convert(tz).date())
     except Exception:
         session_date = str(intraday.index[-1])[:10]
 
@@ -326,21 +344,36 @@ def _vwap_and_session(intraday: pd.DataFrame) -> dict[str, Any]:
     }
 
 
-def build_spy_market_pulse() -> dict[str, Any]:
-    """彙整 SPY 均線、換手、期權 OI、VWAP、開盤量、尾盤 Fib。"""
-    ticker = yf.Ticker(SYMBOL)
-    daily = _fetch_daily(SYMBOL)
-    intraday = _fetch_intraday(SYMBOL)
-    session = _vwap_and_session(intraday)
+def build_symbol_market_pulse(symbol: str) -> dict[str, Any]:
+    """彙整單一標的：均線、量能、VWAP、開盤量、尾盤 Fib、換手、期權 OI。"""
+    sym = symbol.strip().upper()
+    tz = _session_timezone(sym)
+    ticker = yf.Ticker(sym)
+    daily = _fetch_daily(sym)
+    intraday = _fetch_intraday(sym)
+    session = _vwap_and_session(intraday, tz=tz)
+    options = (
+        _options_oi_block(ticker)
+        if _supports_options(sym)
+        else {
+            "status": "unsupported",
+            "note": "此市場不提供美股式期權 OI 鏈",
+        }
+    )
 
     return {
-        "symbol": SYMBOL,
+        "symbol": sym,
         "updatedAt": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "movingAverages": _ma_block(daily),
         "turnover": _turnover_block(daily, ticker),
-        "optionsOi": _options_oi_block(ticker),
+        "optionsOi": options,
         "vwap": session.get("vwap", {"status": "unavailable"}),
         "openingRange": session.get("openingRange", {"status": "unavailable"}),
         "lateFib": session.get("lateFib", {"status": "unavailable"}),
         "sessionDate": session.get("sessionDate"),
     }
+
+
+def build_spy_market_pulse() -> dict[str, Any]:
+    """彙整 SPY 均線、換手、期權 OI、VWAP、開盤量、尾盤 Fib。"""
+    return build_symbol_market_pulse(SYMBOL)

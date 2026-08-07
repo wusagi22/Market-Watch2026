@@ -35,12 +35,9 @@
 2. 選 **Run ETF Report** → **Run workflow**（branch: `main`）
 3. 等待完成；報告會 commit 回 `main` 並觸發 Pages 部署
 
-**注意：** 請用 **Run workflow** 建立新 run，不要 **Re-run** 舊的 failed job——Re-run 會沿用觸發當時的 commit 與舊版 workflow，push 修正可能不會生效。
-2. 選 **Run ETF Report**
-3. 點 **Run workflow**
-4. 選分支（通常為 `main`）
-5. 決定是否勾選 **Commit and push updated report files**
-6. 點綠色 **Run workflow** 按鈕
+**注意：** 請用 **Run workflow** 建立新 run，不要 **Re-run** 舊的 failed job——Re-run 會沿用觸發當時的 commit 與舊版 workflow，push 修正不會生效。
+
+步驟：
 
 排程 workflow **Daily ETF Risk Brief** 也可從 Actions 頁手動觸發，效果相同。
 
