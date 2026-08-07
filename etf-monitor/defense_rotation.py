@@ -478,8 +478,16 @@ def build_defense_rotation_report() -> dict[str, Any]:
         if series:
             ratio_series_out[pair["id"]] = series
 
+    try:
+        from spy_market_pulse import build_spy_market_pulse
+
+        spy_pulse = build_spy_market_pulse()
+    except Exception as exc:
+        print(f"⚠️ SPY 盤面脈搏失敗：{exc}")
+        spy_pulse = None
+
     return {
-        "version": 3,
+        "version": 4,
         "updatedAt": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "spy": {
             "price": round(float(spy_close.iloc[-1]), 2) if len(spy_close) else None,
@@ -488,6 +496,7 @@ def build_defense_rotation_report() -> dict[str, Any]:
             "activeScenarioId": active,
         },
         "regime": regime,
+        "spyPulse": spy_pulse,
         "zScoreGuide": {
             "lookback": Z_LOOKBACK,
             "rsWindow": RS_WINDOW,
