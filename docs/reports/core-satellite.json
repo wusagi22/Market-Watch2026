@@ -1,8 +1,20 @@
 {
-  "version": 1,
-  "updatedAt": "2026-08-07 09:27:13",
+  "version": 2,
+  "updatedAt": "2026-08-07 10:03:37",
   "summary": "核心 60% VOO · 衛星空倉收息 · 多頭狀態",
-  "philosophy": "核心長持 + 衛星擇時 + 空倉收息：維持低頻低回撤，降低機會成本",
+  "philosophy": "核心長持 + 衛星擇時 + 空倉收息：v7.3 參數包（藍進／紅出／ATR 停損／時間停損）",
+  "paramPack": {
+    "version": "v7.3",
+    "riskPerTradePct": 1.5,
+    "highVolThreshold": 2.0,
+    "lowVolThreshold": 1.2,
+    "executionNote": "訊號用 T 收盤；回測成交用 T+1 open + 0.1% 成本",
+    "exits": [
+      "red_light",
+      "trailing_atr_stop",
+      "time_stop"
+    ]
+  },
   "diagnosis": [
     {
       "problem": "信號過少",
@@ -17,12 +29,12 @@
     {
       "problem": "中波標的尷尬",
       "evidence": "固定 ATR 閾值不夠極致",
-      "rootCause": "應用相對波動率分位數"
+      "rootCause": "v7.3 高/中/低波參數包 + 分位數參考"
     },
     {
       "problem": "缺乏趨勢參與",
       "evidence": "純均值回歸抓不到主升浪",
-      "rootCause": "需 regime 切換出場邏輯"
+      "rootCause": "核心 60% 長持 + 寬 ATR 移動停損"
     }
   ],
   "improvements": [
@@ -48,19 +60,19 @@
       "priority": 3,
       "id": "multi_rotation",
       "title": "多標的藍燈輪動",
-      "effect": "交易次數 2→約 10 次，資金效率↑",
+      "effect": "交易次數提升、資金效率↑",
       "difficulty": 3,
       "status": "live",
-      "note": "每日掃描籃子，只交易藍燈分數最高的前 2 名"
+      "note": "每日掃描籃子，只交易藍燈分數最高標的"
     },
     {
       "priority": 4,
-      "id": "regime_switch",
-      "title": "趨勢狀態切換",
-      "effect": "牛市參與度大幅提升",
-      "difficulty": 4,
+      "id": "v73_exits",
+      "title": "v7.3 出場包",
+      "effect": "紅燈賣出 + ATR 移動停損 + 時間停損",
+      "difficulty": 3,
       "status": "live",
-      "note": "多頭：寬移動停損讓獲利奔跑；空頭：維持藍進紅出"
+      "note": "與合規回測共用參數；風險定倉 1.5%"
     },
     {
       "priority": 5,
@@ -77,7 +89,7 @@
     "label": "多頭狀態",
     "aboveMa200": true,
     "vix": 15.15,
-    "exitRule": "藍燈進場後改用寬移動停損，讓獲利奔跑"
+    "exitRule": "多頭偏移動停損讓利奔跑；藍燈進場 → 紅燈賣出 或 ATR×倍數移動停損 或 時間停損；成交假設 T+1 open（與回測一致）"
   },
   "allocation": {
     "core": {
@@ -120,15 +132,39 @@
       "metrics": {
         "rsi": 56.6,
         "distFromMa200": 18.84,
+        "atr": 5.5029,
         "atrPct": 2.97,
+        "avgAtrPct60": 2.93,
         "volPercentile": 0.87,
         "volBucket": "high",
-        "thresholdRsi": 35.0,
+        "params": {
+          "rsiPanic": 35,
+          "rsiGreed": 65,
+          "distPct": 8.0,
+          "atrMult": 3.0,
+          "timeStop": 25
+        },
+        "thresholdRsi": 35,
         "thresholdDist": -8.0,
         "score": 0,
         "maxScore": 2,
-        "signal": "紅燈",
-        "tone": "red",
+        "blueScore": 0.0,
+        "signal": "觀望",
+        "tone": "neutral",
+        "entrySignal": "觀望",
+        "exitSignal": "持有／未觸發",
+        "redLightExit": false,
+        "trailStop": 168.82,
+        "stopDistance": 16.51,
+        "timeStopDays": 25,
+        "riskSizing": {
+          "riskPerTradePct": 1.5,
+          "equityRef": 100000.0,
+          "suggestedShares": 90.86,
+          "suggestedNotional": 16839.44,
+          "suggestedWeight": 0.1684,
+          "note": "風險 1.5% ÷ (ATR×3.0)"
+        },
         "price": 185.33
       }
     },
@@ -140,15 +176,39 @@
       "metrics": {
         "rsi": 50.2,
         "distFromMa200": 25.66,
+        "atr": 25.2007,
         "atrPct": 4.41,
+        "avgAtrPct60": 4.54,
         "volPercentile": 0.85,
         "volBucket": "high",
-        "thresholdRsi": 35.0,
+        "params": {
+          "rsiPanic": 35,
+          "rsiGreed": 65,
+          "distPct": 8.0,
+          "atrMult": 3.0,
+          "timeStop": 25
+        },
+        "thresholdRsi": 35,
         "thresholdDist": -8.0,
         "score": 0,
         "maxScore": 2,
-        "signal": "紅燈",
-        "tone": "red",
+        "blueScore": 0.0,
+        "signal": "觀望",
+        "tone": "neutral",
+        "entrySignal": "觀望",
+        "exitSignal": "持有／未觸發",
+        "redLightExit": false,
+        "trailStop": 495.88,
+        "stopDistance": 75.6,
+        "timeStopDays": 25,
+        "riskSizing": {
+          "riskPerTradePct": 1.5,
+          "equityRef": 100000.0,
+          "suggestedShares": 19.84,
+          "suggestedNotional": 11338.57,
+          "suggestedWeight": 0.1134,
+          "note": "風險 1.5% ÷ (ATR×3.0)"
+        },
         "price": 571.48
       }
     },
@@ -160,15 +220,39 @@
       "metrics": {
         "rsi": 63.9,
         "distFromMa200": 9.88,
+        "atr": 8.5101,
         "atrPct": 1.2,
+        "avgAtrPct60": 1.14,
         "volPercentile": 0.65,
-        "volBucket": "mid",
-        "thresholdRsi": 30.0,
-        "thresholdDist": -5.0,
+        "volBucket": "low",
+        "params": {
+          "rsiPanic": 25,
+          "rsiGreed": 75,
+          "distPct": 3.0,
+          "atrMult": 5.0,
+          "timeStop": 15
+        },
+        "thresholdRsi": 25,
+        "thresholdDist": -3.0,
         "score": 0,
         "maxScore": 2,
-        "signal": "紅燈",
-        "tone": "red",
+        "blueScore": 0.0,
+        "signal": "觀望",
+        "tone": "neutral",
+        "entrySignal": "觀望",
+        "exitSignal": "持有／未觸發",
+        "redLightExit": false,
+        "trailStop": 663.85,
+        "stopDistance": 42.55,
+        "timeStopDays": 15,
+        "riskSizing": {
+          "riskPerTradePct": 1.5,
+          "equityRef": 100000.0,
+          "suggestedShares": 35.25,
+          "suggestedNotional": 24902.1,
+          "suggestedWeight": 0.249,
+          "note": "風險 1.5% ÷ (ATR×5.0)"
+        },
         "price": 706.4
       }
     },
@@ -180,15 +264,39 @@
       "metrics": {
         "rsi": 54.4,
         "distFromMa200": 10.6,
+        "atr": 15.0436,
         "atrPct": 2.11,
+        "avgAtrPct60": 2.02,
         "volPercentile": 0.87,
         "volBucket": "high",
-        "thresholdRsi": 35.0,
+        "params": {
+          "rsiPanic": 35,
+          "rsiGreed": 65,
+          "distPct": 8.0,
+          "atrMult": 3.0,
+          "timeStop": 25
+        },
+        "thresholdRsi": 35,
         "thresholdDist": -8.0,
         "score": 0,
         "maxScore": 2,
-        "signal": "紅燈",
-        "tone": "red",
+        "blueScore": 0.0,
+        "signal": "觀望",
+        "tone": "neutral",
+        "entrySignal": "觀望",
+        "exitSignal": "持有／未觸發",
+        "redLightExit": false,
+        "trailStop": 669.52,
+        "stopDistance": 45.13,
+        "timeStopDays": 25,
+        "riskSizing": {
+          "riskPerTradePct": 1.5,
+          "equityRef": 100000.0,
+          "suggestedShares": 33.24,
+          "suggestedNotional": 23752.67,
+          "suggestedWeight": 0.2375,
+          "note": "風險 1.5% ÷ (ATR×3.0)"
+        },
         "price": 714.65
       }
     },
@@ -200,15 +308,39 @@
       "metrics": {
         "rsi": 55.6,
         "distFromMa200": 12.12,
+        "atr": 4.3175,
         "atrPct": 1.45,
+        "avgAtrPct60": 1.73,
         "volPercentile": 0.22,
-        "volBucket": "low",
-        "thresholdRsi": 25.0,
-        "thresholdDist": -3.0,
+        "volBucket": "mid",
+        "params": {
+          "rsiPanic": 30,
+          "rsiGreed": 70,
+          "distPct": 5.0,
+          "atrMult": 4.0,
+          "timeStop": 20
+        },
+        "thresholdRsi": 30,
+        "thresholdDist": -5.0,
         "score": 0,
         "maxScore": 2,
-        "signal": "紅燈",
-        "tone": "red",
+        "blueScore": 0.0,
+        "signal": "觀望",
+        "tone": "neutral",
+        "entrySignal": "觀望",
+        "exitSignal": "持有／未觸發",
+        "redLightExit": false,
+        "trailStop": 280.98,
+        "stopDistance": 17.27,
+        "timeStopDays": 20,
+        "riskSizing": {
+          "riskPerTradePct": 1.5,
+          "equityRef": 100000.0,
+          "suggestedShares": 86.86,
+          "suggestedNotional": 25904.74,
+          "suggestedWeight": 0.259,
+          "note": "風險 1.5% ÷ (ATR×4.0)"
+        },
         "price": 298.25
       }
     },
@@ -220,15 +352,39 @@
       "metrics": {
         "rsi": 32.9,
         "distFromMa200": -2.2,
+        "atr": 0.7896,
         "atrPct": 1.82,
+        "avgAtrPct60": 1.55,
         "volPercentile": 0.98,
-        "volBucket": "high",
-        "thresholdRsi": 35.0,
-        "thresholdDist": -8.0,
-        "score": 1,
+        "volBucket": "mid",
+        "params": {
+          "rsiPanic": 30,
+          "rsiGreed": 70,
+          "distPct": 5.0,
+          "atrMult": 4.0,
+          "timeStop": 20
+        },
+        "thresholdRsi": 30,
+        "thresholdDist": -5.0,
+        "score": 0,
         "maxScore": 2,
-        "signal": "黃燈",
-        "tone": "yellow",
+        "blueScore": 0.0,
+        "signal": "觀望",
+        "tone": "neutral",
+        "entrySignal": "觀望",
+        "exitSignal": "持有／未觸發",
+        "redLightExit": false,
+        "trailStop": 40.22,
+        "stopDistance": 3.16,
+        "timeStopDays": 20,
+        "riskSizing": {
+          "riskPerTradePct": 1.5,
+          "equityRef": 100000.0,
+          "suggestedShares": 474.9,
+          "suggestedNotional": 20601.06,
+          "suggestedWeight": 0.206,
+          "note": "風險 1.5% ÷ (ATR×4.0)"
+        },
         "price": 43.38
       }
     },
@@ -240,15 +396,39 @@
       "metrics": {
         "rsi": 62.7,
         "distFromMa200": 12.57,
+        "atr": 0.4357,
         "atrPct": 1.29,
+        "avgAtrPct60": 1.09,
         "volPercentile": 0.95,
-        "volBucket": "high",
-        "thresholdRsi": 35.0,
-        "thresholdDist": -8.0,
+        "volBucket": "low",
+        "params": {
+          "rsiPanic": 25,
+          "rsiGreed": 75,
+          "distPct": 3.0,
+          "atrMult": 5.0,
+          "timeStop": 15
+        },
+        "thresholdRsi": 25,
+        "thresholdDist": -3.0,
         "score": 0,
         "maxScore": 2,
-        "signal": "紅燈",
-        "tone": "red",
+        "blueScore": 0.0,
+        "signal": "觀望",
+        "tone": "neutral",
+        "entrySignal": "觀望",
+        "exitSignal": "持有／未觸發",
+        "redLightExit": false,
+        "trailStop": 31.52,
+        "stopDistance": 2.18,
+        "timeStopDays": 15,
+        "riskSizing": {
+          "riskPerTradePct": 1.5,
+          "equityRef": 100000.0,
+          "suggestedShares": 688.52,
+          "suggestedNotional": 23203.24,
+          "suggestedWeight": 0.232,
+          "note": "風險 1.5% ÷ (ATR×5.0)"
+        },
         "price": 33.7
       }
     },
@@ -260,15 +440,39 @@
       "metrics": {
         "rsi": 51.6,
         "distFromMa200": 4.26,
+        "atr": 1.5446,
         "atrPct": 1.81,
+        "avgAtrPct60": 1.56,
         "volPercentile": 0.98,
-        "volBucket": "high",
-        "thresholdRsi": 35.0,
-        "thresholdDist": -8.0,
+        "volBucket": "mid",
+        "params": {
+          "rsiPanic": 30,
+          "rsiGreed": 70,
+          "distPct": 5.0,
+          "atrMult": 4.0,
+          "timeStop": 20
+        },
+        "thresholdRsi": 30,
+        "thresholdDist": -5.0,
         "score": 0,
         "maxScore": 2,
-        "signal": "紅燈",
-        "tone": "red",
+        "blueScore": 0.0,
+        "signal": "觀望",
+        "tone": "neutral",
+        "entrySignal": "觀望",
+        "exitSignal": "持有／未觸發",
+        "redLightExit": false,
+        "trailStop": 78.93,
+        "stopDistance": 6.18,
+        "timeStopDays": 20,
+        "riskSizing": {
+          "riskPerTradePct": 1.5,
+          "equityRef": 100000.0,
+          "suggestedShares": 242.77,
+          "suggestedNotional": 20662.55,
+          "suggestedWeight": 0.2066,
+          "note": "風險 1.5% ÷ (ATR×4.0)"
+        },
         "price": 85.11
       }
     },
@@ -280,15 +484,39 @@
       "metrics": {
         "rsi": 40.5,
         "distFromMa200": -3.4,
+        "atr": 0.6067,
         "atrPct": 0.74,
+        "avgAtrPct60": 0.73,
         "volPercentile": 0.54,
-        "volBucket": "mid",
-        "thresholdRsi": 30.0,
-        "thresholdDist": -5.0,
-        "score": 0,
+        "volBucket": "low",
+        "params": {
+          "rsiPanic": 25,
+          "rsiGreed": 75,
+          "distPct": 3.0,
+          "atrMult": 5.0,
+          "timeStop": 15
+        },
+        "thresholdRsi": 25,
+        "thresholdDist": -3.0,
+        "score": 1,
         "maxScore": 2,
-        "signal": "紅燈",
-        "tone": "red",
+        "blueScore": 0.0,
+        "signal": "黃燈",
+        "tone": "yellow",
+        "entrySignal": "黃燈",
+        "exitSignal": "持有／未觸發",
+        "redLightExit": false,
+        "trailStop": 79.49,
+        "stopDistance": 3.03,
+        "timeStopDays": 15,
+        "riskSizing": {
+          "riskPerTradePct": 1.5,
+          "equityRef": 100000.0,
+          "suggestedShares": 475.04,
+          "suggestedNotional": 39200.0,
+          "suggestedWeight": 0.392,
+          "note": "風險 1.5% ÷ (ATR×5.0)"
+        },
         "price": 82.52
       }
     }

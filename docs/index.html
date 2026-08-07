@@ -465,31 +465,32 @@
         <div class="card-body">
           <div class="strategy-head">
             <div>
-              <h2 style="margin: 0; font-size: 1.1rem">核心-衛星策略（均值回歸改進）</h2>
+              <h2 style="margin: 0; font-size: 1.1rem">核心-衛星策略（v7.3 參數包）</h2>
               <p id="cs-meta" class="strategy-meta">載入藍燈儀表板中...</p>
               <p id="cs-philosophy" class="strategy-meta" style="margin-top: 4px"></p>
+              <p id="cs-param-pack" class="strategy-meta" style="margin-top: 6px"></p>
             </div>
             <span id="cs-regime-pill" class="regime-pill">—</span>
           </div>
 
           <div id="cs-alloc" class="cs-grid"></div>
 
-          <h3 style="margin: 0 0 8px; font-size: 0.95rem">藍燈儀表板</h3>
+          <h3 style="margin: 0 0 8px; font-size: 0.95rem">藍燈儀表板（含出場／定倉）</h3>
           <p class="strategy-meta" style="margin: 0 0 12px">
-            RSI + 距 200 日均距離；門檻依相對波動率分位數自適應。分數 2 = 藍燈優先進場。
+            藍燈=進場；紅燈賣出=RSI greed + 站上 MA200；停損=ATR×倍數；定倉=風險金額÷停損距離。
           </p>
           <div style="overflow-x: auto">
             <table>
               <thead>
                 <tr>
                   <th>ETF</th>
-                  <th>組別</th>
                   <th>RSI</th>
                   <th>距 MA200</th>
-                  <th>ATR%</th>
-                  <th>波動分位</th>
-                  <th>分數</th>
-                  <th>訊號</th>
+                  <th>參數包</th>
+                  <th>進場</th>
+                  <th>出場</th>
+                  <th>Trail Stop</th>
+                  <th>定倉建議</th>
                 </tr>
               </thead>
               <tbody id="cs-board-body">
@@ -548,6 +549,7 @@
       const CS_BOARD_BODY = document.getElementById("cs-board-body");
       const CS_IMPROVEMENTS = document.getElementById("cs-improvements");
       const CS_DIAGNOSIS = document.getElementById("cs-diagnosis");
+      const CS_PARAM_PACK = document.getElementById("cs-param-pack");
 
       const FALLBACK_SCENARIOS = [
         {
@@ -634,7 +636,8 @@
           CS_META.textContent =
             "尚未載入策略資料。點「更新風險數據」後可看到藍燈儀表板。";
           CS_PHILOSOPHY.textContent =
-            "核心長持 + 衛星擇時 + 空倉收息：維持低頻低回撤，降低機會成本";
+            "核心長持 + 衛星擇時 + 空倉收息：v7.3 藍進／紅出／ATR 停損／時間停損";
+          if (CS_PARAM_PACK) CS_PARAM_PACK.textContent = "";
           CS_REGIME_PILL.textContent = "等待更新";
           CS_REGIME_PILL.className = "regime-pill";
           CS_ALLOC.innerHTML = "";
@@ -647,6 +650,14 @@
 
         CS_META.textContent = `${report.summary || "—"} · 更新 ${report.updatedAt || "—"}`;
         CS_PHILOSOPHY.textContent = report.philosophy || "";
+        const pack = report.paramPack;
+        if (CS_PARAM_PACK) {
+          CS_PARAM_PACK.textContent = pack
+            ? `${pack.version} · 風險 ${pack.riskPerTradePct}%/筆 · 出場 ${
+                (pack.exits || []).join(" / ")
+              } · ${pack.executionNote || ""}`
+            : "";
+        }
 
         const regime = report.regime || {};
         CS_REGIME_PILL.textContent = regime.label || "—";
@@ -660,10 +671,11 @@
         const idle = allocation.idleCash || {};
         const picks = Array.isArray(satellite.picks) ? satellite.picks : [];
         const pickTags = picks
-          .map(
-            (p) =>
-              `<span class="flow-tag">${p.symbol} ${weightPct(p.weight)}</span>`,
-          )
+          .map((p) => {
+            const shares =
+              p.suggestedShares != null ? ` · ${p.suggestedShares}股` : "";
+            return `<span class="flow-tag">${p.symbol} ${weightPct(p.weight)}${shares}</span>`;
+          })
           .join(" ");
 
         CS_ALLOC.innerHTML = `
@@ -688,6 +700,9 @@
 
         const board = Array.isArray(report.blueLightBoard)
           ? [...report.blueLightBoard].sort((a, b) => {
+              const ab = a.metrics?.blueScore ?? -1;
+              const bb = b.metrics?.blueScore ?? -1;
+              if (ab !== bb) return bb - ab;
               const as = a.metrics?.score ?? -1;
               const bs = b.metrics?.score ?? -1;
               if (as !== bs) return bs - as;
@@ -705,23 +720,45 @@
               if (!m) {
                 return `<tr>
                   <td><strong>${item.symbol}</strong> ${item.name || ""}</td>
-                  <td>${item.group || "—"}</td>
-                  <td colspan="6" class="empty">資料不足</td>
+                  <td colspan="7" class="empty">資料不足</td>
                 </tr>`;
               }
-              const vol =
-                m.volPercentile != null
-                  ? `${(m.volPercentile * 100).toFixed(0)}% · ${m.volBucket || ""}`
+              const p = m.params || {};
+              const paramText = `${m.volBucket || "—"} · panic≤${
+                p.rsiPanic ?? m.thresholdRsi ?? "—"
+              } / greed≥${p.rsiGreed ?? "—"}<br/>dist≥${
+                p.distPct ?? "—"
+              }% · ATR×${p.atrMult ?? "—"} · ${p.timeStop ?? m.timeStopDays ?? "—"}日`;
+              const entry = m.entrySignal || m.signal || "—";
+              const exitBadge = m.redLightExit
+                ? `<span class="rs-signal tone-red">紅燈賣出</span>`
+                : `<span style="color:#64748b;font-size:0.8rem">${m.exitSignal || "—"}</span>`;
+              const trail =
+                m.trailStop != null
+                  ? `${m.trailStop}<br/><span style="color:#94a3b8">Δ${m.stopDistance} · ${m.timeStopDays}日</span>`
                   : "—";
-              return `<tr style="${m.score >= 2 ? "background:#f0f9ff" : ""}">
-                <td><strong>${item.symbol}</strong> <span style="color:#64748b;font-size:0.8rem">${item.name || ""}</span></td>
-                <td>${item.group || "—"}</td>
+              const sizing = m.riskSizing
+                ? `<strong>${m.riskSizing.suggestedShares}</strong> 股<br/><span style="color:#94a3b8">${weightPct(
+                    m.riskSizing.suggestedWeight,
+                  )} · ${m.riskSizing.note || ""}</span>`
+                : "—";
+              const highlight =
+                (m.blueScore || 0) > 0 || (m.score || 0) >= 2
+                  ? "background:#f0f9ff"
+                  : "";
+              const dist =
+                typeof m.distFromMa200 === "number"
+                  ? `${m.distFromMa200 > 0 ? "+" : ""}${Number(m.distFromMa200).toFixed(1)}%`
+                  : "—";
+              return `<tr style="${highlight}">
+                <td><strong>${item.symbol}</strong> <span style="color:#64748b;font-size:0.8rem">${item.name || ""} · ${item.group || ""}</span></td>
                 <td>${Number(m.rsi).toFixed(1)}</td>
-                <td>${typeof m.distFromMa200 === "number" ? `${m.distFromMa200 > 0 ? "+" : ""}${Number(m.distFromMa200).toFixed(1)}%` : "—"}</td>
-                <td>${m.atrPct != null ? `${Number(m.atrPct).toFixed(2)}%` : "—"}</td>
-                <td>${vol}</td>
-                <td><strong>${m.score}/${m.maxScore}</strong></td>
-                <td><span class="rs-signal tone-${m.tone || "neutral"}">${m.signal}</span></td>
+                <td>${dist}</td>
+                <td style="font-size:0.75rem;color:#475569">${paramText}</td>
+                <td><span class="rs-signal tone-${m.tone || "neutral"}">${entry}</span></td>
+                <td>${exitBadge}</td>
+                <td style="font-size:0.8rem">${trail}</td>
+                <td style="font-size:0.8rem">${sizing}</td>
               </tr>`;
             })
             .join("");
