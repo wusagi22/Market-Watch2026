@@ -23,6 +23,12 @@ jobs:
       GIT_COMMITTER_NAME: github-actions[bot]
       GIT_COMMITTER_EMAIL: github-actions[bot]@users.noreply.github.com
       DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      # FinGPT via OpenRouter（secret 未設時 bridge 會自動退回 VADER）
+      FINGPT_MODE: openrouter
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      FINGPT_MODEL: ${{ vars.FINGPT_MODEL || 'openai/gpt-4o-mini' }}
+      FINGPT_SITE_URL: https://new-market-watch2026.pages.dev/
+      FINGPT_APP_NAME: Market-Watch2026
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -64,7 +70,14 @@ jobs:
           PY
 
       - name: Run Market Buzz Analysis
-        run: python etf-monitor/market_buzz.py
+        run: |
+          if [ -z "${OPENROUTER_API_KEY:-}" ]; then
+            echo "OPENROUTER_API_KEY 未設定 → FINGPT_MODE=off（VADER）"
+            export FINGPT_MODE=off
+          else
+            echo "FinGPT OpenRouter 啟用 · model=${FINGPT_MODEL}"
+          fi
+          python etf-monitor/market_buzz.py
 
       - name: Run ETF Risk Analysis
         run: python etf-monitor/main.py
@@ -79,4 +92,15 @@ jobs:
             exit 0
           fi
           git commit -m "chore: update all reports $(date +'%Y-%m-%d')"
-          git push
+          BRANCH="${GITHUB_REF_NAME:-main}"
+          for attempt in 1 2 3; do
+            git pull --rebase -X theirs origin "$BRANCH"
+            if git push origin "HEAD:$BRANCH"; then
+              echo "Pushed report commit on attempt $attempt"
+              exit 0
+            fi
+            echo "Push rejected (attempt $attempt), rebasing and retrying..."
+            sleep 2
+          done
+          echo "Failed to push report commit after 3 attempts"
+          exit 1
