@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 
 import AppNav from "@/components/AppNav";
-import CoreSatelliteBacktestPanel from "@/components/CoreSatelliteBacktestPanel";
+import StrategyLabPanel from "@/components/StrategyLabPanel";
 import CoreSatellitePanel from "@/components/CoreSatellitePanel";
 import DefenseStrategyPanel from "@/components/DefenseStrategyPanel";
 import {
@@ -247,8 +247,6 @@ export default function WatchListPage() {
 
         <CoreSatellitePanel report={coreSatelliteReport} />
 
-        <CoreSatelliteBacktestPanel report={backtestReport} />
-
         <section className="rounded-lg border border-gray-200 bg-white shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gray-200 px-6 py-4">
             <div>
@@ -372,6 +370,11 @@ export default function WatchListPage() {
             </p>
           ) : null}
         </section>
+
+        <StrategyLabPanel
+          report={coreSatelliteReport}
+          backtest={backtestReport}
+        />
       </div>
     </div>
   );
