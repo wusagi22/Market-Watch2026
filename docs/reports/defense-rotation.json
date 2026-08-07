@@ -1,6 +1,6 @@
 {
   "version": 4,
-  "updatedAt": "2026-08-07 11:02:24",
+  "updatedAt": "2026-08-07 11:15:56",
   "spy": {
     "price": 768.56,
     "drawdownFromHigh": 0.0036,
@@ -10,7 +10,7 @@
   "regime": "訊號中性（正常波動）",
   "spyPulse": {
     "symbol": "SPY",
-    "updatedAt": "2026-08-07 11:02:24",
+    "updatedAt": "2026-08-07 11:15:56",
     "movingAverages": {
       "status": "ok",
       "price": 768.56,
@@ -49,6 +49,7 @@
       "volumeVsAvg": 0.77,
       "sharesOutstanding": 917782016,
       "turnoverPct": 4.1717,
+      "label": "穩定（低）",
       "note": "換手約 4.172% · 日量相對 20 日均 0.77x"
     },
     "optionsOi": {
@@ -57,13 +58,29 @@
         "2026-08-07",
         "2026-08-10"
       ],
-      "callOi": 437464,
+      "callOi": 517580,
       "putOi": 195551,
-      "totalOi": 633015,
-      "putCallOiRatio": 0.45,
+      "totalOi": 713131,
+      "putCallOiRatio": 0.38,
       "callVolume": 944471,
       "putVolume": 1129250,
       "bias": "Call 偏多（追漲／看多情緒）",
+      "biasTone": "bull",
+      "spot": 768.56,
+      "oiPercentile": 66.7,
+      "oiPercentileLabel": "67%（中軸）",
+      "pressureLevel": "上方 Call 堡壘 775（OI 29,909 · +0.8%）；下方 Put 牆 710（OI 44,739 · -7.6%）",
+      "callWall": {
+        "strike": 775.0,
+        "oi": 29909
+      },
+      "putWall": {
+        "strike": 710.0,
+        "oi": 44739
+      },
+      "wallExpiry": "2026-08-07",
+      "interpretation": "P/C 0.38 極低，情緒偏極端樂觀／警惕。OI 處於鏈內中軸附近。下方 Put 牆較厚，下跌有緩衝／支撐。",
+      "oiStatus": "OI 處於鏈內中軸",
       "byExpiry": [
         {
           "expiry": "2026-08-07",
@@ -73,12 +90,23 @@
         },
         {
           "expiry": "2026-08-10",
-          "callOi": 20571,
+          "callOi": 100687,
           "putOi": 45602,
-          "putCallOiRatio": 2.22
+          "putCallOiRatio": 0.45
         }
       ],
-      "note": "近月有 OI 的到期日合計；PC>1.2 偏避險，PC<0.8 偏追漲"
+      "note": "OI 百分位為近月相對可掃到期日鏈內排名（非完整 52 週）；壓力位取最大 Call/Put OI 牆"
+    },
+    "turnoverOiDynamics": {
+      "status": "ok",
+      "turnoverLabel": "穩定（低） · 4.1717%",
+      "turnoverDetail": "換手約 4.172% · 日量相對 20 日均 0.77x",
+      "volumeVsAvg": 0.77,
+      "turnoverPct": 4.1717,
+      "oiStatus": "OI 處於鏈內中軸（總 OI 713,131）",
+      "pcBias": "Call 偏多（追漲／看多情緒） · P/C 0.38",
+      "tone": "bull",
+      "note": "預估日換手＝日量/流通股；OI 狀態與 P/C 來自近月期權鏈"
     },
     "vwap": {
       "status": "ok",
