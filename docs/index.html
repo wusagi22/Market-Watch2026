@@ -557,6 +557,34 @@
       </div>
 
       <div class="card">
+        <div class="card-body">
+          <h2 style="margin: 0 0 8px; font-size: 1.1rem">核心-衛星回測（10 年 + 逐年）</h2>
+          <p id="bt-meta" class="strategy-meta">載入回測中...</p>
+          <div id="bt-full" class="cs-grid" style="margin-top:12px"></div>
+          <h3 style="margin: 16px 0 8px; font-size: 0.95rem">逐年獨立回測（每年重置資金）</h3>
+          <div style="overflow-x:auto">
+            <table>
+              <thead>
+                <tr>
+                  <th>年</th>
+                  <th>區間</th>
+                  <th>報酬</th>
+                  <th>CAGR</th>
+                  <th>最大回撤</th>
+                  <th>夏普</th>
+                  <th>交易·勝率</th>
+                  <th>VOO B&H</th>
+                </tr>
+              </thead>
+              <tbody id="bt-yearly-body">
+                <tr><td colspan="8" class="empty">載入中...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
         <div class="card-body" style="border-bottom: 1px solid #e2e8f0">
           <h2 style="margin: 0; font-size: 1.1rem">目前觀察名單與 ETF 風險簡報</h2>
         </div>
@@ -600,6 +628,9 @@
       const CS_IMPROVEMENTS = document.getElementById("cs-improvements");
       const CS_DIAGNOSIS = document.getElementById("cs-diagnosis");
       const CS_PARAM_PACK = document.getElementById("cs-param-pack");
+      const BT_META = document.getElementById("bt-meta");
+      const BT_FULL = document.getElementById("bt-full");
+      const BT_YEARLY_BODY = document.getElementById("bt-yearly-body");
 
       const FALLBACK_SCENARIOS = [
         {
@@ -674,6 +705,75 @@
         } catch {
           return null;
         }
+      }
+
+      async function fetchCoreSatelliteBacktest() {
+        try {
+          const response = await fetch("/reports/core-satellite-backtest.json");
+          if (!response.ok) return null;
+          return response.json();
+        } catch {
+          return null;
+        }
+      }
+
+      function renderBacktest(report) {
+        if (!BT_META || !BT_FULL || !BT_YEARLY_BODY) return;
+        if (!report) {
+          BT_META.textContent = "尚未產生回測。執行 python3 -m backtest.core_satellite_bt";
+          BT_FULL.innerHTML = "";
+          BT_YEARLY_BODY.innerHTML =
+            '<tr><td colspan="8" class="empty">無資料</td></tr>';
+          return;
+        }
+        BT_META.textContent = `更新 ${report.updatedAt || "—"} · ${
+          report.config?.cashProxyNote || ""
+        }`;
+        const full = report.full10y;
+        if (full) {
+          BT_FULL.innerHTML = `
+            <article class="cs-card">
+              <p class="label">① 完整 10 年連續</p>
+              <p class="value">${full.totalReturnPct > 0 ? "+" : ""}${full.totalReturnPct}%</p>
+              <p class="note">CAGR ${full.cagrPct}% · 回撤 ${full.maxDrawdownPct}% · VOO ${full.vooBuyHoldReturnPct}%</p>
+              <p class="note">${full.startDate} → ${full.endDate}</p>
+            </article>
+            <article class="cs-card">
+              <p class="label">交易 / 勝率</p>
+              <p class="value">${full.totalTrades} · ${full.winRatePct}%</p>
+              <p class="note">夏普 ${full.sharpeRatio}</p>
+            </article>
+            <article class="cs-card">
+              <p class="label">現金代理</p>
+              <p class="value">${report.config?.cashProxy || "BIL"}</p>
+              <p class="note">${report.config?.cashProxyNote || ""}</p>
+            </article>
+          `;
+        } else {
+          BT_FULL.innerHTML = "";
+        }
+        const yearly = Array.isArray(report.yearly) ? report.yearly : [];
+        if (!yearly.length) {
+          BT_YEARLY_BODY.innerHTML =
+            '<tr><td colspan="8" class="empty">無逐年資料</td></tr>';
+          return;
+        }
+        BT_YEARLY_BODY.innerHTML = yearly
+          .map((r) => {
+            const ret = `${r.totalReturnPct > 0 ? "+" : ""}${r.totalReturnPct}%`;
+            const voo = `${r.vooBuyHoldReturnPct > 0 ? "+" : ""}${r.vooBuyHoldReturnPct}%`;
+            return `<tr>
+              <td><strong>${r.year ?? r.label ?? "—"}</strong></td>
+              <td style="font-size:0.75rem;color:#64748b">${r.startDate} → ${r.endDate}</td>
+              <td><strong>${ret}</strong></td>
+              <td>${r.cagrPct}%</td>
+              <td style="color:#be123c">${r.maxDrawdownPct}%</td>
+              <td>${r.sharpeRatio}</td>
+              <td>${r.totalTrades} · ${r.winRatePct}%</td>
+              <td>${voo}</td>
+            </tr>`;
+          })
+          .join("");
       }
 
       function weightPct(value) {
@@ -1051,16 +1151,19 @@
         tbody.innerHTML =
           '<tr><td colspan="8" class="empty">載入中...</td></tr>';
         try {
-          const [items, summary, defense, coreSatellite] = await Promise.all([
-            fetchWatchlistData(),
-            fetchRiskSummary(),
-            fetchDefenseRotation(),
-            fetchCoreSatellite(),
-          ]);
+          const [items, summary, defense, coreSatellite, backtest] =
+            await Promise.all([
+              fetchWatchlistData(),
+              fetchRiskSummary(),
+              fetchDefenseRotation(),
+              fetchCoreSatellite(),
+              fetchCoreSatelliteBacktest(),
+            ]);
           riskByCode = buildRiskMap(summary);
           renderReportMeta(summary);
           renderDefenseStrategy(defense);
           renderCoreSatellite(coreSatellite);
+          renderBacktest(backtest);
 
           if (!summary) {
             RISK_WARNING.style.display = "block";
