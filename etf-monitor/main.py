@@ -34,8 +34,11 @@ from rules import (
 from sentiment import calc_sentiment
 from defense_rotation import write_defense_rotation_json
 from core_satellite import write_core_satellite_json
+from spy_market_pulse import build_symbol_market_pulse
 from watchlist import (
     load_watchlist,
+    load_watchlist_items,
+    KNOWN_META,
     format_symbol_label,
     write_root_readme,
     sync_pages_watchlist,
@@ -436,9 +439,28 @@ def write_readme(results: list[dict], calendar_events: list = None) -> None:
     print(f"📄 {REPORT_PATH.name} 已更新")
 
 
-def write_risk_summary_json(results: list[dict]) -> None:
+def _is_recent_watchlist_item(created_at: str | None, symbol: str) -> bool:
+    if created_at:
+        try:
+            raw = created_at.replace("Z", "+00:00")
+            dt = datetime.datetime.fromisoformat(raw)
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=datetime.timezone.utc)
+            age = datetime.datetime.now(datetime.timezone.utc) - dt.astimezone(
+                datetime.timezone.utc
+            )
+            return age.days <= 7
+        except (ValueError, TypeError):
+            pass
+    return symbol.upper() not in KNOWN_META
+
+
+def write_risk_summary_json(results: list[dict], watchlist_items: list[dict]) -> None:
     """匯出綜合評估 JSON，供 Cloudflare Pages 觀察名單 UI 讀取。"""
     now = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    meta_by_symbol = {
+        str(item.get("symbol", "")).upper(): item for item in watchlist_items
+    }
     items = []
 
     for r in results:
@@ -446,10 +468,20 @@ def write_risk_summary_json(results: list[dict]) -> None:
         sent = r["sentiment"]
         vol = r.get("vol_analysis")
         info = r["info"]
+        symbol = r["symbol"]
+        wl = meta_by_symbol.get(str(symbol).upper(), {})
+        category = info.get("category") or "自訂標的"
+        created_at = wl.get("createdAt")
+        is_new = _is_recent_watchlist_item(created_at, symbol)
+        pulse = r.get("pulse")
+
         items.append(
             {
-                "code": r["symbol"],
+                "code": symbol,
                 "name": info["name"],
+                "category": category,
+                "addedAt": created_at,
+                "isNew": is_new,
                 "price": r["latest_price"],
                 "risk": r["risk"],
                 "score": f"{sc['total']}/{sc['max']}" if sc else None,
@@ -457,10 +489,11 @@ def write_risk_summary_json(results: list[dict]) -> None:
                 "verdict": sc["verdict"] if sc else None,
                 "volumeStatus": vol["detail"] if vol else None,
                 "sentiment": sent["label"] if sent else "⚠️ 無資料",
+                "pulse": pulse,
             }
         )
 
-    payload = {"version": 1, "updatedAt": now, "items": items}
+    payload = {"version": 2, "updatedAt": now, "items": items}
     summary_path = Path(__file__).parent.parent / "docs" / "reports" / "risk-summary.json"
     summary_path.parent.mkdir(parents=True, exist_ok=True)
     summary_path.write_text(
@@ -478,12 +511,22 @@ def main():
     
     # 2. 執行 ETF 分析
     watchlist = load_watchlist()
-    results = [analyze(sym, info) for sym, info in watchlist.items()]
+    watchlist_items = load_watchlist_items()
+    results = []
+    for sym, info in watchlist.items():
+        row = analyze(sym, info)
+        try:
+            print(f"  · 盤面脈搏 {sym}…")
+            row["pulse"] = build_symbol_market_pulse(sym)
+        except Exception as exc:
+            print(f"⚠️ {sym} 盤面脈搏失敗：{exc}")
+            row["pulse"] = None
+        results.append(row)
     
     # 3. 輸出報告 (將財經日曆傳給報告生成函數)
     print_report(results, calendar_events)
     write_readme(results, calendar_events)
-    write_risk_summary_json(results)
+    write_risk_summary_json(results, watchlist_items)
     write_defense_rotation_json()
     write_core_satellite_json()
     write_root_readme()
