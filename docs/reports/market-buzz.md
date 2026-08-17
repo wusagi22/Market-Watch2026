@@ -1,5 +1,5 @@
 # 📰 每日市場討論表
-更新時間：2026-08-16 01:43:58 ｜ 共抓取 32 條標題
+更新時間：2026-08-17 01:42:25 ｜ 共抓取 32 條標題
 
 ---
 
@@ -7,13 +7,14 @@
 
 | 主題 | 熱度 | 則數 | 市場情緒 | 代表標題 |
 |------|:----:|:----:|:--------:|---------|
-| 📈 利率 / Fed | 🔥🔥🔥 | 9 | 😟 偏空 | U.S. economy slowed to 1.5% growth rate in Q2; June cor… |
-| 🤖 AI / 科技 | 🔥🔥🔥 | 7 | 😟 偏空 | The Iran war risks bringing the G7's fastest-growing ec… |
-| 📊 股市整體 | 🔥🔥 | 5 | 😟 偏空 | Wholesale prices were flat in July, below expectations … |
-| 🌍 地緣政治 | 🔥🔥 | 4 | 😟 偏空 | Trump's new global tariff draws rebukes from trade part… |
-| ⚡ 能源 / 大宗 | 🔥 | 3 | 😟 偏空 | The Iran war risks bringing the G7's fastest-growing ec… |
+| 📈 利率 / Fed | 🔥🔥🔥 | 11 | 😟 偏空 | U.S. economy slowed to 1.5% growth rate in Q2; June cor… |
+| 🤖 AI / 科技 | 🔥🔥🔥 | 10 | 😟 偏空 | The Iran war risks bringing the G7's fastest-growing ec… |
+| ⚡ 能源 / 大宗 | 🔥 | 4 | 😟 偏空 | The Iran war risks bringing the G7's fastest-growing ec… |
+| 🌍 地緣政治 | 🔥 | 4 | 😟 偏空 | Trump's new global tariff draws rebukes from trade part… |
+| 📊 股市整體 | 🔥 | 3 | 😟 偏空 | Wholesale prices were flat in July, below expectations … |
+| 🏠 房地產 | 🔥 | 2 | 😐 中性 | Think interest rates are high now? These charts offer a… |
 | ₿ 加密貨幣 | · | 1 | 😟 偏空 | U.S. budget deficit surged in July to highest level sin… |
-| 🏠 房地產 | · | 1 | 😐 中性 | Think interest rates are high now? These charts offer a… |
+| 🏦 財報 / 企業 | · | 1 | 😐 中性 | Walmart and Target are about to reveal the health of th… |
 
 > **💡 指標定義說明：**
 > * **熱度 (🔥)**：根據當日新聞出現頻率加權計算 (🔥 ≥15%, 🔥🔥 ≥40%, 🔥🔥🔥 ≥70%)。
@@ -30,23 +31,23 @@
 # 今日市場簡報
 
 ## 今日市場主軸
-1. 美國經濟增長放緩至1.5%，市場情緒偏向恐懼。
-2. 六月份核心通脹率為3.3%，低於預期，顯示通脹壓力減輕。
-3. 地緣政治風險上升，伊朗戰爭可能影響G7經濟。
+1. 美國經濟增長放緩至1.5%，市場對未來利率政策感到不安。
+2. 伊朗戰爭風險可能影響G7經濟，科技與能源板塊承壓。
+3. 批發價格在七月持平，低於市場預期，顯示經濟疲軟。
 
 ## 風險／機會
-- **風險**：美國預算赤字在七月激增至2021年以來的最高水平，可能影響市場信心。
-- **機會**：若通脹持平，聯準會可能暫停加息，為市場帶來穩定性。
+- **風險**：地緣政治緊張局勢加劇，可能導致市場波動，特別是在科技和能源領域。
+- **機會**：若利率政策轉向寬鬆，可能為股市帶來反彈機會，特別是大型ETF如VOO。
 
 ## 行動建議
-對於VOO及大盤投資人，建議密切關注經濟數據及地緣政治動態，以調整投資策略。
+持續關注經濟數據與地緣政治動態，靈活調整投資策略。
 
 
 ---
 
 ## 😱 恐慌貪婪指數（Fear & Greed Index）
 
-**😟 恐慌 34 / 100 — Fear**
+**😟 恐慌 31 / 100 — Fear**
 
 > 0–24 極度恐慌 ／ 25–44 恐慌 ／ 45–55 中性 ／ 56–74 貪婪 ／ 75–100 極度貪婪
 
@@ -54,10 +55,12 @@
 
 ## 🗂️ 今日新聞標題（依主題分類）
 
-### 📈 利率 / Fed 😟 偏空 (9 則)
+### 📈 利率 / Fed 😟 偏空 (11 則)
 - 📈 **[CNBC Markets]** As Warsh’s Fed faces pressure to act on inflation, these indicators show it’s at its lowest in years / 由於沃什領導的聯準會面臨對通膨採取行動的壓力，這些指標顯示通膨處於多年來的最低水平
+- ➖ **[MarketWatch]** U.S. stock futures little changed as investors ponder the Fed’s next move / 隨著投資人思考聯準會下一步行動，美國股指期貨幾乎沒有變化
+- ➖ **[MarketWatch]** Walmart and Target are about to reveal the health of the U.S. consumer / 沃爾瑪和塔吉特即將公佈美國消費者的健康狀況
 - ➖ **[MarketWatch]** Think interest rates are high now? These charts offer a different perspective. / 覺得現在利率高嗎？這些圖表提供了不同的視角。
-- ➖ **[CNBC Markets]** Here are five key takeaways from the July CPI inflation report / 以下是 7 月 CPI 通膨報告的五個關鍵要點
+- ➖ **[CNBC Markets]** Here are five key takeaways from the July CPI inflation report / 以下是 7 月 CPI 通膨報告的五個要點
 - ➖ **[CNBC Markets]** An inflation report Wednesday should be a big deal for the Fed. Here's what to expect / 週三的通膨報告對聯準會來說應該是一件大事。這是值得期待的
 - ➖ **[CNBC Markets]** What a divided Fed means for investors / 分裂的聯準會對投資者意味著什麼
 - 📉 **[CNBC Markets]** AI’s costly build-out complicates the Fed’s inflation fight / 人工智慧成本高昂的建設使聯準會的通膨鬥爭變得更加複雜
@@ -65,21 +68,23 @@
 - 📉 **[CNBC Markets]** U.S. economy slowed to 1.5% growth rate in Q2; June core inflation at 3.3% / 美國第二季經濟成長放緩至1.5%；6 月核心通膨率為 3.3%
 - 📉 **[CNBC Markets]** Singapore tightens monetary policy in surprise move as rising oil prices rekindle inflation risk / 油價上漲重燃通膨風險 新加坡意外收緊貨幣政策
 
-### 🤖 AI / 科技 😟 偏空 (7 則)
-- 📈 **[MarketWatch]** Ballet flats are so popular that even brands like Birkenstock and Crocs are cashing in on the trend / 芭蕾平底鞋如此受歡迎，連勃肯 (Birkenstock) 和卡駱馳 (Crocs) 等品牌也紛紛從這一趨勢中獲利
+### 🤖 AI / 科技 😟 偏空 (10 則)
 - 📈 **[CNBC Markets]** As Warsh’s Fed faces pressure to act on inflation, these indicators show it’s at its lowest in years / 由於沃什領導的聯準會面臨對通膨採取行動的壓力，這些指標顯示通膨處於多年來的最低水平
+- ➖ **[MarketWatch]** U.S. stock futures little changed as investors ponder the Fed’s next move / 隨著投資人思考聯準會下一步行動，美國股指期貨幾乎沒有變化
+- ➖ **[MarketWatch]** Can I claim 50% of my husband’s Social Security now — and switch to my higher benefit at 70? / 我現在可以領取我丈夫社會安全金的 50%，並在 70 歲時轉到更高的福利金嗎？
+- ➖ **[MarketWatch]** My friend’s mother died. Can she stop Medicaid from taking the family home? / 我朋友的母親去世了。她能阻止醫療補助將家人帶回家嗎？
+- ➖ **[MarketWatch]** Walmart and Target are about to reveal the health of the U.S. consumer / 沃爾瑪和塔吉特即將公佈美國消費者的健康狀況
 - ➖ **[CNBC Markets]** The July jobs numbers are due out Friday. Here's what to expect / 七月就業數據將於週五公佈。這是值得期待的
 - 📉 **[CNBC Markets]** The Iran war risks bringing the G7's fastest-growing economy to a halt / 伊朗戰爭可能導致七國集團成長最快的經濟陷入停滯
 - 📉 **[CNBC Markets]** AI’s costly build-out complicates the Fed’s inflation fight / 人工智慧成本高昂的建設使聯準會的通膨鬥爭變得更加複雜
 - 📉 **[CNBC Markets]** Europe is blowing up riverbeds as an extreme drought wreaks havoc on its economy / 由於極端乾旱對其經濟造成嚴重破壞，歐洲正在炸毀河床
 - 📉 **[CNBC Markets]** Singapore tightens monetary policy in surprise move as rising oil prices rekindle inflation risk / 油價上漲重燃通膨風險 新加坡意外收緊貨幣政策
 
-### 📊 股市整體 😟 偏空 (5 則)
-- 📈 **[MarketWatch]** An active fund holding a whopping 800 stocks is beating major indexes. Here’s how. / 一隻持有多達 800 隻股票的主動式基金正在跑贏主要指數。方法如下。
-- ➖ **[MarketWatch]** Think interest rates are high now? These charts offer a different perspective. / 覺得現在利率高嗎？這些圖表提供了不同的視角。
-- 📉 **[MarketWatch]** Health insurers are dumping Medicare Advantage plans. Here’s how many seniors could be affected. / 健康保險公司正在放棄醫療保險優勢計劃。以下是有多少老年人可能受到影響。
-- 📉 **[CNBC Markets]** Wholesale prices were flat in July, below expectations for 0.2% increase / 7 月批發價格持平，低於預期的 0.2% 漲幅
-- 📉 **[CNBC Markets]** U.S. economy unexpectedly lost 23,000 jobs in July / 美國經濟7月意外失業2.3萬個工作機會
+### ⚡ 能源 / 大宗 😟 偏空 (4 則)
+- ➖ **[MarketWatch]** Here’s the real reason oil prices aren’t moving higher / 這就是油價沒有走高的真正原因
+- 📉 **[CNBC Markets]** The Iran war risks bringing the G7's fastest-growing economy to a halt / 伊朗戰爭可能導致七國集團成長最快的經濟陷入停滯
+- 📉 **[CNBC Markets]** Europe is blowing up riverbeds as an extreme drought wreaks havoc on its economy / 由於極端乾旱對其經濟造成嚴重破壞，歐洲正在炸毀河床
+- 📉 **[CNBC Markets]** Singapore tightens monetary policy in surprise move as rising oil prices rekindle inflation risk / 油價上漲重燃通膨風險 新加坡意外收緊貨幣政策
 
 ### 🌍 地緣政治 😟 偏空 (4 則)
 - 📈 **[CNBC Markets]** As Warsh’s Fed faces pressure to act on inflation, these indicators show it’s at its lowest in years / 由於沃什領導的聯準會面臨對通膨採取行動的壓力，這些指標顯示通膨處於多年來的最低水平
@@ -87,36 +92,40 @@
 - 📉 **[CNBC Markets]** China's factory activity unexpectedly contracts in July on demand slump, typhoons / 由於需求下滑和颱風，中國 7 月工廠活動意外收縮
 - 📉 **[CNBC Markets]** Trump's new global tariff draws rebukes from trade partners over forced labor justification / 川普新的全球關稅因強迫勞動理由而遭到貿易夥伴的譴責
 
-### ⚡ 能源 / 大宗 😟 偏空 (3 則)
-- 📉 **[CNBC Markets]** The Iran war risks bringing the G7's fastest-growing economy to a halt / 伊朗戰爭可能導致七國集團成長最快的經濟陷入停滯
-- 📉 **[CNBC Markets]** Europe is blowing up riverbeds as an extreme drought wreaks havoc on its economy / 由於極端乾旱對其經濟造成嚴重破壞，歐洲正在炸毀河床
-- 📉 **[CNBC Markets]** Singapore tightens monetary policy in surprise move as rising oil prices rekindle inflation risk / 油價上漲重燃通膨風險 新加坡意外收緊貨幣政策
+### 📊 股市整體 😟 偏空 (3 則)
+- ➖ **[MarketWatch]** Think interest rates are high now? These charts offer a different perspective. / 覺得現在利率高嗎？這些圖表提供了不同的視角。
+- 📉 **[CNBC Markets]** Wholesale prices were flat in July, below expectations for 0.2% increase / 7 月批發價格持平，低於預期的 0.2% 漲幅
+- 📉 **[CNBC Markets]** U.S. economy unexpectedly lost 23,000 jobs in July / 美國經濟7月意外失業2.3萬個工作機會
+
+### 🏠 房地產 😐 中性 (2 則)
+- ➖ **[MarketWatch]** My friend’s mother died. Can she stop Medicaid from taking the family home? / 我朋友的母親去世了。她能阻止醫療補助將家人帶回家嗎？
+- ➖ **[MarketWatch]** Think interest rates are high now? These charts offer a different perspective. / 覺得現在利率高嗎？這些圖表提供了不同的視角。
 
 ### ₿ 加密貨幣 😟 偏空 (1 則)
 - 📉 **[CNBC Markets]** U.S. budget deficit surged in July to highest level since March 2021 / 美國7月預算赤字飆升至2021年3月以來最高水平
 
-### 🏠 房地產 😐 中性 (1 則)
-- ➖ **[MarketWatch]** Think interest rates are high now? These charts offer a different perspective. / 覺得現在利率高嗎？這些圖表提供了不同的視角。
+### 🏦 財報 / 企業 😐 中性 (1 則)
+- ➖ **[MarketWatch]** Walmart and Target are about to reveal the health of the U.S. consumer / 沃爾瑪和塔吉特即將公佈美國消費者的健康狀況
 
 ---
 
 ## 📋 所有標題（依來源）
 
 ### MarketWatch (10 則)
-- 📈 An active fund holding a whopping 800 stocks is beating major indexes. Here’s how. / 一隻持有多達 800 隻股票的主動式基金正在跑贏主要指數。方法如下。
-- 📈 Ballet flats are so popular that even brands like Birkenstock and Crocs are cashing in on the trend / 芭蕾平底鞋如此受歡迎，連勃肯 (Birkenstock) 和卡駱馳 (Crocs) 等品牌也紛紛從這一趨勢中獲利
-- 📈 Social Security recipients will get more money next year. Here’s how much the COLA may boost benefits. / 社會安全領取者明年將獲得更多的錢。以下是可樂可以帶來多少好處。
+- ➖ U.S. stock futures little changed as investors ponder the Fed’s next move / 隨著投資人思考聯準會下一步行動，美國股指期貨幾乎沒有變化
+- ➖ Can I claim 50% of my husband’s Social Security now — and switch to my higher benefit at 70? / 我現在可以領取我丈夫社會安全金的 50%，並在 70 歲時轉到更高的福利金嗎？
+- ➖ My friend’s mother died. Can she stop Medicaid from taking the family home? / 我朋友的母親去世了。她能阻止醫療補助將家人帶回家嗎？
+- ➖ ‘It’s a double-edged sword’: My husband got a $42,000 bonus. Will it wipe out our Affordable Care Act subsidy? / 「這是一把雙面刃」：我丈夫獲得了 42,000 美元的獎金。它會消除我們的《平價醫療法案》補貼嗎？
 - ➖ I’m 63, a retired CPA with a $1.2 million 401(k). Do I need to bother with a Roth conversion? / 我今年 63 歲，是一名退休註冊會計師，擁有 120 萬美元的 401(k) 資金。我需要費心進行羅斯轉換嗎？
+- ➖ Here’s the real reason oil prices aren’t moving higher / 這就是油價沒有走高的真正原因
+- ➖ The Mediterranean diet is the best out there. Here’s why Americans struggle with it. / 地中海飲食是最好的。這就是美國人為此苦苦掙扎的原因。
+- ➖ Walmart and Target are about to reveal the health of the U.S. consumer / 沃爾瑪和塔吉特即將公佈美國消費者的健康狀況
 - ➖ Think interest rates are high now? These charts offer a different perspective. / 覺得現在利率高嗎？這些圖表提供了不同的視角。
-- ➖ Will Trump accounts and grandparent 529s bring down the price of college in the future? / 川普帳戶和祖父母 529 未來會降低大學學費嗎？
-- ➖ Is $1 million enough for a household to retire? The answer keeps changing. / 100萬美元夠一個家庭退休嗎？答案不斷改變。
-- 📉 ‘It’s a double-edged sword’: My husband got a $42,000 bonus. Will it wipe out our Affordable Care Act subsidy? / 「這是一把雙面刃」：我丈夫獲得了 42,000 美元的獎金。它會消除我們的《平價醫療法案》補貼嗎？
-- 📉 Owning a home is overrated. Renting is now often a much better money move. / 擁有房屋被高估了。現在租房往往是一種更好的賺錢方式。
-- 📉 Health insurers are dumping Medicare Advantage plans. Here’s how many seniors could be affected. / 健康保險公司正在放棄醫療保險優勢計劃。以下是有多少老年人可能受到影響。
+- 📉 Owning a home is overrated. Renting is now often a much better money move. / 擁有房屋被高估了。現在租房子往往是更好的賺錢方式。
 
 ### CNBC Markets (20 則)
 - 📈 As Warsh’s Fed faces pressure to act on inflation, these indicators show it’s at its lowest in years / 由於沃什領導的聯準會面臨對通膨採取行動的壓力，這些指標顯示通膨處於多年來的最低水平
-- ➖ Here are five key takeaways from the July CPI inflation report / 以下是 7 月 CPI 通膨報告的五個關鍵要點
+- ➖ Here are five key takeaways from the July CPI inflation report / 以下是 7 月 CPI 通膨報告的五個要點
 - ➖ Consumer prices rose 0.1% in July, as expected, putting the annual rate at 3.4% / 7月消費者物價上漲0.1%，符合預期，年率上漲3.4%
 - ➖ An inflation report Wednesday should be a big deal for the Fed. Here's what to expect / 週三的通膨報告對聯準會來說應該是一件大事。這是值得期待的
 - ➖ The July jobs numbers are due out Friday. Here's what to expect / 七月就業數據將於週五公佈。這是值得期待的
@@ -128,7 +137,7 @@
 - 📉 AI’s costly build-out complicates the Fed’s inflation fight / 人工智慧成本高昂的建設使聯準會的通膨鬥爭變得更加複雜
 - 📉 Here are three key takeaways from the disappointing July jobs report / 以下是令人失望的 7 月就業報告的三個要點
 - 📉 U.S. economy unexpectedly lost 23,000 jobs in July / 美國經濟7月意外失業2.3萬個工作機會
-- 📉 Private companies added just 44,000 workers in July, below expectations, ADP reports / ADP 報告稱，7 月私人企業僅新增 44,000 名員工，低於預期
+- 📉 Private companies added just 44,000 workers in July, below expectations, ADP reports
 - 📉 Europe is blowing up riverbeds as an extreme drought wreaks havoc on its economy / 由於極端乾旱對其經濟造成嚴重破壞，歐洲正在炸毀河床
 - 📉 Manufacturing survey shows inflation worries 'worse than pandemic era,' adding to Fed pressure / 製造業調查顯示通膨擔憂“比大流行時代更嚴重”，增加了聯準會的壓力
 - 📉 China's factory activity unexpectedly contracts in July on demand slump, typhoons / 由於需求下滑和颱風，中國 7 月工廠活動意外收縮
@@ -137,7 +146,7 @@
 - 📉 Trump's new global tariff draws rebukes from trade partners over forced labor justification / 川普新的全球關稅因強迫勞動理由而遭到貿易夥伴的譴責
 
 ### Benzinga (2 則)
-- ➖ Toncoin (TON) Price Prediction 2025, 2026, 2027-2030 / Toncoin (TON) 價格預測 2025, 2026, 2027-2030
+- ➖ Toncoin (TON) Price Prediction 2025, 2026, 2027-2030
 - ➖ PancakeSwap (CAKE) Price Prediction: 2025, 2026, 2030 / PancakeSwap (CAKE) 價格預測：2025、2026、2030
 
 ---
