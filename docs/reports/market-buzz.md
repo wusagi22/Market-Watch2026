@@ -1,5 +1,5 @@
 # 📰 每日市場討論表
-更新時間：2026-08-17 01:42:25 ｜ 共抓取 32 條標題
+更新時間：2026-08-17 04:36:59 ｜ 共抓取 32 條標題
 
 ---
 
@@ -31,16 +31,16 @@
 # 今日市場簡報
 
 ## 今日市場主軸
-1. 美國經濟增長放緩至1.5%，市場對未來利率政策感到不安。
-2. 伊朗戰爭風險可能影響G7經濟，科技與能源板塊承壓。
-3. 批發價格在七月持平，低於市場預期，顯示經濟疲軟。
+1. 美國經濟增長放緩至1.5%，市場對於聯準會的下一步動作持觀望態度。
+2. 核心通脹率在6月達到3.3%，顯示通脹壓力仍然存在。
+3. 地緣政治緊張局勢，特別是伊朗戰爭，可能影響G7經濟增長。
 
 ## 風險／機會
-- **風險**：地緣政治緊張局勢加劇，可能導致市場波動，特別是在科技和能源領域。
-- **機會**：若利率政策轉向寬鬆，可能為股市帶來反彈機會，特別是大型ETF如VOO。
+- **風險**：持續的高利率及通脹壓力可能進一步打擊市場情緒。
+- **機會**：若聯準會採取更為寬鬆的貨幣政策，可能為市場帶來反彈機會。
 
 ## 行動建議
-持續關注經濟數據與地緣政治動態，靈活調整投資策略。
+對於VOO及大盤投資人，建議密切關注經濟數據及地緣政治發展，調整投資策略以應對潛在風險。
 
 
 ---
@@ -60,7 +60,7 @@
 - ➖ **[MarketWatch]** U.S. stock futures little changed as investors ponder the Fed’s next move / 隨著投資人思考聯準會下一步行動，美國股指期貨幾乎沒有變化
 - ➖ **[MarketWatch]** Walmart and Target are about to reveal the health of the U.S. consumer / 沃爾瑪和塔吉特即將公佈美國消費者的健康狀況
 - ➖ **[MarketWatch]** Think interest rates are high now? These charts offer a different perspective. / 覺得現在利率高嗎？這些圖表提供了不同的視角。
-- ➖ **[CNBC Markets]** Here are five key takeaways from the July CPI inflation report / 以下是 7 月 CPI 通膨報告的五個要點
+- ➖ **[CNBC Markets]** Here are five key takeaways from the July CPI inflation report / 以下是 7 月 CPI 通膨報告的五個關鍵要點
 - ➖ **[CNBC Markets]** An inflation report Wednesday should be a big deal for the Fed. Here's what to expect / 週三的通膨報告對聯準會來說應該是一件大事。這是值得期待的
 - ➖ **[CNBC Markets]** What a divided Fed means for investors / 分裂的聯準會對投資者意味著什麼
 - 📉 **[CNBC Markets]** AI’s costly build-out complicates the Fed’s inflation fight / 人工智慧成本高昂的建設使聯準會的通膨鬥爭變得更加複雜
@@ -71,7 +71,7 @@
 ### 🤖 AI / 科技 😟 偏空 (10 則)
 - 📈 **[CNBC Markets]** As Warsh’s Fed faces pressure to act on inflation, these indicators show it’s at its lowest in years / 由於沃什領導的聯準會面臨對通膨採取行動的壓力，這些指標顯示通膨處於多年來的最低水平
 - ➖ **[MarketWatch]** U.S. stock futures little changed as investors ponder the Fed’s next move / 隨著投資人思考聯準會下一步行動，美國股指期貨幾乎沒有變化
-- ➖ **[MarketWatch]** Can I claim 50% of my husband’s Social Security now — and switch to my higher benefit at 70? / 我現在可以領取我丈夫社會安全金的 50%，並在 70 歲時轉到更高的福利金嗎？
+- ➖ **[MarketWatch]** Can I claim 50% of my husband’s Social Security now — and switch to my higher benefit at 70? / 我現在可以領取我丈夫社會安全金的 50%，並在 70 歲時轉用更高的福利嗎？
 - ➖ **[MarketWatch]** My friend’s mother died. Can she stop Medicaid from taking the family home? / 我朋友的母親去世了。她能阻止醫療補助將家人帶回家嗎？
 - ➖ **[MarketWatch]** Walmart and Target are about to reveal the health of the U.S. consumer / 沃爾瑪和塔吉特即將公佈美國消費者的健康狀況
 - ➖ **[CNBC Markets]** The July jobs numbers are due out Friday. Here's what to expect / 七月就業數據將於週五公佈。這是值得期待的
@@ -113,7 +113,7 @@
 
 ### MarketWatch (10 則)
 - ➖ U.S. stock futures little changed as investors ponder the Fed’s next move / 隨著投資人思考聯準會下一步行動，美國股指期貨幾乎沒有變化
-- ➖ Can I claim 50% of my husband’s Social Security now — and switch to my higher benefit at 70? / 我現在可以領取我丈夫社會安全金的 50%，並在 70 歲時轉到更高的福利金嗎？
+- ➖ Can I claim 50% of my husband’s Social Security now — and switch to my higher benefit at 70? / 我現在可以領取我丈夫社會安全金的 50%，並在 70 歲時轉用更高的福利嗎？
 - ➖ My friend’s mother died. Can she stop Medicaid from taking the family home? / 我朋友的母親去世了。她能阻止醫療補助將家人帶回家嗎？
 - ➖ ‘It’s a double-edged sword’: My husband got a $42,000 bonus. Will it wipe out our Affordable Care Act subsidy? / 「這是一把雙面刃」：我丈夫獲得了 42,000 美元的獎金。它會消除我們的《平價醫療法案》補貼嗎？
 - ➖ I’m 63, a retired CPA with a $1.2 million 401(k). Do I need to bother with a Roth conversion? / 我今年 63 歲，是一名退休註冊會計師，擁有 120 萬美元的 401(k) 資金。我需要費心進行羅斯轉換嗎？
@@ -125,7 +125,7 @@
 
 ### CNBC Markets (20 則)
 - 📈 As Warsh’s Fed faces pressure to act on inflation, these indicators show it’s at its lowest in years / 由於沃什領導的聯準會面臨對通膨採取行動的壓力，這些指標顯示通膨處於多年來的最低水平
-- ➖ Here are five key takeaways from the July CPI inflation report / 以下是 7 月 CPI 通膨報告的五個要點
+- ➖ Here are five key takeaways from the July CPI inflation report / 以下是 7 月 CPI 通膨報告的五個關鍵要點
 - ➖ Consumer prices rose 0.1% in July, as expected, putting the annual rate at 3.4% / 7月消費者物價上漲0.1%，符合預期，年率上漲3.4%
 - ➖ An inflation report Wednesday should be a big deal for the Fed. Here's what to expect / 週三的通膨報告對聯準會來說應該是一件大事。這是值得期待的
 - ➖ The July jobs numbers are due out Friday. Here's what to expect / 七月就業數據將於週五公佈。這是值得期待的
@@ -133,11 +133,11 @@
 - 📉 Wholesale prices were flat in July, below expectations for 0.2% increase / 7 月批發價格持平，低於預期的 0.2% 漲幅
 - 📉 The Iran war risks bringing the G7's fastest-growing economy to a halt / 伊朗戰爭可能導致七國集團成長最快的經濟陷入停滯
 - 📉 U.S. budget deficit surged in July to highest level since March 2021 / 美國7月預算赤字飆升至2021年3月以來最高水平
-- 📉 'Nobody wants it': Lettuce prices see record-setting plunge as cyclospora spooks consumers / 「沒人想要」：環孢子蟲嚇壞了消費者，生菜價格創紀錄暴跌
+- 📉 'Nobody wants it': Lettuce prices see record-setting plunge as cyclospora spooks consumers / 「沒人想要」：由於環孢子蟲嚇壞了消費者，生菜價格創紀錄暴跌
 - 📉 AI’s costly build-out complicates the Fed’s inflation fight / 人工智慧成本高昂的建設使聯準會的通膨鬥爭變得更加複雜
 - 📉 Here are three key takeaways from the disappointing July jobs report / 以下是令人失望的 7 月就業報告的三個要點
 - 📉 U.S. economy unexpectedly lost 23,000 jobs in July / 美國經濟7月意外失業2.3萬個工作機會
-- 📉 Private companies added just 44,000 workers in July, below expectations, ADP reports
+- 📉 Private companies added just 44,000 workers in July, below expectations, ADP reports / ADP 報告稱，7 月私人企業僅新增 44,000 名員工，低於預期
 - 📉 Europe is blowing up riverbeds as an extreme drought wreaks havoc on its economy / 由於極端乾旱對其經濟造成嚴重破壞，歐洲正在炸毀河床
 - 📉 Manufacturing survey shows inflation worries 'worse than pandemic era,' adding to Fed pressure / 製造業調查顯示通膨擔憂“比大流行時代更嚴重”，增加了聯準會的壓力
 - 📉 China's factory activity unexpectedly contracts in July on demand slump, typhoons / 由於需求下滑和颱風，中國 7 月工廠活動意外收縮
@@ -146,7 +146,7 @@
 - 📉 Trump's new global tariff draws rebukes from trade partners over forced labor justification / 川普新的全球關稅因強迫勞動理由而遭到貿易夥伴的譴責
 
 ### Benzinga (2 則)
-- ➖ Toncoin (TON) Price Prediction 2025, 2026, 2027-2030
+- ➖ Toncoin (TON) Price Prediction 2025, 2026, 2027-2030 / Toncoin (TON) 價格預測 2025, 2026, 2027-2030
 - ➖ PancakeSwap (CAKE) Price Prediction: 2025, 2026, 2030 / PancakeSwap (CAKE) 價格預測：2025、2026、2030
 
 ---
