@@ -1,6 +1,6 @@
 {
   "version": 4,
-  "updatedAt": "2026-08-25 01:40:27",
+  "updatedAt": "2026-08-25 09:48:27",
   "spy": {
     "price": 763.47,
     "drawdownFromHigh": 0.0185,
@@ -10,7 +10,7 @@
   "regime": "訊號分歧",
   "spyPulse": {
     "symbol": "SPY",
-    "updatedAt": "2026-08-25 01:40:27",
+    "updatedAt": "2026-08-25 09:48:27",
     "movingAverages": {
       "status": "ok",
       "price": 763.47,
@@ -38,9 +38,9 @@
       "position": "高檔",
       "positionPct": 0.735,
       "priceChangePct": -0.29,
-      "volumeVsAvg20": 0.7,
-      "volMa5": 40138845,
-      "volMa20": 45713681,
+      "volumeVsAvg20": 0.71,
+      "volMa5": 40262720,
+      "volMa20": 45744650,
       "volMaCross": "death",
       "daysAboveVolMa5": 0,
       "divergence": null,
@@ -52,80 +52,80 @@
     },
     "turnover": {
       "status": "ok",
-      "volume": 31916629,
-      "avgVolume20d": 45713681,
-      "volumeVsAvg": 0.7,
+      "volume": 32377700,
+      "avgVolume20d": 45744650,
+      "volumeVsAvg": 0.71,
       "sharesOutstanding": 917782016,
-      "turnoverPct": 3.4776,
+      "turnoverPct": 3.5278,
       "label": "穩定（低）",
-      "note": "換手約 3.478% · 日量相對 20 日均 0.70x"
+      "note": "換手約 3.528% · 日量相對 20 日均 0.71x"
     },
     "optionsOi": {
       "status": "ok",
       "expiries": [
-        "2026-08-25",
-        "2026-08-26"
+        "2026-08-31",
+        "2026-09-18"
       ],
-      "callOi": 112199,
-      "putOi": 204072,
-      "totalOi": 316271,
-      "putCallOiRatio": 1.82,
-      "callVolume": 587295,
-      "putVolume": 796770,
-      "bias": "Put 偏多（避險／看空情緒升溫）",
-      "biasTone": "bear",
+      "callOi": 8015,
+      "putOi": 0,
+      "totalOi": 8015,
+      "putCallOiRatio": 0.0,
+      "callVolume": 130904,
+      "putVolume": 237150,
+      "bias": "Call 偏多（追漲／看多情緒）",
+      "biasTone": "bull",
       "spot": 763.47,
-      "oiPercentile": 50.0,
-      "oiPercentileLabel": "50%（中軸）",
-      "pressureLevel": "上方 Call 堡壘 780（OI 3,508 · +2.2%）；下方 Put 牆 701（OI 10,651 · -8.2%）",
+      "oiPercentile": 100.0,
+      "oiPercentileLabel": "100%（極高）",
+      "pressureLevel": "近月 OI 分佈分散，無明顯單點壓力",
       "callWall": {
-        "strike": 780.0,
-        "oi": 3508
+        "strike": 764.0,
+        "oi": 0
       },
       "putWall": {
-        "strike": 701.0,
-        "oi": 10651
+        "strike": 420.0,
+        "oi": 0
       },
       "atmCall": {
         "strike": 763.0,
-        "price": 2.02,
-        "bid": 2.0,
-        "ask": 2.04
+        "price": 5.52,
+        "bid": 0.0,
+        "ask": 0.0
       },
       "atmPut": {
         "strike": 763.0,
-        "price": 1.23,
-        "bid": 1.23,
-        "ask": 1.24
+        "price": 4.32,
+        "bid": 0.0,
+        "ask": 0.0
       },
-      "wallExpiry": "2026-08-25",
-      "interpretation": "P/C 1.82 偏高，避險／Put 需求強。OI 處於鏈內中軸附近。下方 Put 牆較厚，下跌有緩衝／支撐。",
-      "oiStatus": "OI 處於鏈內中軸",
+      "wallExpiry": "2026-08-31",
+      "interpretation": "P/C 0.00 極低，情緒偏極端樂觀／警惕。OI 接近鏈內最高百分位，突破任一方向可能引發 Gamma 擠壓。",
+      "oiStatus": "OI 接近鏈內最高百分位",
       "byExpiry": [
         {
-          "expiry": "2026-08-25",
-          "callOi": 63180,
-          "putOi": 94457,
-          "putCallOiRatio": 1.5
+          "expiry": "2026-08-31",
+          "callOi": 7527,
+          "putOi": 0,
+          "putCallOiRatio": 0.0
         },
         {
-          "expiry": "2026-08-26",
-          "callOi": 49019,
-          "putOi": 109615,
-          "putCallOiRatio": 2.24
+          "expiry": "2026-09-18",
+          "callOi": 488,
+          "putOi": 0,
+          "putCallOiRatio": 0.0
         }
       ],
       "note": "OI 百分位為近月相對可掃到期日鏈內排名（非完整 52 週）；壓力位取最大 Call/Put OI 牆"
     },
     "turnoverOiDynamics": {
       "status": "ok",
-      "turnoverLabel": "穩定（低） · 3.4776%",
-      "turnoverDetail": "換手約 3.478% · 日量相對 20 日均 0.70x",
-      "volumeVsAvg": 0.7,
-      "turnoverPct": 3.4776,
-      "oiStatus": "OI 處於鏈內中軸（總 OI 316,271）",
-      "pcBias": "Put 偏多（避險／看空情緒升溫） · P/C 1.82",
-      "tone": "bear",
+      "turnoverLabel": "穩定（低） · 3.5278%",
+      "turnoverDetail": "換手約 3.528% · 日量相對 20 日均 0.71x",
+      "volumeVsAvg": 0.71,
+      "turnoverPct": 3.5278,
+      "oiStatus": "OI 接近鏈內最高百分位（總 OI 8,015）",
+      "pcBias": "Call 偏多（追漲／看多情緒） · P/C 0.0",
+      "tone": "bull",
       "note": "預估日換手＝日量/流通股；OI 狀態與 P/C 來自近月期權鏈"
     },
     "volumeProfile": {
@@ -233,7 +233,7 @@
         },
         {
           "name": "Put 牆",
-          "price": 701.0,
+          "price": 420.0,
           "kind": "put_wall"
         }
       ],
@@ -1714,7 +1714,7 @@
         }
       },
       "volume": {
-        "latest": 6690094,
+        "latest": 6699000,
         "avg": 7061950,
         "multiple": 0.95,
         "spike": false
