@@ -1,5 +1,5 @@
 # 📰 每日市場討論表
-更新時間：2026-08-27 07:07:58 ｜ 共抓取 40 條標題
+更新時間：2026-08-27 08:41:25 ｜ 共抓取 40 條標題
 
 ---
 
@@ -32,15 +32,15 @@
 
 ## 今日市場主軸
 1. 市場情緒偏向貪婪，恐懼與貪婪指數達71。
-2. AI與科技股面臨壓力，特別是Hugging Face的消息引發市場關注。
-3. 整體經濟數據不佳，批發價格持平，低於預期。
+2. AI及科技股面臨壓力，特別是Hugging Face引起市場關注。
+3. 財報季節中，Salesforce表現亮眼，為市場帶來正面情緒。
 
 ## 風險／機會
-- **風險**：地緣政治緊張局勢加劇，可能影響市場穩定性，特別是伊朗局勢。
-- **機會**：Salesforce等企業財報表現強勁，顯示部分科技股仍具增長潛力。
+- **風險**：利率政策及地緣政治緊張可能影響市場穩定，特別是伊朗局勢。
+- **機會**：企業財報表現強勁，尤其是科技股如Salesforce，可能吸引投資者注意。
 
 ## 行動建議
-對於VOO及大盤投資人，建議密切關注市場情緒變化，適時調整投資策略。
+對於VOO及大盤投資人，建議持續關注財報表現及宏觀經濟指標，靈活調整投資策略。
 
 
 ---
@@ -134,11 +134,11 @@
 - 📈 CrowdStrike’s stock soars after AI fuels the cybersecurity company’s ‘best quarter in history’ / 人工智慧推動網路安全公司“歷史上最好的季度”，CrowdStrike 股價飆升
 - 📈 Salesforce’s stock gets an Anthropic boost — and more highlights from earnings / Salesforce 的股價得到了 Anthropic 的提振——收益帶來更多亮點
 - 📈 Meta dodges ‘Big Tobacco’ nightmare with $18 billion settlement in child-safety lawsuit / Meta 在兒童安全訴訟中以 180 億美元和解金避開「大菸草」噩夢
-- 📈 I’m turning 70. Here’s how I’m making this decade the richest of my retirement. / 我即將 70 歲了。以下是我如何讓這十年成為我退休後最富有的十年。
 - ➖ ‘My main goal is to help people’: I’m single, 74, with $10 million burning a hole in my pocket. What should I do? / 「我的主要目標是幫助別人」：我 74 歲，單身，口袋裡已經有 1000 萬美元了。我該怎麼辦？
 - ➖ Am I too old for Roth conversions? I’m 84 and my wife is 77. We have $8 million saved. / 我對於羅斯皈依來說太老了嗎？我 84 歲，我的妻子 77 歲。我們節省了 800 萬美元。
 - ➖ I just had my first baby and don’t want to go back to work. Is quitting for a year a bad idea? / 我剛剛生了第一個孩子，不想回去工作。戒菸一年是不是個壞主意？
 - ➖ ‘There is considerable tension’: My grandmother, 99, wants to cut my mother out of her will. Should I intervene? / 「氣氛相當緊張」：我 99 歲的祖母想把我母親從她的遺囑中剔除。我該幹預嗎？
+- 📉 Ozempic maker Novo Nordisk downgraded to sell after 70% stock-price dive from peak / Ozempic 製造商 Novo Nordisk 股價較高峰暴跌 70% 後被降級至出售
 - 📉 Fed’s Lisa Cook denies committing mortgage fraud, says Trump has no grounds to remove her from office / 聯準會麗莎庫克否認犯有抵押貸款詐欺行為，並表示川普沒有理由將她免職
 
 ### CNBC Markets (20 則)
