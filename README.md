@@ -24,6 +24,7 @@
 | **NVDA** | NVDA |
 | **SGX:ES3** | 追蹤新加坡基準海峽時報指數 (STI) 的核心 ETF受新加坡三大本土銀行 |
 | **SPDR STRAITS TIMES INDEX ETF** | SPDR STRAITS TIMES INDEX ETF |
+| **SCHD** | SCHD |
 
 👉 **[開啟管理介面 (UI)](https://new-market-watch2026.pages.dev/)** ｜ [直接編輯 JSON](https://github.com/wusagi22/Market-Watch2026/edit/main/etf-monitor/data/watchlist.json)
 
@@ -40,6 +41,6 @@
 
 ### ℹ️ 關於本專案
 * **自動更新時間**：每天 UTC 00:00 (新加坡時間上午 8:00)
-* **最後更新時間**：`2026-08-28 10:56:12`
+* **最後更新時間**：`2026-08-29 02:47:16`
 
 > *本系統僅作為投資參考，不構成任何財務建議。*
