@@ -108,6 +108,45 @@ RSS_FEEDS = {
 }
 
 # ------------------------------------------------------------------
+# 常青內容過濾 —— 這是報告品質的關鍵
+#
+# 觀察到的實際問題：
+#   Benzinga 的 feed 幾乎全是「Best XXX Stocks」這類常年掛著的 SEO 推薦頁，
+#   不是新聞。而且標題帶 Best / Top，情緒一律被評成偏多 ——
+#   能源主題有一半則數來自這種頁面，「偏多」是假訊號。
+#   Yahoo 的綜合 feed 則塞滿信用卡與保險的個人理財常青文。
+#
+# 這些不是新聞，不該進入熱度統計，也不值得花翻譯成本。
+# 關閉：export BUZZ_FILTER_EVERGREEN=0
+# ------------------------------------------------------------------
+FILTER_EVERGREEN = os.getenv("BUZZ_FILTER_EVERGREEN", "1") not in ("0", "false", "off")
+
+# 標題型態：清單頁、教學文、產品評測
+EVERGREEN_TITLE_RE = re.compile(
+    r"^\s*(?:the\s+)?(?:best|top|cheapest|worst)\b.{0,60}?"
+    r"\b(?:stocks?|etfs?|funds?|cards?|companies|brokers?|accounts?|"
+    r"insurance|rates?|picks?)\b"
+    r"|^\s*(?:how (?:to|do|much|many)|what (?:is|are)|can you|should you|is it)\b"
+    r"|\b(?:explained|review|guide|for beginners|step by step)\s*[:?]?\s*$",
+    re.IGNORECASE,
+)
+
+# 網址路徑：個人理財、產品推薦、評測專區
+EVERGREEN_URL_RE = re.compile(
+    r"/(?:personal-finance|money|review|reviews|banking|insurance|"
+    r"credit-cards|loans|mortgages|taxes)/",
+    re.IGNORECASE,
+)
+
+
+def is_evergreen(title: str, url: str = "") -> bool:
+    """判斷是否為常青 SEO 內容而非新聞。"""
+    if not FILTER_EVERGREEN:
+        return False
+    return bool(EVERGREEN_TITLE_RE.search(title or "")
+                or (url and EVERGREEN_URL_RE.search(url)))
+
+# ------------------------------------------------------------------
 # GDELT DOC 2.0 — 免費、免註冊、無額度上限的全球新聞語料
 #
 # 涵蓋數萬家媒體，遠比 6 個 RSS 廣。零成本。
@@ -212,9 +251,12 @@ TOPIC_KEYWORDS = {
                        "north korea"],
     "₿ 加密貨幣":      ["bitcoin", "crypto", "ethereum", "btc", "eth", "blockchain",
                        "defi", "stablecoin", "coinbase", "binance"],
+    # 註：不能用裸的 "buyback" —— "Treasury buyback" / "debt buyback"
+    # 是國債回購，與企業庫藏股無關，會把整批財政部新聞誤收進來。
     "🏦 財報 / 企業":  ["earnings", "revenue", "profit", "quarterly", "results",
-                       "guidance", "ipo", "merger", "acquisition", "buyback",
-                       "dividend"],
+                       "guidance", "ipo", "merger", "acquisition", "dividend",
+                       "share buyback", "stock buyback", "share repurchase",
+                       "eps", "operating margin"],
     "📊 股市整體":     ["s&p", "sp500", "dow jones", "nasdaq", "rally", "correction",
                        "bull", "bear", "volatility", "vix", "market"],
     "🏠 房地產":       ["housing", "real estate", "mortgage", "home price", "reits",
@@ -231,14 +273,46 @@ UNAMBIGUOUS_TICKERS = {
 }
 AMBIGUOUS_TICKERS = {"ARM", "MS", "GS", "BRK", "UBER"}
 
-# 公司名 → 代號，用來替易混淆代號佐證
+# 公司名 → 代號。財經標題多半寫公司全名而非代號，
+# 這張表越完整，「最常提到的股票」那一欄才有參考價值。
 NAME_TO_TICKER = {
+    # 易混淆代號，必須靠公司名佐證
     "arm holdings": "ARM", "morgan stanley": "MS", "goldman sachs": "GS",
     "goldman": "GS", "berkshire": "BRK", "uber technologies": "UBER",
+    # 大型科技
     "nvidia": "NVDA", "apple": "AAPL", "microsoft": "MSFT",
-    "alphabet": "GOOGL", "amazon": "AMZN", "tesla": "TSLA",
-    "broadcom": "AVGO", "intel": "INTC", "palantir": "PLTR",
-    "oracle": "ORCL", "netflix": "NFLX", "coinbase": "COIN",
+    "alphabet": "GOOGL", "google": "GOOGL", "amazon": "AMZN",
+    "meta platforms": "META", "meta stock": "META", "facebook": "META",
+    "tesla": "TSLA", "broadcom": "AVGO", "intel": "INTC",
+    "palantir": "PLTR", "oracle": "ORCL", "netflix": "NFLX",
+    "advanced micro": "AMD", "qualcomm": "QCOM", "micron": "MU",
+    "arm ": "ARM", "asml": "ASML", "salesforce": "CRM", "adobe": "ADBE",
+    "servicenow": "NOW", "snowflake": "SNOW", "datadog": "DDOG",
+    "crowdstrike": "CRWD", "cloudflare": "NET", "supermicro": "SMCI",
+    "super micro": "SMCI", "dell technologies": "DELL",
+    "hewlett packard enterprise": "HPE", "hpe ": "HPE",
+    "taiwan semiconductor": "TSM", "tsmc": "TSM", "samsung": "SSNLF",
+    "applied materials": "AMAT", "lam research": "LRCX", "marvell": "MRVL",
+    "texas instruments": "TXN", "ibm": "IBM", "cisco": "CSCO",
+    # 金融
+    "jpmorgan": "JPM", "jp morgan": "JPM", "bank of america": "BAC",
+    "wells fargo": "WFC", "citigroup": "C", "blackrock": "BLK",
+    "charles schwab": "SCHW", "visa": "V", "mastercard": "MA",
+    "paypal": "PYPL", "jefferies": "JEF",
+    # 消費 / 醫療 / 工業
+    "walmart": "WMT", "costco": "COST", "target corp": "TGT",
+    "home depot": "HD", "starbucks": "SBUX", "mcdonald": "MCD",
+    "nike": "NKE", "disney": "DIS", "eli lilly": "LLY",
+    "novo nordisk": "NVO", "pfizer": "PFE", "johnson & johnson": "JNJ",
+    "unitedhealth": "UNH", "merck": "MRK", "abbvie": "ABBV",
+    "boeing": "BA", "caterpillar": "CAT", "ge aerospace": "GE",
+    # 能源 / 原物料
+    "exxon": "XOM", "chevron": "CVX", "conocophillips": "COP",
+    "occidental": "OXY", "newmont": "NEM", "freeport": "FCX",
+    # 加密 / 其他
+    "coinbase": "COIN", "microstrategy": "MSTR", "strategy inc": "MSTR",
+    "robinhood": "HOOD", "block inc": "XYZ", "gopro": "GPRO",
+    "reddit": "RDDT", "snap inc": "SNAP", "spotify": "SPOT",
 }
 
 CASHTAG_RE = re.compile(r"\$([A-Za-z]{1,5})\b")
@@ -283,9 +357,17 @@ def _fetch_one_feed(source: str, url: str) -> tuple[str, list[dict], str | None]
         return source, [], "feed 回傳 0 筆（來源可能已失效）"
 
     items = []
-    for entry in feed.entries[:MAX_HEADLINES_PER_SOURCE]:
+    skipped = 0
+    for entry in feed.entries:
+        if len(items) >= MAX_HEADLINES_PER_SOURCE:
+            break
         title = (entry.get("title") or "").strip()
         if not title:
+            continue
+        link = entry.get("link", "")
+        # 常青 SEO 內容不算新聞，且會扭曲主題情緒
+        if is_evergreen(title, link):
+            skipped += 1
             continue
         summary = re.sub(r"<[^>]+>", "", entry.get("summary", "")).strip()[:200]
         # 情緒分數用 title + summary，與主題分類的判斷基準一致
@@ -297,8 +379,10 @@ def _fetch_one_feed(source: str, url: str) -> tuple[str, list[dict], str | None]
             "summary": summary,
             "score": _analyzer.polarity_scores(blob)["compound"],
             "sentiment_engine": "vader",
-            "url": entry.get("link", ""),
+            "url": link,
         })
+    if skipped:
+        return source, items, f"__skipped__{skipped}"
     return source, items, None
 
 
@@ -495,7 +579,11 @@ def fetch_all_headlines() -> list[dict]:
             lambda kv: _fetch_one_feed(*kv), RSS_FEEDS.items()
         )
         for source, items, err in results:
-            if err:
+            if err and err.startswith("__skipped__"):
+                n = err.removeprefix("__skipped__")
+                print(f"  ✅ {source:<16} {len(items):>3} 則"
+                      f"（濾掉 {n} 則常青內容）")
+            elif err:
                 print(f"  ⚠️  {source:<16} 失敗 — {err}")
             else:
                 print(f"  ✅ {source:<16} {len(items):>3} 則")
