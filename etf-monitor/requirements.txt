@@ -1,8 +1,34 @@
+# ============================================================
+# etf-monitor 相依套件
+# ============================================================
+
+# --- 資料與計算 ---
 yfinance>=0.2.40
 pandas>=2.0.0
 numpy>=1.26.0
-googletrans==4.0.0-rc1
+
+# --- 網路與解析 ---
 requests
 feedparser
-vaderSentiment
+
+# --- 資料庫（Neon watchlist）---
 psycopg[binary]>=3.1.0
+
+# --- 情緒分析 ---
+# VADER：保底引擎，通用 NLP + market_buzz.py 內建的金融詞彙補強
+vaderSentiment
+
+# FinBERT：財經專用情緒模型，準確度遠高於 VADER。
+# market_buzz.py 的 BUZZ_SENTIMENT=auto 會偵測到就用、沒裝就退回 VADER。
+# 注意：torch 刻意「不」寫在這裡 —— PyPI 預設是 CUDA 版（800MB+），
+#      CI 與一般桌機都用不到 GPU。改由 workflow 先裝 CPU 版：
+#        pip install torch --index-url https://download.pytorch.org/whl/cpu
+#      本機要用 FinBERT 也請照上面那行先裝 torch，再裝本檔。
+transformers>=4.40
+
+# --- 已移除 ---
+# googletrans==4.0.0-rc1
+#   1) market_buzz.py 已不再使用（4.0.2 起 translate() 改為 async coroutine，
+#      舊寫法 .translate(x).text 必定拋 AttributeError）
+#   2) 它會鎖死 httpx==0.13.3（2020 年版本），是相依衝突的常見來源
+#   翻譯改為：磁碟快取 → Google 免費端點 → OpenRouter → deep-translator
