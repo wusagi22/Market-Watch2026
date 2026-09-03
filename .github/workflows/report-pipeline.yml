@@ -1,5 +1,4 @@
 name: Report Pipeline
-
 on:
   workflow_call:
     inputs:
@@ -8,14 +7,12 @@ on:
         required: false
         type: boolean
         default: true
-
 permissions:
   contents: write
-
 jobs:
   generate:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
       GIT_AUTHOR_NAME: github-actions[bot]
@@ -28,6 +25,13 @@ jobs:
       OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
       FINGPT_SITE_URL: https://new-market-watch2026.pages.dev/
       FINGPT_APP_NAME: Market-Watch2026
+      # HuggingFace 模型快取位置（HF_HOME 為現行標準，TRANSFORMERS_CACHE 已棄用）
+      HF_HOME: ${{ github.workspace }}/.hf-cache
+      # 情緒引擎：auto = 裝了 transformers 就用 FinBERT，否則退回 VADER
+      BUZZ_SENTIMENT: auto
+      # GDELT 免費新聞語料（免 API key）
+      BUZZ_GDELT: "1"
+      BUZZ_GDELT_MAX: "40"
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -35,24 +39,44 @@ jobs:
           ref: ${{ github.ref_name }}
           fetch-depth: 0
           token: ${{ secrets.GITHUB_TOKEN }}
-
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: etf-monitor/requirements.txt
-
+      - name: Cache HuggingFace models
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.HF_HOME }}
+          key: hf-${{ runner.os }}-finbert-ProsusAI-v1
+          restore-keys: |
+            hf-${{ runner.os }}-finbert-
+            hf-${{ runner.os }}-
+      - name: Cache headline translations
+        uses: actions/cache@v4
+        with:
+          path: etf-monitor/data/translation-cache.json
+          key: translations-${{ github.run_id }}
+          restore-keys: translations-
       - name: Install Python dependencies
-        run: pip install -r etf-monitor/requirements.txt
-
+        run: |
+          # torch 必須「先」裝 CPU 版。requirements.txt 裡的 transformers 會把 torch
+          # 當相依拉進來，若順序反過來就會抓 PyPI 預設的 CUDA 版（800MB+），
+          # 而 runner 根本沒有 GPU。先裝好，後面 pip 就會判定已滿足而略過。
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r etf-monitor/requirements.txt
+          python - <<'PY'
+          import torch, transformers
+          print(f"torch {torch.__version__} · transformers {transformers.__version__}")
+          assert "cpu" in torch.__version__, "裝到 CUDA 版 torch 了，檢查安裝順序"
+          PY
       - name: Sync watchlist from Neon
         run: |
           python - <<'PY'
           import sys
           sys.path.insert(0, "etf-monitor")
           from watchlist import sync_watchlist_from_neon
-
           items = sync_watchlist_from_neon()
           if not items:
               raise SystemExit("監測名單為空：請先在 UI 新增觀察股（Neon）")
@@ -60,18 +84,15 @@ jobs:
           for item in items:
               print(f"  - {item['symbol']} ({item['name']})")
           PY
-
       - name: Validate watchlist.json
         run: |
           python - <<'PY'
           import sys
           sys.path.insert(0, "etf-monitor")
           from watchlist import load_watchlist
-
           watchlist = load_watchlist()
           print(f"Watchlist validated: {len(watchlist)} symbols")
           PY
-
       - name: Run Market Buzz Analysis
         run: |
           FINGPT_MODEL="${{ vars.FINGPT_MODEL }}"
@@ -86,24 +107,21 @@ jobs:
             echo "FinGPT OpenRouter 啟用 · model=${FINGPT_MODEL}"
           fi
           python etf-monitor/market_buzz.py
-
       - name: Run ETF Risk Analysis
         run: python etf-monitor/main.py
-
       - name: Commit reports
         if: ${{ inputs.commit_reports }}
         run: |
           set -e
           BRANCH="${GITHUB_REF_NAME:-main}"
-
           git add README.md etf-monitor/README.md etf-monitor/MARKET_BUZZ.md \
-            etf-monitor/data/watchlist.json docs/data/watchlist.json docs/reports/
+            etf-monitor/data/watchlist.json etf-monitor/data/market-buzz.json \
+            docs/data/watchlist.json docs/reports/
           if git diff --cached --quiet; then
             echo "No report changes to commit."
             exit 0
           fi
           git commit -m "chore: update all reports $(date +'%Y-%m-%d')"
-
           for attempt in 1 2 3 4 5; do
             git fetch origin "$BRANCH"
             if git rebase -X theirs "origin/$BRANCH"; then
