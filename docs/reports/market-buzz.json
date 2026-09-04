@@ -1,28 +1,67 @@
 {
-  "version": 1,
-  "updatedAt": "2026-09-03 06:13:39",
-  "headlineCount": 40,
+  "version": 3,
+  "updatedAt": "2026-09-03 09:37:18",
+  "headlineCount": 81,
   "fingpt": {
     "engine": "openrouter",
     "available": true,
-    "brief": "# 今日市場簡報\n\n## 今日市場主軸\n1. 投資者對於AI和科技股的信心減弱，導致市場偏空情緒升溫。\n2. 利率上升的預期持續影響市場情緒，特別是對於債券投資的懷疑增加。\n3. 雖然整體市場表現偏空，但部分企業如Snowflake因超出預期的財報而表現亮眼。\n\n## 風險／機會\n- **風險**：科技股如Nvidia的上漲可能無法持續，因市場對於AI的過度期待可能導致調整。\n- **機會**：Snowflake等企業的強勁財報顯示，仍有部分公司能在困難環境中脫穎而出。\n\n## 行動建議\n對於VOO及大盤投資人，建議密切關注市場情緒變化，適時調整持倉策略。",
+    "brief": "# 今日市場簡報\n\n## 今日市場主軸\n1. 市場情緒偏向恐懼，Fear & Greed指數為33。\n2. 油價突破95美元，導致股市普遍下跌，尤其是道瓊斯、標普500及納斯達克指數。\n3. 雖然整體市場表現疲弱，但科技股如Snowflake因AI需求強勁而上漲。\n\n## 風險／機會\n- **風險**：高油價及持續上升的債券收益率可能對市場造成進一步壓力。\n- **機會**：AI及科技領域的增長潛力仍然強勁，特別是Snowflake等公司表現亮眼。\n\n## 行動建議\n對於VOO及大盤投資人，建議密切關注市場情緒變化，並評估科技股的潛在機會。",
     "hint": null
   },
+  "bigdata": {
+    "enabled": false,
+    "scoredHeadlines": 0,
+    "searchMode": null,
+    "hint": "設定 BIGDATA_API_KEY 可加入 Bigdata.com 來源並取得 RavenPack 金融情緒分數（https://platform.bigdata.com/api-keys）"
+  },
+  "gdelt": {
+    "enabled": true,
+    "timespan": "24h",
+    "headlines": 24
+  },
+  "sentimentEngines": {
+    "finbert": 81
+  },
+  "sourceCounts": {
+    "GDELT": 24,
+    "CNBC Markets": 20,
+    "Yahoo Finance": 10,
+    "MarketWatch": 10,
+    "Investing.com": 10,
+    "Seeking Alpha": 7
+  },
   "fearGreed": {
+    "value": 33,
+    "label": "Fear",
+    "emoji": "😟 恐慌",
+    "market": "US Stocks (CNN)"
+  },
+  "fearGreedCrypto": {
     "value": 65,
     "label": "Greed",
-    "emoji": "😊 貪婪"
+    "emoji": "😊 貪婪",
+    "market": "Crypto (alternative.me)"
   },
   "topTopics": [
     {
-      "name": "🤖 AI / 科技",
-      "count": 25,
+      "name": "📈 利率 / Fed",
+      "count": 18,
       "sentiment": "😟 偏空"
     },
     {
-      "name": "📈 利率 / Fed",
-      "count": 12,
+      "name": "🤖 AI / 科技",
+      "count": 17,
+      "sentiment": "😊 偏多"
+    },
+    {
+      "name": "📊 股市整體",
+      "count": 13,
       "sentiment": "😟 偏空"
+    },
+    {
+      "name": "🏦 財報 / 企業",
+      "count": 8,
+      "sentiment": "😊 偏多"
     },
     {
       "name": "🌍 地緣政治",
@@ -30,24 +69,14 @@
       "sentiment": "😟 偏空"
     },
     {
-      "name": "🏦 財報 / 企業",
-      "count": 7,
-      "sentiment": "😊 偏多"
-    },
-    {
-      "name": "📊 股市整體",
-      "count": 7,
+      "name": "⚡ 能源 / 大宗",
+      "count": 5,
       "sentiment": "😟 偏空"
     },
     {
-      "name": "⚡ 能源 / 大宗",
-      "count": 4,
-      "sentiment": "😐 中性"
-    },
-    {
       "name": "₿ 加密貨幣",
-      "count": 2,
-      "sentiment": "😐 中性"
+      "count": 1,
+      "sentiment": "😊 偏多"
     },
     {
       "name": "🏠 房地產",
@@ -55,5 +84,46 @@
       "sentiment": "😊 偏多"
     }
   ],
-  "hotTickers": []
+  "hotTickers": [
+    {
+      "symbol": "NVDA",
+      "count": 5
+    },
+    {
+      "symbol": "SNOW",
+      "count": 3
+    },
+    {
+      "symbol": "AVGO",
+      "count": 2
+    },
+    {
+      "symbol": "AMZN",
+      "count": 2
+    },
+    {
+      "symbol": "COST",
+      "count": 1
+    },
+    {
+      "symbol": "INTC",
+      "count": 1
+    },
+    {
+      "symbol": "HPE",
+      "count": 1
+    },
+    {
+      "symbol": "CVX",
+      "count": 1
+    },
+    {
+      "symbol": "META",
+      "count": 1
+    },
+    {
+      "symbol": "BLK",
+      "count": 1
+    }
+  ]
 }
