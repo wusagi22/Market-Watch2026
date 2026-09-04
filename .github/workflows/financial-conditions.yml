@@ -1,0 +1,90 @@
+name: Financial Conditions
+
+# 週更即可 —— 數量端資料本來就慢：
+#   H.8 銀行資料每週五發布（落後約 1.5 週）
+#   M2 每月發布（落後約 4 週）
+#   SLOOS 每季發布
+# 每天跑只會抓到同一批數字，浪費 Actions 額度。
+on:
+  schedule:
+    # 01:00 UTC 週六 = 台北/新加坡 週六 09:00
+    # H.8 在美東時間週五下午發布，往後留幾小時緩衝
+    - cron: "0 1 * * 6"
+  workflow_dispatch:
+    inputs:
+      commit_report:
+        description: Commit and push the generated report
+        required: false
+        type: boolean
+        default: true
+
+concurrency:
+  group: financial-conditions
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    env:
+      GIT_AUTHOR_NAME: github-actions[bot]
+      GIT_AUTHOR_EMAIL: github-actions[bot]@users.noreply.github.com
+      GIT_COMMITTER_NAME: github-actions[bot]
+      GIT_COMMITTER_EMAIL: github-actions[bot]@users.noreply.github.com
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: etf-monitor/requirements.txt
+
+      # 這個模組只需要 pandas 和 requests，不需要 torch/transformers。
+      # 單獨列出來比裝整份 requirements.txt 快很多。
+      - name: Install dependencies
+        run: pip install "pandas>=2.0" requests
+
+      - name: Build financial conditions report
+        run: python etf-monitor/financial_conditions.py
+
+      - name: Commit report
+        if: ${{ github.event_name == 'schedule' || inputs.commit_report }}
+        run: |
+          set -e
+          BRANCH="${GITHUB_REF_NAME:-main}"
+          git add etf-monitor/FINANCIAL_CONDITIONS.md \
+                  etf-monitor/data/financial-conditions.json \
+                  etf-monitor/data/financial-conditions-history.csv \
+                  docs/reports/financial-conditions.json
+          if git diff --cached --quiet; then
+            echo "沒有變更，略過 commit"
+            exit 0
+          fi
+          git commit -m "chore: update financial conditions $(date -u +%Y-%m-%d)"
+          # 與其他排程撞在一起時重試，沿用 report-pipeline 的模式
+          for attempt in 1 2 3 4 5; do
+            git fetch origin "$BRANCH"
+            if git rebase -X theirs "origin/$BRANCH"; then
+              if git push origin "HEAD:refs/heads/$BRANCH"; then
+                echo "第 $attempt 次嘗試推送成功"
+                exit 0
+              fi
+            else
+              git rebase --abort || true
+            fi
+            echo "推送失敗（第 $attempt 次），重試中…"
+            sleep 3
+          done
+          echo "重試 5 次後仍無法推送"
+          exit 1
