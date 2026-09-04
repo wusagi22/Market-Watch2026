@@ -13,8 +13,7 @@ import requests
 import feedparser
 from collections import Counter
 from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer
-# 新增這兩行
-from googletrans import Translator
+
 
 try:
     from fingpt_bridge import (
