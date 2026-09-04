@@ -166,6 +166,7 @@ GDELT_MAX_RECORDS = int(os.getenv("BUZZ_GDELT_MAX", "40"))   # 上限 250
 GDELT_TIMEOUT = int(os.getenv("BUZZ_GDELT_TIMEOUT", "45"))
 GDELT_WORKERS = int(os.getenv("BUZZ_GDELT_WORKERS", "2"))
 GDELT_RETRIES = int(os.getenv("BUZZ_GDELT_RETRIES", "2"))
+GDELT_RATELIMIT_BACKOFF = int(os.getenv("BUZZ_GDELT_BACKOFF", "20"))  # 429 專用
 
 GDELT_QUERIES = [
     '("stock market" OR "S&P 500" OR nasdaq) sourcelang:eng',
@@ -413,9 +414,18 @@ def _gdelt_search(query: str) -> tuple[list[dict], str | None]:
             data = json.loads(text)
             break
         except Exception as exc:
+            status = getattr(getattr(exc, "response", None), "status_code", None)
+            if status == 429:
+                # 限流時短間隔重試只會加重問題。退一大步，且只再試一次。
+                if attempt == 1:
+                    last_err = "429 限流"
+                    time.sleep(GDELT_RATELIMIT_BACKOFF)
+                    continue
+                return [], ("429 限流（短時間內查詢過多，GDELT 暫時拒絕）。"
+                            "正常每日執行不會遇到；連續測試時可設 BUZZ_GDELT=0")
             last_err = f"{type(exc).__name__}: {exc}"
             if attempt < GDELT_RETRIES:
-                time.sleep(3 * attempt)   # 退避後重試
+                time.sleep(3 * attempt)   # 一般錯誤：短退避後重試
     if data is None:
         return [], f"{last_err}（已重試 {GDELT_RETRIES} 次）"
 
