@@ -1,5 +1,5 @@
 # 📰 每日市場討論表
-更新時間：2026-09-13 04:21:46 ｜ 共抓取 75 條標題（已去重）
+更新時間：2026-09-13 23:52:19 ｜ 共抓取 104 條標題（已去重）
 
 ---
 
@@ -7,19 +7,18 @@
 
 | 主題 | 熱度 | 則數 | 市場情緒 | 代表標題 |
 |------|:----:|:----:|:--------:|---------|
-| 📈 利率 / Fed | 🔥🔥🔥 | 18 | 😟 偏空 | Trump proposal to tie trade policy to Federal Reserve r… |
-| 🤖 AI / 科技 | 🔥🔥🔥 | 13 | 😊 偏多 | South Korea's semiconductor exports just tripled year-o… |
-| 📊 股市整體 | 🔥🔥 | 11 | 😐 中性 | Prices Just Jumped Again . That Could Mean Trouble for … |
-| ⚡ 能源 / 大宗 | 🔥 | 5 | 😟 偏空 | Investors pull money from equity funds as rising oil pr… |
-| 🌍 地緣政治 | 🔥 | 5 | 😟 偏空 | Russian attacks on Kyiv petrol stations kill two, Ukrai… |
-| 🏦 財報 / 企業 | 🔥 | 4 | 😊 偏多 | Vertex Pharmaceuticals Incorporated (VRTX): Crinetics A… |
-| ₿ 加密貨幣 | · | 1 | 😊 偏多 | Coinbase Is Pushing to Bring Stablecoins to 1,000 Commu… |
-| 🏠 房地產 | · | 1 | 😊 偏多 | CBRE, BXP among real estate losers; Host Hotels & Resor… |
+| 🤖 AI / 科技 | 🔥🔥🔥 | 18 | 😐 中性 | AI HBM Shortage Strengthens Micron Hand and Pressures N… |
+| 📈 利率 / Fed | 🔥🔥🔥 | 15 | 😟 偏空 | Shares slip in Asia as oil climbs, rate hikes loom |
+| 🏦 財報 / 企業 | 🔥🔥🔥 | 15 | 😐 中性 | Lululemon Guidance Cut Sent Shares Down 18 %, Was It An… |
+| 📊 股市整體 | 🔥🔥🔥 | 14 | 😟 偏空 | U.S. payrolls rose 162,000 in August, much more than ex… |
+| 🌍 地緣政治 | 🔥 | 7 | 😟 偏空 | Russia stocks lower at close of trade; MOEX Russia Inde… |
+| ⚡ 能源 / 大宗 | 🔥 | 6 | 😟 偏空 | Saudi pipeline outage threatens 4% of global oil supply |
+| ₿ 加密貨幣 | · | 1 | 😟 偏空 | Bitcoin Faces 87% Fed Hike Odds Wednesday: Will Treasur… |
 
 > **💡 指標定義說明：**
 > * **熱度 (🔥)**：根據當日新聞出現頻率加權計算 (🔥 ≥15%, 🔥🔥 ≥40%, 🔥🔥🔥 ≥70%)。
 > * **則數**：該主題相關的新聞報導總篇數（同一則新聞跨來源已去重）。
-> * **市場情緒**：FinBERT（本地金融模型）（75 則） ＋ FinGPT（FINGPT_MODE=openrouter）；平均得分 >0.05 為偏多，< -0.05 為偏空。
+> * **市場情緒**：FinBERT（本地金融模型）（104 則） ＋ FinGPT（FINGPT_MODE=openrouter）；平均得分 >0.05 為偏多，< -0.05 為偏空。
 > * **評分標記**：🧬 RavenPack ｜ 🧠 FinBERT ｜ 無標記為 VADER。前兩者為金融專用模型，可信度高於通用 NLP。
 
 
@@ -33,19 +32,15 @@
 
 ## 今日市場主軸
 1. 市場情緒偏向恐懼，Fear&Greed指數為33。
-2. 利率上升及通脹擔憂影響投資者情緒，導致資金流出股市。
-3. 科技股表現相對強勁，特別是半導體領域的增長。
+2. 科技股面臨壓力，特別是Nvidia因AI需求減弱而受影響。
+3. 利率上升預期導致亞洲股市下滑，油價上漲進一步加劇市場不安。
 
-## 風險
-- **利率風險**：特朗普提議將貿易政策與美聯儲降息掛鉤，可能引發市場不穩定。
-- **地緣政治風險**：烏克蘭局勢緊張，可能影響全球市場信心。
-
-## 機會
-- **科技增長**：南韓半導體出口年增三倍，顯示科技需求強勁。
-- **企業財報**：部分企業如Vertex Pharmaceuticals的收購活動顯示行業內部增長潛力。
+## 風險／機會
+- **風險**：隨著油價上漲和美國利率上升，市場可能面臨經濟衰退的擔憂。
+- **機會**：在科技股調整中，某些公司如Intel可能因CPU短缺而受益，值得關注。
 
 ## 行動建議
-對於VOO及大盤投資人，建議密切關注利率及通脹數據，並評估科技股的長期潛力。
+對於VOO及大盤投資人，建議密切關注利率變化及企業財報，以調整投資策略。
 
 
 ---
@@ -66,132 +61,147 @@
 
 | 排名 | 代號 | 出現則數 |
 |:----:|------|:-------:|
-| 1 | **AAPL** | 2 |
-| 2 | **TSLA** | 2 |
-| 3 | **NVDA** | 2 |
-| 4 | **CSCO** | 1 |
-| 5 | **CVX** | 1 |
-| 6 | **MSFT** | 1 |
-| 7 | **PLTR** | 1 |
-| 8 | **COIN** | 1 |
-| 9 | **MRVL** | 1 |
-| 10 | **BA** | 1 |
+| 1 | **NVDA** | 6 |
+| 2 | **INTC** | 2 |
+| 3 | **AAPL** | 2 |
+| 4 | **TSM** | 2 |
+| 5 | **MS** | 1 |
+| 6 | **SBUX** | 1 |
+| 7 | **TSLA** | 1 |
+| 8 | **AMD** | 1 |
+| 9 | **ORCL** | 1 |
+| 10 | **MRVL** | 1 |
 
 ---
 
 ## 🗂️ 今日新聞標題（依主題分類）
 
-### 📈 利率 / Fed 😟 偏空 (18 則)
+### 🤖 AI / 科技 😐 中性 (18 則)
+- 📈 **[GDELT · finance.yahoo.com 🧠]** [TSM Record Month Confirms AMD AI Ramp , but Its Pricing Power Could Take Some of the Upside Back / TSM創紀錄的月份確認AMD的AI增長，但其定價能力可能會削弱一些上行空間](https://finance.yahoo.com/technology/ai/articles/tsm-record-month-confirms-amd-230905086.html)
+- 📈 **[GDELT · finance.yahoo.com 🧠]** [Why Meta Platforms Stock Only Bumped Slightly Higher on Friday / 為什麼 Meta Platforms 的股票在星期五僅小幅上漲？](https://finance.yahoo.com/markets/stocks/articles/why-meta-platforms-stock-only-230753502.html)
+- 📈 **[Yahoo Finance 🧠]** [Ambarella CEO Sees Edge AI Growth Across Security, Autos and Wearables / Ambarella CEO 預見邊緣 AI 在安全、汽車和可穿戴設備領域的增長](https://finance.yahoo.com/technology/ai/articles/ambarella-ceo-sees-edge-ai-230158829.html)
+- 📈 **[GDELT · finance.yahoo.com 🧠]** [Better Artificial Intelligence ETF : Roundhill CHAT vs . State Street XLK / 更好的人工智慧 ETF：Roundhill CHAT 對抗 State Street XLK](https://finance.yahoo.com/markets/stocks/articles/better-artificial-intelligence-etf-roundhills-063728834.html)
+- 📈 **[GDELT · finance.yahoo.com 🧠]** [TSM Just Posted Record Sales . Nvidia May Be Both the Winner and the One Paying for It / TSM剛剛發布創紀錄的銷售額。Nvidia可能是贏家，也可能是為此付出代價的人](https://finance.yahoo.com/markets/stocks/articles/tsm-just-posted-record-sales-225826905.html)
+- 📈 **[GDELT · finance.yahoo.com 🧠]** [Palantir Co - Founder Peter Thiel Hedge Fund Just Made a Big Bet on This AI Stock / Palantir聯合創始人彼得·蒂爾的對沖基金剛剛在這隻AI股票上下了大注](https://finance.yahoo.com/markets/stocks/articles/palantir-co-founder-peter-thiels-224300794.html)
+- 📈 **[GDELT · finance.yahoo.com 🧠]** [Can Alphabet Overtake Nvidia in 2027 ? / Alphabet 能否在 2027 年超越 Nvidia？](https://finance.yahoo.com/markets/stocks/articles/alphabet-overtake-nvidia-2027-084500226.html)
+- 📈 **[GDELT · finance.yahoo.com 🧠]** [Investing $20 , 000 in Apple Stock 10 Years Ago Paid Off More Than Investing the Same Amount in Amazon . Here the Better Buy for the Next Decade . / 10年前投資20,000美元於蘋果股票的回報超過同樣金額投資於亞馬遜。未來十年的更佳選擇在此。](https://finance.yahoo.com/markets/stocks/articles/investing-20-000-apple-stock-080500376.html)
+- ➖ **[GDELT · finance.yahoo.com 🧠]** [Oracle AI Chips Ran 97 . 9 % Utilized Last Quarter . For Nvidia , That Is What a Shortage Looks Like . / Oracle AI晶片上季度的利用率達97.9%。對於Nvidia來說，這就是短缺的樣子。](https://finance.yahoo.com/technology/ai/articles/oracles-ai-chips-ran-97-033801627.html)
+- ➖ **[Yahoo Finance 🧠]** [Musk sent governments a message about the robot economy / 馬斯克向各國政府發送有關機器人經濟的訊息](https://finance.yahoo.com/economy/articles/musk-sent-governments-message-robot-174700228.html)
+- ➖ **[Yahoo Finance 🧠]** [Nvidia (NVDA) Looks Cheap on Piper’s Forecasts, but the Earnings Assumptions Are the Real Test / 根據Piper的預測，Nvidia（NVDA）看起來便宜，但盈利假設才是真正的考驗](https://finance.yahoo.com/markets/stocks/articles/nvidia-nvda-looks-cheap-piper-191328167.html)
+- ➖ **[Yahoo Finance 🧠]** [SpaceX vs. Apple: Wall Street Sees Strong Upside for One of These Stocks and Remains Neutral On the Other / SpaceX與Apple：華爾街對這些股票之一的強勁上漲持樂觀態度，對另一支則保持中立](https://finance.yahoo.com/markets/stocks/articles/spacex-vs-apple-wall-street-225000050.html)
+- ➖ **[GDELT · finance.yahoo.com 🧠]** [Nvidia Mulls $10 Billion Anthropic IPO Backing , Reuters Says / Reuters報導Nvidia考慮支持100億美元的Anthropic IPO](https://finance.yahoo.com/technology/ai/articles/nvidia-mulls-10-billion-anthropic-233517609.html)
+- ➖ **[GDELT · finance.yahoo.com 🧠]** [Adobe Beat and Raised but Fell . Salesforce Shows What Investors Now Demand From AI Software / Adobe 超出預期並上調預測，但股價下跌。Salesforce 顯示投資者現在對 AI 軟體的需求](https://finance.yahoo.com/technology/ai/articles/adobe-beat-raised-fell-salesforce-224831574.html)
+- 📉 **[Investing.com 🧠]** [Wall Street’s AI trade on watch as Altman, Musk join calls for slowing development / 華爾街的AI交易受到關注，因為奧特曼和馬斯克呼籲放慢發展](https://www.investing.com/news/stock-market-news/wall-streets-ai-trade-on-watch-as-altman-musk-join-calls-for-slowing-development-4898752)
+- 📉 **[Yahoo Finance 🧠]** [Dow Jones Futures Fall, Techs Tumble As Anthropic Leads Call For AI Slowdown; Fed Meeting Ahead / 道瓊斯期貨下跌，科技股暴跌，Anthropic 率先呼籲 AI 減速；美聯儲會議在即](https://www.investors.com/market-trend/stock-market-today/dow-jones-futures-fed-meeting-anthropic-amodei-openai-altman-spacex-musk-ai-model-slowdown/?src=A00220&yptr=yahoo)
+- 📉 **[CNBC Markets 🧠]** [South Korea's semiconductor exports just tripled year-over-year. Is it too much of a good thing? / 南韓半導體出口同比增長三倍。這是否過於美好？](https://www.cnbc.com/2026/09/03/south-korea-semiconductor-exports-surging-concerns.html)
+- 📉 **[GDELT · finance.yahoo.com 🧠]** [AI HBM Shortage Strengthens Micron Hand and Pressures Nvidia GPU Economics / AI HBM 短缺加強了美光的優勢並對 Nvidia GPU 經濟施加壓力](https://finance.yahoo.com/technology/ai/articles/ai-hbm-shortage-strengthens-micron-230133016.html)
+
+### 📈 利率 / Fed 😟 偏空 (15 則)
 - 📈 **[CNBC Markets 🧠]** [Fed Governor Waller indicates he will support holding rates steady at September meeting / 聯準會理事Waller表示他將支持在九月會議上保持利率穩定](https://www.cnbc.com/2026/09/03/fed-governor-waller-indicates-he-will-support-holding-rates-steady-at-september-meeting.html)
-- 📈 **[Yahoo Finance 🧠]** [Stocks Shake Off CPI Report and Rally on Lower Oil Prices / 股市擺脫 CPI 報告影響並因油價下跌而上漲](https://finance.yahoo.com/markets/stocks/articles/stocks-shake-off-cpi-report-205136694.html)
-- 📈 **[GDELT · finance.yahoo.com 🧠]** [Fed rate - hike odds surge as Warsh faces inflation - weary markets / 沃什面臨通膨，聯準會升息可能性激增——疲倦的市場](https://finance.yahoo.com/economy/policy/articles/fed-rate-hike-odds-surge-161700473.html)
-- ➖ **[GDELT · seekingalpha.com 🧠]** [SA Asks : How divided will the FOMC vote be next week on raising rates ? ( SPY : NYSEARCA ) / SA 問：下週聯邦公開市場委員會 (FOMC) 在升息問題上的投票結果會有多大分歧？ （間諜：紐約證券交易所）](https://seekingalpha.com/news/4642268-sa-asks-how-divided-will-the-fomc-vote-be-next-week-on-raising-rates)
-- ➖ **[Seeking Alpha 🧠]** [SA Asks: How divided will the FOMC vote be next week on raising rates? / SA 問：聯邦公開市場委員會 (FOMC) 下週在升息問題上的投票結果會有多大分歧？](https://seekingalpha.com/news/4642268-sa-asks-how-divided-will-the-fomc-vote-be-next-week-on-raising-rates?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
 - ➖ **[CNBC Markets 🧠]** [Friday's CPI inflation report is even more important than usual. Here's what to expect / 星期五的CPI通脹報告比平常更為重要。以下是預期的內容](https://www.cnbc.com/2026/09/10/fridays-cpi-inflation-report-is-even-more-important-than-usual-heres-what-to-expect.html)
-- ➖ **[GDELT · finance.yahoo.com 🧠]** [US equity funds record nine - month high outflows as oil stokes inflation fears / 由於石油引發通膨擔憂，美國股票基金資金流出創九個月新高](https://finance.yahoo.com/news/us-equity-funds-record-nine-111436371.html)
 - 📉 **[GDELT · finance.yahoo.com 🧠]** [Inflation Stays Stubbornly High in August . Here How Likely a Fed Rate Hike Is Next Week / 八月通膨居高不下。聯準會下週升息的可能性有多大](https://finance.yahoo.com/economy/policy/articles/inflation-stays-stubbornly-high-august-201106175.html)
 - 📉 **[GDELT · finance.yahoo.com 🧠]** [Futures Traders Just Dramatically Repriced the Chances of a Fed Hike Next Week / 期貨交易員剛剛大幅重新定價了聯準會下週升息的可能性](https://finance.yahoo.com/economy/policy/articles/futures-traders-just-dramatically-repriced-022000479.html)
 - 📉 **[CNBC Markets 🧠]** [Trump turns up the heat on Warsh as Fed rate hike looms / 特朗普在美聯儲加息迫近之際加大對 Warsh 的壓力](https://www.cnbc.com/2026/09/05/trump-warsh-fed-september-rate-hike.html)
-- 📉 **[MarketWatch 🧠]** [The Fed could raise interest rates three times. Here’s where the market could face the stiffest test. / 美聯儲可能加息三次。市場可能面臨最嚴峻的考驗。](https://www.marketwatch.com/story/the-fed-could-raise-interest-rates-three-times-heres-where-the-market-could-face-the-stiffest-test-757872a1?mod=mw_rss_topstories)
+- 📉 **[Yahoo Finance 🧠]** [Dow Jones Futures Fall, Techs Tumble As Anthropic Leads Call For AI Slowdown; Fed Meeting Ahead / 道瓊斯期貨下跌，科技股暴跌，Anthropic 率先呼籲 AI 減速；美聯儲會議在即](https://www.investors.com/market-trend/stock-market-today/dow-jones-futures-fed-meeting-anthropic-amodei-openai-altman-spacex-musk-ai-model-slowdown/?src=A00220&yptr=yahoo)
+- 📉 **[Yahoo Finance 🧠]** [Bitcoin Faces 87% Fed Hike Odds Wednesday: Will Treasury Save the Rally? / 比特幣面臨 87% 的美聯儲加息機率：財政部會拯救反彈嗎？](https://finance.yahoo.com/markets/crypto/articles/bitcoin-faces-87-fed-hike-230000027.html)
+- 📉 **[MarketWatch 🧠]** [Your Social Security COLA could go up another $71 per month in 2027. That’s not necessarily good news. / 你的社會安全金 COLA 可能在 2027 年每月再增加 71 美元。這不一定是好消息。](https://www.marketwatch.com/story/your-social-security-check-could-go-up-another-71-next-year-thats-not-necessarily-good-news-f952c08a?mod=mw_rss_topstories)
+- 📉 **[MarketWatch 🧠]** [Fed rate hikes won’t bring down gas prices. Why the bond market is pushing for them anyway. / 美聯儲加息不會降低油價。為什麼債券市場仍然推動它們？](https://www.marketwatch.com/story/fed-rate-hikes-wont-bring-down-gas-prices-why-the-bond-market-is-pushing-for-them-anyway-98f2c7e3?mod=mw_rss_topstories)
 - 📉 **[CNBC Markets 🧠]** [Inflation is outpacing wage growth again, squeezing Americans’ paychecks / 通貨膨脹再次超過薪資成長，擠壓了美國人的薪資](https://www.cnbc.com/2026/09/12/inflation-is-outpacing-wage-growth-again-squeezing-americans-paychecks.html)
 - 📉 **[CNBC Markets 🧠]** [Consumer outlook plunges in September as inflation outlook worsens / 消費者前景在9月急劇下滑，因通脹前景惡化](https://www.cnbc.com/2026/09/11/consumer-outlook-plunges-in-september-as-inflation-outlook-worsens.html)
 - 📉 **[CNBC Markets 🧠]** [Inflation persisted in August, potentially locking in a Fed interest rate hike / 8月通脹持續，可能鎖定美聯儲加息](https://www.cnbc.com/2026/09/11/cpi-inflation-report-august-2026.html)
 - 📉 **[CNBC Markets 🧠]** [The likelihood of a Fed interest rate hike next week just got a lot higher / 下週美聯儲加息的可能性大幅上升](https://www.cnbc.com/2026/09/10/the-likelihood-of-a-fed-interest-rate-hike-next-week-just-got-a-lot-higher.html)
 - 📉 **[CNBC Markets 🧠]** [The big August jobs report is due out Friday. Here's what to expect for what has been a jobless summer / 8 月的重大就業報告將於週五公布。這個無業夏季的預期是什麼？](https://www.cnbc.com/2026/09/03/august-2026-jobs-report-payrolls.html)
-- 📉 **[GDELT · finance.yahoo.com 🧠]** [Investors pull money from equity funds as rising oil prices fuel inflation fears / 油價上漲加劇通膨擔憂，投資人從股票基金撤資](https://finance.yahoo.com/news/investors-pull-money-equity-funds-101047547.html)
-- 📉 **[GDELT · finance.yahoo.com 🧠]** [Trump proposal to tie trade policy to Federal Reserve rate cuts could face long - term economic challenges / 川普將貿易政策與聯準會降息掛鉤的提議可能面臨長期經濟挑戰](https://finance.yahoo.com/economy/policy/articles/trumps-proposal-tie-trade-policy-104000172.html)
+- 📉 **[Investing.com 🧠]** [Shares slip in Asia as oil climbs, rate hikes loom / 亞洲股市下滑，油價上漲，升息迫在眉睫](https://www.investing.com/news/stock-market-news/shares-slip-in-asia-as-oil-climbs-rate-hikes-loom-4898763)
 
-### 🤖 AI / 科技 😊 偏多 (13 則)
-- 📈 **[Yahoo Finance 🧠]** [How Far Could Cisco Stock Swing On You As AI Networking Orders Grow? / 隨著人工智慧網路訂單的成長，思科股票的波動幅度有多大？](https://finance.yahoo.com/markets/options/articles/far-could-cisco-stock-swing-204923429.html)
-- 📈 **[Yahoo Finance 🧠]** [Jim Cramer Praises Microsoft (MSFT) for Its Permian Power Plan with Chevron (CVX) / 吉姆·克萊默 (Jim Cramer) 讚揚微軟 (MSFT) 與雪佛龍 (CVX) 的二疊紀電力計劃](https://finance.yahoo.com/technology/articles/jim-cramer-praises-microsoft-msft-205636631.html)
-- 📈 **[Yahoo Finance 🧠]** [Stock Market Today: Dow Soars 500 Points Amid Rate-Hike Bets; Apple Advances / 今日股市：升息押注下道瓊斯指數飆漲 500 點；蘋果的進步](https://www.investors.com/market-trend/stock-market-today/dow-jones-sp500-nasdaq-cpi-inflation-report-oracle-stock-orcl/?src=A00220&yptr=yahoo)
-- 📈 **[Yahoo Finance 🧠]** [SpaceX CFO Touts New $13 Billion AI Deal, Upcoming Starship Milestones / SpaceX 財務長吹捧新的 130 億美元人工智慧交易，即將到來的星際飛船里程碑](https://www.investors.com/news/spacex-revenue-ai-compute-client-starship-test-flight-details-goldman-conference-spcx-stock/?src=A00220&yptr=yahoo)
-- 📈 **[MarketWatch 🧠]** [Marvell is sitting on an incredibly ‘sticky’ business that could help it unlock a $30 billion opportunity / Marvell 擁有一個極具“黏性”的業務，可能幫助其解鎖 300 億美元的機會](https://www.marketwatch.com/story/marvell-is-sitting-on-an-incredibly-sticky-business-that-could-help-it-unlock-a-30-billion-opportunity-caa6c83f?mod=mw_rss_topstories)
-- 📈 **[Investing.com 🧠]** [Exclusive-Nvidia in talks to invest in Anthropic’s mega IPO, sources say / 獨家報導-Nvidia正在洽談投資Anthropic的超級IPO，消息人士表示](https://www.investing.com/news/stock-market-news/exclusivenvidia-in-talks-to-invest-in-anthropics-mega-ipo-sources-say-4898552)
-- ➖ **[Seeking Alpha 🧠]** [Key deals this week: META, ADI, BSP, AAPL, and more / 本週主要交易：META、ADI、BSP、AAPL 等](https://seekingalpha.com/news/4642267-key-deals-this-week-meta-adi-bsp-aapl-and-more?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
-- ➖ **[Seeking Alpha 🧠]** [Insider trades: Nvidia, Tesla, Uber among notable names / 內線交易：英偉達、特斯拉、優步等知名人士](https://seekingalpha.com/news/4642241-insider-trades-nvidia-tesla-uber-among-notable-names?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
-- ➖ **[Yahoo Finance 🧠]** [Q&A: Kirkland & Ellis on AI and its deal with Palantir / Q：Kirkland & Ellis 談人工智慧及其與 Palantir 的交易](https://finance.yahoo.com/technology/ai/articles/q-kirkland-ellis-ai-deal-210403638.html)
-- ➖ **[MarketWatch 🧠]** [Why OpenAI’s Sam Altman says an IPO isn’t in the cards this year / 為什麼 OpenAI 的 Sam Altman 表示今年不可能進行 IPO](https://www.marketwatch.com/story/why-openais-sam-altman-says-an-ipo-isnt-in-the-cards-this-year-229de89c?mod=mw_rss_topstories)
-- 📉 **[Investing.com 🧠]** [Anthropic CEO calls for slower AI development after security incidents / Anthropic執行長呼籲在安全事件後放慢人工智慧的發展](https://www.investing.com/news/stock-market-news/anthropic-ceo-calls-for-slower-ai-development-after-security-incidents-4898664)
-- 📉 **[MarketWatch 🧠]** [Elon Musk backs Anthropic’s call to slow down AI progress before rogue bots take over the entire internet / 伊隆馬斯克支持 Anthropic 的呼籲，即在流氓機器人接管整個網路之前減緩人工智慧的進步](https://www.marketwatch.com/story/elon-musk-backs-anthropics-call-to-slow-down-ai-progress-before-rogue-bots-take-over-the-entire-internet-46f12d98?mod=mw_rss_topstories)
-- 📉 **[CNBC Markets 🧠]** [South Korea's semiconductor exports just tripled year-over-year. Is it too much of a good thing? / 南韓半導體出口同比增長三倍。這是否過於美好？](https://www.cnbc.com/2026/09/03/south-korea-semiconductor-exports-surging-concerns.html)
+### 🏦 財報 / 企業 😐 中性 (15 則)
+- 📈 **[GDELT · finance.yahoo.com 🧠]** [SCHD Stunning Reversal : Schwab Flagship Dividend ETF Is Up 29 % and Climbing / SCHD驚人的逆轉：施瓦布旗艦股息ETF上漲29%並持續攀升](https://finance.yahoo.com/markets/stocks/articles/schds-stunning-reversal-schwabs-flagship-065000839.html)
+- 📈 **[Yahoo Finance 🧠]** [Korn Ferry (KFY) Expands Global Standing With AMS Acquisition / Korn Ferry（KFY）通過AMS收購擴大全球地位](https://finance.yahoo.com/markets/stocks/articles/korn-ferry-kfy-expands-global-170618310.html)
+- 📈 **[GDELT · theguardian.com 🧠]** [UK government to offer clearer guidance on student loans after repayment row / 英國政府將在償還爭議後提供更清晰的學生貸款指導](https://www.theguardian.com/money/2026/sep/13/student-loans-repayments-university-students-guidance)
+- 📈 **[Seeking Alpha 🧠]** [High Tide Q3 2026 Earnings Preview / High Tide 2026年第3季財報預測](https://seekingalpha.com/news/4642170-high-tide-q3-2026-earnings-preview?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
+- 📈 **[GDELT · finance.yahoo.com 🧠]** [Solaris ( SEI ) Lifts EBITDA Guidance , But Is the Stock Too Expensive ? / Solaris (SEI) 提高EBITDA指引，但這支股票是否太貴？](https://finance.yahoo.com/markets/stocks/articles/solaris-sei-lifts-ebitda-guidance-201715510.html)
+- 📈 **[Seeking Alpha 🧠]** [Radiant Logistics Q4 2026 Earnings Preview / Radiant Logistics 2026年第4季財報預覽](https://seekingalpha.com/news/4642173-radiant-logistics-q4-2026-earnings-preview?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
+- ➖ **[GDELT · finance.yahoo.com 🧠]** [Is Kroger a Buy After Its Latest Earnings Report ? / 在最新財報後，克羅格是否值得買入？](https://finance.yahoo.com/markets/stocks/articles/kroger-buy-latest-earnings-report-064102746.html)
+- ➖ **[Investing.com 🧠]** [Anthropic selects Nasdaq for IPO, Business Insider reports / Anthropic 選擇納斯達克進行 IPO，商業內幕報導](https://www.investing.com/news/stock-market-news/anthropic-selects-nasdaq-for-ipo-business-insider-reports-4898744)
+- ➖ **[Seeking Alpha 🧠]** [Dave &amp; Buster's Q2 2027 Earnings Preview / Dave & Buster's 2027 年第二季財報預覽](https://seekingalpha.com/news/4642171-dave-and-busters-q2-2027-earnings-preview?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
+- ➖ **[Yahoo Finance 🧠]** [Nvidia (NVDA) Looks Cheap on Piper’s Forecasts, but the Earnings Assumptions Are the Real Test / 根據Piper的預測，Nvidia（NVDA）看起來便宜，但盈利假設才是真正的考驗](https://finance.yahoo.com/markets/stocks/articles/nvidia-nvda-looks-cheap-piper-191328167.html)
+- ➖ **[GDELT · finance.yahoo.com 🧠]** [Nvidia Mulls $10 Billion Anthropic IPO Backing , Reuters Says / Reuters報導Nvidia考慮支持100億美元的Anthropic IPO](https://finance.yahoo.com/technology/ai/articles/nvidia-mulls-10-billion-anthropic-233517609.html)
+- ➖ **[Seeking Alpha 🧠]** [Here are the major earnings before the open Monday / 這裡是週一開盤前的主要財報](https://seekingalpha.com/news/4642280-here-are-the-major-earnings-before-the-open-monday?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
+- 📉 **[Yahoo Finance 🧠]** [Boston Scientific (BSX) Didn’t Miss on Demand or Devices. A Cyberattack Just Broke Its Guidance. / 波士頓科學 (BSX) 在需求或設備上沒有失誤，但網路攻擊剛剛打破了其指引](https://finance.yahoo.com/healthcare/articles/boston-scientific-bsx-didn-t-193111827.html)
+- 📉 **[GDELT · finance.yahoo.com 🧠]** [Tilray Trades Below $5 With Record Fiscal Revenue on the Books . What Holding the Stock Back ? / Tilray的交易價格低於5美元，創紀錄的財政收入在帳上。是什麼阻礙了這支股票？](https://finance.yahoo.com/markets/stocks/articles/tilray-trades-below-5-record-003500116.html)
+- 📉 **[GDELT · finance.yahoo.com 🧠]** [Lululemon Guidance Cut Sent Shares Down 18 %, Was It An Overreaction ? / Lululemon下調指引使股價下跌18%，這是否過度反應？](https://finance.yahoo.com/markets/stocks/articles/lululemon-guidance-cut-sent-shares-201133412.html)
 
-### 📊 股市整體 😐 中性 (11 則)
+### 📊 股市整體 😟 偏空 (14 則)
 - 📈 **[CNBC Markets 🧠]** [U.S. payrolls rose 162,000 in August, much more than expected; unemployment rate at 4.1% / 美國 8 月的就業人數增加 162,000，遠超預期；失業率為 4.1%](https://www.cnbc.com/2026/09/04/jobs-report-august-2026.html)
-- 📈 **[Yahoo Finance 🧠]** [Stocks Shake Off CPI Report and Rally on Lower Oil Prices / 股市擺脫 CPI 報告影響並因油價下跌而上漲](https://finance.yahoo.com/markets/stocks/articles/stocks-shake-off-cpi-report-205136694.html)
-- 📈 **[Yahoo Finance 🧠]** [Stock Market Today: Dow Soars 500 Points Amid Rate-Hike Bets; Apple Advances / 今日股市：升息押注下道瓊斯指數飆漲 500 點；蘋果的進步](https://www.investors.com/market-trend/stock-market-today/dow-jones-sp500-nasdaq-cpi-inflation-report-oracle-stock-orcl/?src=A00220&yptr=yahoo)
-- 📈 **[GDELT · finance.yahoo.com 🧠]** [Fed rate - hike odds surge as Warsh faces inflation - weary markets / 沃什面臨通膨，聯準會升息可能性激增——疲倦的市場](https://finance.yahoo.com/economy/policy/articles/fed-rate-hike-odds-surge-161700473.html)
+- 📈 **[Yahoo Finance 🧠]** [DraftKings and Flutter Jump After Court Rules Prediction Markets Are Gambling, Not Federally Regulated Trading / DraftKings 和 Flutter 在法院裁定預測市場屬於賭博而非聯邦監管交易後大幅上漲](https://finance.yahoo.com/markets/stocks/articles/draftkings-flutter-jump-court-rules-194622553.html)
 - 📈 **[CNBC Markets 🧠]** [Women accounted for almost all of job gains in August. Here's why / 8 月的就業增長幾乎全由女性貢獻。原因如下](https://www.cnbc.com/2026/09/04/jobs-report-women-payrolls.html)
+- 📈 **[Seeking Alpha 🧠]** [Tesla regains majority of U.S. EV market as rivals retreat: WSJ / 特斯拉重新獲得美國電動車市場的主導地位，競爭對手退縮：華爾街日報](https://seekingalpha.com/news/4642309-tesla-regains-majority-of-us-ev-market-as-rivals-retreat-wsj?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
+- 📈 **[GDELT · finance.yahoo.com 🧠]** [Forget the S & P 500 : 3 Unloved Parts of the Market Are Winning in 2026 and These Vanguard ETFs Own Them Cheap / 忘掉標準普爾 500：市場上 3 個不受喜愛的部分在 2026 年獲勝，這些 Vanguard ETF 以低價擁有它們](https://finance.yahoo.com/markets/stocks/articles/forget-p-500-3-unloved-003857058.html)
+- ➖ **[Investing.com 🧠]** [Anthropic selects Nasdaq for IPO, Business Insider reports / Anthropic 選擇納斯達克進行 IPO，商業內幕報導](https://www.investing.com/news/stock-market-news/anthropic-selects-nasdaq-for-ipo-business-insider-reports-4898744)
 - ➖ **[CNBC Markets 🧠]** [Wholesale prices rose 0.4% in August, as expected / 批發價格在8月上漲0.4%，符合預期](https://www.cnbc.com/2026/09/10/ppi-inflation-report-august-2026.html)
 - 📉 **[CNBC Markets 🧠]** ['Danger zone of extreme weather': UN warns of supersized El Niño set to hit global economy and markets / 「極端天氣的危險區域」：聯合國警告超級厄爾尼諾將衝擊全球經濟和市場](https://www.cnbc.com/2026/09/03/supersized-el-nino-un-economy.html)
-- 📉 **[MarketWatch 🧠]** [The Fed could raise interest rates three times. Here’s where the market could face the stiffest test. / 美聯儲可能加息三次。市場可能面臨最嚴峻的考驗。](https://www.marketwatch.com/story/the-fed-could-raise-interest-rates-three-times-heres-where-the-market-could-face-the-stiffest-test-757872a1?mod=mw_rss_topstories)
+- 📉 **[Investing.com 🧠]** [S&P Dow Jones Indices loosens Canadian index inclusion criteria / S&P道瓊斯指數放寬加拿大指數納入標準](https://www.investing.com/news/stock-market-news/sp-dow-jones-indicesloosens-canadian-index-inclusion-criteria-4898741)
+- 📉 **[Yahoo Finance 🧠]** [Dow Jones Futures Fall, Techs Tumble As Anthropic Leads Call For AI Slowdown; Fed Meeting Ahead / 道瓊斯期貨下跌，科技股暴跌，Anthropic 率先呼籲 AI 減速；美聯儲會議在即](https://www.investors.com/market-trend/stock-market-today/dow-jones-futures-fed-meeting-anthropic-amodei-openai-altman-spacex-musk-ai-model-slowdown/?src=A00220&yptr=yahoo)
+- 📉 **[Yahoo Finance 🧠]** [Bitcoin Faces 87% Fed Hike Odds Wednesday: Will Treasury Save the Rally? / 比特幣面臨 87% 的美聯儲加息機率：財政部會拯救反彈嗎？](https://finance.yahoo.com/markets/crypto/articles/bitcoin-faces-87-fed-hike-230000027.html)
+- 📉 **[MarketWatch 🧠]** [Fed rate hikes won’t bring down gas prices. Why the bond market is pushing for them anyway. / 美聯儲加息不會降低油價。為什麼債券市場仍然推動它們？](https://www.marketwatch.com/story/fed-rate-hikes-wont-bring-down-gas-prices-why-the-bond-market-is-pushing-for-them-anyway-98f2c7e3?mod=mw_rss_topstories)
 - 📉 **[CNBC Markets 🧠]** [Inflation persisted in August, potentially locking in a Fed interest rate hike / 8月通脹持續，可能鎖定美聯儲加息](https://www.cnbc.com/2026/09/11/cpi-inflation-report-august-2026.html)
 - 📉 **[CNBC Markets 🧠]** [The big August jobs report is due out Friday. Here's what to expect for what has been a jobless summer / 8 月的重大就業報告將於週五公布。這個無業夏季的預期是什麼？](https://www.cnbc.com/2026/09/03/august-2026-jobs-report-payrolls.html)
-- 📉 **[GDELT · finance.yahoo.com 🧠]** [Prices Just Jumped Again . That Could Mean Trouble for the Stock Market Next Week / 價格再次上漲。這可能會給下週股市帶來麻煩](https://finance.yahoo.com/markets/stocks/articles/prices-just-jumped-again-could-211401536.html)
 
-### ⚡ 能源 / 大宗 😟 偏空 (5 則)
-- 📈 **[Yahoo Finance 🧠]** [Stocks Shake Off CPI Report and Rally on Lower Oil Prices / 股市擺脫 CPI 報告影響並因油價下跌而上漲](https://finance.yahoo.com/markets/stocks/articles/stocks-shake-off-cpi-report-205136694.html)
-- 📈 **[Seeking Alpha 🧠]** [Oil tanker rates reach record highs on surging risks to Middle East shipping / 由於中東航運風險飆升，油輪運價創歷史新高](https://seekingalpha.com/news/4642257-oil-tanker-rates-reach-record-highs-on-surging-risks-to-middle-east-shipping?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
-- ➖ **[GDELT · finance.yahoo.com 🧠]** [US equity funds record nine - month high outflows as oil stokes inflation fears / 由於石油引發通膨擔憂，美國股票基金資金流出創九個月新高](https://finance.yahoo.com/news/us-equity-funds-record-nine-111436371.html)
-- 📉 **[CNBC Markets 🧠]** [Inflation persisted in August, potentially locking in a Fed interest rate hike / 8月通脹持續，可能鎖定美聯儲加息](https://www.cnbc.com/2026/09/11/cpi-inflation-report-august-2026.html)
-- 📉 **[GDELT · finance.yahoo.com 🧠]** [Investors pull money from equity funds as rising oil prices fuel inflation fears / 油價上漲加劇通膨擔憂，投資人從股票基金撤資](https://finance.yahoo.com/news/investors-pull-money-equity-funds-101047547.html)
-
-### 🌍 地緣政治 😟 偏空 (5 則)
-- 📈 **[Seeking Alpha 🧠]** [Oil tanker rates reach record highs on surging risks to Middle East shipping / 由於中東航運風險飆升，油輪運價創歷史新高](https://seekingalpha.com/news/4642257-oil-tanker-rates-reach-record-highs-on-surging-risks-to-middle-east-shipping?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
+### 🌍 地緣政治 😟 偏空 (7 則)
+- 📈 **[Investing.com 🧠]** [Trump says he is lifting tariffs on Irish whiskey / 特朗普表示他將取消對愛爾蘭威士忌的關稅](https://www.investing.com/news/stock-market-news/trump-says-he-is-lifting-tariffs-on-irish-whiskey-4898747)
+- 📈 **[Yahoo Finance 🧠]** [Canadian CRE Investors Shrug Off Trade War, Spend $9B On U.S. Assets / 加拿大 CRE 投資者對貿易戰不以為然，花費 90 億美元購買美國資產](https://finance.yahoo.com/real-estate/articles/canadian-cre-investors-shrug-off-230503604.html)
 - 📉 **[CNBC Markets 🧠]** [U.S. reveals import ban on slew of Canadian goods as trade war escalates / 隨著貿易戰升級，美國揭示對一系列加拿大商品的進口禁令](https://www.cnbc.com/2026/09/09/us-canada-trade-war-import-ban.html)
 - 📉 **[CNBC Markets 🧠]** [Canada's retaliatory tariffs worth CA$27.6 billion take effect as trade rift with U.S. deepens / 加拿大對美國的報復性關稅達276億加元生效，貿易裂痕加深](https://www.cnbc.com/2026/09/08/canada-retaliatory-tariffs.html)
 - 📉 **[CNBC Markets 🧠]** [China's imports in August miss estimates as calls for rebalancing trade grow / 中國8月進口數據未達預期，貿易重平衡的呼聲增強](https://www.cnbc.com/2026/09/08/china-exports-imports-august-trade-rebalance-demand-surplus-.html)
-- 📉 **[Investing.com 🧠]** [Russian attacks on Kyiv petrol stations kill two, Ukrainian strikes kill three in Russia / 俄羅斯對基輔加油站的攻擊造成兩人死亡，烏克蘭的攻擊在俄羅斯造成三人死亡](https://www.investing.com/news/stock-market-news/russian-air-strikes-injure-two-cause-fire-in-9storey-apartment-building-in-kyiv-officials-say-4897164)
+- 📉 **[GDELT · finance.yahoo.com 🧠]** [Why Did Freeport - McMoRan Stock Drop On Doubts Over A Tariff It Would Gain From ? / 為什麼 Freeport - McMoRan 的股票因對其將受益的關稅產生疑慮而下跌？](https://finance.yahoo.com/markets/commodities/articles/why-did-freeport-mcmoran-stock-212508528.html)
+- 📉 **[Investing.com 🧠]** [Russia stocks lower at close of trade; MOEX Russia Index down 1.21% / 俄羅斯股市在交易結束時下跌；MOEX俄羅斯指數下跌1.21%](https://www.investing.com/news/stock-market-news/russia-stocks-lower-at-close-of-trade-moex-russia-index-down-121-4898756)
 
-### 🏦 財報 / 企業 😊 偏多 (4 則)
-- 📈 **[Yahoo Finance 🧠]** [Vertex Pharmaceuticals Incorporated (VRTX): Crinetics Acquisition Creates a New Growth Engine Beyond Cystic Fibrosis / Vertex Pharmaceuticals Incorporated (VRTX)：收購 Crinetics 打造超越囊性纖維化的新成長引擎](https://finance.yahoo.com/healthcare/articles/vertex-pharmaceuticals-incorporated-vrtx-crinetics-210358407.html)
-- 📈 **[Investing.com 🧠]** [Exclusive-Nvidia in talks to invest in Anthropic’s mega IPO, sources say / 獨家報導-Nvidia正在洽談投資Anthropic的超級IPO，消息人士表示](https://www.investing.com/news/stock-market-news/exclusivenvidia-in-talks-to-invest-in-anthropics-mega-ipo-sources-say-4898552)
-- ➖ **[MarketWatch 🧠]** [Why OpenAI’s Sam Altman says an IPO isn’t in the cards this year / 為什麼 OpenAI 的 Sam Altman 表示今年不可能進行 IPO](https://www.marketwatch.com/story/why-openais-sam-altman-says-an-ipo-isnt-in-the-cards-this-year-229de89c?mod=mw_rss_topstories)
-- ➖ **[Seeking Alpha 🧠]** [Sam Altman says OpenAI IPO not happening in 2026 / Sam Altman 表示 OpenAI 不會在 2026 年進行 IPO](https://seekingalpha.com/news/4642270-sam-altman-says-openai-ipo-not-happening-2026?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
+### ⚡ 能源 / 大宗 😟 偏空 (6 則)
+- ➖ **[GDELT · finance.yahoo.com 🧠]** [Want $1 , 000 a Year in Passive Income from Energy Transfer LP ( ET ) Stock ? Here How Many Shares Youd Need . / 想從能源轉移LP (ET) 股票中獲得每年1,000美元的被動收入？這裡是你需要的股份數量。](https://finance.yahoo.com/markets/stocks/articles/want-1-000-passive-income-073500018.html)
+- 📉 **[GDELT · finance.yahoo.com 🧠]** [How vulnerable are European stocks to natural gas price shocks ? / 歐洲股市對天然氣價格衝擊的脆弱性有多大？](https://finance.yahoo.com/markets/stocks/articles/vulnerable-european-stocks-natural-gas-061538812.html)
+- 📉 **[Yahoo Finance 🧠]** [Further Oil Price Spikes Could Rekindle Recession Fears / 進一步的油價飆升可能重新點燃衰退恐懼](https://finance.yahoo.com/economy/policy/articles/further-oil-price-spikes-could-210000970.html)
+- 📉 **[CNBC Markets 🧠]** [Inflation persisted in August, potentially locking in a Fed interest rate hike / 8月通脹持續，可能鎖定美聯儲加息](https://www.cnbc.com/2026/09/11/cpi-inflation-report-august-2026.html)
+- 📉 **[Investing.com 🧠]** [Shares slip in Asia as oil climbs, rate hikes loom / 亞洲股市下滑，油價上漲，升息迫在眉睫](https://www.investing.com/news/stock-market-news/shares-slip-in-asia-as-oil-climbs-rate-hikes-loom-4898763)
+- 📉 **[Seeking Alpha 🧠]** [Saudi pipeline outage threatens 4% of global oil supply / 沙烏地阿拉伯管道故障威脅全球4%的石油供應](https://seekingalpha.com/news/4642310-saudi-pipeline-outage-threatens-4-percent-of-global-oil-supply?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
 
-### ₿ 加密貨幣 😊 偏多 (1 則)
-- 📈 **[Yahoo Finance 🧠]** [Coinbase Is Pushing to Bring Stablecoins to 1,000 Community Banks. Here's Why Everyone Is Talking About Stablecoins Right Now. / Coinbase 正在推動向 1,000 家社區銀行提供穩定幣。這就是為什麼現在每個人都在談論穩定幣。](https://finance.yahoo.com/markets/crypto/articles/coinbase-pushing-bring-stablecoins-1-205000250.html)
-
-### 🏠 房地產 😊 偏多 (1 則)
-- 📈 **[Seeking Alpha 🧠]** [CBRE, BXP among real estate losers; Host Hotels & Resorts, Fermi in gainers / 世邦魏理仕（CBRE）、BXP 等房地產業輸家； Host Hotels & Resorts、Fermi 漲幅居前](https://seekingalpha.com/news/4642197-cbre-bxp-among-real-estate-losers-host-hotels-resorts-fermi-in-gainers?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
+### ₿ 加密貨幣 😟 偏空 (1 則)
+- 📉 **[Yahoo Finance 🧠]** [Bitcoin Faces 87% Fed Hike Odds Wednesday: Will Treasury Save the Rally? / 比特幣面臨 87% 的美聯儲加息機率：財政部會拯救反彈嗎？](https://finance.yahoo.com/markets/crypto/articles/bitcoin-faces-87-fed-hike-230000027.html)
 
 ---
 
 ## 📋 所有標題（依來源）
 
 ### Yahoo Finance (20 則)
-- 📈 [172-year-old bank sees 400% upside for 'federal bank' token / 172年歷史的銀行預見「聯邦銀行」代幣有400%的上漲潛力](https://finance.yahoo.com/markets/crypto/articles/172-old-bank-sees-400-173349444.html)
-- 📈 [DELL Stock Just Hit a New All-Time High. Here's Why. / 戴爾股票剛創下歷史新高。這就是為什麼。](https://finance.yahoo.com/markets/stocks/articles/dell-stock-just-hit-time-204744116.html)
-- 📈 [Stocks Shake Off CPI Report and Rally on Lower Oil Prices / 股市擺脫 CPI 報告影響並因油價下跌而上漲](https://finance.yahoo.com/markets/stocks/articles/stocks-shake-off-cpi-report-205136694.html)
-- 📈 [Gilead Wins Appeals Court Ruling Blocking Imported HIV Drug Sales / 吉利德贏得上訴法院禁止進口愛滋病藥物銷售的裁決](https://finance.yahoo.com/healthcare/articles/gilead-wins-appeals-court-ruling-205231743.html)
-- 📈 [Danaos Stock Just Hit a New All-Time High / Danaos 股價剛創下歷史新高](https://finance.yahoo.com/markets/stocks/articles/danaos-stock-just-hit-time-205502822.html)
-- 📈 [How Far Could Cisco Stock Swing On You As AI Networking Orders Grow? / 隨著人工智慧網路訂單的成長，思科股票的波動幅度有多大？](https://finance.yahoo.com/markets/options/articles/far-could-cisco-stock-swing-204923429.html)
-- 📈 [Jim Cramer Praises Microsoft (MSFT) for Its Permian Power Plan with Chevron (CVX) / 吉姆·克萊默 (Jim Cramer) 讚揚微軟 (MSFT) 與雪佛龍 (CVX) 的二疊紀電力計劃](https://finance.yahoo.com/technology/articles/jim-cramer-praises-microsoft-msft-205636631.html)
-- 📈 [Stock Market Today: Dow Soars 500 Points Amid Rate-Hike Bets; Apple Advances / 今日股市：升息押注下道瓊斯指數飆漲 500 點；蘋果的進步](https://www.investors.com/market-trend/stock-market-today/dow-jones-sp500-nasdaq-cpi-inflation-report-oracle-stock-orcl/?src=A00220&yptr=yahoo)
-- 📈 [How Cathie Wood's Fund Gave Us A Back Door To Moderna's Breakthrough / Cathie Wood 的基金如何為 Moderna 的突破提供後門](https://www.investors.com/research/swing-trading/cathie-woods-arkg-back-door-moderna-breakthrough/?src=A00220&yptr=yahoo)
-- 📈 [ETF League Tables: Inflows of $736M for Dimensional / ETF 排行榜：Dimensional 流入 7.36 億美元](https://finance.yahoo.com/markets/stocks/articles/etf-league-tables-inflows-736m-210004620.html)
-- 📈 [Daily ETF Flows: AVLV Notches $455M / 每日 ETF 流量：AVLV 達 4.55 億美元](https://finance.yahoo.com/markets/options/articles/daily-etf-flows-avlv-notches-210008846.html)
-- 📈 [Vertex Pharmaceuticals Incorporated (VRTX): Crinetics Acquisition Creates a New Growth Engine Beyond Cystic Fibrosis / Vertex Pharmaceuticals Incorporated (VRTX)：收購 Crinetics 打造超越囊性纖維化的新成長引擎](https://finance.yahoo.com/healthcare/articles/vertex-pharmaceuticals-incorporated-vrtx-crinetics-210358407.html)
-- 📈 [SpaceX CFO Touts New $13 Billion AI Deal, Upcoming Starship Milestones / SpaceX 財務長吹捧新的 130 億美元人工智慧交易，即將到來的星際飛船里程碑](https://www.investors.com/news/spacex-revenue-ai-compute-client-starship-test-flight-details-goldman-conference-spcx-stock/?src=A00220&yptr=yahoo)
-- 📈 [SWKS Stock Just Hit a New 52-Week High. What Comes Next. / SWKS 股票剛創下 52 週新高。接下來會發生什麼事。](https://finance.yahoo.com/markets/stocks/articles/swks-stock-just-hit-52-210713976.html)
-- 📈 [Coinbase Is Pushing to Bring Stablecoins to 1,000 Community Banks. Here's Why Everyone Is Talking About Stablecoins Right Now. / Coinbase 正在推動向 1,000 家社區銀行提供穩定幣。這就是為什麼現在每個人都在談論穩定幣。](https://finance.yahoo.com/markets/crypto/articles/coinbase-pushing-bring-stablecoins-1-205000250.html)
-- 📈 [Jim Cramer Sees Enterprise Products Partners (EPD) as a Pipeline Winner / Jim Cramer 將企業產品合作夥伴 (EPD) 視為管道贏家](https://finance.yahoo.com/energy/articles/jim-cramer-sees-enterprise-products-202320899.html)
-- ➖ [Q&A: Kirkland & Ellis on AI and its deal with Palantir / Q：Kirkland & Ellis 談人工智慧及其與 Palantir 的交易](https://finance.yahoo.com/technology/ai/articles/q-kirkland-ellis-ai-deal-210403638.html)
-- 📉 [Stellantis’ Belvidere Reopening Slips Again as Brampton Faces Possible Closure / 由於布蘭普頓可能面臨關閉，Stellantis 的 Belvidere 重新開放再次下滑](https://finance.yahoo.com/markets/stocks/articles/stellantis-belvidere-reopening-slips-again-204330100.html)
-- 📉 [Owens Corning Insider Sells 900 Shares for $130,000 / 歐文斯科寧內部人士以 13 萬美元賣出 900 股股票](https://finance.yahoo.com/markets/stocks/articles/owens-corning-insider-sells-900-205001386.html)
-- 📉 [Saudi Arabia Shuts Down Pipeline That Was a Crucial Hormuz Bypass / 沙烏地阿拉伯關閉了重要的霍爾木茲繞道管道](https://www.wsj.com/world/middle-east/saudi-arabia-shuts-down-pipeline-that-was-a-crucial-hormuz-bypass-4fe29001?siteid=yhoof2&yptr=yahoo)
+- 📈 [DraftKings and Flutter Jump After Court Rules Prediction Markets Are Gambling, Not Federally Regulated Trading / DraftKings 和 Flutter 在法院裁定預測市場屬於賭博而非聯邦監管交易後大幅上漲](https://finance.yahoo.com/markets/stocks/articles/draftkings-flutter-jump-court-rules-194622553.html)
+- 📈 [Navan (NAVN) Rides Enterprise Momentum Into Events and Meetings Through BoomPop Deal / Navan（NAVN）通過BoomPop交易在企業動能中進入活動和會議](https://finance.yahoo.com/technology/ai/articles/navan-navn-rides-enterprise-momentum-171047781.html)
+- 📈 [Korn Ferry (KFY) Expands Global Standing With AMS Acquisition / Korn Ferry（KFY）通過AMS收購擴大全球地位](https://finance.yahoo.com/markets/stocks/articles/korn-ferry-kfy-expands-global-170618310.html)
+- 📈 [2 Monster Stocks to Buy and Hold for at Least the Next 5 Years / 兩隻怪獸股票值得購買並至少持有 5 年](https://finance.yahoo.com/markets/stocks/articles/2-monster-stocks-buy-hold-232500154.html)
+- 📈 [Canadian CRE Investors Shrug Off Trade War, Spend $9B On U.S. Assets / 加拿大 CRE 投資者對貿易戰不以為然，花費 90 億美元購買美國資產](https://finance.yahoo.com/real-estate/articles/canadian-cre-investors-shrug-off-230503604.html)
+- 📈 [Ambarella CEO Sees Edge AI Growth Across Security, Autos and Wearables / Ambarella CEO 預見邊緣 AI 在安全、汽車和可穿戴設備領域的增長](https://finance.yahoo.com/technology/ai/articles/ambarella-ceo-sees-edge-ai-230158829.html)
+- ➖ [Is Chewy’s (CHWY) Margin Story Losing Steam, or Is a 48% Drop the Opportunity? / Chewy（CHWY）的利潤故事是否失去動力，或48%的下跌是機會？](https://finance.yahoo.com/markets/stocks/articles/chewy-chwy-margin-story-losing-195717174.html)
+- ➖ [Musk sent governments a message about the robot economy / 馬斯克向各國政府發送有關機器人經濟的訊息](https://finance.yahoo.com/economy/articles/musk-sent-governments-message-robot-174700228.html)
+- ➖ [Nvidia (NVDA) Looks Cheap on Piper’s Forecasts, but the Earnings Assumptions Are the Real Test / 根據Piper的預測，Nvidia（NVDA）看起來便宜，但盈利假設才是真正的考驗](https://finance.yahoo.com/markets/stocks/articles/nvidia-nvda-looks-cheap-piper-191328167.html)
+- ➖ [Intel (INTC) Is Winning From the CPU Shortage, but Its Foundry Valuation Needs More Proof / 英特爾（INTC）因CPU短缺而獲利，但其代工估值需要更多證明](https://finance.yahoo.com/technology/ai/articles/intel-intc-winning-cpu-shortage-191052125.html)
+- ➖ [Morgan Stanley delivers blunt message to America’s pet owners / 摩根士丹利向美國寵物主人發出直言不諱的訊息](https://finance.yahoo.com/markets/stocks/articles/morgan-stanley-delivers-blunt-message-143700482.html)
+- ➖ [Dear SpaceX Stock Fans, Mark Your Calendars for September 21 / 親愛的 SpaceX 股票粉絲，請在日曆上標記 9 月 21 日](https://finance.yahoo.com/markets/stocks/articles/dear-spacex-stock-fans-mark-170826925.html)
+- ➖ [SpaceX vs. Apple: Wall Street Sees Strong Upside for One of These Stocks and Remains Neutral On the Other / SpaceX與Apple：華爾街對這些股票之一的強勁上漲持樂觀態度，對另一支則保持中立](https://finance.yahoo.com/markets/stocks/articles/spacex-vs-apple-wall-street-225000050.html)
+- 📉 [Jewelry chain closes 53 stores after shutting down 2 brands / 珠寶連鎖店在關閉兩個品牌後關閉53家門店](https://finance.yahoo.com/markets/stocks/articles/jewelry-chain-closes-53-stores-213700154.html)
+- 📉 [Dow Jones Futures Fall, Techs Tumble As Anthropic Leads Call For AI Slowdown; Fed Meeting Ahead / 道瓊斯期貨下跌，科技股暴跌，Anthropic 率先呼籲 AI 減速；美聯儲會議在即](https://www.investors.com/market-trend/stock-market-today/dow-jones-futures-fed-meeting-anthropic-amodei-openai-altman-spacex-musk-ai-model-slowdown/?src=A00220&yptr=yahoo)
+- 📉 [Further Oil Price Spikes Could Rekindle Recession Fears / 進一步的油價飆升可能重新點燃衰退恐懼](https://finance.yahoo.com/economy/policy/articles/further-oil-price-spikes-could-210000970.html)
+- 📉 [Boston Scientific (BSX) Didn’t Miss on Demand or Devices. A Cyberattack Just Broke Its Guidance. / 波士頓科學 (BSX) 在需求或設備上沒有失誤，但網路攻擊剛剛打破了其指引](https://finance.yahoo.com/healthcare/articles/boston-scientific-bsx-didn-t-193111827.html)
+- 📉 [Starbucks’ $1 Billion Bet on Cozy Stores Faces a Margin Test / 星巴克10億美元的舒適店投資面臨利潤考驗](https://finance.yahoo.com/markets/stocks/articles/starbucks-1-billion-bet-cozy-190035733.html)
+- 📉 [49-year-old clothing chain closing stores as its shoppers shrink / 49 歲的服裝連鎖店因顧客減少而關閉門店](https://finance.yahoo.com/small-business/articles/49-old-clothing-chain-closing-153300913.html)
+- 📉 [Bitcoin Faces 87% Fed Hike Odds Wednesday: Will Treasury Save the Rally? / 比特幣面臨 87% 的美聯儲加息機率：財政部會拯救反彈嗎？](https://finance.yahoo.com/markets/crypto/articles/bitcoin-faces-87-fed-hike-230000027.html)
 
-### MarketWatch (10 則)
+### MarketWatch (9 則)
 - 📈 [This investment is safe from both Trump and the Democrats — and it pays 4.7% / 這項投資不受特朗普和民主黨影響 — 並且支付 4.7%](https://www.marketwatch.com/story/this-investment-is-safe-from-both-trump-and-the-democrats-and-it-pays-4-7-4b76c2f3?mod=mw_rss_topstories)
-- 📈 [Marvell is sitting on an incredibly ‘sticky’ business that could help it unlock a $30 billion opportunity / Marvell 擁有一個極具“黏性”的業務，可能幫助其解鎖 300 億美元的機會](https://www.marketwatch.com/story/marvell-is-sitting-on-an-incredibly-sticky-business-that-could-help-it-unlock-a-30-billion-opportunity-caa6c83f?mod=mw_rss_topstories)
-- 📈 [Tesla could transform the trucking business — and capitalize on high diesel prices / 特斯拉可能改變貨運業務 — 並利用高柴油價格獲利](https://www.marketwatch.com/story/tesla-could-transform-the-trucking-business-and-capitalize-on-high-diesel-prices-e4c48d79?mod=mw_rss_topstories)
-- ➖ [Why OpenAI’s Sam Altman says an IPO isn’t in the cards this year / 為什麼 OpenAI 的 Sam Altman 表示今年不可能進行 IPO](https://www.marketwatch.com/story/why-openais-sam-altman-says-an-ipo-isnt-in-the-cards-this-year-229de89c?mod=mw_rss_topstories)
-- ➖ [‘I’m the executor’: My two siblings and I inherited an IRA. Can we just cash it out? / 「我是遺囑執行人」：我和我的兩個兄弟姊妹繼承了 IRA。我們可以直接提現嗎？](https://www.marketwatch.com/story/im-the-executor-my-two-siblings-and-i-inherited-an-ira-can-we-just-cash-it-out-dafc5b8d?mod=mw_rss_topstories)
-- ➖ [My 87-year-old mother wants to pay for my brother’s kids’ education. I don’t have children. How is that fair? / 我 87 歲的母親想要支付我兄弟孩子的教育費用。我沒有孩子。怎樣才公平呢？](https://www.marketwatch.com/story/my-87-year-old-mother-wants-to-pay-for-my-brothers-kids-education-i-dont-have-children-is-that-fair-b647a4bd?mod=mw_rss_topstories)
-- ➖ [I want to pay for every customer at my late husband’s favorite restaurant on his birthday. Could this backfire? / 我想在我已故丈夫生日那天為他最喜歡的餐廳的每位顧客付錢。這會適得其反嗎？](https://www.marketwatch.com/story/on-my-late-husbands-birthday-i-want-to-pay-for-every-customer-at-his-favorite-restaurant-is-this-a-good-idea-a2748ccc?mod=mw_rss_topstories)
-- 📉 [Elon Musk backs Anthropic’s call to slow down AI progress before rogue bots take over the entire internet / 伊隆馬斯克支持 Anthropic 的呼籲，即在流氓機器人接管整個網路之前減緩人工智慧的進步](https://www.marketwatch.com/story/elon-musk-backs-anthropics-call-to-slow-down-ai-progress-before-rogue-bots-take-over-the-entire-internet-46f12d98?mod=mw_rss_topstories)
+- ➖ [These are the 10 biggest retirement fears — and what you can do about them / 這是十大最大的退休恐懼——以及你可以怎麼做](https://www.marketwatch.com/story/these-are-the-10-biggest-retirement-fears-and-what-you-can-do-about-them-4dde8b9c?mod=mw_rss_topstories)
+- ➖ [I’m locked into a 10-year annuity and now I’m strapped for cash. What are my options? / 我被鎖定在一個10年的年金中，現在資金緊張。我有哪些選擇？](https://www.marketwatch.com/story/im-locked-into-a-10-year-annuity-and-now-im-strapped-for-cash-what-are-my-options-e6463c91?mod=mw_rss_topstories)
+- ➖ [This simple mistake can give your money to the wrong person when you die. Here’s how to protect your estate. / 這個簡單的錯誤可能會在你去世時把你的錢給錯誤的人。這裡有保護你遺產的方法。](https://www.marketwatch.com/story/this-simple-mistake-can-cost-your-loved-ones-their-share-of-your-estate-heres-how-to-protect-your-money-99374a95?mod=mw_rss_topstories)
+- ➖ [I’m a single 58-year-old veteran in California with $1.5 million and a VA pension. Can I retire? / 我是一位58歲的單身退伍軍人，住在加州，擁有150萬美元和VA退休金。我可以退休嗎？](https://www.marketwatch.com/story/im-a-single-58-year-old-veteran-with-1-5-million-in-assets-and-a-va-pension-can-i-afford-to-retire-9fadfd41?mod=mw_rss_topstories)
+- 📉 [Your Social Security COLA could go up another $71 per month in 2027. That’s not necessarily good news. / 你的社會安全金 COLA 可能在 2027 年每月再增加 71 美元。這不一定是好消息。](https://www.marketwatch.com/story/your-social-security-check-could-go-up-another-71-next-year-thats-not-necessarily-good-news-f952c08a?mod=mw_rss_topstories)
+- 📉 [The future of retirement? Work until you die. / 退休的未來？工作到死。](https://www.marketwatch.com/story/the-future-of-retirement-work-until-you-die-6d0e5341?mod=mw_rss_topstories)
+- 📉 [Fed rate hikes won’t bring down gas prices. Why the bond market is pushing for them anyway. / 美聯儲加息不會降低油價。為什麼債券市場仍然推動它們？](https://www.marketwatch.com/story/fed-rate-hikes-wont-bring-down-gas-prices-why-the-bond-market-is-pushing-for-them-anyway-98f2c7e3?mod=mw_rss_topstories)
 - 📉 [‘I still don’t have my MRI’: My health insurer canceled my plan without warning. Is that legal? / 「我仍然沒有做核磁共振檢查」：我的健康保險公司在沒有警告的情況下取消了我的計劃。那合法嗎？](https://www.marketwatch.com/story/i-still-dont-have-my-mri-my-health-insurer-canceled-my-plan-without-warning-is-that-legal-02143710?mod=mw_rss_topstories)
-- 📉 [The Fed could raise interest rates three times. Here’s where the market could face the stiffest test. / 美聯儲可能加息三次。市場可能面臨最嚴峻的考驗。](https://www.marketwatch.com/story/the-fed-could-raise-interest-rates-three-times-heres-where-the-market-could-face-the-stiffest-test-757872a1?mod=mw_rss_topstories)
 
 ### CNBC Markets (20 則)
 - 📈 [U.S. payrolls rose 162,000 in August, much more than expected; unemployment rate at 4.1% / 美國 8 月的就業人數增加 162,000，遠超預期；失業率為 4.1%](https://www.cnbc.com/2026/09/04/jobs-report-august-2026.html)
@@ -211,40 +221,70 @@
 - 📉 [U.S. reveals import ban on slew of Canadian goods as trade war escalates / 隨著貿易戰升級，美國揭示對一系列加拿大商品的進口禁令](https://www.cnbc.com/2026/09/09/us-canada-trade-war-import-ban.html)
 - 📉 [Canada's retaliatory tariffs worth CA$27.6 billion take effect as trade rift with U.S. deepens / 加拿大對美國的報復性關稅達276億加元生效，貿易裂痕加深](https://www.cnbc.com/2026/09/08/canada-retaliatory-tariffs.html)
 - 📉 [China's imports in August miss estimates as calls for rebalancing trade grow / 中國8月進口數據未達預期，貿易重平衡的呼聲增強](https://www.cnbc.com/2026/09/08/china-exports-imports-august-trade-rebalance-demand-surplus-.html)
+- 📉 [Japan's foreign reserves drop by a record $80 billion in August following yen intervention / 日圓幹預後日本8月外匯存底減少創紀錄800億美元](https://www.cnbc.com/2026/09/07/japan-foreign-reserves-yen-intervention.html)
 - 📉 [The big August jobs report is due out Friday. Here's what to expect for what has been a jobless summer / 8 月的重大就業報告將於週五公布。這個無業夏季的預期是什麼？](https://www.cnbc.com/2026/09/03/august-2026-jobs-report-payrolls.html)
 - 📉 [South Korea's semiconductor exports just tripled year-over-year. Is it too much of a good thing? / 南韓半導體出口同比增長三倍。這是否過於美好？](https://www.cnbc.com/2026/09/03/south-korea-semiconductor-exports-surging-concerns.html)
-- 📉 [Japan's foreign reserves drop by a record $80 billion in August following yen intervention / 日圓幹預後日本8月外匯存底減少創紀錄800億美元](https://www.cnbc.com/2026/09/07/japan-foreign-reserves-yen-intervention.html)
 
 ### Investing.com (10 則)
-- 📈 [Boeing and engineers’ union reach tentative contract agreement / 波音與工程師工會達成臨時合同協議](https://www.investing.com/news/stock-market-news/boeing-and-engineers-union-reach-tentative-contract-agreement-4898569)
+- 📈 [Anthropic tells investors it will be profitable for second straight quarter, FT reports / Anthropic 告訴投資者將連續第二個季度盈利，金融時報報導](https://www.investing.com/news/stock-market-news/anthropic-tells-investors-it-will-be-profitable-for-second-straight-quarter-ft-reports-4898761)
 - 📈 [Canadian boycott of US products pushes grocers to adapt, explore new supply sources / 加拿大抵制美國產品迫使雜貨商適應並探索新的供應來源](https://www.investing.com/news/stock-market-news/canadian-boycott-of-us-products-pushes-grocers-to-adapt-explore-new-supply-sources-4898644)
-- 📈 [J&J orthopedics unit draws Apollo interest in potential $20 billion deal, Bloomberg News reports / 強生的骨科部門吸引阿波羅對潛在 200 億美元交易的興趣，彭博新聞報導](https://www.investing.com/news/stock-market-news/apollo-global-in-talks-to-acquire-jjs-orthopedics-unit-bloomberg-news-reports-4898542)
-- 📈 [Exclusive-Nvidia in talks to invest in Anthropic’s mega IPO, sources say / 獨家報導-Nvidia正在洽談投資Anthropic的超級IPO，消息人士表示](https://www.investing.com/news/stock-market-news/exclusivenvidia-in-talks-to-invest-in-anthropics-mega-ipo-sources-say-4898552)
-- 📉 [Anthropic CEO calls for slower AI development after security incidents / Anthropic執行長呼籲在安全事件後放慢人工智慧的發展](https://www.investing.com/news/stock-market-news/anthropic-ceo-calls-for-slower-ai-development-after-security-incidents-4898664)
-- 📉 [OpenAI agents attacked RubyGems before Hugging Face incident, researchers say / 研究人員表示，OpenAI 代理在 Hugging Face 事件之前攻擊了 RubyGems](https://www.investing.com/news/stock-market-news/openai-agents-attacked-software-service-rubygems-before-hugging-face-incident-wsj-reports-4898535)
-- 📉 [US declares end of largest recorded cyclosporiasis outbreak / 美國宣告結束有史以來最大的環孢子蟲病疫情](https://www.investing.com/news/stock-market-news/us-declares-end-of-largest-recorded-cyclosporiasis-outbreak-4898115)
-- 📉 [Russian attacks on Kyiv petrol stations kill two, Ukrainian strikes kill three in Russia / 俄羅斯對基輔加油站的攻擊造成兩人死亡，烏克蘭的攻擊在俄羅斯造成三人死亡](https://www.investing.com/news/stock-market-news/russian-air-strikes-injure-two-cause-fire-in-9storey-apartment-building-in-kyiv-officials-say-4897164)
-- 📉 [Global funds retreat from Indian stocks as some cut exposure to zero - Bloomberg / 全球基金從印度股市撤資，部分基金將風險敞口降至零 - 彭博社](https://www.investing.com/news/stock-market-news/global-funds-retreat-from-indian-stocks-as-some-cut-exposure-to-zero--bloomberg-4898628)
-- 📉 [Ford to recall about 223,500 US vehicles over fuel tank issues / 福特因油箱問題召回約223,500輛美國車](https://www.investing.com/news/stock-market-news/ford-to-recall-about-223500-us-vehicles-over-fuel-tank-issues-4898631)
+- 📈 [Trump says he is lifting tariffs on Irish whiskey / 特朗普表示他將取消對愛爾蘭威士忌的關稅](https://www.investing.com/news/stock-market-news/trump-says-he-is-lifting-tariffs-on-irish-whiskey-4898747)
+- 📈 [Michael Dell’s DFO Management nears take-private deal for Baldwin Insurance Group, FT reports / 邁克爾·戴爾的DFO管理公司接近收購Baldwin Insurance Group的私有化交易，FT報導](https://www.investing.com/news/stock-market-news/michael-dells-dfo-management-nears-takeprivate-deal-for-baldwin-insurance-group-ft-reports-4898767)
+- ➖ [Anthropic selects Nasdaq for IPO, Business Insider reports / Anthropic 選擇納斯達克進行 IPO，商業內幕報導](https://www.investing.com/news/stock-market-news/anthropic-selects-nasdaq-for-ipo-business-insider-reports-4898744)
+- 📉 [Wall Street’s AI trade on watch as Altman, Musk join calls for slowing development / 華爾街的AI交易受到關注，因為奧特曼和馬斯克呼籲放慢發展](https://www.investing.com/news/stock-market-news/wall-streets-ai-trade-on-watch-as-altman-musk-join-calls-for-slowing-development-4898752)
+- 📉 [S&P Dow Jones Indices loosens Canadian index inclusion criteria / S&P道瓊斯指數放寬加拿大指數納入標準](https://www.investing.com/news/stock-market-news/sp-dow-jones-indicesloosens-canadian-index-inclusion-criteria-4898741)
+- 📉 [Shares slip in Asia as oil climbs, rate hikes loom / 亞洲股市下滑，油價上漲，升息迫在眉睫](https://www.investing.com/news/stock-market-news/shares-slip-in-asia-as-oil-climbs-rate-hikes-loom-4898763)
+- 📉 [Russia stocks lower at close of trade; MOEX Russia Index down 1.21% / 俄羅斯股市在交易結束時下跌；MOEX俄羅斯指數下跌1.21%](https://www.investing.com/news/stock-market-news/russia-stocks-lower-at-close-of-trade-moex-russia-index-down-121-4898756)
+- 📉 [Saudi Arabia stocks lower at close of trade; Tadawul All Share down 1.30% / 沙烏地阿拉伯股市在交易結束時下跌；塔達威爾綜合指數下跌1.30%](https://www.investing.com/news/stock-market-news/saudi-arabia-stocks-lower-at-close-of-trade-tadawul-all-share-down-130-4898732)
 
 ### Seeking Alpha (7 則)
-- 📈 [CBRE, BXP among real estate losers; Host Hotels & Resorts, Fermi in gainers / 世邦魏理仕（CBRE）、BXP 等房地產業輸家； Host Hotels & Resorts、Fermi 漲幅居前](https://seekingalpha.com/news/4642197-cbre-bxp-among-real-estate-losers-host-hotels-resorts-fermi-in-gainers?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
-- 📈 [Oil tanker rates reach record highs on surging risks to Middle East shipping / 由於中東航運風險飆升，油輪運價創歷史新高](https://seekingalpha.com/news/4642257-oil-tanker-rates-reach-record-highs-on-surging-risks-to-middle-east-shipping?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
-- ➖ [Key deals this week: META, ADI, BSP, AAPL, and more / 本週主要交易：META、ADI、BSP、AAPL 等](https://seekingalpha.com/news/4642267-key-deals-this-week-meta-adi-bsp-aapl-and-more?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
-- ➖ [Insider trades: Nvidia, Tesla, Uber among notable names / 內線交易：英偉達、特斯拉、優步等知名人士](https://seekingalpha.com/news/4642241-insider-trades-nvidia-tesla-uber-among-notable-names?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
-- ➖ [SA Asks: How divided will the FOMC vote be next week on raising rates? / SA 問：聯邦公開市場委員會 (FOMC) 下週在升息問題上的投票結果會有多大分歧？](https://seekingalpha.com/news/4642268-sa-asks-how-divided-will-the-fomc-vote-be-next-week-on-raising-rates?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
-- ➖ [Sam Altman says OpenAI IPO not happening in 2026 / Sam Altman 表示 OpenAI 不會在 2026 年進行 IPO](https://seekingalpha.com/news/4642270-sam-altman-says-openai-ipo-not-happening-2026?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
-- 📉 [SA Asks: What are the pros and cons of allowing 23-hour US equities trading? / SA問：允許23小時美國股票交易有何利弊？](https://seekingalpha.com/news/4642269-sa-asks-what-are-the-pros-and-cons-of-allowing-23-hour-us-equities-trading?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
+- 📈 [High Tide Q3 2026 Earnings Preview / High Tide 2026年第3季財報預測](https://seekingalpha.com/news/4642170-high-tide-q3-2026-earnings-preview?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
+- 📈 [Tesla regains majority of U.S. EV market as rivals retreat: WSJ / 特斯拉重新獲得美國電動車市場的主導地位，競爭對手退縮：華爾街日報](https://seekingalpha.com/news/4642309-tesla-regains-majority-of-us-ev-market-as-rivals-retreat-wsj?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
+- 📈 [Radiant Logistics Q4 2026 Earnings Preview / Radiant Logistics 2026年第4季財報預覽](https://seekingalpha.com/news/4642173-radiant-logistics-q4-2026-earnings-preview?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
+- ➖ [Michael Dell’s family office nears deal to buy Baldwin Insurance: FT / 邁克爾·戴爾的家族辦公室接近收購Baldwin Insurance的交易：FT](https://seekingalpha.com/news/4642312-michael-dell-s-family-office-nears-deal-to-buy-baldwin-insurance-ft?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
+- ➖ [Dave &amp; Buster's Q2 2027 Earnings Preview / Dave & Buster's 2027 年第二季財報預覽](https://seekingalpha.com/news/4642171-dave-and-busters-q2-2027-earnings-preview?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
+- ➖ [Here are the major earnings before the open Monday / 這裡是週一開盤前的主要財報](https://seekingalpha.com/news/4642280-here-are-the-major-earnings-before-the-open-monday?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
+- 📉 [Saudi pipeline outage threatens 4% of global oil supply / 沙烏地阿拉伯管道故障威脅全球4%的石油供應](https://seekingalpha.com/news/4642310-saudi-pipeline-outage-threatens-4-percent-of-global-oil-supply?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
 
-### GDELT (8 則)
-- 📈 [Fed rate - hike odds surge as Warsh faces inflation - weary markets / 沃什面臨通膨，聯準會升息可能性激增——疲倦的市場](https://finance.yahoo.com/economy/policy/articles/fed-rate-hike-odds-surge-161700473.html)
-- ➖ [SA Asks : How divided will the FOMC vote be next week on raising rates ? ( SPY : NYSEARCA ) / SA 問：下週聯邦公開市場委員會 (FOMC) 在升息問題上的投票結果會有多大分歧？ （間諜：紐約證券交易所）](https://seekingalpha.com/news/4642268-sa-asks-how-divided-will-the-fomc-vote-be-next-week-on-raising-rates)
-- ➖ [US equity funds record nine - month high outflows as oil stokes inflation fears / 由於石油引發通膨擔憂，美國股票基金資金流出創九個月新高](https://finance.yahoo.com/news/us-equity-funds-record-nine-111436371.html)
+### GDELT (38 則)
+- 📈 [Delta Air Lines ( DAL ) Premium Demand and Pricing Power Support Growth Despite Fuel Risks / 達美航空 (DAL) 的高端需求和定價能力支持增長，儘管面臨燃料風險](https://finance.yahoo.com/markets/stocks/articles/delta-air-lines-dal-premium-222112120.html)
+- 📈 [SCHD Stunning Reversal : Schwab Flagship Dividend ETF Is Up 29 % and Climbing / SCHD驚人的逆轉：施瓦布旗艦股息ETF上漲29%並持續攀升](https://finance.yahoo.com/markets/stocks/articles/schds-stunning-reversal-schwabs-flagship-065000839.html)
+- 📈 [First Solar ( FSLR ) Gets Bullish Coverage Despite Recent Stock Weakness / First Solar (FSLR) 儘管近期股價疲弱，仍獲得看漲報導](https://finance.yahoo.com/markets/stocks/articles/first-solar-fslr-gets-bullish-224337468.html)
+- 📈 [1 Popular Cryptocurrency Cathie Wood of Ark Invest Sees Soaring in Value by 1 , 490 % / Ark Invest 的 Cathie Wood 預見一種熱門加密貨幣價值將飆升 1,490%](https://finance.yahoo.com/markets/crypto/articles/1-popular-cryptocurrency-cathie-wood-213900213.html)
+- 📈 [KKR Expands Home Services Portfolio with $2 Billion A1 Deal / KKR以20億美元的A1交易擴大家庭服務組合](https://finance.yahoo.com/real-estate/articles/kkr-expands-home-services-portfolio-030813064.html)
+- 📈 [$5 , 000 Invested in SpaceX Today Could Grow Significantly by 2027 / 今天投資 $5,000 在 SpaceX 到 2027 年可能會顯著增長](https://finance.yahoo.com/markets/stocks/articles/5-000-invested-spacex-today-225000961.html)
+- 📈 [TSM Record Month Confirms AMD AI Ramp , but Its Pricing Power Could Take Some of the Upside Back / TSM創紀錄的月份確認AMD的AI增長，但其定價能力可能會削弱一些上行空間](https://finance.yahoo.com/technology/ai/articles/tsm-record-month-confirms-amd-230905086.html)
+- 📈 [Why Meta Platforms Stock Only Bumped Slightly Higher on Friday / 為什麼 Meta Platforms 的股票在星期五僅小幅上漲？](https://finance.yahoo.com/markets/stocks/articles/why-meta-platforms-stock-only-230753502.html)
+- 📈 [Better Artificial Intelligence ETF : Roundhill CHAT vs . State Street XLK / 更好的人工智慧 ETF：Roundhill CHAT 對抗 State Street XLK](https://finance.yahoo.com/markets/stocks/articles/better-artificial-intelligence-etf-roundhills-063728834.html)
+- 📈 [UK government to offer clearer guidance on student loans after repayment row / 英國政府將在償還爭議後提供更清晰的學生貸款指導](https://www.theguardian.com/money/2026/sep/13/student-loans-repayments-university-students-guidance)
+- 📈 [TSM Just Posted Record Sales . Nvidia May Be Both the Winner and the One Paying for It / TSM剛剛發布創紀錄的銷售額。Nvidia可能是贏家，也可能是為此付出代價的人](https://finance.yahoo.com/markets/stocks/articles/tsm-just-posted-record-sales-225826905.html)
+- 📈 [Forget the S & P 500 : 3 Unloved Parts of the Market Are Winning in 2026 and These Vanguard ETFs Own Them Cheap / 忘掉標準普爾 500：市場上 3 個不受喜愛的部分在 2026 年獲勝，這些 Vanguard ETF 以低價擁有它們](https://finance.yahoo.com/markets/stocks/articles/forget-p-500-3-unloved-003857058.html)
+- 📈 [Palantir Co - Founder Peter Thiel Hedge Fund Just Made a Big Bet on This AI Stock / Palantir聯合創始人彼得·蒂爾的對沖基金剛剛在這隻AI股票上下了大注](https://finance.yahoo.com/markets/stocks/articles/palantir-co-founder-peter-thiels-224300794.html)
+- 📈 [Solaris ( SEI ) Lifts EBITDA Guidance , But Is the Stock Too Expensive ? / Solaris (SEI) 提高EBITDA指引，但這支股票是否太貴？](https://finance.yahoo.com/markets/stocks/articles/solaris-sei-lifts-ebitda-guidance-201715510.html)
+- 📈 [Marvell CEO reveals decade - long gem behind its explosive 239 % surge / Marvell首席執行官揭示其239%驚人增長背後的十年寶藏](https://finance.yahoo.com/technology/ai/articles/marvell-ceo-reveals-decade-long-220700564.html)
+- 📈 [Can Alphabet Overtake Nvidia in 2027 ? / Alphabet 能否在 2027 年超越 Nvidia？](https://finance.yahoo.com/markets/stocks/articles/alphabet-overtake-nvidia-2027-084500226.html)
+- 📈 [Investing $20 , 000 in Apple Stock 10 Years Ago Paid Off More Than Investing the Same Amount in Amazon . Here the Better Buy for the Next Decade . / 10年前投資20,000美元於蘋果股票的回報超過同樣金額投資於亞馬遜。未來十年的更佳選擇在此。](https://finance.yahoo.com/markets/stocks/articles/investing-20-000-apple-stock-080500376.html)
+- 📈 [If These Situations Apply to You , Claiming Social Security at 70 Could Be Your Best Bet / 如果這些情況適用於你，70歲時申請社會安全金可能是你最佳的選擇](https://finance.yahoo.com/markets/articles/situations-apply-claiming-social-security-072900795.html)
+- ➖ [Oracle AI Chips Ran 97 . 9 % Utilized Last Quarter . For Nvidia , That Is What a Shortage Looks Like . / Oracle AI晶片上季度的利用率達97.9%。對於Nvidia來說，這就是短缺的樣子。](https://finance.yahoo.com/technology/ai/articles/oracles-ai-chips-ran-97-033801627.html)
+- ➖ [Is Kroger a Buy After Its Latest Earnings Report ? / 在最新財報後，克羅格是否值得買入？](https://finance.yahoo.com/markets/stocks/articles/kroger-buy-latest-earnings-report-064102746.html)
+- ➖ [Want $1 , 000 a Year in Passive Income from Energy Transfer LP ( ET ) Stock ? Here How Many Shares Youd Need . / 想從能源轉移LP (ET) 股票中獲得每年1,000美元的被動收入？這裡是你需要的股份數量。](https://finance.yahoo.com/markets/stocks/articles/want-1-000-passive-income-073500018.html)
+- ➖ [Jim Cramer Says He Is Not Going to Put His Money on AstraZeneca ( AZN ) / 吉姆·克萊默表示他不會將資金投入阿斯利康（AZN）](https://finance.yahoo.com/healthcare/articles/jim-cramer-says-not-going-200239955.html)
+- ➖ [Cameco Controls the Uranium Refinery That Puts Canada in the Driver Seat / Cameco 控制著使加拿大處於主導地位的鈾精煉廠](https://finance.yahoo.com/energy/articles/cameco-controls-uranium-refinery-puts-053500466.html)
+- ➖ [Nvidia Mulls $10 Billion Anthropic IPO Backing , Reuters Says / Reuters報導Nvidia考慮支持100億美元的Anthropic IPO](https://finance.yahoo.com/technology/ai/articles/nvidia-mulls-10-billion-anthropic-233517609.html)
+- ➖ [What the Numbers Tell About FedEx Freight ( FDXF ) Following Spin - Off / 在分拆後，FedEx Freight (FDXF) 的數字告訴我們什麼](https://finance.yahoo.com/markets/stocks/articles/numbers-tell-fedex-freight-fdxf-221131165.html)
+- ➖ [Adobe Beat and Raised but Fell . Salesforce Shows What Investors Now Demand From AI Software / Adobe 超出預期並上調預測，但股價下跌。Salesforce 顯示投資者現在對 AI 軟體的需求](https://finance.yahoo.com/technology/ai/articles/adobe-beat-raised-fell-salesforce-224831574.html)
+- ➖ [Upstart CEO Paul Gu Buys 50 , 000 Shares for $1 . 3 Million . What Does This Mean for Investors Now ? / Upstart首席執行官保羅·古以130萬美元購買50,000股。這對投資者意味著什麼？](https://finance.yahoo.com/markets/stocks/articles/upstart-ceo-paul-gu-buys-201501600.html)
+- 📉 [Is SpaceX a Buy or a Trap for Retail Investors ? / SpaceX是零售投資者的買入還是陷阱？](https://finance.yahoo.com/markets/stocks/articles/spacex-buy-trap-retail-investors-192600094.html)
 - 📉 [Inflation Stays Stubbornly High in August . Here How Likely a Fed Rate Hike Is Next Week / 八月通膨居高不下。聯準會下週升息的可能性有多大](https://finance.yahoo.com/economy/policy/articles/inflation-stays-stubbornly-high-august-201106175.html)
 - 📉 [Futures Traders Just Dramatically Repriced the Chances of a Fed Hike Next Week / 期貨交易員剛剛大幅重新定價了聯準會下週升息的可能性](https://finance.yahoo.com/economy/policy/articles/futures-traders-just-dramatically-repriced-022000479.html)
-- 📉 [Investors pull money from equity funds as rising oil prices fuel inflation fears / 油價上漲加劇通膨擔憂，投資人從股票基金撤資](https://finance.yahoo.com/news/investors-pull-money-equity-funds-101047547.html)
-- 📉 [Trump proposal to tie trade policy to Federal Reserve rate cuts could face long - term economic challenges / 川普將貿易政策與聯準會降息掛鉤的提議可能面臨長期經濟挑戰](https://finance.yahoo.com/economy/policy/articles/trumps-proposal-tie-trade-policy-104000172.html)
-- 📉 [Prices Just Jumped Again . That Could Mean Trouble for the Stock Market Next Week / 價格再次上漲。這可能會給下週股市帶來麻煩](https://finance.yahoo.com/markets/stocks/articles/prices-just-jumped-again-could-211401536.html)
+- 📉 [How vulnerable are European stocks to natural gas price shocks ? / 歐洲股市對天然氣價格衝擊的脆弱性有多大？](https://finance.yahoo.com/markets/stocks/articles/vulnerable-european-stocks-natural-gas-061538812.html)
+- 📉 [Is Nu Holdings Stock a Buy , Sell , or Hold With Shares 20 % Below Their 52 - Week High ? / Nu Holdings的股票是買入、賣出還是持有，因為股價比52週高點低20%？](https://finance.yahoo.com/markets/stocks/articles/nu-holdings-stock-buy-sell-002500727.html)
+- 📉 [Teledyne ( TDY ) Lands $15 . 4 Million European Drone Contract as Shares Pull Back / Teledyne (TDY) 獲得1540萬美元的歐洲無人機合約，股價回落](https://finance.yahoo.com/markets/stocks/articles/teledyne-tdy-lands-15-4-224138803.html)
+- 📉 [President Donald Trump Interest - Rate Ultimatum Will Likely Fall on Deaf Ears Due to 3 Factors , One of Which Is Trumpflation / 總統唐納德·特朗普的利率最後通牒可能因三個因素而被忽視，其中之一是特朗普通脹](https://finance.yahoo.com/economy/policy/articles/president-donald-trumps-interest-rate-082602228.html)
+- 📉 [Tilray Trades Below $5 With Record Fiscal Revenue on the Books . What Holding the Stock Back ? / Tilray的交易價格低於5美元，創紀錄的財政收入在帳上。是什麼阻礙了這支股票？](https://finance.yahoo.com/markets/stocks/articles/tilray-trades-below-5-record-003500116.html)
+- 📉 [Why Did Freeport - McMoRan Stock Drop On Doubts Over A Tariff It Would Gain From ? / 為什麼 Freeport - McMoRan 的股票因對其將受益的關稅產生疑慮而下跌？](https://finance.yahoo.com/markets/commodities/articles/why-did-freeport-mcmoran-stock-212508528.html)
+- 📉 [Lululemon Guidance Cut Sent Shares Down 18 %, Was It An Overreaction ? / Lululemon下調指引使股價下跌18%，這是否過度反應？](https://finance.yahoo.com/markets/stocks/articles/lululemon-guidance-cut-sent-shares-201133412.html)
+- 📉 [AI HBM Shortage Strengthens Micron Hand and Pressures Nvidia GPU Economics / AI HBM 短缺加強了美光的優勢並對 Nvidia GPU 經濟施加壓力](https://finance.yahoo.com/technology/ai/articles/ai-hbm-shortage-strengthens-micron-230133016.html)
 
 ---
 *由 ETF 風險監測系統自動彙整，僅供參考。先看來源，再看結論。*
