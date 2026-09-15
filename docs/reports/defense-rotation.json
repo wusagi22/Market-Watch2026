@@ -1,6 +1,6 @@
 {
   "version": 4,
-  "updatedAt": "2026-09-14 04:28:31",
+  "updatedAt": "2026-09-15 00:36:01",
   "spy": {
     "price": 764.29,
     "drawdownFromHigh": 0.0175,
@@ -10,7 +10,7 @@
   "regime": "訊號分歧",
   "spyPulse": {
     "symbol": "SPY",
-    "updatedAt": "2026-09-14 04:28:31",
+    "updatedAt": "2026-09-15 00:36:01",
     "movingAverages": {
       "status": "ok",
       "price": 764.29,
@@ -63,56 +63,56 @@
     "optionsOi": {
       "status": "ok",
       "expiries": [
-        "2026-09-17",
-        "2026-09-18"
+        "2026-09-15",
+        "2026-09-16"
       ],
-      "callOi": 13663,
-      "putOi": 493918,
-      "totalOi": 507581,
-      "putCallOiRatio": 36.15,
-      "callVolume": 228100,
-      "putVolume": 572786,
+      "callOi": 88109,
+      "putOi": 198220,
+      "totalOi": 286329,
+      "putCallOiRatio": 2.25,
+      "callVolume": 644411,
+      "putVolume": 972534,
       "bias": "Put 偏多（避險／看空情緒升溫）",
       "biasTone": "bear",
-      "spot": 764.29,
-      "oiPercentile": 66.7,
-      "oiPercentileLabel": "67%（中軸）",
-      "pressureLevel": "下方 Put 牆 745（OI 4,278 · -2.5%）",
+      "spot": 760.88,
+      "oiPercentile": 75.0,
+      "oiPercentileLabel": "75%（偏高）",
+      "pressureLevel": "上方 Call 堡壘 770（OI 5,111 · +1.2%）；下方 Put 牆 760（OI 43,115 · -0.1%）",
       "callWall": {
-        "strike": 765.0,
-        "oi": 0
+        "strike": 770.0,
+        "oi": 5111
       },
       "putWall": {
-        "strike": 745.0,
-        "oi": 4278
+        "strike": 760.0,
+        "oi": 43115
       },
       "atmCall": {
-        "strike": 764.0,
-        "price": 4.95,
-        "bid": 0.0,
-        "ask": 0.0
+        "strike": 761.0,
+        "price": 1.9,
+        "bid": 1.89,
+        "ask": 1.9
       },
       "atmPut": {
-        "strike": 764.0,
-        "price": 4.31,
-        "bid": null,
-        "ask": null
+        "strike": 761.0,
+        "price": 2.0,
+        "bid": 1.99,
+        "ask": 2.01
       },
-      "wallExpiry": "2026-09-17",
-      "interpretation": "P/C 36.15 偏高，避險／Put 需求強。OI 處於鏈內中軸附近。",
-      "oiStatus": "OI 處於鏈內中軸",
+      "wallExpiry": "2026-09-15",
+      "interpretation": "P/C 2.25 偏高，避險／Put 需求強。OI 處於偏高區，籌碼密集。下方 Put 牆較厚，下跌有緩衝／支撐。",
+      "oiStatus": "OI 總量偏高",
       "byExpiry": [
         {
-          "expiry": "2026-09-17",
-          "callOi": 0,
-          "putOi": 13667,
-          "putCallOiRatio": null
+          "expiry": "2026-09-15",
+          "callOi": 50536,
+          "putOi": 153015,
+          "putCallOiRatio": 3.03
         },
         {
-          "expiry": "2026-09-18",
-          "callOi": 13663,
-          "putOi": 480251,
-          "putCallOiRatio": 35.15
+          "expiry": "2026-09-16",
+          "callOi": 37573,
+          "putOi": 45205,
+          "putCallOiRatio": 1.2
         }
       ],
       "note": "OI 百分位為近月相對可掃到期日鏈內排名（非完整 52 週）；壓力位取最大 Call/Put OI 牆"
@@ -123,8 +123,8 @@
       "turnoverDetail": "換手約 4.955% · 日量相對 20 日均 1.22x",
       "volumeVsAvg": 1.22,
       "turnoverPct": 4.9551,
-      "oiStatus": "OI 處於鏈內中軸（總 OI 507,581）",
-      "pcBias": "Put 偏多（避險／看空情緒升溫） · P/C 36.15",
+      "oiStatus": "OI 總量偏高（總 OI 286,329）",
+      "pcBias": "Put 偏多（避險／看空情緒升溫） · P/C 2.25",
       "tone": "bear",
       "note": "預估日換手＝日量/流通股；OI 狀態與 P/C 來自近月期權鏈"
     },
@@ -233,7 +233,7 @@
         },
         {
           "name": "Put 牆",
-          "price": 745.0,
+          "price": 760.0,
           "kind": "put_wall"
         }
       ],
@@ -262,43 +262,43 @@
     },
     "vwap": {
       "status": "ok",
-      "value": 765.18,
-      "last": 764.18,
-      "biasPct": -0.131,
-      "bias": "價在 VWAP 下方（盤中偏空）",
-      "tone": "bear"
+      "value": 761.01,
+      "last": 760.77,
+      "biasPct": -0.032,
+      "bias": "貼近 VWAP（中性）",
+      "tone": "neutral"
     },
     "openingRange": {
       "status": "ok",
       "minutes": 30,
-      "high": 766.38,
-      "low": 764.22,
-      "volume": 7456142,
-      "volumeSharePct": 18.7,
-      "breakout": "向下跌破開盤區間",
+      "high": 760.59,
+      "low": 758.45,
+      "volume": 4989262,
+      "volumeSharePct": 12.6,
+      "breakout": "向上突破開盤區間",
       "note": "前 30 分鐘高低與量能佔全日比；量能過高常伴隨方向選擇"
     },
     "lateFib": {
       "status": "ok",
       "windowMinutes": 90,
-      "high": 765.58,
-      "low": 764.04,
+      "high": 762.7,
+      "low": 760.66,
       "levels": {
-        "0": 765.58,
-        "0.236": 765.22,
-        "0.382": 764.99,
-        "0.5": 764.81,
-        "0.618": 764.63,
-        "1": 764.04
+        "0": 762.7,
+        "0.236": 762.22,
+        "0.382": 761.92,
+        "0.5": 761.68,
+        "0.618": 761.44,
+        "1": 760.66
       },
-      "retracementFromHigh": 0.909,
+      "retracementFromHigh": 0.946,
       "nearest": {
         "level": "1",
-        "price": 764.04
+        "price": 760.66
       },
       "note": "尾盤區間由高點回撤比例；接近 0.382/0.618 常成短線攻防"
     },
-    "sessionDate": "2026-09-11"
+    "sessionDate": "2026-09-14"
   },
   "zScoreGuide": {
     "lookback": 120,
