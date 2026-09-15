@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-09-14 04:28:33",
+  "updatedAt": "2026-09-15 00:36:04",
   "summary": "權益曝險 100% · 核心 75% VOO · 衛星空倉收息 · 多頭政權（週線↑ · 日線站上 MA200）",
   "philosophy": "多時間框架趨勢政權 + 轉折預警：Bull 滿倉進攻／Transition 半倉收緊／Bear 25%+防禦 — 不空手避險",
   "paramPack": {
@@ -93,7 +93,7 @@
     "state": "bull",
     "label": "多頭政權（週線↑ · 日線站上 MA200）",
     "aboveMa200": true,
-    "vix": 15.84,
+    "vix": 17.1,
     "exitRule": "寬 ATR 停損讓利奔跑；衛星可用回檔／藍燈加碼",
     "weekly": {
       "direction": "up",
@@ -114,9 +114,9 @@
       "distMa200Pct": 7.36
     },
     "warnings": {
-      "score": 0,
-      "severity": "none",
-      "label": "無明顯轉折預警",
+      "score": 1,
+      "severity": "low",
+      "label": "輕度預警",
       "items": [
         {
           "id": "momentumDivergence",
@@ -132,10 +132,10 @@
           "status": "ok",
           "elevated": false,
           "spike": false,
-          "rising": false,
-          "label": "VIX 平靜 15.8",
-          "score": 0,
-          "level": 15.84
+          "rising": true,
+          "label": "VIX 低檔上升中 17.1",
+          "score": 1,
+          "level": 17.1
         },
         {
           "id": "defenseRotation",
@@ -150,7 +150,7 @@
           "defenseRegime": "訊號分歧"
         }
       ],
-      "activeCount": 0
+      "activeCount": 1
     },
     "execution": {
       "equityPct": 1.0,
@@ -197,7 +197,7 @@
     },
     "defenseSleeve": null,
     "idleCash": {
-      "vix": 15.84,
+      "vix": 17.1,
       "mode": "calm",
       "weights": {
         "SGOV": 1.0,
