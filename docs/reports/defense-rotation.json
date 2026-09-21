@@ -1,6 +1,6 @@
 {
   "version": 4,
-  "updatedAt": "2026-09-21 00:26:32",
+  "updatedAt": "2026-09-21 04:29:54",
   "spy": {
     "price": 761.69,
     "drawdownFromHigh": 0.0184,
@@ -10,7 +10,7 @@
   "regime": "訊號中性（正常波動）",
   "spyPulse": {
     "symbol": "SPY",
-    "updatedAt": "2026-09-21 00:26:32",
+    "updatedAt": "2026-09-21 04:29:54",
     "movingAverages": {
       "status": "ok",
       "price": 761.69,
@@ -63,56 +63,56 @@
     "optionsOi": {
       "status": "ok",
       "expiries": [
-        "2026-09-21",
-        "2026-09-22"
+        "2026-09-30",
+        "2026-10-16"
       ],
-      "callOi": 192204,
-      "putOi": 170065,
-      "totalOi": 362269,
-      "putCallOiRatio": 0.88,
-      "callVolume": 660400,
-      "putVolume": 806400,
-      "bias": "多空相對均衡",
-      "biasTone": "neutral",
+      "callOi": 370,
+      "putOi": 0,
+      "totalOi": 370,
+      "putCallOiRatio": 0.0,
+      "callVolume": 194920,
+      "putVolume": 245300,
+      "bias": "Call 偏多（追漲／看多情緒）",
+      "biasTone": "bull",
       "spot": 761.69,
-      "oiPercentile": 66.7,
-      "oiPercentileLabel": "67%（中軸）",
-      "pressureLevel": "上方 Call 堡壘 770（OI 31,504 · +1.1%）；下方 Put 牆 755（OI 13,435 · -0.9%）",
+      "oiPercentile": 50.0,
+      "oiPercentileLabel": "50%（中軸）",
+      "pressureLevel": "近月 OI 分佈分散，無明顯單點壓力",
       "callWall": {
-        "strike": 770.0,
-        "oi": 31504
+        "strike": 762.0,
+        "oi": 0
       },
       "putWall": {
-        "strike": 755.0,
-        "oi": 13435
+        "strike": 375.0,
+        "oi": 0
       },
       "atmCall": {
         "strike": 762.0,
-        "price": 2.37,
-        "bid": 2.36,
-        "ask": 2.38
+        "price": 6.61,
+        "bid": 0.0,
+        "ask": 0.0
       },
       "atmPut": {
         "strike": 762.0,
-        "price": 1.46,
-        "bid": 1.46,
-        "ask": 1.47
+        "price": 4.98,
+        "bid": 0.0,
+        "ask": 0.0
       },
-      "wallExpiry": "2026-09-21",
-      "interpretation": "P/C 0.88，多空相對均衡。OI 處於鏈內中軸附近。上方 Call 牆較厚，短線阻力明顯。",
+      "wallExpiry": "2026-09-30",
+      "interpretation": "P/C 0.00 極低，情緒偏極端樂觀／警惕。OI 處於鏈內中軸附近。",
       "oiStatus": "OI 處於鏈內中軸",
       "byExpiry": [
         {
-          "expiry": "2026-09-21",
-          "callOi": 117113,
-          "putOi": 121628,
-          "putCallOiRatio": 1.04
+          "expiry": "2026-09-30",
+          "callOi": 74,
+          "putOi": 0,
+          "putCallOiRatio": 0.0
         },
         {
-          "expiry": "2026-09-22",
-          "callOi": 75091,
-          "putOi": 48437,
-          "putCallOiRatio": 0.65
+          "expiry": "2026-10-16",
+          "callOi": 296,
+          "putOi": 0,
+          "putCallOiRatio": 0.0
         }
       ],
       "note": "OI 百分位為近月相對可掃到期日鏈內排名（非完整 52 週）；壓力位取最大 Call/Put OI 牆"
@@ -123,9 +123,9 @@
       "turnoverDetail": "換手約 7.116% · 日量相對 20 日均 1.60x",
       "volumeVsAvg": 1.6,
       "turnoverPct": 7.1159,
-      "oiStatus": "OI 處於鏈內中軸（總 OI 362,269）",
-      "pcBias": "多空相對均衡 · P/C 0.88",
-      "tone": "neutral",
+      "oiStatus": "OI 處於鏈內中軸（總 OI 370）",
+      "pcBias": "Call 偏多（追漲／看多情緒） · P/C 0.0",
+      "tone": "bull",
       "note": "預估日換手＝日量/流通股；OI 狀態與 P/C 來自近月期權鏈"
     },
     "volumeProfile": {
@@ -233,7 +233,7 @@
         },
         {
           "name": "Put 牆",
-          "price": 755.0,
+          "price": 375.0,
           "kind": "put_wall"
         }
       ],
