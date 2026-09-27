@@ -1,5 +1,5 @@
 # 📰 每日市場討論表
-更新時間：2026-09-26 04:34:34 ｜ 共抓取 67 條標題（已去重）
+更新時間：2026-09-27 04:56:32 ｜ 共抓取 67 條標題（已去重）
 
 ---
 
@@ -8,11 +8,11 @@
 | 主題 | 熱度 | 則數 | 市場情緒 | 代表標題 |
 |------|:----:|:----:|:--------:|---------|
 | 📈 利率 / Fed | 🔥🔥🔥 | 15 | 😟 偏空 | Consumer outlook plunges in September as inflation outl… |
-| 🤖 AI / 科技 | 🔥🔥 | 9 | 😊 偏多 | This Little-Known AI Chip Stock Doubled. Its New Chips … |
-| 🏦 財報 / 企業 | 🔥🔥 | 7 | 😟 偏空 | Westinghouse Air Brake (WAB) Signs $700 Million-Plus Ra… |
-| ⚡ 能源 / 大宗 | 🔥 | 5 | 😟 偏空 | Gold edges higher but falls for the week on hawkish Fed… |
-| 📊 股市整體 | 🔥 | 5 | 😟 偏空 | A ‘death cross’ is coming for the dollar. Why Trump wil… |
-| 🌍 地緣政治 | 🔥 | 3 | 😟 偏空 | U.S. grain futures pull back from sharp losses with Chi… |
+| 🤖 AI / 科技 | 🔥🔥🔥 | 12 | 😐 中性 | Apple owes Taction Technology $5.7B for violating hapti… |
+| ⚡ 能源 / 大宗 | 🔥 | 5 | 😟 偏空 | Consumers hit by one-two punch of oil and rates from Ir… |
+| 📊 股市整體 | 🔥 | 5 | 😟 偏空 | Kalshi loses appeals court ruling on state regulation o… |
+| 🌍 地緣政治 | 🔥 | 4 | 😟 偏空 | Russia stocks lower at close of trade; MOEX Russia Inde… |
+| 🏦 財報 / 企業 | 🔥 | 3 | 😟 偏空 | Westinghouse Air Brake (WAB) Signs $700 Million-Plus Ra… |
 | ₿ 加密貨幣 | · | 1 | 😊 偏多 | Strive CEO: Bitcoin Could ‘Go to Infinity' as Dollar De… |
 
 > **💡 指標定義說明：**
@@ -30,21 +30,17 @@
 
 # 今日市場簡報
 
-## 市場主軸
-1. 市場情緒偏向恐懼，Fear & Greed指數為37，顯示投資者信心不足。
-2. 利率上升預期影響消費者展望，導致市場整體偏空。
-3. AI科技股表現強勁，部分小型芯片股出現顯著增長。
+## 今日市場主軸
+1. 市場情緒偏向恐懼，Fear&Greed指數為37。
+2. 利率上升及通脹預期惡化，消費者信心顯著下降。
+3. 地緣政治風險加劇，特別是伊朗戰爭對能源價格的影響。
 
-## 風險
-- 利率上升可能進一步壓制消費者支出，影響企業獲利。
-- 地緣政治緊張局勢可能導致市場波動，特別是在農產品期貨方面。
-
-## 機會
-- AI和科技領域的創新持續吸引資金，可能為相關股票帶來增長潛力。
-- 部分企業如AMD和INTC在新技術上有潛在競爭優勢，值得關注。
+## 風險／機會
+- **風險**：持續的高利率可能壓制消費者支出，影響企業獲利。
+- **機會**：AI及科技股仍具潛力，特別是AMD及NVIDIA在市場中的競爭力。
 
 ## 行動建議
-對於VOO及大盤投資者，建議密切關注利率動向及科技股的表現，以調整投資策略。
+對於VOO及大盤投資人，建議密切關注利率及通脹數據，以調整投資策略。
 
 
 ---
@@ -54,7 +50,7 @@
 | 市場 | 指數 | 狀態 |
 |------|:----:|------|
 | US Stocks (CNN) | **37 / 100** | 😟 恐慌 Fear |
-| Crypto (alternative.me) | **74 / 100** | 😊 貪婪 Greed |
+| Crypto (alternative.me) | **70 / 100** | 😊 貪婪 Greed |
 
 > 0–24 極度恐慌 ／ 25–44 恐慌 ／ 45–55 中性 ／ 56–74 貪婪 ／ 75–100 極度貪婪
 > ⚠️ 兩者衡量不同市場，請勿互相代用。股市判斷請看 CNN 那一列。
@@ -65,16 +61,16 @@
 
 | 排名 | 代號 | 出現則數 |
 |:----:|------|:-------:|
-| 1 | **INTC** | 2 |
-| 2 | **MU** | 2 |
+| 1 | **INTC** | 3 |
+| 2 | **BA** | 3 |
 | 3 | **AMD** | 2 |
-| 4 | **MSFT** | 2 |
-| 5 | **GS** | 2 |
-| 6 | **ARM** | 2 |
-| 7 | **NVDA** | 1 |
-| 8 | **CRM** | 1 |
-| 9 | **NKE** | 1 |
-| 10 | **AAPL** | 1 |
+| 4 | **GS** | 2 |
+| 5 | **ARM** | 2 |
+| 6 | **AAPL** | 2 |
+| 7 | **MU** | 1 |
+| 8 | **NVDA** | 1 |
+| 9 | **MSFT** | 1 |
+| 10 | **CRM** | 1 |
 
 ---
 
@@ -82,11 +78,12 @@
 
 ### 📈 利率 / Fed 😟 偏空 (15 則)
 - 📈 **[CNBC Markets 🧠]** [Counting the votes: Warsh faces a tough battle as the Fed girds for expected interest rate hike / 計算選票：Warsh面臨艱難戰鬥，美聯儲準備預期的加息](https://www.cnbc.com/2026/09/14/counting-the-votes-warsh-faces-tough-battle-as-fed-girds-for-expected-rate-hike.html)
+- 📈 **[MarketWatch 🧠]** [Tax-free bond yields are in a sweet spot. Get in before it’s too late. / 免稅債券收益率處於甜蜜點。趕在為時已晚之前進場。](https://www.marketwatch.com/story/tax-free-bond-yields-are-in-a-sweet-spot-get-in-before-its-too-late-94b8adac?mod=mw_rss_topstories)
 - ➖ **[MarketWatch 🧠]** [A 10% risk-free yield? For some, yes. / 10%的無風險收益？對某些人來說，是的。](https://www.marketwatch.com/story/a-10-risk-free-yield-for-some-yes-0d1fa51a?mod=mw_rss_topstories)
 - ➖ **[CNBC Markets 🧠]** [Switzerland is keeping rates at 0% — for now / 瑞士目前將利率保持在 0%](https://www.cnbc.com/2026/09/24/swiss-national-bank-interest-rates-inflation.html)
 - ➖ **[CNBC Markets 🧠]** [Why Japan’s markets flipped the usual script after central bank rate hike / 為什麼日本市場在央行加息後翻轉了通常的劇本](https://www.cnbc.com/2026/09/18/japan-rate-hike-stocks-rise-bond-yields-yen-fall.html)
 - 📉 **[CNBC Markets 🧠]** [UK inflation jumps to 3.1% as energy costs soar / 英國通脹上升至3.1%，能源成本飆升](https://www.cnbc.com/2026/09/16/uk-august-inflation-energy-gasoline.html)
-- 📉 **[MarketWatch 🧠]** [A ‘death cross’ is coming for the dollar. Why Trump will be happy. / 美元即將出現「死亡交叉」。為什麼特朗普會感到高興。](https://www.marketwatch.com/story/a-death-cross-is-coming-for-the-dollar-why-trump-will-be-happy-0766303d?mod=mw_rss_topstories)
+- 📉 **[MarketWatch 🧠]** [From $6 eggs to $50,000 cars, these charts show how inflation has defined the past 5 years / 從6美元的雞蛋到50,000美元的汽車，這些圖表顯示通脹如何定義過去五年](https://www.marketwatch.com/story/from-6-eggs-to-50-000-cars-these-charts-show-how-inflation-has-defined-the-past-5-years-3c7b9ab9?mod=mw_rss_topstories)
 - 📉 **[CNBC Markets 🧠]** [Surging Treasury yields pose a brand new problem for Kevin Warsh and the Fed / 激增的國債收益率為 Kevin Warsh 和美聯儲帶來全新問題](https://www.cnbc.com/2026/09/24/surging-treasury-yields-are-posing-a-brand-new-problem-for-kevin-warsh-and-the-fed.html)
 - 📉 **[CNBC Markets 🧠]** [France's fresh budget battle threatens to topple another government / 法國的新預算戰鬥威脅要推翻另一個政府](https://www.cnbc.com/2026/09/24/france-budget-debt-deficit-government.html)
 - 📉 **[CNBC Markets 🧠]** [World heads into food crises 'blind' as U.S. aid cuts squeeze UN food agency, experts warn / 專家警告：隨著美國援助削減，聯合國糧食機構面臨食物危機，世界正「盲目」進入危機。](https://www.cnbc.com/2026/09/24/hormuz-blacksea-ukraine-iran-food-security-united-nations-.html)
@@ -94,47 +91,46 @@
 - 📉 **[CNBC Markets 🧠]** [Bank of England defies Fed’s rate-hike lead, leaving rates unchanged / 英國央行不理聯準會的加息領導，維持利率不變](https://www.cnbc.com/2026/09/17/bank-of-england-interest-rate-decision-fed-rate-hike-uk-inflation.html)
 - 📉 **[CNBC Markets 🧠]** [Consumers hit by one-two punch of oil and rates from Iran war. The estimated bill is $1,700 per household / 消費者受到伊朗戰爭帶來的油價和利率雙重打擊，估計每戶家庭的開支為1,700美元](https://www.cnbc.com/2026/09/16/oil-prices-treasury-yields-consumers-iran.html)
 - 📉 **[CNBC Markets 🧠]** [Inflation is outpacing wage growth again, squeezing Americans’ paychecks / 通貨膨脹再次超過薪資成長，擠壓了美國人的薪資](https://www.cnbc.com/2026/09/12/inflation-is-outpacing-wage-growth-again-squeezing-americans-paychecks.html)
-- 📉 **[Seeking Alpha 🧠]** [Gold edges higher but falls for the week on hawkish Fed expectations / 黃金小幅上漲，但因鷹派美聯儲預期本週下跌。](https://seekingalpha.com/news/4647354-gold-edges-higher-but-falls-for-the-week-on-hawkish-fed-expectations?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
 - 📉 **[CNBC Markets 🧠]** [Consumer outlook plunges in September as inflation outlook worsens / 消費者前景在9月急劇下滑，因通脹前景惡化](https://www.cnbc.com/2026/09/11/consumer-outlook-plunges-in-september-as-inflation-outlook-worsens.html)
 
-### 🤖 AI / 科技 😊 偏多 (9 則)
+### 🤖 AI / 科技 😐 中性 (12 則)
+- 📈 **[Seeking Alpha 🧠]** [Trump, Xi agree to 'super intelligence' discussions amid AI concerns / 川普和習近平同意在AI擔憂中進行“超級智能”討論](https://seekingalpha.com/news/4647376-trump-xi-agree-super-intelligence-discussions-amid-ai-concerns?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
 - 📈 **[Yahoo Finance 🧠]** [This Little-Known AI Chip Stock Doubled. Its New Chips Now Double Optical Speed / 這家鮮為人知的 AI 晶片股票翻了一番。其新晶片現在將光學速度翻倍](https://finance.yahoo.com/technology/ai/articles/little-known-ai-chip-stock-042916921.html)
 - 📈 **[Yahoo Finance 🧠]** [Pat Gelsinger Just Backed a $100 Million Challenge to Nvidia’s AI Networking Moat. AMD Could Benefit / Pat Gelsinger 剛剛支持一項 1 億美元的挑戰，針對 Nvidia 的 AI 網絡護城河。AMD 可能受益](https://finance.yahoo.com/technology/ai/articles/pat-gelsinger-just-backed-100-042433352.html)
 - 📈 **[Yahoo Finance 🧠]** [“The New Clippy”: Benioff Uses Salesforce’s Biggest Product Launch in Years to Challenge Microsoft / 「新的 Clippy」：Benioff 利用 Salesforce 多年來最大的產品發布來挑戰微軟](https://finance.yahoo.com/technology/ai/articles/clippy-benioff-uses-salesforce-biggest-044653952.html)
-- 📈 **[MarketWatch 🧠]** [Microsoft’s stock has roared back to life, closing at its highest level of the year / 微軟的股票回升至今年最高水平。](https://www.marketwatch.com/story/microsofts-stock-has-roared-back-to-life-and-is-now-headed-for-its-highest-close-of-the-year-89e4d596?mod=mw_rss_topstories)
-- 📈 **[Investing.com 🧠]** [BofA explains how telecom companies can evolve to be AI winners / 美國銀行解釋電信公司如何演變成為AI贏家。](https://www.investing.com/news/stock-market-news/bofa-explains-how-telecom-companies-can-evolve-to-be-ai-winners-4918374)
+- ➖ **[Investing.com 🧠]** [OpenAI, Anthropic CEOs called to appear at Australian AI probe / OpenAI和Anthropic的首席執行官被召喚出席澳大利亞AI調查](https://www.investing.com/news/stock-market-news/openai-anthropic-ceos-called-to-appear-at-australian-ai-probe-4918799)
 - ➖ **[Yahoo Finance 🧠]** [Lumentum Jumped Nearly 10% While Corning Barely Moved. Is the AI Optics Trade Splitting Apart? / Lumentum 上漲近 10%，而康寧幾乎沒有變動。AI 光學交易是否正在分裂？](https://finance.yahoo.com/markets/stocks/articles/lumentum-jumped-nearly-10-while-041957023.html)
-- 📉 **[MarketWatch 🧠]** [Apple’s expensive new iPhones could be a double-edged sword for the company / 蘋果的新款昂貴iPhone可能對公司來說是把雙刃劍。](https://www.marketwatch.com/story/apples-expensive-new-iphones-could-be-a-double-edged-sword-for-the-company-21c4fefb?mod=mw_rss_topstories)
-- 📉 **[MarketWatch 🧠]** [Micron investors should get ready for a seesaw ride, analyst says / 美光的投資者應該準備好迎接過山車般的波動，分析師表示。](https://www.marketwatch.com/story/micron-investors-should-get-ready-for-a-seesaw-ride-analyst-says-1c0cc651?mod=mw_rss_topstories)
+- ➖ **[MarketWatch 🧠]** [Do this one thing to help prevent your parents from being scammed / 做這一件事來幫助防止你的父母被詐騙](https://www.marketwatch.com/story/do-this-one-thing-to-help-prevent-your-parents-from-being-scammed-27a0ca4b?mod=mw_rss_topstories)
+- 📉 **[Investing.com 🧠]** [US jury says Apple owes record $5.7 billion in haptic technology patent case / 美國陪審團裁定蘋果在觸覺技術專利案中需支付創紀錄的57億美元](https://www.investing.com/news/stock-market-news/us-jury-says-apple-owes-record-57-billion-in-haptic-technology-patent-case-4918591)
+- 📉 **[MarketWatch 🧠]** [Choosing these AI-exposed college majors could dent your job prospects — and lower your pay / 選擇這些與AI相關的大學科系可能會影響你的就業前景——並降低你的薪水](https://www.marketwatch.com/story/choosing-these-ai-exposed-college-majors-could-dent-your-job-prospects-and-lower-your-pay-b80576cb?mod=mw_rss_topstories)
 - 📉 **[CNBC Markets 🧠]** [Global debt tops $365 trillion as economists sound alarm over 'vicious cycle' / 全球債務超過 365 萬億美元，經濟學家對「惡性循環」發出警報](https://www.cnbc.com/2026/09/24/global-debt-bond-yields-inflation.html)
-
-### 🏦 財報 / 企業 😟 偏空 (7 則)
-- 📈 **[Yahoo Finance 🧠]** [Westinghouse Air Brake (WAB) Signs $700 Million-Plus Rail Services Deal. Can Profits Grow? / 西屋空氣剎車 (WAB) 簽署超過 7 億美元的鐵路服務協議。利潤能否增長？](https://finance.yahoo.com/markets/stocks/articles/westinghouse-air-brake-wab-signs-014350177.html)
-- 📈 **[Investing.com 🧠]** [Exclusive-SK Hynix’s Solidigm weighs IPO that could value the unit at up to $150 billion, sources say / 獨家報導-SK海力士的Solidigm考慮IPO，可能使該單位估值高達1500億美元，消息人士表示。](https://www.investing.com/news/stock-market-news/exclusivesk-hynixs-solidigm-weighs-ipo-that-could-value-theunit-at-up-to-150-billion-sources-say-4917883)
-- 📈 **[Investing.com 🧠]** [Citigroup targets over $3 billion Banamex IPO for January - Bloomberg / 花旗集團目標在1月進行超過30億美元的Banamex IPO - 彭博社。](https://www.investing.com/news/stock-market-news/citigroup-targets-over-3-billion-banamex-ipo-for-january--bloomberg-4918315)
-- 📉 **[Yahoo Finance 🧠]** [May Mobility's SPAC Merger: Is This a Road to Nowhere for Investors? / May Mobility 的 SPAC 合併：這對投資者來說是否是一條無路可走的道路？](https://finance.yahoo.com/markets/stocks/articles/may-mobilitys-spac-merger-road-015000118.html)
-- 📉 **[Yahoo Finance 🧠]** [Nike (NKE): Wall Street Tests Whether the Turnaround Can Outrun Weak Demand Ahead of Q1 Results / Nike (NKE)：華爾街測試這次轉型是否能在第一季業績前跑贏疲弱需求](https://finance.yahoo.com/markets/stocks/articles/nike-nke-wall-street-tests-040747520.html)
-- 📉 **[MarketWatch 🧠]** [Apple’s expensive new iPhones could be a double-edged sword for the company / 蘋果的新款昂貴iPhone可能對公司來說是把雙刃劍。](https://www.marketwatch.com/story/apples-expensive-new-iphones-could-be-a-double-edged-sword-for-the-company-21c4fefb?mod=mw_rss_topstories)
-- 📉 **[MarketWatch 🧠]** [Micron investors should get ready for a seesaw ride, analyst says / 美光的投資者應該準備好迎接過山車般的波動，分析師表示。](https://www.marketwatch.com/story/micron-investors-should-get-ready-for-a-seesaw-ride-analyst-says-1c0cc651?mod=mw_rss_topstories)
+- 📉 **[Investing.com 🧠]** [China consumer stocks near decade lows as investors pile into AI / 中國消費者股票接近十年低點，投資者湧入AI](https://www.investing.com/news/stock-market-news/china-consumer-stocks-near-decade-lows-as-investors-pile-into-ai-4918679)
+- 📉 **[Seeking Alpha 🧠]** [Apple owes Taction Technology $5.7B for violating haptics patents / 蘋果因違反觸覺專利而欠Taction Technology 57億美元](https://seekingalpha.com/news/4647381-apple-owes-taction-technology-5_7b-violating-haptics-patents?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
 
 ### ⚡ 能源 / 大宗 😟 偏空 (5 則)
+- ➖ **[Investing.com 🧠]** [Gold Fields approaches Northern Star over potential takeover, Bloomberg reports / 金田公司接觸北方之星，洽談潛在收購，彭博社報導](https://www.investing.com/news/stock-market-news/gold-fields-approaches-northern-star-over-potential-takeover-bloomberg-reports-4918575)
 - ➖ **[Yahoo Finance 🧠]** [Vista Gold (VGZ) Agrees to Sale. Can its Buyer Fund the Mt Todd Gold Mine? / Vista Gold (VGZ) 同意出售。其買家能否資助 Mt Todd 金礦？](https://finance.yahoo.com/markets/commodities/articles/vista-gold-vgz-agrees-sale-014206537.html)
 - 📉 **[CNBC Markets 🧠]** [UK inflation jumps to 3.1% as energy costs soar / 英國通脹上升至3.1%，能源成本飆升](https://www.cnbc.com/2026/09/16/uk-august-inflation-energy-gasoline.html)
 - 📉 **[CNBC Markets 🧠]** [Bank of England defies Fed’s rate-hike lead, leaving rates unchanged / 英國央行不理聯準會的加息領導，維持利率不變](https://www.cnbc.com/2026/09/17/bank-of-england-interest-rate-decision-fed-rate-hike-uk-inflation.html)
 - 📉 **[CNBC Markets 🧠]** [Consumers hit by one-two punch of oil and rates from Iran war. The estimated bill is $1,700 per household / 消費者受到伊朗戰爭帶來的油價和利率雙重打擊，估計每戶家庭的開支為1,700美元](https://www.cnbc.com/2026/09/16/oil-prices-treasury-yields-consumers-iran.html)
-- 📉 **[Seeking Alpha 🧠]** [Gold edges higher but falls for the week on hawkish Fed expectations / 黃金小幅上漲，但因鷹派美聯儲預期本週下跌。](https://seekingalpha.com/news/4647354-gold-edges-higher-but-falls-for-the-week-on-hawkish-fed-expectations?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
 
 ### 📊 股市整體 😟 偏空 (5 則)
 - ➖ **[CNBC Markets 🧠]** [Switzerland is keeping rates at 0% — for now / 瑞士目前將利率保持在 0%](https://www.cnbc.com/2026/09/24/swiss-national-bank-interest-rates-inflation.html)
 - ➖ **[CNBC Markets 🧠]** [Why Japan’s markets flipped the usual script after central bank rate hike / 為什麼日本市場在央行加息後翻轉了通常的劇本](https://www.cnbc.com/2026/09/18/japan-rate-hike-stocks-rise-bond-yields-yen-fall.html)
-- 📉 **[MarketWatch 🧠]** [A ‘death cross’ is coming for the dollar. Why Trump will be happy. / 美元即將出現「死亡交叉」。為什麼特朗普會感到高興。](https://www.marketwatch.com/story/a-death-cross-is-coming-for-the-dollar-why-trump-will-be-happy-0766303d?mod=mw_rss_topstories)
 - 📉 **[CNBC Markets 🧠]** [Surging Treasury yields pose a brand new problem for Kevin Warsh and the Fed / 激增的國債收益率為 Kevin Warsh 和美聯儲帶來全新問題](https://www.cnbc.com/2026/09/24/surging-treasury-yields-are-posing-a-brand-new-problem-for-kevin-warsh-and-the-fed.html)
 - 📉 **[CNBC Markets 🧠]** [France’s wine production nears a 70-year low, leaving winemakers with tough choices / 法國的葡萄酒產量接近 70 年來的最低點，讓釀酒師面臨艱難選擇](https://www.cnbc.com/2026/09/20/france-wine-production-70-year-low-heatwaves-drought.html)
+- 📉 **[Seeking Alpha 🧠]** [Kalshi loses appeals court ruling on state regulation of prediction markets / Kalshi在預測市場的州規範上失去上訴法院裁決](https://seekingalpha.com/news/4647378-kalshi-loses-appeals-court-ruling-on-state-regulation-of-prediction-markets?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
 
-### 🌍 地緣政治 😟 偏空 (3 則)
+### 🌍 地緣政治 😟 偏空 (4 則)
 - 📈 **[CNBC Markets 🧠]** [China saw 'surprise' jump in U.S. orders ahead of Trump-Xi summit, private survey shows / 中國在特朗普-習近平峰會前看到美國訂單的「驚喜」增長，私人調查顯示。](https://www.cnbc.com/2026/09/25/china-exports-surplus-trade-tariffs-.html)
 - 📉 **[CNBC Markets 🧠]** [Consumers hit by one-two punch of oil and rates from Iran war. The estimated bill is $1,700 per household / 消費者受到伊朗戰爭帶來的油價和利率雙重打擊，估計每戶家庭的開支為1,700美元](https://www.cnbc.com/2026/09/16/oil-prices-treasury-yields-consumers-iran.html)
-- 📉 **[Seeking Alpha 🧠]** [U.S. grain futures pull back from sharp losses with China ag deal news pending / 美國穀物期貨從大幅損失中回升，因中國農業交易消息待定。](https://seekingalpha.com/news/4647365-us-grain-futures-pull-back-from-sharp-losses-with-china-ag-deal-news-pending?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
+- 📉 **[Investing.com 🧠]** [China consumer stocks near decade lows as investors pile into AI / 中國消費者股票接近十年低點，投資者湧入AI](https://www.investing.com/news/stock-market-news/china-consumer-stocks-near-decade-lows-as-investors-pile-into-ai-4918679)
+- 📉 **[Investing.com 🧠]** [Russia stocks lower at close of trade; MOEX Russia Index unchanged / 俄羅斯股市在交易結束時下跌；MOEX 俄羅斯指數持平](https://www.investing.com/news/stock-market-news/russia-stocks-lower-at-close-of-trade-moex-russia-index-unchanged-4918646)
+
+### 🏦 財報 / 企業 😟 偏空 (3 則)
+- 📈 **[Yahoo Finance 🧠]** [Westinghouse Air Brake (WAB) Signs $700 Million-Plus Rail Services Deal. Can Profits Grow? / 西屋空氣剎車 (WAB) 簽署超過 7 億美元的鐵路服務協議。利潤能否增長？](https://finance.yahoo.com/markets/stocks/articles/westinghouse-air-brake-wab-signs-014350177.html)
+- 📉 **[Yahoo Finance 🧠]** [May Mobility's SPAC Merger: Is This a Road to Nowhere for Investors? / May Mobility 的 SPAC 合併：這對投資者來說是否是一條無路可走的道路？](https://finance.yahoo.com/markets/stocks/articles/may-mobilitys-spac-merger-road-015000118.html)
+- 📉 **[Yahoo Finance 🧠]** [Nike (NKE): Wall Street Tests Whether the Turnaround Can Outrun Weak Demand Ahead of Q1 Results / Nike (NKE)：華爾街測試這次轉型是否能在第一季業績前跑贏疲弱需求](https://finance.yahoo.com/markets/stocks/articles/nike-nke-wall-street-tests-040747520.html)
 
 ### ₿ 加密貨幣 😊 偏多 (1 則)
 - 📈 **[Yahoo Finance 🧠]** [Strive CEO: Bitcoin Could ‘Go to Infinity' as Dollar Debt Crisis Breaks / Strive CEO：比特幣可能在美元債務危機爆發時「無限上升」](https://finance.yahoo.com/markets/crypto/articles/strive-ceo-bitcoin-could-infinity-015100441.html)
@@ -166,16 +162,16 @@
 - 📉 [Nike (NKE): Wall Street Tests Whether the Turnaround Can Outrun Weak Demand Ahead of Q1 Results / Nike (NKE)：華爾街測試這次轉型是否能在第一季業績前跑贏疲弱需求](https://finance.yahoo.com/markets/stocks/articles/nike-nke-wall-street-tests-040747520.html)
 
 ### MarketWatch (10 則)
-- 📈 [Microsoft’s stock has roared back to life, closing at its highest level of the year / 微軟的股票回升至今年最高水平。](https://www.marketwatch.com/story/microsofts-stock-has-roared-back-to-life-and-is-now-headed-for-its-highest-close-of-the-year-89e4d596?mod=mw_rss_topstories)
-- ➖ [I’m 77, pay rent and live off Social Security, but I help homeless people. Why are so many people going hungry? / 我77歲，支付租金並依賴社會安全金，但我幫助無家可歸的人。為什麼這麼多人會挨餓？](https://www.marketwatch.com/story/im-77-pay-rent-and-live-off-social-security-but-i-help-homeless-people-why-are-so-many-people-going-hungry-5818465f?mod=mw_rss_topstories)
-- ➖ [My friend is terminally ill. Should she sell her rental home and pay $100,000 in capital gains? / 我的朋友身患絕症。她應該賣掉她的出租房並支付10萬美元的資本利得稅嗎？](https://www.marketwatch.com/story/my-friend-is-terminally-ill-should-she-sell-her-rental-home-and-pay-100-000-in-capital-gains-8568aada?mod=mw_rss_topstories)
-- ➖ [‘She says it’s just money’: My friend pays for everything. I should be grateful, but I can’t stand her anymore. / “她說這只是錢”：我的朋友為一切買單。我應該感激，但我再也無法忍受她了。](https://www.marketwatch.com/story/she-says-its-just-money-my-friend-pays-for-everything-i-should-be-grateful-but-i-cant-stand-her-anymore-2e7c5c10?mod=mw_rss_topstories)
-- ➖ [My husband and I are in our 50s and have no kids. We have $2 million in IRAs and 401(k)s. Do we really need a will? / 我和我的丈夫都在50多歲，沒有孩子。我們在IRA和401(k)中有200萬美元。我們真的需要遺囑嗎？](https://www.marketwatch.com/story/my-husband-and-i-are-in-our-50s-and-have-no-kids-we-have-2-million-do-we-need-a-will-62fb422f?mod=mw_rss_topstories)
+- 📈 [Tax-free bond yields are in a sweet spot. Get in before it’s too late. / 免稅債券收益率處於甜蜜點。趕在為時已晚之前進場。](https://www.marketwatch.com/story/tax-free-bond-yields-are-in-a-sweet-spot-get-in-before-its-too-late-94b8adac?mod=mw_rss_topstories)
+- ➖ [My friend grosses $300,000 a year with her pet-sitting business. She pays herself $50,000. Should I do the same? / 我的朋友每年通過寵物照顧業務賺取 30 萬美元。她給自己支付 5 萬美元。我該這樣做嗎？](https://www.marketwatch.com/story/my-friend-grosses-300-000-a-year-with-her-pet-sitting-business-she-pays-herself-50-000-should-i-do-the-same-8ab5cba3?mod=mw_rss_topstories)
+- ➖ [‘We lived within our means’: I earned $30,000 as a pastor and still retired comfortably. Why don’t you tell people that? / “我們量入為出”：我作為牧師賺取30,000美元，仍然舒適退休。你為什麼不告訴人們這個？](https://www.marketwatch.com/story/we-lived-within-our-means-i-earned-30-000-as-a-pastor-and-still-retired-comfortably-why-dont-you-tell-people-that-6b9f231e?mod=mw_rss_topstories)
 - ➖ [A 10% risk-free yield? For some, yes. / 10%的無風險收益？對某些人來說，是的。](https://www.marketwatch.com/story/a-10-risk-free-yield-for-some-yes-0d1fa51a?mod=mw_rss_topstories)
-- 📉 [A ‘death cross’ is coming for the dollar. Why Trump will be happy. / 美元即將出現「死亡交叉」。為什麼特朗普會感到高興。](https://www.marketwatch.com/story/a-death-cross-is-coming-for-the-dollar-why-trump-will-be-happy-0766303d?mod=mw_rss_topstories)
-- 📉 [Apple’s expensive new iPhones could be a double-edged sword for the company / 蘋果的新款昂貴iPhone可能對公司來說是把雙刃劍。](https://www.marketwatch.com/story/apples-expensive-new-iphones-could-be-a-double-edged-sword-for-the-company-21c4fefb?mod=mw_rss_topstories)
-- 📉 [Micron investors should get ready for a seesaw ride, analyst says / 美光的投資者應該準備好迎接過山車般的波動，分析師表示。](https://www.marketwatch.com/story/micron-investors-should-get-ready-for-a-seesaw-ride-analyst-says-1c0cc651?mod=mw_rss_topstories)
-- 📉 [Tesla’s stock falls as launch of Semi truck fails to excite investors / 特斯拉的股票下跌，因半卡車的推出未能激起投資者的興趣。](https://www.marketwatch.com/story/teslas-stock-falls-as-semi-launch-fails-to-excite-investors-5b216e59?mod=mw_rss_topstories)
+- ➖ [‘She says it’s just money’: My friend pays for everything. I should be grateful, but I can’t stand her anymore. / “她說這只是錢”：我的朋友為一切買單。我應該感激，但我再也無法忍受她了。](https://www.marketwatch.com/story/she-says-its-just-money-my-friend-pays-for-everything-i-should-be-grateful-but-i-cant-stand-her-anymore-2e7c5c10?mod=mw_rss_topstories)
+- ➖ [Do this one thing to help prevent your parents from being scammed / 做這一件事來幫助防止你的父母被詐騙](https://www.marketwatch.com/story/do-this-one-thing-to-help-prevent-your-parents-from-being-scammed-27a0ca4b?mod=mw_rss_topstories)
+- 📉 [From $6 eggs to $50,000 cars, these charts show how inflation has defined the past 5 years / 從6美元的雞蛋到50,000美元的汽車，這些圖表顯示通脹如何定義過去五年](https://www.marketwatch.com/story/from-6-eggs-to-50-000-cars-these-charts-show-how-inflation-has-defined-the-past-5-years-3c7b9ab9?mod=mw_rss_topstories)
+- 📉 [Social Security checks are projected to be cut by $540 a month in just six years / 社會安全金預計在短短六年內每月削減540美元](https://www.marketwatch.com/story/social-security-checks-are-projected-to-be-cut-by-540-a-month-in-just-six-years-a8842912?mod=mw_rss_topstories)
+- 📉 [Choosing these AI-exposed college majors could dent your job prospects — and lower your pay / 選擇這些與AI相關的大學科系可能會影響你的就業前景——並降低你的薪水](https://www.marketwatch.com/story/choosing-these-ai-exposed-college-majors-could-dent-your-job-prospects-and-lower-your-pay-b80576cb?mod=mw_rss_topstories)
+- 📉 [Millions will lose Medicaid once new work rules kick in. These groups will be hit the hardest. / 一旦新工作規則生效，數百萬人將失去醫療補助。這些群體將受到最嚴重的影響。](https://www.marketwatch.com/story/millions-will-lose-medicaid-once-new-work-rules-kick-in-these-groups-will-be-hit-the-hardest-507694d3?mod=mw_rss_topstories)
 
 ### CNBC Markets (20 則)
 - 📈 [Counting the votes: Warsh faces a tough battle as the Fed girds for expected interest rate hike / 計算選票：Warsh面臨艱難戰鬥，美聯儲準備預期的加息](https://www.cnbc.com/2026/09/14/counting-the-votes-warsh-faces-tough-battle-as-fed-girds-for-expected-rate-hike.html)
@@ -200,25 +196,25 @@
 - 📉 [Consumer outlook plunges in September as inflation outlook worsens / 消費者前景在9月急劇下滑，因通脹前景惡化](https://www.cnbc.com/2026/09/11/consumer-outlook-plunges-in-september-as-inflation-outlook-worsens.html)
 
 ### Investing.com (10 則)
-- 📈 [TikTok reaches first state settlement over teen safety claims, agrees to user limits / TikTok達成首個州級和解，針對青少年安全的指控，同意限制用戶數量。](https://www.investing.com/news/stock-market-news/first-us-trial-against-tiktok-to-test-claims-platform-fueled-teen-mental-health-crisis-4917073)
-- 📈 [Exclusive-SK Hynix’s Solidigm weighs IPO that could value the unit at up to $150 billion, sources say / 獨家報導-SK海力士的Solidigm考慮IPO，可能使該單位估值高達1500億美元，消息人士表示。](https://www.investing.com/news/stock-market-news/exclusivesk-hynixs-solidigm-weighs-ipo-that-could-value-theunit-at-up-to-150-billion-sources-say-4917883)
-- 📈 [BofA explains how telecom companies can evolve to be AI winners / 美國銀行解釋電信公司如何演變成為AI贏家。](https://www.investing.com/news/stock-market-news/bofa-explains-how-telecom-companies-can-evolve-to-be-ai-winners-4918374)
-- 📈 [Citigroup targets over $3 billion Banamex IPO for January - Bloomberg / 花旗集團目標在1月進行超過30億美元的Banamex IPO - 彭博社。](https://www.investing.com/news/stock-market-news/citigroup-targets-over-3-billion-banamex-ipo-for-january--bloomberg-4918315)
-- ➖ [Trump, Xi end summit with tea, tour of US archives - and little sign of progress / 特朗普和習近平以茶會和美國檔案館的參觀結束峰會，幾乎沒有進展的跡象。](https://www.investing.com/news/stock-market-news/trump-to-wrap-up-xi-summit-with-a-tour-of-us-archives-4916620)
-- ➖ [OpenAI’s models accessed public US Census, SEC data, Bloomberg News reports / OpenAI的模型訪問了美國人口普查局和證券交易委員會的數據，彭博新聞報導。](https://www.investing.com/news/stock-market-news/openais-models-accessed-public-us-census-sec-data-bloomberg-news-reports-4918344)
-- 📉 [TV networks resume covering White House as press access fight continues / 電視網恢復對白宮的報導，因新聞媒體進入的爭鬥仍在繼續。](https://www.investing.com/news/stock-market-news/tv-networks-to-resume-coverage-of-trump-events-cnn-says-4917665)
-- 📉 [Morgan Stanley public finance co-head Zach Solomon leaves for TD - Bloomberg / 摩根士丹利公共財務聯合負責人Zach Solomon離職前往TD - 彭博社。](https://www.investing.com/news/stock-market-news/morgan-stanley-public-finance-cohead-zach-solomon-leaves-for-td--bloomberg-4918353)
-- 📉 [White House blocks CNN from Air Force One trip, Washington Post reports / 華盛頓郵報報導，白宮阻止CNN參加空軍一號之行。](https://www.investing.com/news/stock-market-news/white-house-blocks-cnn-from-air-force-one-trip-washington-post-reports-4918336)
-- 📉 [New Jersey’s lieutenant governor resigns amid sexual harassment findings / 新澤西州副州長因性騷擾調查結果辭職。](https://www.investing.com/news/stock-market-news/new-jerseys-lieutenant-governor-resigns-amid-sexual-harassment-findings-4918114)
+- 📈 [Aramco weighs standalone gas unit with potential $100 bln valuation - Bloomberg / 阿美石油考慮獨立的天然氣單位，潛在估值達1000億美元 - 彭博社](https://www.investing.com/news/stock-market-news/aramco-weighs-standalone-gas-unit-with-potential-100-bln-valuation--bloomberg-4918599)
+- ➖ [OpenAI, Anthropic CEOs called to appear at Australian AI probe / OpenAI和Anthropic的首席執行官被召喚出席澳大利亞AI調查](https://www.investing.com/news/stock-market-news/openai-anthropic-ceos-called-to-appear-at-australian-ai-probe-4918799)
+- ➖ [Gold Fields approaches Northern Star over potential takeover, Bloomberg reports / 金田公司接觸北方之星，洽談潛在收購，彭博社報導](https://www.investing.com/news/stock-market-news/gold-fields-approaches-northern-star-over-potential-takeover-bloomberg-reports-4918575)
+- 📉 [Is River Cruise at long term risk from climate change? / 河流郵輪是否因氣候變遷面臨長期風險？](https://www.investing.com/news/stock-market-news/is-river-cruise-at-long-term-risk-from-climate-change-4918601)
+- 📉 [US jury says Apple owes record $5.7 billion in haptic technology patent case / 美國陪審團裁定蘋果在觸覺技術專利案中需支付創紀錄的57億美元](https://www.investing.com/news/stock-market-news/us-jury-says-apple-owes-record-57-billion-in-haptic-technology-patent-case-4918591)
+- 📉 [US to finalize sharply lower vehicle fuel economy standards / 美國將最終確定大幅降低的汽車燃油經濟標準](https://www.investing.com/news/stock-market-news/trump-says-he-approved-fuel-economy-standards-ending-biden-ev-mandate-4918626)
+- 📉 [China consumer stocks near decade lows as investors pile into AI / 中國消費者股票接近十年低點，投資者湧入AI](https://www.investing.com/news/stock-market-news/china-consumer-stocks-near-decade-lows-as-investors-pile-into-ai-4918679)
+- 📉 [Russia stocks lower at close of trade; MOEX Russia Index unchanged / 俄羅斯股市在交易結束時下跌；MOEX 俄羅斯指數持平](https://www.investing.com/news/stock-market-news/russia-stocks-lower-at-close-of-trade-moex-russia-index-unchanged-4918646)
+- 📉 [Boeing flags 737 MAX software glitch affecting landing navigation feature, WSJ reports / 波音標示737 MAX軟體故障影響著陸導航功能，華爾街日報報導](https://www.investing.com/news/stock-market-news/boeing-flags-737-max-software-glitch-affecting-landing-navigation-feature-wsj-reports-4918620)
+- 📉 [Boeing finds 737 MAX software glitch that may affect automated navigation - WSJ / 波音發現737 MAX軟體故障，可能影響自動導航 - 華爾街日報](https://www.investing.com/news/stock-market-news/boeing-finds-737-max-software-glitch-that-may-affect-automated-navigation--wsj-4918621)
 
 ### Seeking Alpha (7 則)
-- 📈 [Northrop Grumman's strategic deterrent deal gets $111.4M boost / 北方格魯曼的戰略威懾交易獲得1.114億美元的增資。](https://seekingalpha.com/news/4647362-northrop-grummans-strategic-deterrent-deal-gets-1114m-boost?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
-- 📈 [Eli Lilly's Olumiant receives expanded alopecia indication for children 12 and up / 艾利藥廠的Olumiant獲得擴展的12歲及以上兒童脫髮適應症。](https://seekingalpha.com/news/4647363-eli-lilly-olumiant-receives-expanded-alopecia-indication-children-12-and-up?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
-- 📈 [Trump said to weigh range of options for lowering diesel costs without full export ban / 據說特朗普考慮多種選擇以降低柴油成本，而不完全禁止出口。](https://seekingalpha.com/news/4647366-trump-said-to-weigh-range-of-options-for-lowering-diesel-costs-without-full-export-ban?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
-- 📈 [Rio Tinto gets up to $995M defense logistics deal: Details inside / 劍橋礦業獲得高達9.95億美元的國防物流合同：詳情見內文。](https://seekingalpha.com/news/4647361-rio-tinto-gets-up-to-995m-defense-logistics-deal-details-inside?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
-- 📉 [Southland Holdings receives NYSE American compliance notice / 南方控股收到NYSE美國合規通知。](https://seekingalpha.com/news/4647364-southland-holdings-receives-nyse-american-compliance-notice?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
-- 📉 [U.S. grain futures pull back from sharp losses with China ag deal news pending / 美國穀物期貨從大幅損失中回升，因中國農業交易消息待定。](https://seekingalpha.com/news/4647365-us-grain-futures-pull-back-from-sharp-losses-with-china-ag-deal-news-pending?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
-- 📉 [Gold edges higher but falls for the week on hawkish Fed expectations / 黃金小幅上漲，但因鷹派美聯儲預期本週下跌。](https://seekingalpha.com/news/4647354-gold-edges-higher-but-falls-for-the-week-on-hawkish-fed-expectations?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
+- 📈 [Trump, Xi agree to 'super intelligence' discussions amid AI concerns / 川普和習近平同意在AI擔憂中進行“超級智能”討論](https://seekingalpha.com/news/4647376-trump-xi-agree-super-intelligence-discussions-amid-ai-concerns?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
+- 📈 [Trump OKs new fuel economy standards, ends Biden EV mandate / 川普批准新的燃油經濟標準，結束拜登的電動車命令](https://seekingalpha.com/news/4647380-trump-oks-new-fuel-economy-standards-ends-biden-ev-mandate?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
+- 📉 [Foreign capital investment into US equities hits record / 外資對美國股票的投資達到紀錄高點](https://seekingalpha.com/news/4647377-foreign-capital-investment-into-us-equities-hits-record?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
+- 📉 [Sheffield says Exxon launched 'smear campaign' to keep him off company's board / Sheffield表示埃克森美孚發起了“抹黑運動”以阻止他進入公司董事會](https://seekingalpha.com/news/4647174-sheffield-says-exxon-launched-smear-campaign-to-keep-him-off-companys-board?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
+- 📉 [Boeing identifies 737 MAX software glitch that could impact navigation: WSJ / 波音確認737 MAX軟體故障可能影響導航：華爾街日報](https://seekingalpha.com/news/4647379-boeing-identifies-737-max-software-glitch-could-impact-navigation?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
+- 📉 [Kalshi loses appeals court ruling on state regulation of prediction markets / Kalshi在預測市場的州規範上失去上訴法院裁決](https://seekingalpha.com/news/4647378-kalshi-loses-appeals-court-ruling-on-state-regulation-of-prediction-markets?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
+- 📉 [Apple owes Taction Technology $5.7B for violating haptics patents / 蘋果因違反觸覺專利而欠Taction Technology 57億美元](https://seekingalpha.com/news/4647381-apple-owes-taction-technology-5_7b-violating-haptics-patents?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
 
 ---
 *由 ETF 風險監測系統自動彙整，僅供參考。先看來源，再看結論。*
