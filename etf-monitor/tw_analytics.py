@@ -859,8 +859,12 @@ def orderflow_read(quote: dict, intra: dict | None, inst: dict | None) -> dict:
                    "賣方雖主動殺價成交（內盤大），但沒有引發買方撤單，下方承接的流動性充足。")
         bd = breakdown()
         if bd:
-            auction_share = (parts["gap_pct"] + (parts["auction_pct"] or 0))
-            if auction_share > parts["continuous_pct"]:
+            auction_share = round(parts["gap_pct"] + (parts["auction_pct"] or 0), 2)
+            cont = parts["continuous_pct"]
+            if abs(auction_share - cont) < 0.15:
+                pts.append(f"漲幅約一半來自開盤跳空與收盤集合競價、一半來自盤中連續交易，"
+                           f"集合競價時段的推升力道不容忽視。{bd}。")
+            elif auction_share > cont:
                 pts.append(f"漲幅主要來自開盤與收盤的集合競價，盤中連續交易屬拉鋸整理。{bd}。")
             else:
                 pts.append(f"漲幅主要在盤中連續交易完成，集合競價貢獻有限。{bd}。")

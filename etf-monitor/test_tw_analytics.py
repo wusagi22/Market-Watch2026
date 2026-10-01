@@ -130,6 +130,8 @@ def test_orderflow_price_up_weak_ask_with_buying():
     assert any("被動掛單承接" in p for p in of["points"])
     assert any("壓回低接" in p for p in of["points"])
     assert of["breakdown"]["gap_pct"] == round((2490 / 2480 - 1) * 100, 2)
+    # 開盤 +0.40% + 收盤競價 +0.20% ≈ 盤中 +0.60% → 各半
+    assert any("約一半" in p for p in of["points"])
 
 
 def test_orderflow_price_up_weak_ask_with_selling():
