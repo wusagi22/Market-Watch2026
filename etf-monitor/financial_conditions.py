@@ -20,7 +20,7 @@ financial_conditions.py — 美國金融條件 2×2 regime 監控（JPMorgan 式
   價格寬鬆   全面寬鬆                市場樂觀、實體緊縮（背離警訊）
   價格緊縮   市場恐慌、信用仍擴張     全面緊縮
 
-資料來源：FRED 公開 CSV（免 API key）
+資料來源：FRED（設定 FRED_API_KEY 走官方 API；未設定則退回公開 CSV）
 輸出：
   etf-monitor/FINANCIAL_CONDITIONS.md
   etf-monitor/data/financial-conditions.json
@@ -31,8 +31,10 @@ from __future__ import annotations
 
 import io
 import json
+import os
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -85,18 +87,38 @@ REGIMES = {
 
 
 # ---------------------------------------------------------------- data
-def fetch_fred(series: str, retries: int = 3) -> pd.Series:
+FRED_API = "https://api.stlouisfed.org/fred/series/observations"
+TIMEOUT = (10, 45)          # (connect, read) 秒 — 避免像 60s×3 那樣卡到 workflow 逾時
+BROWSER_UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/537.36 "
+              "(KHTML, like Gecko) Chrome/126.0 Safari/537.36")
+
+
+def fetch_fred(series: str, retries: int = 2) -> pd.Series:
+    """有 FRED_API_KEY 就走官方 API（穩定）；沒有就退回公開 CSV（免 key，但雲端 IP 偶爾會卡住）。"""
+    key = os.getenv("FRED_API_KEY", "").strip()
     last = None
     for attempt in range(retries):
         try:
-            r = requests.get(FRED_CSV, params={"id": series, "cosd": START}, timeout=60,
-                             headers={"User-Agent": "Market-Watch2026/financial-conditions"})
+            if key:
+                r = requests.get(FRED_API, timeout=TIMEOUT, params={
+                    "series_id": series, "api_key": key, "file_type": "json", "observation_start": START})
+                r.raise_for_status()
+                return parse_fred_api(r.json(), series)
+            r = requests.get(FRED_CSV, params={"id": series, "cosd": START}, timeout=TIMEOUT,
+                             headers={"User-Agent": BROWSER_UA, "Accept": "text/csv,*/*"})
             r.raise_for_status()
             return parse_fred_csv(r.text, series)
         except Exception as e:  # noqa: BLE001
             last = e
-            time.sleep(3 * (attempt + 1))
-    raise RuntimeError(f"FRED {series}: {last}")
+            time.sleep(2 * (attempt + 1))
+    raise RuntimeError(f"FRED {series} ({'api' if key else 'csv'}): {type(last).__name__}: {last}")
+
+
+def parse_fred_api(body: dict, series: str) -> pd.Series:
+    obs = body.get("observations", [])
+    s = pd.Series({pd.Timestamp(o["date"]): o["value"] for o in obs}, dtype="object")
+    s = pd.to_numeric(s, errors="coerce")
+    return s.dropna().sort_index().rename(series)
 
 
 def parse_fred_csv(text: str, series: str) -> pd.Series:
@@ -244,18 +266,25 @@ def to_markdown(r: dict) -> str:
 
 def main() -> int:
     raw, errors = {}, []
-    for ind in INDICATORS:
-        try:
-            raw[ind.series] = fetch_fred(ind.series)
-            print(f"  {ind.series:14s} {len(raw[ind.series]):6d} obs, last {raw[ind.series].index[-1].date()}")
-        except Exception as e:  # noqa: BLE001 — 單一序列失敗就略過，平均時自動排除
-            errors.append(str(e))
-            print(f"  {ind.series:14s} FAILED: {e}", file=sys.stderr)
+    src = "FRED API" if os.getenv("FRED_API_KEY", "").strip() else "FRED 公開 CSV（未設 FRED_API_KEY）"
+    print(f"資料來源：{src}")
+    t0 = time.time()
+    with ThreadPoolExecutor(max_workers=len(INDICATORS)) as pool:
+        futures = {ind.series: pool.submit(fetch_fred, ind.series) for ind in INDICATORS}
+        for series, fut in futures.items():
+            try:
+                raw[series] = fut.result()
+                print(f"  {series:14s} {len(raw[series]):6d} obs, last {raw[series].index[-1].date()}")
+            except Exception as e:  # noqa: BLE001 — 單一序列失敗就略過，平均時自動排除
+                errors.append(str(e))
+                # ::warning:: 會變成 GitHub Actions 的 annotation，不用翻 log 也看得到
+                print(f"::warning title=FRED {series}::{e}")
+    print(f"抓取耗時 {time.time() - t0:.1f}s，成功 {len(raw)}/{len(INDICATORS)}")
 
     try:
         report, hist = build(raw)
     except Exception as e:  # noqa: BLE001
-        print(f"Build failed, keeping previous outputs: {e}", file=sys.stderr)
+        print(f"::error title=Financial conditions::Build failed, keeping previous outputs: {e}")
         return 1
     report["errors"] = errors
 
