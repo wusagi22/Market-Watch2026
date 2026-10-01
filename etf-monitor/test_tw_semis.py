@@ -67,8 +67,16 @@ def fake_yahoo(symbol, period="1y"):
     return pd.Series(np.linspace(80, 170, len(idx)), index=idx)
 
 
+def fake_intraday(sid):
+    rows = []
+    for d in pd.bdate_range("2026-09-24", "2026-09-30"):
+        idx = pd.date_range(f"{d.date()} 09:00", periods=53, freq="5min")
+        rows.append(pd.DataFrame({"open": 540.0, "high": 541.0, "low": 539.0, "close": 540.0, "volume": 300_000}, index=idx))
+    return pd.concat(rows)
+
+
 def test_run():
-    r = t.run(["2330"], None, today=date(2026, 9, 30), fetcher=fake_fetch, yahoo=fake_yahoo)
+    r = t.run(["2330"], None, today=date(2026, 9, 30), fetcher=fake_fetch, yahoo=fake_yahoo, intraday_fetch=fake_intraday)
     s = r["stocks"]["2330"]
     assert r["errors"] == []
     # 法人：外資最後一天 +5000 張，投信 +300，自營 -200 + 50 = -150
@@ -84,7 +92,7 @@ def test_run():
     assert "外資連 4 日買超" in s["signals"]
     assert any("動能放緩" in x for x in s["signals"])
     # 新增區塊都要有內容
-    for k in ("kline", "indicators", "chips", "flows", "short", "valuation", "adr", "news", "analysis"):
+    for k in ("kline", "indicators", "chips", "flows", "short", "valuation", "adr", "news", "analysis", "intraday"):
         assert s[k], k
     assert len(s["kline"]["daily"]) == 130 and s["kline"]["monthly"]
     assert 0 <= s["chips"]["profit_ratio_pct"] <= 100
@@ -101,7 +109,7 @@ def test_dataset_failure_is_isolated():
         if dataset == "TaiwanStockMarginPurchaseShortSale":
             raise RuntimeError("boom")
         return fake_fetch(dataset, *a)
-    r = t.run(["2330"], None, today=date(2026, 9, 30), fetcher=flaky, yahoo=fake_yahoo)
+    r = t.run(["2330"], None, today=date(2026, 9, 30), fetcher=flaky, yahoo=fake_yahoo, intraday_fetch=fake_intraday)
     assert r["stocks"]["2330"]["margin"] == {}
     assert r["stocks"]["2330"]["revenue"]
     assert len(r["errors"]) == 1, r["errors"]

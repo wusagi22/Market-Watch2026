@@ -319,7 +319,7 @@ def adr_premium(tw_close: pd.Series, adr_close: pd.Series, fx: pd.Series, ratio:
 
 # ---------------------------------------------------------------- 綜合判讀
 def analysis(ind: dict, chips: dict, flows: dict, margin: dict, short: dict,
-             rev: dict, val: dict, adr: dict) -> dict:
+             rev: dict, val: dict, adr: dict, intra: dict | None = None) -> dict:
     """
     六個面向各給 bull / neutral / bear 與一句理由，再彙總。
     門檻刻意簡單、可讀，方便日後依自己的經驗調整。
@@ -396,6 +396,14 @@ def analysis(ind: dict, chips: dict, flows: dict, margin: dict, short: dict,
         add("ADR", tone, f"TSM ADR 溢價 {p:+.1f}%（120 日平均 {avg:+.1f}%）"
             + ("，美國資金相對積極" if tone == "bull" else "，美國端相對冷淡" if tone == "bear" else ""))
 
+    # 8. 盤中（開盤 30 分 + 尾盤 30 分）
+    if intra and intra.get("open30"):
+        o, t = intra["open30"], intra["tail30"]
+        pts = (1 if o["tone"] == "bull" else -1 if o["tone"] == "bear" else 0) + \
+              (1 if t["tone"] == "bull" else -1 if t["tone"] == "bear" else 0)
+        tone = "bull" if pts >= 1 else "bear" if pts <= -1 else "neutral"
+        add("盤中", tone, f"開盤：{o['label']}；尾盤：{t['label']}（{intra['date']}）")
+
     score = sum(1 if s["tone"] == "bull" else -1 if s["tone"] == "bear" else 0 for s in sec)
     n = len(sec) or 1
     overall = "偏多" if score >= 2 else "偏空" if score <= -2 else "中性"
@@ -416,3 +424,227 @@ def analysis(ind: dict, chips: dict, flows: dict, margin: dict, short: dict,
         watch.append(f"月線 {ind['ma']['ma20']:,.0f}")
     return {"overall": overall, "score": score, "summary": summary, "sections": sec, "watch": watch,
             "disclaimer": "規則式自動判讀，僅供研究參考，不構成投資建議。"}
+
+
+# ================================================================ 盤中結構（5 分 K）
+# Yahoo 的台股 5 分 K 到 13:20 那根（13:20–13:25）為止，沒有 13:25–13:30 收盤集合競價。
+# 集合競價的價格 ＝ 日線收盤 − 最後一根 5 分 K 收盤；量 ＝ 日線總量 − 盤中加總（估算）。
+FIB = (0.236, 0.382, 0.5, 0.618, 0.786)
+
+
+def _vwap(df: pd.DataFrame) -> float | None:
+    v = df["volume"].sum()
+    if not v:
+        return None
+    typical = (df["high"] + df["low"] + df["close"]) / 3
+    return float((typical * df["volume"]).sum() / v)
+
+
+def _poc(df: pd.DataFrame, bins: int = 30) -> float | None:
+    if df.empty or df["volume"].sum() == 0:
+        return None
+    lo, hi = float(df["low"].min()), float(df["high"].max())
+    if hi <= lo:
+        return lo
+    edges = np.linspace(lo, hi, bins + 1)
+    vol = np.zeros(bins)
+    for _, r in df.iterrows():
+        a = max(np.searchsorted(edges, r.low, "right") - 1, 0)
+        b = min(max(np.searchsorted(edges, r.high, "left"), a + 1), bins)
+        vol[a:b] += r.volume / (b - a)
+    i = int(np.argmax(vol))
+    return float((edges[i] + edges[i + 1]) / 2)
+
+
+def _window(day: pd.DataFrame, start: str, end: str) -> pd.DataFrame:
+    """取 [start, end) 開始時間的 K 棒，例如 09:00–09:30 → 09:00…09:25 六根。"""
+    t = day.index.strftime("%H:%M")
+    return day[(t >= start) & (t < end)]
+
+
+def _fib_read(day: pd.DataFrame, close: float) -> dict:
+    """依日內高低點先後判斷是「殺低後反彈」還是「拉高後回落」，回報收盤落在哪個斐波那契位。"""
+    hi_t, lo_t = day["high"].idxmax(), day["low"].idxmin()
+    H, L = float(day["high"].max()), float(day["low"].min())
+    rng = H - L
+    if rng <= 0:
+        return {"mode": "flat"}
+    if lo_t > hi_t:   # 先高後低：看從低點反彈多少
+        ratio = (close - L) / rng
+        mode, label = "rebound", "殺低後反彈"
+    else:             # 先低後高：看從高點回落多少
+        ratio = (H - close) / rng
+        mode, label = "pullback", "拉高後回落"
+    reached = [f for f in FIB if ratio >= f]
+    return {"mode": mode, "label": label, "high": round(H, 2), "low": round(L, 2),
+            "ratio_pct": round(ratio * 100, 1), "level": f"{reached[-1] * 100:.1f}%" if reached else "未達 23.6%",
+            "levels": {f"{f * 100:.1f}": round(L + rng * f if mode == "rebound" else H - rng * f, 2) for f in FIB}}
+
+
+def intraday(bars: pd.DataFrame, daily: pd.DataFrame, chips: dict | None = None) -> dict:
+    """
+    bars：5 分 K（index 為台北時間），欄位 open/high/low/close/volume（股）
+    daily：日線（price_frame 的輸出），用來補收盤集合競價與前一日收盤
+    """
+    if bars is None or bars.empty:
+        return {}
+    bars = bars[bars["close"] > 0].copy()
+    days = sorted(set(bars.index.date))
+    if not days:
+        return {}
+
+    def session(d):
+        day = bars[bars.index.date == d]
+        if len(day) < 20:
+            return None
+        o30 = _window(day, "09:00", "09:30")
+        t30 = _window(day, "13:00", "13:25")
+        ts = pd.Timestamp(d)
+        prev = daily[daily.index < ts]
+        prev_close = float(prev["close"].iloc[-1]) if len(prev) else None
+        dclose = float(daily.loc[ts, "close"]) if ts in daily.index else None
+        dvol = float(daily.loc[ts, "volume"]) if ts in daily.index else None
+        last5 = float(day["close"].iloc[-1])
+        intra_vol = float(day["volume"].sum())
+        close = dclose if dclose is not None else last5
+        auction = None
+        if dclose is not None:
+            a_vol = max(dvol - intra_vol, 0) if dvol is not None else None
+            auction = {"price_chg_pct": round((dclose / last5 - 1) * 100, 2),
+                       "volume_lots": int(round(a_vol / LOT)) if a_vol is not None else None,
+                       "volume_share_pct": round(a_vol / dvol * 100, 1) if a_vol is not None and dvol else None}
+        total_vol = dvol if dvol else intra_vol
+        o_vwap = _vwap(o30) if len(o30) else None
+        o_close = float(o30["close"].iloc[-1]) if len(o30) else None
+        t_open = float(t30["open"].iloc[0]) if len(t30) else None
+        return {
+            "date": d.isoformat(),
+            "prev_close": prev_close,
+            "open": float(day["open"].iloc[0]),
+            "close": close,
+            "close_is_official": dclose is not None,
+            "vwap": _vwap(day),
+            "poc": _poc(day),
+            "open30": {
+                "gap_pct": round((float(day["open"].iloc[0]) / prev_close - 1) * 100, 2) if prev_close else None,
+                "chg_pct": round((o_close / float(o30["open"].iloc[0]) - 1) * 100, 2) if len(o30) else None,
+                "vwap": round(o_vwap, 2) if o_vwap else None,
+                "close": o_close,
+                "high": float(o30["high"].max()) if len(o30) else None,
+                "low": float(o30["low"].min()) if len(o30) else None,
+                "volume_share_pct": round(o30["volume"].sum() / total_vol * 100, 1) if total_vol else None,
+                "day_close_vs_vwap_pct": round((close / o_vwap - 1) * 100, 2) if o_vwap else None,
+            },
+            "tail30": {
+                "chg_pct": round((close / t_open - 1) * 100, 2) if t_open else None,   # 含集合競價
+                "continuous_chg_pct": round((last5 / t_open - 1) * 100, 2) if t_open else None,
+                "volume_share_pct": round((t30["volume"].sum() + max((dvol or 0) - intra_vol, 0)) / total_vol * 100, 1) if total_vol else None,
+                "auction": auction,
+            },
+            "fib": _fib_read(day, close),
+            "_day": day,
+        }
+
+    sessions = [s for s in (session(d) for d in days) if s]
+    if not sessions:
+        return {}
+    cur = sessions[-1]
+    hist = sessions[-11:]
+
+    def avg(key, sub):
+        xs = [s[sub][key] for s in hist[:-1] if s[sub].get(key) is not None]
+        return round(sum(xs) / len(xs), 1) if xs else None
+
+    o, t = cur["open30"], cur["tail30"]
+    o_avg_share, t_avg_share = avg("volume_share_pct", "open30"), avg("volume_share_pct", "tail30")
+    prev_poc = sessions[-2]["poc"] if len(sessions) > 1 else None
+
+    # ---- 開盤 30 分鐘判讀
+    reads_open = []
+    if o["gap_pct"] is not None:
+        reads_open.append(f"{'跳空開高' if o['gap_pct'] > 0.3 else '跳空開低' if o['gap_pct'] < -0.3 else '平盤附近開出'} {o['gap_pct']:+.2f}%")
+    if o["chg_pct"] is not None:
+        reads_open.append(f"前 30 分鐘 {o['chg_pct']:+.2f}%")
+    heavy = o["volume_share_pct"] is not None and o_avg_share and o["volume_share_pct"] > o_avg_share * 1.2
+    if o["volume_share_pct"] is not None:
+        reads_open.append(f"量占全日 {o['volume_share_pct']:.0f}%（近 10 日平均 {o_avg_share or 0:.0f}%）{'，進場積極' if heavy else ''}")
+    if o["day_close_vs_vwap_pct"] is not None:
+        held = o["day_close_vs_vwap_pct"] >= 0
+        reads_open.append(f"收盤{'守住' if held else '跌破'}開盤 VWAP {o['vwap']:,.1f}（{o['day_close_vs_vwap_pct']:+.2f}%）")
+    if prev_poc:
+        reads_open.append(f"開盤價{'高於' if cur['open'] >= prev_poc else '低於'}前一日成本集中區 {prev_poc:,.0f}")
+    if o["gap_pct"] is not None and o["day_close_vs_vwap_pct"] is not None:
+        if o["gap_pct"] > 0.3 and o["day_close_vs_vwap_pct"] < 0:
+            o_tone, o_label = "bear", "開高走低：開盤追價的買盤被套"
+        elif o["gap_pct"] < -0.3 and o["day_close_vs_vwap_pct"] > 0:
+            o_tone, o_label = "bull", "開低走高：開盤賣壓被承接"
+        elif o["day_close_vs_vwap_pct"] >= 0 and (o["chg_pct"] or 0) >= 0:
+            o_tone, o_label = "bull", "開盤買方主導並守住"
+        elif o["day_close_vs_vwap_pct"] < 0 and (o["chg_pct"] or 0) < 0:
+            o_tone, o_label = "bear", "開盤賣方主導且未收復"
+        else:
+            o_tone, o_label = "neutral", "開盤多空拉鋸"
+    else:
+        o_tone, o_label = "neutral", "資料不足"
+
+    # ---- 尾盤 30 分鐘判讀
+    reads_tail = []
+    if t["continuous_chg_pct"] is not None:
+        reads_tail.append(f"13:00–13:25 {t['continuous_chg_pct']:+.2f}%")
+    a = t.get("auction")
+    if a:
+        reads_tail.append(f"收盤集合競價 {a['price_chg_pct']:+.2f}%" + (f"、約 {a['volume_lots']:,} 張（全日 {a['volume_share_pct']:.1f}%）" if a.get("volume_lots") is not None else ""))
+    if t["volume_share_pct"] is not None:
+        reads_tail.append(f"尾盤量占全日 {t['volume_share_pct']:.0f}%（近 10 日平均 {t_avg_share or 0:.0f}%）")
+    fib = cur["fib"]
+    if fib.get("mode") in ("rebound", "pullback"):
+        reads_tail.append(f"{fib['label']}：收盤{'反彈' if fib['mode'] == 'rebound' else '回落'}到日內區間的 {fib['ratio_pct']:.0f}%（{fib['level']}）")
+    tc = t["chg_pct"]
+    if tc is None:
+        t_tone, t_label = "neutral", "資料不足"
+    elif fib.get("mode") == "rebound" and fib["ratio_pct"] >= 61.8 and tc > 0:
+        t_tone, t_label = "bull", "尾盤強力反攻，收復日內跌幅六成以上"
+    elif fib.get("mode") == "pullback" and fib["ratio_pct"] >= 61.8 and tc < 0:
+        t_tone, t_label = "bear", "尾盤賣壓重，吐回日內漲幅六成以上"
+    elif tc > 0.3:
+        t_tone, t_label = "bull", "尾盤有買盤拉抬"
+    elif tc < -0.3:
+        t_tone, t_label = "bear", "尾盤有賣壓"
+    else:
+        t_tone, t_label = "neutral", "尾盤平穩"
+    if a and abs(a["price_chg_pct"]) >= 0.5:
+        t_label += f"；集合競價{'拉高' if a['price_chg_pct'] > 0 else '壓低'}收盤，留意是否為結算或作帳"
+
+    # ---- Anchored VWAP（錨定 60 日內的波段低點與高點）
+    allb = bars
+    lo_t, hi_t = allb["low"].idxmin(), allb["high"].idxmax()
+    last_close = cur["close"]
+    avwaps = []
+    for label, t0 in (("60 日低點", lo_t), ("60 日高點", hi_t), ("60 日起點", allb.index[0])):
+        v = _vwap(allb[allb.index >= t0])
+        if v:
+            avwaps.append({"anchor": label, "since": t0.strftime("%Y-%m-%d"), "vwap": round(v, 2),
+                           "close_vs_pct": round((last_close / v - 1) * 100, 2)})
+    above = sum(1 for x in avwaps if x["close_vs_pct"] >= 0)
+
+    day = cur["_day"]
+    out_bars = [{"t": int(ts.timestamp()), "o": round(r.open, 2), "h": round(r.high, 2), "l": round(r.low, 2),
+                 "c": round(r.close, 2), "v": int(round(r.volume / LOT))} for ts, r in day.iterrows()]
+
+    return {
+        "date": cur["date"],
+        "source": "Yahoo Finance 5 分 K（13:25–13:30 集合競價以日線收盤補算）",
+        "close": round(last_close, 2),
+        "vwap": round(cur["vwap"], 2) if cur["vwap"] else None,
+        "poc": round(cur["poc"], 2) if cur["poc"] else None,
+        "prev_poc": round(prev_poc, 2) if prev_poc else None,
+        "open30": {**o, "tone": o_tone, "label": o_label, "reads": reads_open},
+        "tail30": {**t, "tone": t_tone, "label": t_label, "reads": reads_tail},
+        "fib": fib,
+        "avwap": avwaps,
+        "avwap_above": above,
+        "bars": out_bars,
+        "history": [{"date": s["date"], "gap": s["open30"]["gap_pct"], "open30": s["open30"]["chg_pct"],
+                     "tail30": s["tail30"]["chg_pct"], "auction": (s["tail30"]["auction"] or {}).get("price_chg_pct"),
+                     "close_vs_open_vwap": s["open30"]["day_close_vs_vwap_pct"]} for s in hist][::-1],
+    }
