@@ -143,8 +143,11 @@ def lexicon_score(text: str) -> float:
     return round(math.tanh(raw / 2.5), 3)
 
 
+LLM_BATCH = 25   # 一次太多則，模型常回傳長度不符的陣列（實測 114 則一次送會失敗）
+
+
 def llm_scores(titles: list[str]) -> list[float] | None:
-    """一次批次請 LLM 評分；任何失敗都回 None，由詞典接手。"""
+    """請 LLM 評一批標題；任何失敗都回 None，由詞典接手。"""
     try:
         from fingpt_bridge import _openai_chat, fingpt_mode
     except Exception:  # noqa: BLE001
@@ -167,6 +170,7 @@ def llm_scores(titles: list[str]) -> list[float] | None:
     except json.JSONDecodeError:
         return None
     if not isinstance(arr, list) or len(arr) != len(titles):
+        print(f"⚠️ LLM 回傳 {len(arr) if isinstance(arr, list) else '非陣列'}，預期 {len(titles)}，此批改用詞典")
         return None
     try:
         return [max(-1.0, min(1.0, float(x))) for x in arr]
@@ -175,12 +179,17 @@ def llm_scores(titles: list[str]) -> list[float] | None:
 
 
 def score(items: list[dict], llm=llm_scores) -> str:
-    scores = llm([it["title"] for it in items]) if items else None
-    engine = "llm" if scores else "lexicon"
-    for i, it in enumerate(items):
-        it["score"] = round(scores[i], 3) if scores else lexicon_score(it["title"] + " " + it["summary"])
-        it["engine"] = engine
-    return engine
+    """分批請 LLM 評分，每批失敗各自退回詞典。回傳多數標題使用的引擎。"""
+    for start in range(0, len(items), LLM_BATCH):
+        chunk = items[start:start + LLM_BATCH]
+        scores = llm([it["title"] for it in chunk])
+        for i, it in enumerate(chunk):
+            if scores:
+                it["score"], it["engine"] = round(scores[i], 3), "llm"
+            else:
+                it["score"], it["engine"] = lexicon_score(it["title"] + " " + it["summary"]), "lexicon"
+    n_llm = sum(1 for it in items if it.get("engine") == "llm")
+    return "llm" if items and n_llm >= len(items) / 2 else "lexicon"
 
 
 # ---------------------------------------------------------------- 分類
@@ -199,7 +208,17 @@ def classify(items: list[dict]) -> list[dict]:
     return sorted(rows, key=lambda r: -r["count"])
 
 
-def hot_stocks(items: list[dict]) -> list[dict]:
+def stock_names() -> dict[str, str]:
+    """FinMind 台股清單（免費、一次請求）→ {代號: 名稱}，補齊鉅亨網只給代號的個股。"""
+    try:
+        r = requests.get("https://api.finmindtrade.com/api/v4/data", params={"dataset": "TaiwanStockInfo"}, timeout=30)
+        r.raise_for_status()
+        return {str(x["stock_id"]): x["stock_name"] for x in r.json().get("data", []) if x.get("stock_name")}
+    except Exception:  # noqa: BLE001
+        return {}
+
+
+def hot_stocks(items: list[dict], names=stock_names) -> list[dict]:
     code_name = {v: k for k, v in STOCK_NAMES.items()}
     c: Counter = Counter()
     for it in items:
@@ -207,7 +226,10 @@ def hot_stocks(items: list[dict]) -> list[dict]:
         found |= {STOCK_NAMES[n] for n in STOCK_NAMES if n in it["title"]}
         found |= set(CODE_IN_TITLE.findall(it["title"]))
         c.update(found)
-    return [{"code": code, "name": code_name.get(code, ""), "count": n} for code, n in c.most_common(12)]
+    top = c.most_common(12)
+    if any(code not in code_name for code, _ in top):
+        code_name = {**names(), **code_name}
+    return [{"code": code, "name": code_name.get(code, ""), "count": n} for code, n in top]
 
 
 def brief(items: list[dict], topics: list[dict], stocks: list[dict]) -> str | None:
@@ -232,12 +254,13 @@ def brief(items: list[dict], topics: list[dict], stocks: list[dict]) -> str | No
 
 
 # ---------------------------------------------------------------- 主流程
-def build(now: datetime | None = None, cnyes=fetch_cnyes, yahoo=fetch_yahoo, llm=llm_scores, brief_fn=brief) -> dict:
+def build(now: datetime | None = None, cnyes=fetch_cnyes, yahoo=fetch_yahoo, llm=llm_scores, brief_fn=brief,
+          names=stock_names) -> dict:
     now = now or datetime.now(TZ_TW)
     items, errors = fetch_all(now, cnyes, yahoo)
     engine = score(items, llm)
     topics = classify(items)
-    stocks = hot_stocks(items)
+    stocks = hot_stocks(items, names)
     text = None
     try:
         text = brief_fn(items, topics, stocks)
@@ -247,6 +270,7 @@ def build(now: datetime | None = None, cnyes=fetch_cnyes, yahoo=fetch_yahoo, llm
         "updatedAt": now.strftime("%Y-%m-%d %H:%M:%S"),
         "headlineCount": len(items),
         "sentimentEngine": engine,
+        "engineCounts": dict(Counter(it.get("engine", "lexicon") for it in items)),
         "sourceCounts": dict(Counter(it["source"] for it in items).most_common()),
         "topTopics": topics,
         "hotStocks": stocks,
