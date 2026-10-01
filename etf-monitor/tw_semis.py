@@ -354,6 +354,23 @@ def fetch_cnyes_quote(sid: str) -> dict:
     return {"limit_up": q.get("75"), "limit_down": q.get("76"), "turnover": q.get("200067")}
 
 
+def fetch_fugle_quote(sid: str) -> dict:
+    """
+    富果 Fugle 盤中報價（免費 Basic 方案）：累計內盤／外盤成交量。
+    每晚收盤後呼叫，取得的是當日最終累計值。沒有 FUGLE_API_KEY 就略過。
+    """
+    key = os.getenv("FUGLE_API_KEY", "").strip()
+    if not key:
+        return {}
+    r = requests.get(f"https://api.fugle.tw/marketdata/v1.0/stock/intraday/quote/{sid}",
+                     headers={"X-API-KEY": key}, timeout=20)
+    r.raise_for_status()
+    q = r.json()
+    t = q.get("total") or {}
+    return {"date": q.get("date"), "at_bid": t.get("tradeVolumeAtBid"), "at_ask": t.get("tradeVolumeAtAsk"),
+            "volume": t.get("tradeVolume"), "transactions": t.get("transaction")}
+
+
 def fetch_cnyes_news(name: str, limit: int = 15, days: int = 7) -> list[dict]:
     """鉅亨網新聞快訊：以公司簡稱搜尋（用代號會搜到不相干的數字）。"""
     r = requests.get("https://ess.api.cnyes.com/ess/api/v1/news/keyword",
@@ -393,7 +410,7 @@ def fetch_news(sid: str, today: date, token: str | None, fetcher, days: int = 3)
 def run(stock_ids: list[str], token: str | None, today: date | None = None, fetcher=fetch,
         yahoo=fetch_yahoo_close, names: dict[str, str] | None = None,
         intraday_fetch=fetch_yahoo_intraday, cnyes_profile=fetch_cnyes_profile,
-        cnyes_quote=fetch_cnyes_quote, cnyes_news=fetch_cnyes_news) -> dict:
+        cnyes_quote=fetch_cnyes_quote, cnyes_news=fetch_cnyes_news, fugle_quote=fetch_fugle_quote) -> dict:
     today = today or datetime.now(TZ_TW).date()
     ago = lambda days: (today - timedelta(days=days)).isoformat()  # noqa: E731
     stocks = {}
@@ -445,13 +462,18 @@ def run(stock_ids: list[str], token: str | None, today: date | None = None, fetc
         d["profile"] = safe(f"{sid}/profile", lambda: cnyes_profile(sid), {})
         cq = safe(f"{sid}/cnyes_quote", lambda: cnyes_quote(sid), {})
         d["quote"] = safe(f"{sid}/quote", lambda: ta.quote_detail(price_rows, px, fin_rows, bs_rows, d["valuation"], cq), {}) if not px.empty else {}
+        fq = safe(f"{sid}/fugle", lambda: fugle_quote(sid), {})
+        if d["quote"] and fq.get("at_bid") is not None and fq.get("date") == d["quote"].get("date"):
+            ib, oa = int(fq["at_bid"]), int(fq["at_ask"])
+            d["quote"].update({"inner_volume": ib, "outer_volume": oa, "fugle_volume": fq.get("volume"),
+                               "outer_ratio_pct": round(oa / (ib + oa) * 100, 1) if ib + oa else None})
         d["compare"] = safe(f"{sid}/compare", lambda: ta.comparisons(inst_by_day(inst_rows), margin_rows), {})
         d["cnyes_news"] = safe(f"{sid}/cnyes_news", lambda: cnyes_news(d["name"]), [])
         d["news"] = safe(f"{sid}/news", lambda: fetch_news(sid, today, token, fetcher), [])
         d["intraday"] = safe(f"{sid}/intraday", lambda: ta.intraday(intraday_fetch(sid), px, d["chips"]), {}) if not px.empty else {}
         d["analysis"] = safe(f"{sid}/analysis", lambda: ta.analysis(
             d["indicators"], d["chips"], d["flows"], d["margin"], d["short"],
-            d["revenue"], d["valuation"], d["adr"], d["intraday"]), {})
+            d["revenue"], d["valuation"], d["adr"], d["intraday"], d["quote"]), {})
         stocks[sid] = d
     return {
         "generated_at_tw": datetime.now(TZ_TW).isoformat(timespec="seconds"),

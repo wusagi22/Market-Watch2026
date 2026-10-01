@@ -91,6 +91,7 @@ def fake_intraday(sid):
 CNYES = {
     "cnyes_profile": lambda sid: {"industryType": "半導體業", "description": "製造與銷售積體電路"},
     "cnyes_quote": lambda sid: {"limit_up": 600.0, "limit_down": 490.0},
+    "fugle_quote": lambda sid: {"date": "2026-09-30", "at_bid": 12000, "at_ask": 18000, "volume": 30826, "transactions": 1},
     "cnyes_news": lambda name: [{"date": "10-01 12:00", "title": f"{name}快訊", "summary": "", "link": "https://news.cnyes.com", "source": "鉅亨網"}],
 }
 
@@ -123,6 +124,8 @@ def test_run():
     q = s["quote"]
     assert q["limit_up"] == 600.0 and q["eps_ttm"] == round(sum([3.0, 3.5, 4.0, 4.5]), 2)
     assert q["gross_margin_pct"] == 60.0 and q["shares_10k"] == 2_593_000.0 and q["bvps"] == 100.0
+    assert q["inner_volume"] == 12000 and q["outer_ratio_pct"] == 60.0
+    assert any(x["area"] == "內外盤" and x["tone"] == "bull" for x in s["analysis"]["sections"])
     inst = s["compare"]["institutional"]["rows"][0]
     assert inst["label"] == "外資" and inst["dod"] == inst["today"] - inst["yesterday"]
     assert {r["label"] for r in s["compare"]["margin"]["rows"]} == {"融資餘額", "融券餘額", "券資比(%)"}
