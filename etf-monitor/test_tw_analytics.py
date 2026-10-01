@@ -69,6 +69,51 @@ def test_analysis_overheated_uptrend():
     assert "過熱" in an["summary"]
 
 
+def intraday_day(date, path, base_vol=400_000):
+    """path：每 5 分鐘一個價格，09:00 起；產生 53 根（到 13:20）。"""
+    idx = pd.date_range(f"{date} 09:00", periods=53, freq="5min")
+    p = np.interp(np.arange(53), np.linspace(0, 52, len(path)), path)
+    df = pd.DataFrame({"open": p, "close": p, "high": p * 1.001, "low": p * 0.999, "volume": base_vol}, index=idx)
+    df.iloc[:6, df.columns.get_loc("volume")] = base_vol * 3      # 開盤量大
+    return df
+
+
+def daily_for(days_closes, vol=30_000_000):
+    idx = pd.to_datetime([d for d, _ in days_closes])
+    c = pd.Series([x for _, x in days_closes], index=idx, dtype=float)
+    return pd.DataFrame({"open": c, "high": c, "low": c, "close": c, "volume": vol}, index=idx)
+
+
+def test_intraday_gap_up_fade_and_tail_rebound():
+    # 前一日收 100；今天跳空開 103，開盤 30 分鐘就跌到 101，盤中殺到 97，尾盤拉回 100.5；日線收 101（集合競價 +0.5%）
+    prev = intraday_day("2026-09-29", [99, 100, 100])
+    today = intraday_day("2026-09-30", [103, 101, 99, 97, 97.5, 100.5])
+    bars = pd.concat([prev, today])
+    daily = daily_for([("2026-09-29", 100.0), ("2026-09-30", 101.0)])
+    it = ta.intraday(bars, daily)
+    o, t = it["open30"], it["tail30"]
+    assert o["gap_pct"] == 3.0
+    assert o["tone"] == "bear" and "開高走低" in o["label"]
+    assert t["auction"]["price_chg_pct"] > 0           # 13:20 收 ~100.5 → 日線 101
+    assert it["fib"]["mode"] == "rebound" and it["fib"]["ratio_pct"] >= 61.8
+    assert t["tone"] == "bull"
+    assert it["close"] == 101.0 and len(it["bars"]) == 53
+    assert {a["anchor"] for a in it["avwap"]} == {"60 日低點", "60 日高點", "60 日起點"}
+    # 不估算集合競價量（Yahoo 盤中量不完整）；量占比以盤中量為分母
+    assert "volume_lots" not in t["auction"]
+    assert 0 < o["volume_share_pct"] < 100 and 0 < t["volume_share_pct"] < 100
+
+
+def test_intraday_strong_open_holds():
+    prev = intraday_day("2026-09-29", [100, 100])
+    today = intraday_day("2026-09-30", [100.1, 102, 103, 103.5])
+    it = ta.intraday(pd.concat([prev, today]), daily_for([("2026-09-29", 100.0), ("2026-09-30", 103.5)]))
+    assert it["open30"]["tone"] == "bull"
+    assert any("高點附近" in r for r in it["tail30"]["reads"])
+    an = ta.analysis({}, {}, {}, {}, {}, {}, {}, {}, it)
+    assert any(s["area"] == "盤中" for s in an["sections"])
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):
