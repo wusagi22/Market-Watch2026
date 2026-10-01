@@ -281,6 +281,10 @@ def to_markdown(report: dict) -> str:
             out.append(f"- 月營收 {rv['month']}：{rv['revenue_100m_twd']:,} 億元；YoY {fmt(rv['yoy_pct'], '%')}｜MoM {fmt(rv['mom_pct'], '%')}｜累計 YoY {fmt(rv['ytd_yoy_pct'], '%')}")
         if d.get("signals"):
             out.append("- ⚠️ " + "；".join(d["signals"]))
+        it = d.get("intraday") or {}
+        if it.get("open30"):
+            out.append(f"- 開盤 30 分（{it['date']}）：{it['open30']['label']} — " + "；".join(it["open30"]["reads"]))
+            out.append(f"- 尾盤 30 分：{it['tail30']['label']} — " + "；".join(it["tail30"]["reads"]))
         an = d.get("analysis") or {}
         if an:
             tone = {"bull": "▲偏多", "bear": "▼偏空", "neutral": "・中性"}
@@ -309,6 +313,25 @@ def fetch_yahoo_close(symbol: str, period: str = "1y"):
         raise RuntimeError(f"Yahoo {symbol}: {e}") from e
 
 
+def fetch_yahoo_intraday(sid: str):
+    """台股 5 分 K（近 60 日）。上市用 .TW，查不到再試上櫃 .TWO。index 轉成台北時間（無時區）。"""
+    import pandas as pd
+    import yfinance as yf
+    for suffix in (".TW", ".TWO"):
+        df = yf.download(f"{sid}{suffix}", interval="5m", period="60d", progress=False, auto_adjust=False)
+        if df is None or df.empty:
+            continue
+        if hasattr(df.columns, "levels"):
+            df.columns = df.columns.get_level_values(0)
+        df = df.rename(columns=str.lower)[["open", "high", "low", "close", "volume"]].dropna()
+        idx = df.index
+        if getattr(idx, "tz", None) is not None:
+            idx = idx.tz_convert("Asia/Taipei").tz_localize(None)
+        df.index = idx
+        return df[~df.index.duplicated()].sort_index()
+    raise RuntimeError(f"Yahoo 找不到 {sid}.TW / {sid}.TWO 的 5 分 K")
+
+
 def fetch_news(sid: str, today: date, token: str | None, fetcher, days: int = 3) -> list[dict]:
     """FinMind 新聞一次只能查一天；抓最近幾天並去重。"""
     seen, out = set(), []
@@ -328,7 +351,8 @@ def fetch_news(sid: str, today: date, token: str | None, fetcher, days: int = 3)
 
 
 def run(stock_ids: list[str], token: str | None, today: date | None = None, fetcher=fetch,
-        yahoo=fetch_yahoo_close, names: dict[str, str] | None = None) -> dict:
+        yahoo=fetch_yahoo_close, names: dict[str, str] | None = None,
+        intraday_fetch=fetch_yahoo_intraday) -> dict:
     today = today or datetime.now(TZ_TW).date()
     ago = lambda days: (today - timedelta(days=days)).isoformat()  # noqa: E731
     stocks = {}
@@ -376,9 +400,10 @@ def run(stock_ids: list[str], token: str | None, today: date | None = None, fetc
             d["adr"] = safe(f"{sid}/adr", lambda: {"symbol": sym, **ta.adr_premium(
                 px["close"], yahoo(sym), yahoo("TWD=X"), ratio)}, {})
         d["news"] = safe(f"{sid}/news", lambda: fetch_news(sid, today, token, fetcher), [])
+        d["intraday"] = safe(f"{sid}/intraday", lambda: ta.intraday(intraday_fetch(sid), px, d["chips"]), {}) if not px.empty else {}
         d["analysis"] = safe(f"{sid}/analysis", lambda: ta.analysis(
             d["indicators"], d["chips"], d["flows"], d["margin"], d["short"],
-            d["revenue"], d["valuation"], d["adr"]), {})
+            d["revenue"], d["valuation"], d["adr"], d["intraday"]), {})
         stocks[sid] = d
     return {
         "generated_at_tw": datetime.now(TZ_TW).isoformat(timespec="seconds"),
