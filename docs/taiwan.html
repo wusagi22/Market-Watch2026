@@ -431,6 +431,7 @@
           cell("振幅", plain(q.amplitude_pct, 2, "%")), cell("週轉率", plain(q.turnover_rate_pct, 2, "%")), cell("發行股", q.shares_10k != null ? `${plain(q.shares_10k, 0)} 萬` : "—"),
           cell("漲停", plain(q.limit_up, 2), "up"), cell("52W 高", plain(q.high_52w, 2), "up"), cell("漲跌", `${num(q.change, 2)}（${num(q.change_pct, 2, "%")}）`, c),
           cell("跌停", plain(q.limit_down, 2), "down"), cell("52W 低", plain(q.low_52w, 2), "down"), cell("季均量", `${plain(q.vol_avg_60d_lots)} 張`),
+          ...(q.outer_volume != null ? [cell("外盤量", plain(q.outer_volume), "up"), cell("內盤量", plain(q.inner_volume), "down"), cell("外盤比", plain(q.outer_ratio_pct, 1, "%"), q.outer_ratio_pct >= 50 ? "up" : "down")] : []),
           '<div class="qsep"></div>',
           cell("近四季 EPS", plain(q.eps_ttm, 2)), cell("當季 EPS", plain(q.eps_quarter, 2)), cell("毛利率", plain(q.gross_margin_pct, 2, "%")),
           cell("每股淨值", plain(q.bvps, 2)), cell("本淨比", plain(q.pbr, 2)), cell("營益率", plain(q.operating_margin_pct, 2, "%")),
@@ -446,7 +447,7 @@
           <div class="card-head"><h3>詳細報價</h3><span class="meta">${esc(q.date)}${q.eps_quarter_date ? `｜財報 ${esc(q.eps_quarter_date)}` : ""}</span></div>
           <div class="quote">${cells}</div>
           ${volBar}${rangeBar(q.low, q.high, q.close, q.open, "日低", "日高", color)}${rangeBar(q.low_52w, q.high_52w, q.close, null, "52 週低", "52 週高", color)}
-          <p class="hint" style="margin:14px 0 0">內外盤量與主力券商需要逐筆／分點資料，免費來源沒有提供。</p>
+          <p class="hint" style="margin:14px 0 0">${q.outer_volume != null ? "內外盤量來自富果 Fugle。" : "內外盤量尚無資料（需設定 FUGLE_API_KEY）。"}主力券商需要分點資料，免費來源沒有提供。</p>
         </div></section>`;
       }
 

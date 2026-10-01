@@ -319,7 +319,7 @@ def adr_premium(tw_close: pd.Series, adr_close: pd.Series, fx: pd.Series, ratio:
 
 # ---------------------------------------------------------------- 綜合判讀
 def analysis(ind: dict, chips: dict, flows: dict, margin: dict, short: dict,
-             rev: dict, val: dict, adr: dict, intra: dict | None = None) -> dict:
+             rev: dict, val: dict, adr: dict, intra: dict | None = None, quote: dict | None = None) -> dict:
     """
     六個面向各給 bull / neutral / bear 與一句理由，再彙總。
     門檻刻意簡單、可讀，方便日後依自己的經驗調整。
@@ -403,6 +403,13 @@ def analysis(ind: dict, chips: dict, flows: dict, margin: dict, short: dict,
               (1 if t["tone"] == "bull" else -1 if t["tone"] == "bear" else 0)
         tone = "bull" if pts >= 1 else "bear" if pts <= -1 else "neutral"
         add("盤中", tone, f"開盤：{o['label']}；尾盤：{t['label']}（{intra['date']}）")
+
+    # 9. 內外盤（富果）
+    if quote and quote.get("outer_ratio_pct") is not None:
+        r = quote["outer_ratio_pct"]
+        tone = "bull" if r >= 55 else "bear" if r <= 45 else "neutral"
+        add("內外盤", tone, f"外盤 {quote['outer_volume']:,} 張、內盤 {quote['inner_volume']:,} 張，外盤比 {r:.1f}%"
+            + ("，買方主動追價" if tone == "bull" else "，賣方主動殺價" if tone == "bear" else "，買賣力道均衡"))
 
     score = sum(1 if s["tone"] == "bull" else -1 if s["tone"] == "bear" else 0 for s in sec)
     n = len(sec) or 1
