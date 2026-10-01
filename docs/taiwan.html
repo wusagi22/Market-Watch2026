@@ -215,6 +215,17 @@
       .fibs span.hit { background: #fff7ed; color: #c2410c; font-weight: 700; }
       .empty { color: var(--muted); font-size: 0.88rem; padding: 12px 0; }
       .foot { color: var(--muted); font-size: 0.8rem; line-height: 1.7; }
+      .to-top {
+        position: fixed; right: 16px; bottom: 20px; z-index: 50;
+        width: 44px; height: 44px; border-radius: 50%;
+        border: 1px solid var(--line); background: var(--card); color: var(--ink);
+        font-size: 20px; line-height: 1; cursor: pointer;
+        box-shadow: 0 4px 12px rgba(15, 23, 42, .15);
+        opacity: 0; pointer-events: none; transform: translateY(8px);
+        transition: opacity .2s, transform .2s;
+      }
+      .to-top.show { opacity: 1; pointer-events: auto; transform: none; }
+      .to-top:hover { border-color: var(--accent); color: var(--accent); }
     </style>
   </head>
   <body>
@@ -816,6 +827,16 @@
         entries.forEach(([sid, d]) => afterRender(sid, d));
       }
       main();
+    </script>
+    <button id="toTop" class="to-top" type="button" title="回到頂部" aria-label="回到頂部">↑</button>
+    <script>
+      (() => {
+        const b = document.getElementById("toTop");
+        const f = () => b.classList.toggle("show", window.scrollY > 400);
+        window.addEventListener("scroll", f, { passive: true });
+        f();
+        b.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+      })();
     </script>
   </body>
 </html>
