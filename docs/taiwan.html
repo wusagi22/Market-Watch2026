@@ -457,6 +457,13 @@
         return `<div class="session" style="margin-top:16px;border-color:${of.pattern === "aligned" ? "var(--line)" : "#fed7aa"};background:${of.pattern === "aligned" ? "#fff" : "#fffbf5"}">
           <h4>盤勢意涵：${esc(of.title)} <span class="tone ${of.tone}">${TONE_LABEL[of.tone]}</span></h4>
           <ul>${of.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>
+          ${of.checks ? `<h4 style="margin:14px 0 6px">交叉驗證 <span class="tone ${of.verdict_tone}">${TONE_LABEL[of.verdict_tone]}</span></h4>
+            <div style="font-weight:600;font-size:.88rem;margin-bottom:6px">${esc(of.verdict)}</div>
+            <div class="table-scroll"><table class="cmp"><thead><tr><th>指標</th><th style="text-align:left">讀數</th><th>研判</th><th style="text-align:left">理由</th></tr></thead><tbody>
+            ${of.checks.map((c) => `<tr><td><b>${esc(c.name)}</b></td><td style="text-align:left;white-space:normal">${esc(c.reading)}</td>
+              <td>${c.signal == null ? '<span class="meta">無資料</span>' : `<span class="tone ${c.signal > 0 ? "bull" : c.signal < 0 ? "bear" : "neutral"}">${c.signal > 0 ? "支持多方" : c.signal < 0 ? "支持空方" : "中性"}</span>`}</td>
+              <td style="text-align:left;white-space:normal;min-width:220px">${esc(c.why)}</td></tr>`).join("")}
+            </tbody></table></div>` : ""}
           <p class="hint" style="margin:8px 0 0">${esc(of.caveat)}</p></div>`;
       }
 

@@ -146,6 +146,33 @@ def test_orderflow_mirror_and_aligned():
     assert ta.orderflow_read(_q(1.0, 60), None, None)["pattern"] == "aligned"
 
 
+def test_crosscheck_full():
+    px = frame(np.linspace(2300, 2510, 60))
+    q = {**_q(1.21, 43.3), "close": 2510.0, "avg_price": 2501.8, "book_bids": [{"size": 900}] * 5,
+         "book_asks": [{"size": 300}] * 5, "price_volumes": [{"price": 2495.0, "volume": 5000, "at_bid": 3000, "at_ask": 1500},
+                                                            {"price": 2505.0, "volume": 3000, "at_bid": 1000, "at_ask": 1800}],
+         "transactions": 9000, "fugle_volume": 18496}
+    of = ta.orderflow_read(q, _intra(2490, 2505, 0.2), {"latest": {"foreign": 3091, "trust": 596, "dealer": 602, "total": 4289}}, px)
+    names = [c["name"] for c in of["checks"]]
+    assert names[:3] == ["VWAP 均價", "五檔委買委賣", "分價量表"] and names[-1] == "大單明細／券商分點"
+    sig = {c["name"]: c["signal"] for c in of["checks"]}
+    assert sig["VWAP 均價"] == 1 and sig["分價量表"] == 1 and sig["盤後三大法人"] == 1 and sig["大單明細／券商分點"] is None
+    assert sig["五檔委買委賣"] == -1     # 委買多 + 內盤大 → 誘多疑慮
+    assert of["verdict_tone"] == "bull"
+    # 密集區就在收盤價、內盤遠大於外盤 → 承接證據
+    q2 = {**q, "price_volumes": [{"price": 2510.0, "volume": 5370, "at_bid": 4219, "at_ask": 1151},
+                                 {"price": 2505.0, "volume": 2818, "at_bid": 873, "at_ask": 1945}]}
+    c = next(c for c in ta.orderflow_read(q2, None, None, px)["checks"] if c["name"] == "分價量表")
+    assert c["signal"] == 1 and "4,219" in c["why"]
+
+
+def test_crosscheck_conflict_overrides():
+    px = frame(np.linspace(2600, 2400, 60))
+    q = {**_q(1.0, 40), "close": 2400.0, "avg_price": 2450.0}
+    of = ta.orderflow_read(q, None, {"latest": {"foreign": -3000, "total": -4000}}, px)
+    assert of["verdict_tone"] == "bear" and of["tone"] == "bear"
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

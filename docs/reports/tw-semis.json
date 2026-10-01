@@ -1,6 +1,6 @@
 {
-  "generated_at_tw": "2026-10-01T18:37:00+08:00",
-  "updatedAt": "2026-10-01 18:37 (台北)",
+  "generated_at_tw": "2026-10-01T18:43:15+08:00",
+  "updatedAt": "2026-10-01 18:43 (台北)",
   "source": "FinMind, Yahoo Finance",
   "stocks": {
     "2330": {
@@ -3411,8 +3411,8 @@
         "symbol": "TSM",
         "date": "2026-10-01",
         "adr_close": 456.19,
-        "fx": 31.916,
-        "premium_pct": 16.01,
+        "fx": 31.934,
+        "premium_pct": 16.08,
         "premium_avg_120d": 13.77,
         "history": [
           {
@@ -3653,7 +3653,7 @@
           },
           {
             "t": "2026-10-01",
-            "p": 16.01
+            "p": 16.08
           }
         ]
       },
@@ -3703,6 +3703,89 @@
         "inner_volume": 9465,
         "outer_volume": 7226,
         "fugle_volume": 18496,
+        "transactions": 5123,
+        "book_bids": [
+          {
+            "price": 2510,
+            "size": 481
+          },
+          {
+            "price": 2505,
+            "size": 421
+          },
+          {
+            "price": 2500,
+            "size": 720
+          },
+          {
+            "price": 2495,
+            "size": 560
+          },
+          {
+            "price": 2490,
+            "size": 608
+          }
+        ],
+        "book_asks": [
+          {
+            "price": 2515,
+            "size": 977
+          },
+          {
+            "price": 2520,
+            "size": 1112
+          },
+          {
+            "price": 2525,
+            "size": 458
+          },
+          {
+            "price": 2530,
+            "size": 919
+          },
+          {
+            "price": 2535,
+            "size": 301
+          }
+        ],
+        "price_volumes": [
+          {
+            "price": 2510,
+            "volume": 5370,
+            "at_bid": 4219,
+            "at_ask": 1151
+          },
+          {
+            "price": 2505,
+            "volume": 2818,
+            "at_bid": 873,
+            "at_ask": 1945
+          },
+          {
+            "price": 2500,
+            "volume": 4878,
+            "at_bid": 1475,
+            "at_ask": 3403
+          },
+          {
+            "price": 2495,
+            "volume": 2677,
+            "at_bid": 2348,
+            "at_ask": 329
+          },
+          {
+            "price": 2490,
+            "volume": 2610,
+            "at_bid": 407,
+            "at_ask": 398
+          },
+          {
+            "price": 2485,
+            "volume": 143,
+            "at_bid": 143,
+            "at_ask": 0
+          }
+        ],
         "outer_ratio_pct": 43.3,
         "orderflow": {
           "pattern": "up_weak_ask",
@@ -3718,7 +3801,59 @@
             "continuous_pct": 0.6,
             "auction_pct": 0.2
           },
-          "caveat": "內外盤只反映誰主動成交，看不到委託簿與撤單，以上為推論；建議搭配後續幾日法人與價格確認。"
+          "checks": [
+            {
+              "name": "VWAP 均價",
+              "reading": "收盤 2,510.0 vs 均價 2,501.8（+0.33%）",
+              "signal": 1,
+              "why": "收在均價之上，當日進場者多數獲利，多方守住平均成本"
+            },
+            {
+              "name": "五檔委買委賣",
+              "reading": "委買 2,790 / 委賣 3,767 張（0.74 倍，收盤快照）",
+              "signal": 0,
+              "why": "委買委賣大致平衡"
+            },
+            {
+              "name": "分價量表",
+              "reading": "成交最密集價位 2,510.0（5,370 張；內 4,219／外 1,151）",
+              "signal": 0,
+              "why": "密集區之下以外盤為主，未見賣壓測試支撐"
+            },
+            {
+              "name": "平均每筆張數",
+              "reading": "3.6 張／筆（5,123 筆）",
+              "signal": 0,
+              "why": "免費資料只有全日總筆數，無法分辨大單是買是賣，僅供參考"
+            },
+            {
+              "name": "OBV 價量",
+              "reading": "20 日股價 +2.9%，OBV 上升",
+              "signal": 1,
+              "why": "價格與 OBV 同向，量能確認趨勢"
+            },
+            {
+              "name": "CDP／關卡",
+              "reading": "收盤位於 NH 之上（CDP 2,487.5、NH 2,495.0、NL 2,465.0）；突破開盤 30 分高點",
+              "signal": 1,
+              "why": "關卡之上且未跌破開盤區間，突破較可信；外盤偏弱卻守住關卡，是被動買單在關卡附近承接"
+            },
+            {
+              "name": "盤後三大法人",
+              "reading": "外資 +3,091、投信 +596、自營 +602（合計 +4,289 張）",
+              "signal": 1,
+              "why": "法人買超：盤中內盤賣壓由法人承接（壓回低接）"
+            },
+            {
+              "name": "大單明細／券商分點",
+              "reading": "—",
+              "signal": null,
+              "why": "需逐筆或分點資料（FinMind Sponsor），免費來源無法提供"
+            }
+          ],
+          "verdict": "交叉驗證 4 項支持多方、0 項支持空方：偏向「主力吸籌／低接」",
+          "verdict_tone": "bull",
+          "caveat": "內外盤只反映誰主動成交；五檔只有收盤快照、看不到盤中撤單；大單明細與券商分點需付費資料。以上為推論，建議搭配後續幾日確認。"
         }
       },
       "compare": {
@@ -3895,7 +4030,7 @@
       ],
       "news": [
         {
-          "date": "2026-10-01 08:38",
+          "date": "2026-10-01 08:36",
           "title": "台積電15年績效勝ETF！阮慕驊示警退休金別全押 「這樣配」輕鬆月領4萬 - 三立新聞網SETN.com",
           "source": "三立新聞網SETN.com",
           "link": "https://inews.setn.com/news/1915795"
@@ -3911,6 +4046,12 @@
           "title": "尾盤破百億元神秘大單！ 台積電收2510元追平天花板價 - Yahoo股市",
           "source": "Yahoo股市",
           "link": "https://tw.stock.yahoo.com/news/%E5%B0%BE%E7%9B%A4%E7%A0%B4%E7%99%BE%E5%84%84%E5%85%83%E7%A5%9E%E7%A7%98%E5%A4%A7%E5%96%AE%EF%BC%81-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E6%94%B62510%E5%85%83%E8%BF%BD%E5%B9%B3%E5%A4%A9%E8%8A%B1%E6%9D%BF%E5%83%B9-011830055.html"
+        },
+        {
+          "date": "2026-10-01 05:35",
+          "title": "台積電追平史上最高收盤價2510元！　台股漲413點收48353 - ETtoday財經雲",
+          "source": "ETtoday財經雲",
+          "link": "https://finance.ettoday.net/news/3247153"
         },
         {
           "date": "2026-10-01 02:34",
@@ -3935,12 +4076,6 @@
           "title": "台積電 2 奈米製程加持，AMD Zen 6 架構 Venice EPYC 處理器 2027 年產能售罄 - CMoney",
           "source": "CMoney",
           "link": "https://www.cmoney.tw/forum/article/185039531"
-        },
-        {
-          "date": "2026-10-01 01:19",
-          "title": "台積電10月開門紅！盤中漲20元至2500元 分析師看多 - Yahoo股市",
-          "source": "Yahoo股市",
-          "link": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E7%A9%8D%E9%9B%BB10%E6%9C%88%E9%96%8B%E9%96%80%E7%B4%85%EF%BC%81%E7%9B%A4%E4%B8%AD%E6%BC%B220%E5%85%83%E8%87%B32500%E5%85%83-%E5%88%86%E6%9E%90%E5%B8%AB%E7%9C%8B%E5%A4%9A-011830055.html"
         }
       ],
       "intraday": {
@@ -4004,7 +4139,7 @@
           {
             "anchor": "60 日低點",
             "since": "2026-07-29",
-            "vwap": 2399.09,
+            "vwap": 2399.19,
             "close_vs_pct": 4.62
           },
           {
@@ -4016,7 +4151,7 @@
           {
             "anchor": "60 日起點",
             "since": "2026-07-08",
-            "vwap": 2387.36,
+            "vwap": 2387.38,
             "close_vs_pct": 5.14
           }
         ],
@@ -4576,7 +4711,7 @@
           {
             "area": "ADR",
             "tone": "neutral",
-            "text": "TSM ADR 溢價 +16.0%（120 日平均 +13.8%）"
+            "text": "TSM ADR 溢價 +16.1%（120 日平均 +13.8%）"
           },
           {
             "area": "盤中",
@@ -8046,6 +8181,527 @@
         "inner_volume": 2409,
         "outer_volume": 2710,
         "fugle_volume": 5140,
+        "transactions": 2054,
+        "book_bids": [
+          {
+            "price": 94,
+            "size": 6
+          },
+          {
+            "price": 93.8,
+            "size": 19
+          },
+          {
+            "price": 93.7,
+            "size": 4
+          },
+          {
+            "price": 93.6,
+            "size": 11
+          },
+          {
+            "price": 93.5,
+            "size": 23
+          }
+        ],
+        "book_asks": [
+          {
+            "price": 94.1,
+            "size": 5
+          },
+          {
+            "price": 94.2,
+            "size": 4
+          },
+          {
+            "price": 94.3,
+            "size": 4
+          },
+          {
+            "price": 94.4,
+            "size": 23
+          },
+          {
+            "price": 94.5,
+            "size": 5
+          }
+        ],
+        "price_volumes": [
+          {
+            "price": 94,
+            "volume": 319,
+            "at_bid": 319,
+            "at_ask": 0
+          },
+          {
+            "price": 93.5,
+            "volume": 5,
+            "at_bid": 0,
+            "at_ask": 5
+          },
+          {
+            "price": 93.4,
+            "volume": 41,
+            "at_bid": 5,
+            "at_ask": 36
+          },
+          {
+            "price": 93.3,
+            "volume": 53,
+            "at_bid": 37,
+            "at_ask": 16
+          },
+          {
+            "price": 93.2,
+            "volume": 95,
+            "at_bid": 25,
+            "at_ask": 70
+          },
+          {
+            "price": 93.1,
+            "volume": 146,
+            "at_bid": 56,
+            "at_ask": 90
+          },
+          {
+            "price": 93,
+            "volume": 345,
+            "at_bid": 185,
+            "at_ask": 160
+          },
+          {
+            "price": 92.9,
+            "volume": 107,
+            "at_bid": 50,
+            "at_ask": 57
+          },
+          {
+            "price": 92.8,
+            "volume": 157,
+            "at_bid": 69,
+            "at_ask": 88
+          },
+          {
+            "price": 92.7,
+            "volume": 57,
+            "at_bid": 33,
+            "at_ask": 24
+          },
+          {
+            "price": 92.6,
+            "volume": 93,
+            "at_bid": 35,
+            "at_ask": 58
+          },
+          {
+            "price": 92.5,
+            "volume": 108,
+            "at_bid": 26,
+            "at_ask": 82
+          },
+          {
+            "price": 92.4,
+            "volume": 59,
+            "at_bid": 15,
+            "at_ask": 44
+          },
+          {
+            "price": 92.3,
+            "volume": 124,
+            "at_bid": 57,
+            "at_ask": 67
+          },
+          {
+            "price": 92.2,
+            "volume": 134,
+            "at_bid": 88,
+            "at_ask": 46
+          },
+          {
+            "price": 92.1,
+            "volume": 71,
+            "at_bid": 57,
+            "at_ask": 14
+          },
+          {
+            "price": 92,
+            "volume": 195,
+            "at_bid": 70,
+            "at_ask": 125
+          },
+          {
+            "price": 91.9,
+            "volume": 82,
+            "at_bid": 50,
+            "at_ask": 32
+          },
+          {
+            "price": 91.8,
+            "volume": 147,
+            "at_bid": 102,
+            "at_ask": 45
+          },
+          {
+            "price": 91.7,
+            "volume": 83,
+            "at_bid": 67,
+            "at_ask": 16
+          },
+          {
+            "price": 91.6,
+            "volume": 35,
+            "at_bid": 4,
+            "at_ask": 31
+          },
+          {
+            "price": 91.5,
+            "volume": 52,
+            "at_bid": 7,
+            "at_ask": 45
+          },
+          {
+            "price": 91.4,
+            "volume": 54,
+            "at_bid": 17,
+            "at_ask": 37
+          },
+          {
+            "price": 91.3,
+            "volume": 34,
+            "at_bid": 13,
+            "at_ask": 21
+          },
+          {
+            "price": 91.2,
+            "volume": 32,
+            "at_bid": 5,
+            "at_ask": 27
+          },
+          {
+            "price": 91.1,
+            "volume": 44,
+            "at_bid": 5,
+            "at_ask": 39
+          },
+          {
+            "price": 91,
+            "volume": 103,
+            "at_bid": 24,
+            "at_ask": 79
+          },
+          {
+            "price": 90.9,
+            "volume": 54,
+            "at_bid": 19,
+            "at_ask": 35
+          },
+          {
+            "price": 90.8,
+            "volume": 32,
+            "at_bid": 12,
+            "at_ask": 20
+          },
+          {
+            "price": 90.7,
+            "volume": 12,
+            "at_bid": 2,
+            "at_ask": 10
+          },
+          {
+            "price": 90.6,
+            "volume": 9,
+            "at_bid": 7,
+            "at_ask": 2
+          },
+          {
+            "price": 90.5,
+            "volume": 24,
+            "at_bid": 1,
+            "at_ask": 23
+          },
+          {
+            "price": 90.4,
+            "volume": 11,
+            "at_bid": 1,
+            "at_ask": 10
+          },
+          {
+            "price": 90.3,
+            "volume": 7,
+            "at_bid": 0,
+            "at_ask": 7
+          },
+          {
+            "price": 90.2,
+            "volume": 1,
+            "at_bid": 0,
+            "at_ask": 1
+          },
+          {
+            "price": 90.1,
+            "volume": 7,
+            "at_bid": 0,
+            "at_ask": 7
+          },
+          {
+            "price": 90,
+            "volume": 92,
+            "at_bid": 0,
+            "at_ask": 92
+          },
+          {
+            "price": 89.9,
+            "volume": 25,
+            "at_bid": 0,
+            "at_ask": 25
+          },
+          {
+            "price": 89.8,
+            "volume": 10,
+            "at_bid": 0,
+            "at_ask": 10
+          },
+          {
+            "price": 89.7,
+            "volume": 27,
+            "at_bid": 0,
+            "at_ask": 27
+          },
+          {
+            "price": 89.6,
+            "volume": 38,
+            "at_bid": 7,
+            "at_ask": 31
+          },
+          {
+            "price": 89.5,
+            "volume": 56,
+            "at_bid": 12,
+            "at_ask": 44
+          },
+          {
+            "price": 89.4,
+            "volume": 20,
+            "at_bid": 4,
+            "at_ask": 16
+          },
+          {
+            "price": 89.3,
+            "volume": 30,
+            "at_bid": 5,
+            "at_ask": 25
+          },
+          {
+            "price": 89.2,
+            "volume": 29,
+            "at_bid": 5,
+            "at_ask": 24
+          },
+          {
+            "price": 89.1,
+            "volume": 48,
+            "at_bid": 16,
+            "at_ask": 32
+          },
+          {
+            "price": 89,
+            "volume": 191,
+            "at_bid": 26,
+            "at_ask": 165
+          },
+          {
+            "price": 88.9,
+            "volume": 65,
+            "at_bid": 19,
+            "at_ask": 46
+          },
+          {
+            "price": 88.8,
+            "volume": 96,
+            "at_bid": 41,
+            "at_ask": 55
+          },
+          {
+            "price": 88.7,
+            "volume": 72,
+            "at_bid": 36,
+            "at_ask": 36
+          },
+          {
+            "price": 88.6,
+            "volume": 43,
+            "at_bid": 20,
+            "at_ask": 23
+          },
+          {
+            "price": 88.5,
+            "volume": 64,
+            "at_bid": 21,
+            "at_ask": 43
+          },
+          {
+            "price": 88.4,
+            "volume": 56,
+            "at_bid": 27,
+            "at_ask": 29
+          },
+          {
+            "price": 88.3,
+            "volume": 88,
+            "at_bid": 22,
+            "at_ask": 66
+          },
+          {
+            "price": 88.2,
+            "volume": 112,
+            "at_bid": 62,
+            "at_ask": 50
+          },
+          {
+            "price": 88.1,
+            "volume": 60,
+            "at_bid": 34,
+            "at_ask": 26
+          },
+          {
+            "price": 88,
+            "volume": 108,
+            "at_bid": 44,
+            "at_ask": 64
+          },
+          {
+            "price": 87.9,
+            "volume": 34,
+            "at_bid": 15,
+            "at_ask": 19
+          },
+          {
+            "price": 87.8,
+            "volume": 43,
+            "at_bid": 30,
+            "at_ask": 13
+          },
+          {
+            "price": 87.7,
+            "volume": 47,
+            "at_bid": 13,
+            "at_ask": 34
+          },
+          {
+            "price": 87.6,
+            "volume": 34,
+            "at_bid": 10,
+            "at_ask": 24
+          },
+          {
+            "price": 87.5,
+            "volume": 66,
+            "at_bid": 25,
+            "at_ask": 41
+          },
+          {
+            "price": 87.4,
+            "volume": 47,
+            "at_bid": 28,
+            "at_ask": 19
+          },
+          {
+            "price": 87.3,
+            "volume": 36,
+            "at_bid": 24,
+            "at_ask": 12
+          },
+          {
+            "price": 87.2,
+            "volume": 27,
+            "at_bid": 18,
+            "at_ask": 9
+          },
+          {
+            "price": 87.1,
+            "volume": 75,
+            "at_bid": 37,
+            "at_ask": 17
+          },
+          {
+            "price": 87,
+            "volume": 74,
+            "at_bid": 63,
+            "at_ask": 11
+          },
+          {
+            "price": 86.9,
+            "volume": 33,
+            "at_bid": 25,
+            "at_ask": 8
+          },
+          {
+            "price": 86.8,
+            "volume": 45,
+            "at_bid": 30,
+            "at_ask": 15
+          },
+          {
+            "price": 86.7,
+            "volume": 44,
+            "at_bid": 38,
+            "at_ask": 6
+          },
+          {
+            "price": 86.6,
+            "volume": 42,
+            "at_bid": 25,
+            "at_ask": 17
+          },
+          {
+            "price": 86.5,
+            "volume": 43,
+            "at_bid": 33,
+            "at_ask": 10
+          },
+          {
+            "price": 86.4,
+            "volume": 18,
+            "at_bid": 7,
+            "at_ask": 11
+          },
+          {
+            "price": 86.3,
+            "volume": 55,
+            "at_bid": 34,
+            "at_ask": 21
+          },
+          {
+            "price": 86.2,
+            "volume": 36,
+            "at_bid": 26,
+            "at_ask": 10
+          },
+          {
+            "price": 86.1,
+            "volume": 42,
+            "at_bid": 30,
+            "at_ask": 12
+          },
+          {
+            "price": 86,
+            "volume": 25,
+            "at_bid": 22,
+            "at_ask": 3
+          },
+          {
+            "price": 85.9,
+            "volume": 10,
+            "at_bid": 10,
+            "at_ask": 0
+          },
+          {
+            "price": 85.8,
+            "volume": 2,
+            "at_bid": 2,
+            "at_ask": 0
+          }
+        ],
         "outer_ratio_pct": 52.9,
         "orderflow": {
           "pattern": "aligned",
@@ -8060,7 +8716,59 @@
             "continuous_pct": 7.12,
             "auction_pct": 0.75
           },
-          "caveat": "內外盤只反映誰主動成交，看不到委託簿與撤單，以上為推論；建議搭配後續幾日法人與價格確認。"
+          "checks": [
+            {
+              "name": "VWAP 均價",
+              "reading": "收盤 94.0 vs 均價 90.6（+3.75%）",
+              "signal": 1,
+              "why": "收在均價之上，當日進場者多數獲利，多方守住平均成本"
+            },
+            {
+              "name": "五檔委買委賣",
+              "reading": "委買 63 / 委賣 41 張（1.54 倍，收盤快照）",
+              "signal": 1,
+              "why": "收盤時委買明顯多於委賣，下方承接力強"
+            },
+            {
+              "name": "分價量表",
+              "reading": "成交最密集價位 93.0（345 張；內 185／外 160）",
+              "signal": 0,
+              "why": "密集區之下以外盤為主，未見賣壓測試支撐"
+            },
+            {
+              "name": "平均每筆張數",
+              "reading": "2.5 張／筆（2,054 筆）",
+              "signal": 0,
+              "why": "免費資料只有全日總筆數，無法分辨大單是買是賣，僅供參考"
+            },
+            {
+              "name": "OBV 價量",
+              "reading": "20 日股價 +1.7%，OBV 上升",
+              "signal": 1,
+              "why": "價格與 OBV 同向，量能確認趨勢"
+            },
+            {
+              "name": "CDP／關卡",
+              "reading": "收盤位於 突破 AH（CDP 87.5、NH 90.0、NL 83.7）；站上昨高、突破開盤 30 分高點",
+              "signal": 1,
+              "why": "關卡之上且未跌破開盤區間，突破較可信"
+            },
+            {
+              "name": "盤後三大法人",
+              "reading": "外資 +126、投信 +0、自營 +204（合計 +330 張）",
+              "signal": 1,
+              "why": "法人買超：盤中內盤賣壓由法人承接（壓回低接）"
+            },
+            {
+              "name": "大單明細／券商分點",
+              "reading": "—",
+              "signal": null,
+              "why": "需逐筆或分點資料（FinMind Sponsor），免費來源無法提供"
+            }
+          ],
+          "verdict": "交叉驗證 5 項支持多方、0 項支持空方：偏向「主力吸籌／低接」",
+          "verdict_tone": "bull",
+          "caveat": "內外盤只反映誰主動成交；五檔只有收盤快照、看不到盤中撤單；大單明細與券商分點需付費資料。以上為推論，建議搭配後續幾日確認。"
         }
       },
       "compare": {
@@ -8318,20 +9026,20 @@
           {
             "anchor": "60 日低點",
             "since": "2026-07-30",
-            "vwap": 84.63,
-            "close_vs_pct": 11.07
+            "vwap": 84.64,
+            "close_vs_pct": 11.06
           },
           {
             "anchor": "60 日高點",
             "since": "2026-07-08",
-            "vwap": 84.44,
-            "close_vs_pct": 11.32
+            "vwap": 84.46,
+            "close_vs_pct": 11.3
           },
           {
             "anchor": "60 日起點",
             "since": "2026-07-08",
-            "vwap": 84.44,
-            "close_vs_pct": 11.32
+            "vwap": 84.46,
+            "close_vs_pct": 11.3
           }
         ],
         "avwap_above": 3,
@@ -12350,6 +13058,419 @@
         "inner_volume": 185,
         "outer_volume": 106,
         "fugle_volume": 293,
+        "transactions": 230,
+        "book_bids": [
+          {
+            "price": 11830,
+            "size": 1
+          },
+          {
+            "price": 11825,
+            "size": 3
+          },
+          {
+            "price": 11820,
+            "size": 1
+          },
+          {
+            "price": 11815,
+            "size": 3
+          },
+          {
+            "price": 11810,
+            "size": 1
+          }
+        ],
+        "book_asks": [
+          {
+            "price": 11890,
+            "size": 1
+          },
+          {
+            "price": 11910,
+            "size": 1
+          },
+          {
+            "price": 11920,
+            "size": 1
+          },
+          {
+            "price": 11930,
+            "size": 1
+          },
+          {
+            "price": 11940,
+            "size": 2
+          }
+        ],
+        "price_volumes": [
+          {
+            "price": 12270,
+            "volume": 2,
+            "at_bid": 0,
+            "at_ask": 0
+          },
+          {
+            "price": 12160,
+            "volume": 1,
+            "at_bid": 1,
+            "at_ask": 0
+          },
+          {
+            "price": 12155,
+            "volume": 1,
+            "at_bid": 1,
+            "at_ask": 0
+          },
+          {
+            "price": 12125,
+            "volume": 2,
+            "at_bid": 2,
+            "at_ask": 0
+          },
+          {
+            "price": 12070,
+            "volume": 1,
+            "at_bid": 0,
+            "at_ask": 1
+          },
+          {
+            "price": 12065,
+            "volume": 1,
+            "at_bid": 1,
+            "at_ask": 0
+          },
+          {
+            "price": 12060,
+            "volume": 1,
+            "at_bid": 0,
+            "at_ask": 1
+          },
+          {
+            "price": 12055,
+            "volume": 2,
+            "at_bid": 2,
+            "at_ask": 0
+          },
+          {
+            "price": 12050,
+            "volume": 1,
+            "at_bid": 0,
+            "at_ask": 1
+          },
+          {
+            "price": 12020,
+            "volume": 2,
+            "at_bid": 2,
+            "at_ask": 0
+          },
+          {
+            "price": 12015,
+            "volume": 1,
+            "at_bid": 1,
+            "at_ask": 0
+          },
+          {
+            "price": 12010,
+            "volume": 4,
+            "at_bid": 4,
+            "at_ask": 0
+          },
+          {
+            "price": 12005,
+            "volume": 1,
+            "at_bid": 1,
+            "at_ask": 0
+          },
+          {
+            "price": 12000,
+            "volume": 6,
+            "at_bid": 4,
+            "at_ask": 2
+          },
+          {
+            "price": 11995,
+            "volume": 4,
+            "at_bid": 1,
+            "at_ask": 3
+          },
+          {
+            "price": 11990,
+            "volume": 1,
+            "at_bid": 0,
+            "at_ask": 1
+          },
+          {
+            "price": 11985,
+            "volume": 2,
+            "at_bid": 0,
+            "at_ask": 2
+          },
+          {
+            "price": 11980,
+            "volume": 4,
+            "at_bid": 1,
+            "at_ask": 3
+          },
+          {
+            "price": 11975,
+            "volume": 1,
+            "at_bid": 1,
+            "at_ask": 0
+          },
+          {
+            "price": 11970,
+            "volume": 1,
+            "at_bid": 1,
+            "at_ask": 0
+          },
+          {
+            "price": 11965,
+            "volume": 4,
+            "at_bid": 4,
+            "at_ask": 0
+          },
+          {
+            "price": 11960,
+            "volume": 5,
+            "at_bid": 3,
+            "at_ask": 2
+          },
+          {
+            "price": 11955,
+            "volume": 6,
+            "at_bid": 2,
+            "at_ask": 4
+          },
+          {
+            "price": 11950,
+            "volume": 4,
+            "at_bid": 3,
+            "at_ask": 1
+          },
+          {
+            "price": 11945,
+            "volume": 1,
+            "at_bid": 1,
+            "at_ask": 0
+          },
+          {
+            "price": 11940,
+            "volume": 6,
+            "at_bid": 2,
+            "at_ask": 4
+          },
+          {
+            "price": 11935,
+            "volume": 4,
+            "at_bid": 2,
+            "at_ask": 2
+          },
+          {
+            "price": 11930,
+            "volume": 3,
+            "at_bid": 1,
+            "at_ask": 2
+          },
+          {
+            "price": 11925,
+            "volume": 3,
+            "at_bid": 0,
+            "at_ask": 3
+          },
+          {
+            "price": 11920,
+            "volume": 6,
+            "at_bid": 2,
+            "at_ask": 4
+          },
+          {
+            "price": 11915,
+            "volume": 7,
+            "at_bid": 2,
+            "at_ask": 5
+          },
+          {
+            "price": 11910,
+            "volume": 7,
+            "at_bid": 3,
+            "at_ask": 4
+          },
+          {
+            "price": 11905,
+            "volume": 12,
+            "at_bid": 11,
+            "at_ask": 1
+          },
+          {
+            "price": 11900,
+            "volume": 8,
+            "at_bid": 5,
+            "at_ask": 3
+          },
+          {
+            "price": 11895,
+            "volume": 2,
+            "at_bid": 0,
+            "at_ask": 2
+          },
+          {
+            "price": 11890,
+            "volume": 5,
+            "at_bid": 3,
+            "at_ask": 2
+          },
+          {
+            "price": 11880,
+            "volume": 2,
+            "at_bid": 2,
+            "at_ask": 0
+          },
+          {
+            "price": 11875,
+            "volume": 4,
+            "at_bid": 1,
+            "at_ask": 3
+          },
+          {
+            "price": 11870,
+            "volume": 10,
+            "at_bid": 6,
+            "at_ask": 4
+          },
+          {
+            "price": 11865,
+            "volume": 9,
+            "at_bid": 7,
+            "at_ask": 2
+          },
+          {
+            "price": 11860,
+            "volume": 11,
+            "at_bid": 3,
+            "at_ask": 8
+          },
+          {
+            "price": 11855,
+            "volume": 11,
+            "at_bid": 8,
+            "at_ask": 3
+          },
+          {
+            "price": 11850,
+            "volume": 10,
+            "at_bid": 5,
+            "at_ask": 5
+          },
+          {
+            "price": 11845,
+            "volume": 4,
+            "at_bid": 2,
+            "at_ask": 2
+          },
+          {
+            "price": 11840,
+            "volume": 4,
+            "at_bid": 1,
+            "at_ask": 3
+          },
+          {
+            "price": 11835,
+            "volume": 32,
+            "at_bid": 32,
+            "at_ask": 0
+          },
+          {
+            "price": 11830,
+            "volume": 3,
+            "at_bid": 1,
+            "at_ask": 2
+          },
+          {
+            "price": 11825,
+            "volume": 4,
+            "at_bid": 4,
+            "at_ask": 0
+          },
+          {
+            "price": 11820,
+            "volume": 13,
+            "at_bid": 8,
+            "at_ask": 5
+          },
+          {
+            "price": 11815,
+            "volume": 7,
+            "at_bid": 2,
+            "at_ask": 5
+          },
+          {
+            "price": 11810,
+            "volume": 1,
+            "at_bid": 1,
+            "at_ask": 0
+          },
+          {
+            "price": 11805,
+            "volume": 4,
+            "at_bid": 3,
+            "at_ask": 1
+          },
+          {
+            "price": 11800,
+            "volume": 4,
+            "at_bid": 3,
+            "at_ask": 1
+          },
+          {
+            "price": 11795,
+            "volume": 2,
+            "at_bid": 2,
+            "at_ask": 0
+          },
+          {
+            "price": 11790,
+            "volume": 3,
+            "at_bid": 3,
+            "at_ask": 0
+          },
+          {
+            "price": 11785,
+            "volume": 8,
+            "at_bid": 8,
+            "at_ask": 0
+          },
+          {
+            "price": 11780,
+            "volume": 14,
+            "at_bid": 5,
+            "at_ask": 9
+          },
+          {
+            "price": 11775,
+            "volume": 1,
+            "at_bid": 1,
+            "at_ask": 0
+          },
+          {
+            "price": 11770,
+            "volume": 3,
+            "at_bid": 3,
+            "at_ask": 0
+          },
+          {
+            "price": 11765,
+            "volume": 2,
+            "at_bid": 2,
+            "at_ask": 0
+          },
+          {
+            "price": 11760,
+            "volume": 5,
+            "at_bid": 5,
+            "at_ask": 0
+          }
+        ],
         "outer_ratio_pct": 36.4,
         "orderflow": {
           "pattern": "aligned",
@@ -12364,7 +13485,59 @@
             "continuous_pct": -3.42,
             "auction_pct": -0.13
           },
-          "caveat": "內外盤只反映誰主動成交，看不到委託簿與撤單，以上為推論；建議搭配後續幾日法人與價格確認。"
+          "checks": [
+            {
+              "name": "VWAP 均價",
+              "reading": "收盤 11,835.0 vs 均價 11,889.4（-0.46%）",
+              "signal": -1,
+              "why": "收在均價之下，當日買方平均被套"
+            },
+            {
+              "name": "五檔委買委賣",
+              "reading": "委買 9 / 委賣 6 張（1.50 倍，收盤快照）",
+              "signal": -1,
+              "why": "下方大買單墊高 + 內盤大量賣出：主力可能倒貨給下方被動買單（誘多）"
+            },
+            {
+              "name": "分價量表",
+              "reading": "成交最密集價位 11,835.0（32 張；內 32／外 0）",
+              "signal": 1,
+              "why": "內盤賣單打在成交密集區但沒有跌破，收盤守在其上：密集區支撐有效"
+            },
+            {
+              "name": "平均每筆張數",
+              "reading": "1.3 張／筆（230 筆）",
+              "signal": 0,
+              "why": "免費資料只有全日總筆數，無法分辨大單是買是賣，僅供參考"
+            },
+            {
+              "name": "OBV 價量",
+              "reading": "20 日股價 -16.4%，OBV 下降",
+              "signal": -1,
+              "why": "價格與 OBV 同向，量能確認趨勢"
+            },
+            {
+              "name": "CDP／關卡",
+              "reading": "收盤位於 NL 之上（CDP 12,237.5、NH 12,420.0、NL 11,690.0）；跌破昨低、跌破開盤 30 分低點",
+              "signal": -1,
+              "why": "收在 CDP 之下或跌破開盤區間，屬假突破或轉弱"
+            },
+            {
+              "name": "盤後三大法人",
+              "reading": "外資 +23、投信 -29、自營 +0（合計 -6 張）",
+              "signal": 0,
+              "why": "外資與合計方向不一致"
+            },
+            {
+              "name": "大單明細／券商分點",
+              "reading": "—",
+              "signal": null,
+              "why": "需逐筆或分點資料（FinMind Sponsor），免費來源無法提供"
+            }
+          ],
+          "verdict": "交叉驗證 1 項支持多方、4 項支持空方：偏向「掩護出貨／賣壓未消」",
+          "verdict_tone": "bear",
+          "caveat": "內外盤只反映誰主動成交；五檔只有收盤快照、看不到盤中撤單；大單明細與券商分點需付費資料。以上為推論，建議搭配後續幾日確認。"
         }
       },
       "compare": {
@@ -12584,8 +13757,8 @@
           {
             "anchor": "60 日低點",
             "since": "2026-07-29",
-            "vwap": 12354.52,
-            "close_vs_pct": -4.21
+            "vwap": 12362.55,
+            "close_vs_pct": -4.27
           },
           {
             "anchor": "60 日高點",
@@ -12596,8 +13769,8 @@
           {
             "anchor": "60 日起點",
             "since": "2026-07-08",
-            "vwap": 11066.68,
-            "close_vs_pct": 6.94
+            "vwap": 11069.63,
+            "close_vs_pct": 6.91
           }
         ],
         "avwap_above": 1,
@@ -16576,22 +17749,218 @@
         "inner_volume": 2900,
         "outer_volume": 2483,
         "fugle_volume": 5658,
+        "transactions": 1939,
+        "book_bids": [
+          {
+            "price": 1905,
+            "size": 63
+          },
+          {
+            "price": 1900,
+            "size": 125
+          },
+          {
+            "price": 1895,
+            "size": 99
+          },
+          {
+            "price": 1890,
+            "size": 215
+          },
+          {
+            "price": 1885,
+            "size": 95
+          }
+        ],
+        "book_asks": [
+          {
+            "price": 1910,
+            "size": 106
+          },
+          {
+            "price": 1915,
+            "size": 100
+          },
+          {
+            "price": 1920,
+            "size": 146
+          },
+          {
+            "price": 1925,
+            "size": 101
+          },
+          {
+            "price": 1930,
+            "size": 191
+          }
+        ],
+        "price_volumes": [
+          {
+            "price": 1935,
+            "volume": 7,
+            "at_bid": 0,
+            "at_ask": 7
+          },
+          {
+            "price": 1930,
+            "volume": 92,
+            "at_bid": 30,
+            "at_ask": 62
+          },
+          {
+            "price": 1925,
+            "volume": 381,
+            "at_bid": 54,
+            "at_ask": 52
+          },
+          {
+            "price": 1920,
+            "volume": 92,
+            "at_bid": 63,
+            "at_ask": 29
+          },
+          {
+            "price": 1915,
+            "volume": 64,
+            "at_bid": 42,
+            "at_ask": 22
+          },
+          {
+            "price": 1910,
+            "volume": 79,
+            "at_bid": 30,
+            "at_ask": 49
+          },
+          {
+            "price": 1905,
+            "volume": 817,
+            "at_bid": 559,
+            "at_ask": 258
+          },
+          {
+            "price": 1900,
+            "volume": 667,
+            "at_bid": 332,
+            "at_ask": 335
+          },
+          {
+            "price": 1895,
+            "volume": 648,
+            "at_bid": 173,
+            "at_ask": 475
+          },
+          {
+            "price": 1890,
+            "volume": 736,
+            "at_bid": 338,
+            "at_ask": 398
+          },
+          {
+            "price": 1885,
+            "volume": 618,
+            "at_bid": 324,
+            "at_ask": 294
+          },
+          {
+            "price": 1880,
+            "volume": 594,
+            "at_bid": 311,
+            "at_ask": 283
+          },
+          {
+            "price": 1875,
+            "volume": 568,
+            "at_bid": 377,
+            "at_ask": 191
+          },
+          {
+            "price": 1870,
+            "volume": 215,
+            "at_bid": 191,
+            "at_ask": 24
+          },
+          {
+            "price": 1865,
+            "volume": 75,
+            "at_bid": 71,
+            "at_ask": 4
+          },
+          {
+            "price": 1860,
+            "volume": 5,
+            "at_bid": 5,
+            "at_ask": 0
+          }
+        ],
         "outer_ratio_pct": 46.1,
         "orderflow": {
           "pattern": "up_weak_ask",
           "title": "價漲但外盤弱（外盤比 46.1%）",
-          "tone": "bear",
+          "tone": "bull",
           "points": [
             "被動掛單承接：外盤比低於 50% 而股價收漲，盤中買盤多以限價委買在下方等待，而非主動市價追價；賣方雖主動殺價成交（內盤大），但沒有引發買方撤單，下方承接的流動性充足。",
             "漲幅主要來自開盤與收盤的集合競價，盤中連續交易屬拉鋸整理。漲跌拆解：開盤跳空 +1.85%、盤中連續交易 -1.30%、收盤集合競價 +0.26%。",
-            "籌碼面：外資 -726 張、三大法人合計 -629 張，法人賣超，需提防「拉開盤、拉尾盤，掩護盤中逢高調節出貨」的走勢。"
+            "籌碼面：外資 -726 張、三大法人合計 -629 張，法人賣超，需提防「拉開盤、拉尾盤，掩護盤中逢高調節出貨」的走勢。",
+            "注意：交叉驗證結果與上方的內外盤判讀方向不同，以交叉驗證為準。"
           ],
           "breakdown": {
             "gap_pct": 1.85,
             "continuous_pct": -1.3,
             "auction_pct": 0.26
           },
-          "caveat": "內外盤只反映誰主動成交，看不到委託簿與撤單，以上為推論；建議搭配後續幾日法人與價格確認。"
+          "checks": [
+            {
+              "name": "VWAP 均價",
+              "reading": "收盤 1,905.0 vs 均價 1,893.3（+0.62%）",
+              "signal": 1,
+              "why": "收在均價之上，當日進場者多數獲利，多方守住平均成本"
+            },
+            {
+              "name": "五檔委買委賣",
+              "reading": "委買 597 / 委賣 644 張（0.93 倍，收盤快照）",
+              "signal": 0,
+              "why": "委買委賣大致平衡"
+            },
+            {
+              "name": "分價量表",
+              "reading": "成交最密集價位 1,905.0（817 張；內 559／外 258）",
+              "signal": 1,
+              "why": "內盤賣單打在成交密集區但沒有跌破，收盤守在其上：密集區支撐有效"
+            },
+            {
+              "name": "平均每筆張數",
+              "reading": "2.9 張／筆（1,939 筆）",
+              "signal": 0,
+              "why": "免費資料只有全日總筆數，無法分辨大單是買是賣，僅供參考"
+            },
+            {
+              "name": "OBV 價量",
+              "reading": "20 日股價 +2.1%，OBV 上升",
+              "signal": 1,
+              "why": "價格與 OBV 同向，量能確認趨勢"
+            },
+            {
+              "name": "CDP／關卡",
+              "reading": "收盤位於 CDP 之上（CDP 1,895.0、NH 1,920.0、NL 1,860.0）",
+              "signal": 1,
+              "why": "關卡之上且未跌破開盤區間，突破較可信；外盤偏弱卻守住關卡，是被動買單在關卡附近承接"
+            },
+            {
+              "name": "盤後三大法人",
+              "reading": "外資 -726、投信 +117、自營 -20（合計 -629 張）",
+              "signal": -1,
+              "why": "法人賣超：盤中拉抬可能是掩護出貨"
+            },
+            {
+              "name": "大單明細／券商分點",
+              "reading": "—",
+              "signal": null,
+              "why": "需逐筆或分點資料（FinMind Sponsor），免費來源無法提供"
+            }
+          ],
+          "verdict": "交叉驗證 4 項支持多方、1 項支持空方：偏向「主力吸籌／低接」",
+          "verdict_tone": "bull",
+          "caveat": "內外盤只反映誰主動成交；五檔只有收盤快照、看不到盤中撤單；大單明細與券商分點需付費資料。以上為推論，建議搭配後續幾日確認。"
         }
       },
       "compare": {
@@ -16778,6 +18147,12 @@
           "link": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E9%81%94%E9%9B%BB%E5%BC%B7%E5%99%B42-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E6%BC%B215%E5%85%83%E8%A1%9D2495%E5%85%83-%E5%8F%B0%E8%82%A1%E9%96%8B%E9%AB%98%E6%BC%B2241%E9%BB%9E%E5%86%8D%E9%97%9648100%E9%BB%9E%E5%A4%A7%E9%97%9C-011400429.html"
         },
         {
+          "date": "2026-09-30 19:00",
+          "title": "台達電營運規模增- 日報 - 工商時報",
+          "source": "工商時報",
+          "link": "https://www.ctee.com.tw/news/20261001700315-439901"
+        },
+        {
           "date": "2026-09-30 18:18",
           "title": "全民權證／台達電 挑逾120天 - udn",
           "source": "udn",
@@ -16794,12 +18169,6 @@
           "title": "全民權證／台達電 挑逾120天 - UDN",
           "source": "UDN",
           "link": "https://udn.com/news/story/7255/9786687"
-        },
-        {
-          "date": "2026-09-30 09:00",
-          "title": "輝達釋出 AI 工廠認證規範點火儲能商機 有望釋單台達電、光寶 - 經濟日報",
-          "source": "經濟日報",
-          "link": "https://money.udn.com/money/story/5612/9782091"
         }
       ],
       "intraday": {
@@ -16863,8 +18232,8 @@
           {
             "anchor": "60 日低點",
             "since": "2026-07-29",
-            "vwap": 1747.18,
-            "close_vs_pct": 9.03
+            "vwap": 1747.34,
+            "close_vs_pct": 9.02
           },
           {
             "anchor": "60 日高點",
@@ -16875,8 +18244,8 @@
           {
             "anchor": "60 日起點",
             "since": "2026-07-08",
-            "vwap": 1753.54,
-            "close_vs_pct": 8.64
+            "vwap": 1753.67,
+            "close_vs_pct": 8.63
           }
         ],
         "avwap_above": 3,
@@ -17399,8 +18768,8 @@
       },
       "analysis": {
         "overall": "中性",
-        "score": -1,
-        "summary": "8 個面向中，2 個偏多（趨勢、動能）、3 個偏空（籌碼、估值、內外盤），整體中性。",
+        "score": 1,
+        "summary": "8 個面向中，3 個偏多（趨勢、動能、內外盤）、2 個偏空（籌碼、估值），整體中性。",
         "sections": [
           {
             "area": "趨勢",
@@ -17439,8 +18808,8 @@
           },
           {
             "area": "內外盤",
-            "tone": "bear",
-            "text": "價漲但外盤弱（外盤比 46.1%）：外資 -726 張、三大法人合計 -629 張，法人賣超，需提防「拉開盤、拉尾盤，掩護盤中逢高調節出貨」的走勢。"
+            "tone": "bull",
+            "text": "價漲但外盤弱（外盤比 46.1%）：注意：交叉驗證結果與上方的內外盤判讀方向不同，以交叉驗證為準。"
           }
         ],
         "watch": [
@@ -20902,6 +22271,119 @@
         "inner_volume": 85,
         "outer_volume": 71,
         "fugle_volume": 157,
+        "transactions": 65,
+        "book_bids": [
+          {
+            "price": 62.3,
+            "size": 2
+          },
+          {
+            "price": 62.2,
+            "size": 2
+          },
+          {
+            "price": 62.1,
+            "size": 1
+          },
+          {
+            "price": 62,
+            "size": 9
+          },
+          {
+            "price": 61.9,
+            "size": 3
+          }
+        ],
+        "book_asks": [
+          {
+            "price": 62.4,
+            "size": 4
+          },
+          {
+            "price": 62.5,
+            "size": 6
+          },
+          {
+            "price": 62.6,
+            "size": 3
+          },
+          {
+            "price": 62.7,
+            "size": 9
+          },
+          {
+            "price": 62.8,
+            "size": 1
+          }
+        ],
+        "price_volumes": [
+          {
+            "price": 62.6,
+            "volume": 1,
+            "at_bid": 0,
+            "at_ask": 0
+          },
+          {
+            "price": 62.5,
+            "volume": 2,
+            "at_bid": 0,
+            "at_ask": 2
+          },
+          {
+            "price": 62.4,
+            "volume": 6,
+            "at_bid": 0,
+            "at_ask": 6
+          },
+          {
+            "price": 62.3,
+            "volume": 26,
+            "at_bid": 19,
+            "at_ask": 7
+          },
+          {
+            "price": 62.2,
+            "volume": 47,
+            "at_bid": 17,
+            "at_ask": 30
+          },
+          {
+            "price": 62.1,
+            "volume": 27,
+            "at_bid": 12,
+            "at_ask": 15
+          },
+          {
+            "price": 62,
+            "volume": 13,
+            "at_bid": 7,
+            "at_ask": 6
+          },
+          {
+            "price": 61.9,
+            "volume": 6,
+            "at_bid": 5,
+            "at_ask": 1
+          },
+          {
+            "price": 61.8,
+            "volume": 15,
+            "at_bid": 12,
+            "at_ask": 3
+          },
+          {
+            "price": 61.7,
+            "volume": 6,
+            "at_bid": 5,
+            "at_ask": 1
+          },
+          {
+            "price": 61.6,
+            "volume": 8,
+            "at_bid": 8,
+            "at_ask": 0
+          }
+        ],
         "outer_ratio_pct": 45.5,
         "orderflow": {
           "pattern": "up_weak_ask",
@@ -20910,14 +22392,67 @@
           "points": [
             "被動掛單承接：外盤比低於 50% 而股價收漲，盤中買盤多以限價委買在下方等待，而非主動市價追價；賣方雖主動殺價成交（內盤大），但沒有引發買方撤單，下方承接的流動性充足。",
             "漲幅主要來自開盤與收盤的集合競價，盤中連續交易屬拉鋸整理。漲跌拆解：開盤跳空 +0.64%、盤中連續交易 -0.48%、收盤集合競價 +0.00%。",
-            "籌碼面：外資 +24 張、三大法人合計 -28 張，法人賣超，需提防「拉開盤、拉尾盤，掩護盤中逢高調節出貨」的走勢。"
+            "籌碼面：外資 +24 張、三大法人合計 -28 張，法人賣超，需提防「拉開盤、拉尾盤，掩護盤中逢高調節出貨」的走勢。",
+            "交叉驗證訊號分歧，上方判讀的可信度降低。"
           ],
           "breakdown": {
             "gap_pct": 0.64,
             "continuous_pct": -0.48,
             "auction_pct": 0.0
           },
-          "caveat": "內外盤只反映誰主動成交，看不到委託簿與撤單，以上為推論；建議搭配後續幾日法人與價格確認。"
+          "checks": [
+            {
+              "name": "VWAP 均價",
+              "reading": "收盤 62.3 vs 均價 62.1（+0.32%）",
+              "signal": 1,
+              "why": "收在均價之上，當日進場者多數獲利，多方守住平均成本"
+            },
+            {
+              "name": "五檔委買委賣",
+              "reading": "委買 17 / 委賣 23 張（0.74 倍，收盤快照）",
+              "signal": 0,
+              "why": "委買委賣大致平衡"
+            },
+            {
+              "name": "分價量表",
+              "reading": "成交最密集價位 62.2（47 張；內 17／外 30）",
+              "signal": 1,
+              "why": "內盤賣單打在成交密集區但沒有跌破，收盤守在其上：密集區支撐有效"
+            },
+            {
+              "name": "平均每筆張數",
+              "reading": "2.4 張／筆（65 筆）",
+              "signal": 0,
+              "why": "免費資料只有全日總筆數，無法分辨大單是買是賣，僅供參考"
+            },
+            {
+              "name": "OBV 價量",
+              "reading": "20 日股價 -2.8%，OBV 下降",
+              "signal": -1,
+              "why": "價格與 OBV 同向，量能確認趨勢"
+            },
+            {
+              "name": "CDP／關卡",
+              "reading": "收盤位於 NL 之上（CDP 62.4、NH 63.0、NL 61.5）",
+              "signal": -1,
+              "why": "收在 CDP 之下或跌破開盤區間，屬假突破或轉弱"
+            },
+            {
+              "name": "盤後三大法人",
+              "reading": "外資 +24、投信 +0、自營 -52（合計 -28 張）",
+              "signal": 0,
+              "why": "外資與合計方向不一致"
+            },
+            {
+              "name": "大單明細／券商分點",
+              "reading": "—",
+              "signal": null,
+              "why": "需逐筆或分點資料（FinMind Sponsor），免費來源無法提供"
+            }
+          ],
+          "verdict": "交叉驗證 2 項支持多方、2 項支持空方：訊號分歧，暫不下定論",
+          "verdict_tone": "neutral",
+          "caveat": "內外盤只反映誰主動成交；五檔只有收盤快照、看不到盤中撤單；大單明細與券商分點需付費資料。以上為推論，建議搭配後續幾日確認。"
         }
       },
       "compare": {
@@ -21487,7 +23022,7 @@
           {
             "area": "內外盤",
             "tone": "bear",
-            "text": "價漲但外盤弱（外盤比 45.5%）：外資 +24 張、三大法人合計 -28 張，法人賣超，需提防「拉開盤、拉尾盤，掩護盤中逢高調節出貨」的走勢。"
+            "text": "價漲但外盤弱（外盤比 45.5%）：交叉驗證訊號分歧，上方判讀的可信度降低。"
           }
         ],
         "watch": [
@@ -24949,6 +26484,323 @@
         "inner_volume": 1549,
         "outer_volume": 1548,
         "fugle_volume": 3155,
+        "transactions": 1609,
+        "book_bids": [
+          {
+            "price": 3505,
+            "size": 8
+          },
+          {
+            "price": 3500,
+            "size": 13
+          },
+          {
+            "price": 3495,
+            "size": 21
+          },
+          {
+            "price": 3490,
+            "size": 15
+          },
+          {
+            "price": 3485,
+            "size": 16
+          }
+        ],
+        "book_asks": [
+          {
+            "price": 3510,
+            "size": 19
+          },
+          {
+            "price": 3515,
+            "size": 33
+          },
+          {
+            "price": 3520,
+            "size": 25
+          },
+          {
+            "price": 3525,
+            "size": 27
+          },
+          {
+            "price": 3530,
+            "size": 19
+          }
+        ],
+        "price_volumes": [
+          {
+            "price": 3520,
+            "volume": 12,
+            "at_bid": 0,
+            "at_ask": 12
+          },
+          {
+            "price": 3515,
+            "volume": 18,
+            "at_bid": 7,
+            "at_ask": 11
+          },
+          {
+            "price": 3510,
+            "volume": 257,
+            "at_bid": 245,
+            "at_ask": 12
+          },
+          {
+            "price": 3505,
+            "volume": 12,
+            "at_bid": 7,
+            "at_ask": 5
+          },
+          {
+            "price": 3500,
+            "volume": 145,
+            "at_bid": 24,
+            "at_ask": 121
+          },
+          {
+            "price": 3495,
+            "volume": 158,
+            "at_bid": 49,
+            "at_ask": 109
+          },
+          {
+            "price": 3490,
+            "volume": 167,
+            "at_bid": 65,
+            "at_ask": 102
+          },
+          {
+            "price": 3485,
+            "volume": 152,
+            "at_bid": 55,
+            "at_ask": 97
+          },
+          {
+            "price": 3480,
+            "volume": 156,
+            "at_bid": 66,
+            "at_ask": 90
+          },
+          {
+            "price": 3475,
+            "volume": 67,
+            "at_bid": 37,
+            "at_ask": 30
+          },
+          {
+            "price": 3470,
+            "volume": 61,
+            "at_bid": 25,
+            "at_ask": 36
+          },
+          {
+            "price": 3465,
+            "volume": 33,
+            "at_bid": 18,
+            "at_ask": 15
+          },
+          {
+            "price": 3460,
+            "volume": 67,
+            "at_bid": 16,
+            "at_ask": 51
+          },
+          {
+            "price": 3455,
+            "volume": 45,
+            "at_bid": 14,
+            "at_ask": 31
+          },
+          {
+            "price": 3450,
+            "volume": 85,
+            "at_bid": 41,
+            "at_ask": 44
+          },
+          {
+            "price": 3445,
+            "volume": 88,
+            "at_bid": 35,
+            "at_ask": 53
+          },
+          {
+            "price": 3440,
+            "volume": 74,
+            "at_bid": 46,
+            "at_ask": 28
+          },
+          {
+            "price": 3435,
+            "volume": 269,
+            "at_bid": 72,
+            "at_ask": 139
+          },
+          {
+            "price": 3430,
+            "volume": 49,
+            "at_bid": 25,
+            "at_ask": 24
+          },
+          {
+            "price": 3425,
+            "volume": 32,
+            "at_bid": 22,
+            "at_ask": 10
+          },
+          {
+            "price": 3420,
+            "volume": 54,
+            "at_bid": 30,
+            "at_ask": 24
+          },
+          {
+            "price": 3415,
+            "volume": 54,
+            "at_bid": 34,
+            "at_ask": 20
+          },
+          {
+            "price": 3410,
+            "volume": 44,
+            "at_bid": 26,
+            "at_ask": 18
+          },
+          {
+            "price": 3405,
+            "volume": 29,
+            "at_bid": 18,
+            "at_ask": 11
+          },
+          {
+            "price": 3400,
+            "volume": 121,
+            "at_bid": 43,
+            "at_ask": 78
+          },
+          {
+            "price": 3395,
+            "volume": 88,
+            "at_bid": 26,
+            "at_ask": 62
+          },
+          {
+            "price": 3390,
+            "volume": 82,
+            "at_bid": 41,
+            "at_ask": 41
+          },
+          {
+            "price": 3385,
+            "volume": 62,
+            "at_bid": 39,
+            "at_ask": 23
+          },
+          {
+            "price": 3380,
+            "volume": 39,
+            "at_bid": 22,
+            "at_ask": 17
+          },
+          {
+            "price": 3375,
+            "volume": 17,
+            "at_bid": 12,
+            "at_ask": 5
+          },
+          {
+            "price": 3370,
+            "volume": 28,
+            "at_bid": 13,
+            "at_ask": 15
+          },
+          {
+            "price": 3365,
+            "volume": 46,
+            "at_bid": 22,
+            "at_ask": 24
+          },
+          {
+            "price": 3360,
+            "volume": 65,
+            "at_bid": 27,
+            "at_ask": 38
+          },
+          {
+            "price": 3355,
+            "volume": 37,
+            "at_bid": 26,
+            "at_ask": 11
+          },
+          {
+            "price": 3350,
+            "volume": 50,
+            "at_bid": 34,
+            "at_ask": 16
+          },
+          {
+            "price": 3345,
+            "volume": 36,
+            "at_bid": 21,
+            "at_ask": 15
+          },
+          {
+            "price": 3340,
+            "volume": 55,
+            "at_bid": 39,
+            "at_ask": 16
+          },
+          {
+            "price": 3335,
+            "volume": 39,
+            "at_bid": 22,
+            "at_ask": 17
+          },
+          {
+            "price": 3330,
+            "volume": 39,
+            "at_bid": 21,
+            "at_ask": 18
+          },
+          {
+            "price": 3325,
+            "volume": 59,
+            "at_bid": 38,
+            "at_ask": 21
+          },
+          {
+            "price": 3320,
+            "volume": 54,
+            "at_bid": 41,
+            "at_ask": 13
+          },
+          {
+            "price": 3315,
+            "volume": 42,
+            "at_bid": 29,
+            "at_ask": 13
+          },
+          {
+            "price": 3310,
+            "volume": 19,
+            "at_bid": 12,
+            "at_ask": 7
+          },
+          {
+            "price": 3305,
+            "volume": 47,
+            "at_bid": 42,
+            "at_ask": 5
+          },
+          {
+            "price": 3300,
+            "volume": 2,
+            "at_bid": 2,
+            "at_ask": 0
+          }
+        ],
         "outer_ratio_pct": 50.0,
         "orderflow": {
           "pattern": "aligned",
@@ -24963,7 +26815,59 @@
             "continuous_pct": 1.89,
             "auction_pct": 0.29
           },
-          "caveat": "內外盤只反映誰主動成交，看不到委託簿與撤單，以上為推論；建議搭配後續幾日法人與價格確認。"
+          "checks": [
+            {
+              "name": "VWAP 均價",
+              "reading": "收盤 3,510.0 vs 均價 3,432.3（+2.26%）",
+              "signal": 1,
+              "why": "收在均價之上，當日進場者多數獲利，多方守住平均成本"
+            },
+            {
+              "name": "五檔委買委賣",
+              "reading": "委買 73 / 委賣 123 張（0.59 倍，收盤快照）",
+              "signal": -1,
+              "why": "收盤時委賣明顯多於委買，上方賣壓仍在"
+            },
+            {
+              "name": "分價量表",
+              "reading": "成交最密集價位 3,435.0（269 張；內 72／外 139）",
+              "signal": 0,
+              "why": "密集區之下以外盤為主，未見賣壓測試支撐"
+            },
+            {
+              "name": "平均每筆張數",
+              "reading": "2.0 張／筆（1,609 筆）",
+              "signal": 0,
+              "why": "免費資料只有全日總筆數，無法分辨大單是買是賣，僅供參考"
+            },
+            {
+              "name": "OBV 價量",
+              "reading": "20 日股價 +2.9%，OBV 上升",
+              "signal": 1,
+              "why": "價格與 OBV 同向，量能確認趨勢"
+            },
+            {
+              "name": "CDP／關卡",
+              "reading": "收盤位於 CDP 之上（CDP 3,462.5、NH 3,520.0、NL 3,350.0）；突破開盤 30 分高點",
+              "signal": 1,
+              "why": "關卡之上且未跌破開盤區間，突破較可信"
+            },
+            {
+              "name": "盤後三大法人",
+              "reading": "外資 -5、投信 -30、自營 +40（合計 +5 張）",
+              "signal": 0,
+              "why": "外資與合計方向不一致"
+            },
+            {
+              "name": "大單明細／券商分點",
+              "reading": "—",
+              "signal": null,
+              "why": "需逐筆或分點資料（FinMind Sponsor），免費來源無法提供"
+            }
+          ],
+          "verdict": "交叉驗證 3 項支持多方、1 項支持空方：偏向「主力吸籌／低接」",
+          "verdict_tone": "bull",
+          "caveat": "內外盤只反映誰主動成交；五檔只有收盤快照、看不到盤中撤單；大單明細與券商分點需付費資料。以上為推論，建議搭配後續幾日確認。"
         }
       },
       "compare": {
@@ -25235,8 +27139,8 @@
           {
             "anchor": "60 日低點",
             "since": "2026-07-14",
-            "vwap": 2902.71,
-            "close_vs_pct": 20.92
+            "vwap": 2903.2,
+            "close_vs_pct": 20.9
           },
           {
             "anchor": "60 日高點",
@@ -25247,8 +27151,8 @@
           {
             "anchor": "60 日起點",
             "since": "2026-07-08",
-            "vwap": 2868.55,
-            "close_vs_pct": 22.36
+            "vwap": 2868.87,
+            "close_vs_pct": 22.35
           }
         ],
         "avwap_above": 3,
@@ -29274,6 +31178,197 @@
         "inner_volume": 1336,
         "outer_volume": 1528,
         "fugle_volume": 2924,
+        "transactions": 1516,
+        "book_bids": [
+          {
+            "price": 2550,
+            "size": 42
+          },
+          {
+            "price": 2545,
+            "size": 13
+          },
+          {
+            "price": 2540,
+            "size": 13
+          },
+          {
+            "price": 2535,
+            "size": 25
+          },
+          {
+            "price": 2530,
+            "size": 33
+          }
+        ],
+        "book_asks": [
+          {
+            "price": 2555,
+            "size": 3
+          },
+          {
+            "price": 2560,
+            "size": 8
+          },
+          {
+            "price": 2565,
+            "size": 8
+          },
+          {
+            "price": 2570,
+            "size": 15
+          },
+          {
+            "price": 2575,
+            "size": 10
+          }
+        ],
+        "price_volumes": [
+          {
+            "price": 2625,
+            "volume": 7,
+            "at_bid": 1,
+            "at_ask": 6
+          },
+          {
+            "price": 2620,
+            "volume": 46,
+            "at_bid": 15,
+            "at_ask": 31
+          },
+          {
+            "price": 2615,
+            "volume": 70,
+            "at_bid": 35,
+            "at_ask": 35
+          },
+          {
+            "price": 2610,
+            "volume": 95,
+            "at_bid": 30,
+            "at_ask": 65
+          },
+          {
+            "price": 2605,
+            "volume": 96,
+            "at_bid": 37,
+            "at_ask": 59
+          },
+          {
+            "price": 2600,
+            "volume": 132,
+            "at_bid": 61,
+            "at_ask": 71
+          },
+          {
+            "price": 2595,
+            "volume": 326,
+            "at_bid": 102,
+            "at_ask": 164
+          },
+          {
+            "price": 2590,
+            "volume": 145,
+            "at_bid": 81,
+            "at_ask": 64
+          },
+          {
+            "price": 2585,
+            "volume": 125,
+            "at_bid": 69,
+            "at_ask": 56
+          },
+          {
+            "price": 2580,
+            "volume": 115,
+            "at_bid": 59,
+            "at_ask": 56
+          },
+          {
+            "price": 2575,
+            "volume": 96,
+            "at_bid": 46,
+            "at_ask": 50
+          },
+          {
+            "price": 2570,
+            "volume": 197,
+            "at_bid": 71,
+            "at_ask": 126
+          },
+          {
+            "price": 2565,
+            "volume": 175,
+            "at_bid": 104,
+            "at_ask": 71
+          },
+          {
+            "price": 2560,
+            "volume": 130,
+            "at_bid": 68,
+            "at_ask": 62
+          },
+          {
+            "price": 2555,
+            "volume": 321,
+            "at_bid": 86,
+            "at_ask": 235
+          },
+          {
+            "price": 2550,
+            "volume": 207,
+            "at_bid": 102,
+            "at_ask": 105
+          },
+          {
+            "price": 2545,
+            "volume": 110,
+            "at_bid": 47,
+            "at_ask": 63
+          },
+          {
+            "price": 2540,
+            "volume": 87,
+            "at_bid": 47,
+            "at_ask": 40
+          },
+          {
+            "price": 2535,
+            "volume": 103,
+            "at_bid": 54,
+            "at_ask": 49
+          },
+          {
+            "price": 2530,
+            "volume": 56,
+            "at_bid": 50,
+            "at_ask": 6
+          },
+          {
+            "price": 2525,
+            "volume": 64,
+            "at_bid": 30,
+            "at_ask": 34
+          },
+          {
+            "price": 2520,
+            "volume": 152,
+            "at_bid": 86,
+            "at_ask": 66
+          },
+          {
+            "price": 2515,
+            "volume": 50,
+            "at_bid": 36,
+            "at_ask": 14
+          },
+          {
+            "price": 2510,
+            "volume": 19,
+            "at_bid": 19,
+            "at_ask": 0
+          }
+        ],
         "outer_ratio_pct": 53.4,
         "orderflow": {
           "pattern": "down_strong_ask",
@@ -29289,7 +31384,59 @@
             "continuous_pct": -1.93,
             "auction_pct": 0.39
           },
-          "caveat": "內外盤只反映誰主動成交，看不到委託簿與撤單，以上為推論；建議搭配後續幾日法人與價格確認。"
+          "checks": [
+            {
+              "name": "VWAP 均價",
+              "reading": "收盤 2,555.0 vs 均價 2,567.8（-0.50%）",
+              "signal": -1,
+              "why": "外盤不弱卻收在均價之下，主動買盤被上方賣單吸收、力道衰退"
+            },
+            {
+              "name": "五檔委買委賣",
+              "reading": "委買 126 / 委賣 44 張（2.86 倍，收盤快照）",
+              "signal": 1,
+              "why": "收盤時委買明顯多於委賣，下方承接力強"
+            },
+            {
+              "name": "分價量表",
+              "reading": "成交最密集價位 2,595.0（326 張；內 102／外 164）",
+              "signal": -1,
+              "why": "收盤落在成交密集區之下，該區轉為上方壓力"
+            },
+            {
+              "name": "平均每筆張數",
+              "reading": "1.9 張／筆（1,516 筆）",
+              "signal": 0,
+              "why": "免費資料只有全日總筆數，無法分辨大單是買是賣，僅供參考"
+            },
+            {
+              "name": "OBV 價量",
+              "reading": "20 日股價 +10.4%，OBV 上升",
+              "signal": 1,
+              "why": "價格與 OBV 同向，量能確認趨勢"
+            },
+            {
+              "name": "CDP／關卡",
+              "reading": "收盤位於 NL 之上（CDP 2,590.0、NH 2,695.0、NL 2,495.0）；跌破開盤 30 分低點",
+              "signal": -1,
+              "why": "收在 CDP 之下或跌破開盤區間，屬假突破或轉弱"
+            },
+            {
+              "name": "盤後三大法人",
+              "reading": "外資 -482、投信 +486、自營 -57（合計 -53 張）",
+              "signal": -1,
+              "why": "法人賣超：盤中拉抬可能是掩護出貨"
+            },
+            {
+              "name": "大單明細／券商分點",
+              "reading": "—",
+              "signal": null,
+              "why": "需逐筆或分點資料（FinMind Sponsor），免費來源無法提供"
+            }
+          ],
+          "verdict": "交叉驗證 2 項支持多方、4 項支持空方：偏向「掩護出貨／賣壓未消」",
+          "verdict_tone": "bear",
+          "caveat": "內外盤只反映誰主動成交；五檔只有收盤快照、看不到盤中撤單；大單明細與券商分點需付費資料。以上為推論，建議搭配後續幾日確認。"
         }
       },
       "compare": {
@@ -29547,8 +31694,8 @@
           {
             "anchor": "60 日低點",
             "since": "2026-07-20",
-            "vwap": 2189.3,
-            "close_vs_pct": 16.7
+            "vwap": 2187.93,
+            "close_vs_pct": 16.78
           },
           {
             "anchor": "60 日高點",
@@ -29559,8 +31706,8 @@
           {
             "anchor": "60 日起點",
             "since": "2026-07-08",
-            "vwap": 2157.53,
-            "close_vs_pct": 18.42
+            "vwap": 2156.16,
+            "close_vs_pct": 18.5
           }
         ],
         "avwap_above": 2,
@@ -33587,6 +35734,209 @@
         "inner_volume": 1513,
         "outer_volume": 852,
         "fugle_volume": 2411,
+        "transactions": 1331,
+        "book_bids": [
+          {
+            "price": 2080,
+            "size": 12
+          },
+          {
+            "price": 2075,
+            "size": 40
+          },
+          {
+            "price": 2070,
+            "size": 35
+          },
+          {
+            "price": 2065,
+            "size": 25
+          },
+          {
+            "price": 2060,
+            "size": 28
+          }
+        ],
+        "book_asks": [
+          {
+            "price": 2085,
+            "size": 3
+          },
+          {
+            "price": 2090,
+            "size": 15
+          },
+          {
+            "price": 2095,
+            "size": 13
+          },
+          {
+            "price": 2100,
+            "size": 31
+          },
+          {
+            "price": 2105,
+            "size": 11
+          }
+        ],
+        "price_volumes": [
+          {
+            "price": 2150,
+            "volume": 9,
+            "at_bid": 5,
+            "at_ask": 4
+          },
+          {
+            "price": 2145,
+            "volume": 22,
+            "at_bid": 5,
+            "at_ask": 17
+          },
+          {
+            "price": 2140,
+            "volume": 30,
+            "at_bid": 13,
+            "at_ask": 17
+          },
+          {
+            "price": 2135,
+            "volume": 39,
+            "at_bid": 14,
+            "at_ask": 25
+          },
+          {
+            "price": 2130,
+            "volume": 40,
+            "at_bid": 14,
+            "at_ask": 26
+          },
+          {
+            "price": 2125,
+            "volume": 111,
+            "at_bid": 25,
+            "at_ask": 40
+          },
+          {
+            "price": 2120,
+            "volume": 76,
+            "at_bid": 45,
+            "at_ask": 31
+          },
+          {
+            "price": 2115,
+            "volume": 70,
+            "at_bid": 45,
+            "at_ask": 25
+          },
+          {
+            "price": 2110,
+            "volume": 19,
+            "at_bid": 18,
+            "at_ask": 1
+          },
+          {
+            "price": 2105,
+            "volume": 40,
+            "at_bid": 20,
+            "at_ask": 20
+          },
+          {
+            "price": 2100,
+            "volume": 35,
+            "at_bid": 32,
+            "at_ask": 3
+          },
+          {
+            "price": 2095,
+            "volume": 19,
+            "at_bid": 15,
+            "at_ask": 4
+          },
+          {
+            "price": 2090,
+            "volume": 52,
+            "at_bid": 51,
+            "at_ask": 1
+          },
+          {
+            "price": 2085,
+            "volume": 61,
+            "at_bid": 11,
+            "at_ask": 50
+          },
+          {
+            "price": 2080,
+            "volume": 350,
+            "at_bid": 250,
+            "at_ask": 100
+          },
+          {
+            "price": 2075,
+            "volume": 158,
+            "at_bid": 108,
+            "at_ask": 50
+          },
+          {
+            "price": 2070,
+            "volume": 72,
+            "at_bid": 55,
+            "at_ask": 17
+          },
+          {
+            "price": 2065,
+            "volume": 107,
+            "at_bid": 40,
+            "at_ask": 67
+          },
+          {
+            "price": 2060,
+            "volume": 193,
+            "at_bid": 146,
+            "at_ask": 47
+          },
+          {
+            "price": 2055,
+            "volume": 94,
+            "at_bid": 66,
+            "at_ask": 28
+          },
+          {
+            "price": 2050,
+            "volume": 75,
+            "at_bid": 37,
+            "at_ask": 38
+          },
+          {
+            "price": 2045,
+            "volume": 130,
+            "at_bid": 69,
+            "at_ask": 61
+          },
+          {
+            "price": 2040,
+            "volume": 192,
+            "at_bid": 103,
+            "at_ask": 89
+          },
+          {
+            "price": 2035,
+            "volume": 301,
+            "at_bid": 230,
+            "at_ask": 71
+          },
+          {
+            "price": 2030,
+            "volume": 111,
+            "at_bid": 91,
+            "at_ask": 20
+          },
+          {
+            "price": 2025,
+            "volume": 5,
+            "at_bid": 5,
+            "at_ask": 0
+          }
+        ],
         "outer_ratio_pct": 36.0,
         "orderflow": {
           "pattern": "aligned",
@@ -33594,14 +35944,67 @@
           "tone": "bear",
           "points": [
             "主動成交的方向與收盤漲跌一致，盤勢沒有明顯背離。",
-            "籌碼面：外資 +308 張、三大法人合計 -679 張。"
+            "籌碼面：外資 +308 張、三大法人合計 -679 張。",
+            "交叉驗證訊號分歧，上方判讀的可信度降低。"
           ],
           "breakdown": {
             "gap_pct": -0.47,
             "continuous_pct": -2.12,
             "auction_pct": 0.0
           },
-          "caveat": "內外盤只反映誰主動成交，看不到委託簿與撤單，以上為推論；建議搭配後續幾日法人與價格確認。"
+          "checks": [
+            {
+              "name": "VWAP 均價",
+              "reading": "收盤 2,080.0 vs 均價 2,071.5（+0.41%）",
+              "signal": 1,
+              "why": "收在均價之上，當日進場者多數獲利，多方守住平均成本"
+            },
+            {
+              "name": "五檔委買委賣",
+              "reading": "委買 140 / 委賣 73 張（1.92 倍，收盤快照）",
+              "signal": -1,
+              "why": "下方大買單墊高 + 內盤大量賣出：主力可能倒貨給下方被動買單（誘多）"
+            },
+            {
+              "name": "分價量表",
+              "reading": "成交最密集價位 2,080.0（350 張；內 250／外 100）",
+              "signal": 1,
+              "why": "內盤賣單打在成交密集區但沒有跌破，收盤守在其上：密集區支撐有效"
+            },
+            {
+              "name": "平均每筆張數",
+              "reading": "1.8 張／筆（1,331 筆）",
+              "signal": 0,
+              "why": "免費資料只有全日總筆數，無法分辨大單是買是賣，僅供參考"
+            },
+            {
+              "name": "OBV 價量",
+              "reading": "20 日股價 +2.5%，OBV 上升",
+              "signal": 1,
+              "why": "價格與 OBV 同向，量能確認趨勢"
+            },
+            {
+              "name": "CDP／關卡",
+              "reading": "收盤位於 NL 之上（CDP 2,171.2、NH 2,207.5、NL 2,062.5）；跌破昨低、跌破開盤 30 分低點",
+              "signal": -1,
+              "why": "收在 CDP 之下或跌破開盤區間，屬假突破或轉弱"
+            },
+            {
+              "name": "盤後三大法人",
+              "reading": "外資 +308、投信 -1,063、自營 +76（合計 -679 張）",
+              "signal": 0,
+              "why": "外資與合計方向不一致"
+            },
+            {
+              "name": "大單明細／券商分點",
+              "reading": "—",
+              "signal": null,
+              "why": "需逐筆或分點資料（FinMind Sponsor），免費來源無法提供"
+            }
+          ],
+          "verdict": "交叉驗證 3 項支持多方、2 項支持空方：訊號分歧，暫不下定論",
+          "verdict_tone": "neutral",
+          "caveat": "內外盤只反映誰主動成交；五檔只有收盤快照、看不到盤中撤單；大單明細與券商分點需付費資料。以上為推論，建議搭配後續幾日確認。"
         }
       },
       "compare": {
@@ -33859,8 +36262,8 @@
           {
             "anchor": "60 日低點",
             "since": "2026-07-14",
-            "vwap": 2093.07,
-            "close_vs_pct": -0.62
+            "vwap": 2093.38,
+            "close_vs_pct": -0.64
           },
           {
             "anchor": "60 日高點",
@@ -33871,8 +36274,8 @@
           {
             "anchor": "60 日起點",
             "since": "2026-07-08",
-            "vwap": 2073.68,
-            "close_vs_pct": 0.3
+            "vwap": 2073.94,
+            "close_vs_pct": 0.29
           }
         ],
         "avwap_above": 1,
@@ -37791,6 +40194,203 @@
         "inner_volume": 21567,
         "outer_volume": 29580,
         "fugle_volume": 51487,
+        "transactions": 8491,
+        "book_bids": [
+          {
+            "price": 112.85,
+            "size": 82
+          },
+          {
+            "price": 112.8,
+            "size": 818
+          },
+          {
+            "price": 112.75,
+            "size": 1257
+          },
+          {
+            "price": 112.7,
+            "size": 4127
+          },
+          {
+            "price": 112.65,
+            "size": 1685
+          }
+        ],
+        "book_asks": [
+          {
+            "price": 112.9,
+            "size": 153
+          },
+          {
+            "price": 112.95,
+            "size": 454
+          },
+          {
+            "price": 113,
+            "size": 1613
+          },
+          {
+            "price": 113.05,
+            "size": 369
+          },
+          {
+            "price": 113.1,
+            "size": 510
+          }
+        ],
+        "price_volumes": [
+          {
+            "price": 112.9,
+            "volume": 3223,
+            "at_bid": 2,
+            "at_ask": 3221
+          },
+          {
+            "price": 112.85,
+            "volume": 1912,
+            "at_bid": 1445,
+            "at_ask": 467
+          },
+          {
+            "price": 112.8,
+            "volume": 669,
+            "at_bid": 343,
+            "at_ask": 326
+          },
+          {
+            "price": 112.75,
+            "volume": 477,
+            "at_bid": 28,
+            "at_ask": 449
+          },
+          {
+            "price": 112.7,
+            "volume": 968,
+            "at_bid": 24,
+            "at_ask": 944
+          },
+          {
+            "price": 112.65,
+            "volume": 796,
+            "at_bid": 207,
+            "at_ask": 589
+          },
+          {
+            "price": 112.6,
+            "volume": 388,
+            "at_bid": 46,
+            "at_ask": 342
+          },
+          {
+            "price": 112.55,
+            "volume": 375,
+            "at_bid": 49,
+            "at_ask": 326
+          },
+          {
+            "price": 112.5,
+            "volume": 2682,
+            "at_bid": 270,
+            "at_ask": 2412
+          },
+          {
+            "price": 112.45,
+            "volume": 1189,
+            "at_bid": 71,
+            "at_ask": 1118
+          },
+          {
+            "price": 112.4,
+            "volume": 1701,
+            "at_bid": 549,
+            "at_ask": 1152
+          },
+          {
+            "price": 112.35,
+            "volume": 956,
+            "at_bid": 378,
+            "at_ask": 578
+          },
+          {
+            "price": 112.3,
+            "volume": 3027,
+            "at_bid": 514,
+            "at_ask": 2513
+          },
+          {
+            "price": 112.25,
+            "volume": 6084,
+            "at_bid": 2584,
+            "at_ask": 3500
+          },
+          {
+            "price": 112.2,
+            "volume": 4421,
+            "at_bid": 1957,
+            "at_ask": 2124
+          },
+          {
+            "price": 112.15,
+            "volume": 2434,
+            "at_bid": 831,
+            "at_ask": 1603
+          },
+          {
+            "price": 112.1,
+            "volume": 2934,
+            "at_bid": 1686,
+            "at_ask": 1248
+          },
+          {
+            "price": 112.05,
+            "volume": 2915,
+            "at_bid": 1437,
+            "at_ask": 1478
+          },
+          {
+            "price": 112,
+            "volume": 4463,
+            "at_bid": 2542,
+            "at_ask": 1921
+          },
+          {
+            "price": 111.95,
+            "volume": 3221,
+            "at_bid": 1821,
+            "at_ask": 1400
+          },
+          {
+            "price": 111.9,
+            "volume": 2780,
+            "at_bid": 2041,
+            "at_ask": 739
+          },
+          {
+            "price": 111.85,
+            "volume": 1588,
+            "at_bid": 1057,
+            "at_ask": 531
+          },
+          {
+            "price": 111.8,
+            "volume": 1918,
+            "at_bid": 1430,
+            "at_ask": 488
+          },
+          {
+            "price": 111.75,
+            "volume": 354,
+            "at_bid": 243,
+            "at_ask": 111
+          },
+          {
+            "price": 111.7,
+            "volume": 12,
+            "at_bid": 12,
+            "at_ask": 0
+          }
+        ],
         "outer_ratio_pct": 57.8,
         "orderflow": {
           "pattern": "aligned",
@@ -37805,7 +40405,59 @@
             "continuous_pct": 0.53,
             "auction_pct": 0.09
           },
-          "caveat": "內外盤只反映誰主動成交，看不到委託簿與撤單，以上為推論；建議搭配後續幾日法人與價格確認。"
+          "checks": [
+            {
+              "name": "VWAP 均價",
+              "reading": "收盤 112.9 vs 均價 112.2（+0.58%）",
+              "signal": 1,
+              "why": "站上均價且外盤比 >55%，有效的多方推升"
+            },
+            {
+              "name": "五檔委買委賣",
+              "reading": "委買 7,969 / 委賣 3,099 張（2.57 倍，收盤快照）",
+              "signal": 1,
+              "why": "收盤時委買明顯多於委賣，下方承接力強"
+            },
+            {
+              "name": "分價量表",
+              "reading": "成交最密集價位 112.2（6,084 張；內 2,584／外 3,500）",
+              "signal": 0,
+              "why": "密集區之下以外盤為主，未見賣壓測試支撐"
+            },
+            {
+              "name": "平均每筆張數",
+              "reading": "6.1 張／筆（8,491 筆）",
+              "signal": 0,
+              "why": "免費資料只有全日總筆數，無法分辨大單是買是賣，僅供參考"
+            },
+            {
+              "name": "OBV 價量",
+              "reading": "20 日股價 +4.1%，OBV 上升",
+              "signal": 1,
+              "why": "價格與 OBV 同向，量能確認趨勢"
+            },
+            {
+              "name": "CDP／關卡",
+              "reading": "收盤位於 NH 之上（CDP 112.3、NH 112.5、NL 111.5）；突破開盤 30 分高點",
+              "signal": 1,
+              "why": "關卡之上且未跌破開盤區間，突破較可信"
+            },
+            {
+              "name": "盤後三大法人",
+              "reading": "外資 -25,199、投信 +130、自營 +5,623（合計 -19,446 張）",
+              "signal": -1,
+              "why": "法人賣超：盤中拉抬可能是掩護出貨"
+            },
+            {
+              "name": "大單明細／券商分點",
+              "reading": "—",
+              "signal": null,
+              "why": "需逐筆或分點資料（FinMind Sponsor），免費來源無法提供"
+            }
+          ],
+          "verdict": "交叉驗證 4 項支持多方、1 項支持空方：偏向「主力吸籌／低接」",
+          "verdict_tone": "bull",
+          "caveat": "內外盤只反映誰主動成交；五檔只有收盤快照、看不到盤中撤單；大單明細與券商分點需付費資料。以上為推論，建議搭配後續幾日確認。"
         }
       },
       "compare": {
