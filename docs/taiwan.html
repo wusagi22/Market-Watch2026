@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>台股監控 · Market Watch 2026</title>
+    <script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
     <style>
       :root {
         color-scheme: light;
@@ -15,8 +16,10 @@
         --ink: #0f172a;
         --up: #dc2626;      /* 台股慣例：紅漲 */
         --up-ink: #b91c1c;
+        --up-soft: #fef2f2;
         --down: #059669;    /* 綠跌 */
         --down-ink: #047857;
+        --down-soft: #ecfdf5;
         --accent: #ea580c;
       }
       * { box-sizing: border-box; }
@@ -38,33 +41,81 @@
         background: var(--card); border: 1px solid var(--line); border-radius: 12px;
         box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06); margin-bottom: 20px; overflow: hidden;
       }
-      .card-head { padding: 18px 20px 0; display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: baseline; }
-      .card-head h2 { margin: 0; font-size: 1.15rem; }
-      .card-head .meta { color: var(--muted); font-size: 0.82rem; }
-      .card-body { padding: 16px 20px 20px; }
-      .stock-hero { border-color: #fed7aa; background: linear-gradient(180deg, #fff7ed 0%, #fff 60%); }
+      .card-body { padding: 18px 20px 20px; }
+      .card-head { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+      .card-head h2, .card-head h3 { margin: 0; }
+      .card-head h2 { font-size: 1.2rem; }
+      .card-head h3 { font-size: 1rem; }
+      .meta { color: var(--muted); font-size: 0.8rem; }
+      .hint { margin: -6px 0 12px; font-size: 0.78rem; color: var(--muted); line-height: 1.5; }
+      .stock-hero { border-color: #fed7aa; background: linear-gradient(180deg, #fff7ed 0%, #fff 55%); }
+      .stock-title { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
+      .stock-title .px { font-size: 2rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+      .stock-title .chg { font-size: 1rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 
       .tiles { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
       .tile { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
       .tile .k { font-size: 0.75rem; color: var(--muted); }
-      .tile .v { font-size: 1.2rem; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
+      .tile .v { font-size: 1.15rem; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
       .tile .s { font-size: 0.75rem; color: var(--muted); margin-top: 2px; font-variant-numeric: tabular-nums; }
       .up { color: var(--up-ink); }
       .down { color: var(--down-ink); }
 
-      .signals { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
-      .badge {
-        display: inline-flex; padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
-        background: #fffbeb; color: #b45309; border: 1px solid #fde68a;
+      /* 綜合判讀 */
+      .verdict { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 14px; }
+      .verdict-badge {
+        flex: none; min-width: 76px; text-align: center; padding: 10px 12px; border-radius: 12px;
+        font-weight: 800; font-size: 1.1rem; border: 1px solid var(--line); background: #f1f5f9; color: #334155;
       }
-      .badge-calm { background: #f1f5f9; color: #475569; border-color: var(--line); }
+      .verdict-badge.bull { background: var(--up-soft); color: var(--up-ink); border-color: #fecaca; }
+      .verdict-badge.bear { background: var(--down-soft); color: var(--down-ink); border-color: #a7f3d0; }
+      .verdict-badge small { display: block; font-size: 0.7rem; font-weight: 600; opacity: 0.8; }
+      .verdict p { margin: 0; line-height: 1.65; font-size: 0.93rem; }
+      .sections { display: grid; gap: 8px; }
+      .sec { display: grid; grid-template-columns: 64px 56px 1fr; gap: 10px; align-items: baseline; font-size: 0.88rem; line-height: 1.55; padding: 8px 0; border-top: 1px solid #f1f5f9; }
+      .sec .area { font-weight: 700; }
+      .tone { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; text-align: center; }
+      .tone.bull { background: var(--up-soft); color: var(--up-ink); }
+      .tone.bear { background: var(--down-soft); color: var(--down-ink); }
+      .tone.neutral { background: #f1f5f9; color: #475569; }
+      .watch { margin-top: 12px; font-size: 0.85rem; color: #334155; }
+      .disclaimer { margin-top: 10px; font-size: 0.75rem; color: var(--muted); }
+
+      /* tabs */
+      .tabs { display: inline-flex; gap: 2px; background: #f1f5f9; border-radius: 999px; padding: 3px; }
+      .tabs button {
+        border: 0; background: transparent; padding: 6px 14px; border-radius: 999px; font-size: 0.85rem;
+        font-weight: 600; color: var(--muted); cursor: pointer;
+      }
+      .tabs button.on { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12); }
+      .kchart { width: 100%; height: 360px; }
+      .legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.75rem; color: var(--muted); margin-top: 8px; }
+      .legend i { display: inline-block; width: 12px; height: 2px; vertical-align: middle; margin-right: 4px; }
+
+      /* 指標解讀 chips */
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+      .chip { display: inline-flex; gap: 6px; align-items: center; padding: 6px 10px; border-radius: 8px; font-size: 0.84rem; border: 1px solid var(--line); background: #fff; }
+      .chip b { font-weight: 700; }
+      .chip.bull { background: var(--up-soft); border-color: #fecaca; color: var(--up-ink); }
+      .chip.bear { background: var(--down-soft); border-color: #a7f3d0; color: var(--down-ink); }
+      .kv { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 6px 16px; font-size: 0.82rem; font-variant-numeric: tabular-nums; }
+      .kv div { display: flex; justify-content: space-between; border-bottom: 1px dashed #f1f5f9; padding: 4px 0; }
+      .kv span { color: var(--muted); }
 
       .grid2 { display: grid; gap: 20px; grid-template-columns: 1fr 1fr; }
-      @media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } }
-      .panel h3 { margin: 0 0 4px; font-size: 0.98rem; }
-      .panel .hint { margin: 0 0 12px; font-size: 0.78rem; color: var(--muted); }
+      @media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } .sec { grid-template-columns: 52px 52px 1fr; } }
 
-      /* 正負長條圖（HTML，不會因縮放變形） */
+      /* 籌碼分布 */
+      .profile { display: flex; flex-direction: column-reverse; gap: 1px; }
+      .prow { display: grid; grid-template-columns: 64px 1fr; align-items: center; gap: 8px; font-size: 0.68rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+      .prow .bar { height: 7px; border-radius: 0 3px 3px 0; }
+      .prow.profit .bar { background: #fca5a5; }
+      .prow.loss .bar { background: #6ee7b7; }
+      .prow.now { color: var(--ink); font-weight: 700; }
+      .prow.now .bar { outline: 1.5px solid var(--ink); }
+      .profit-big { font-size: 1.6rem; font-weight: 800; color: var(--up-ink); }
+
+      /* 正負長條圖 */
       .bars { display: flex; align-items: stretch; gap: 3px; height: 140px; }
       .bar-col { flex: 1; display: flex; flex-direction: column; min-width: 0; }
       .bar-half { flex: 1; display: flex; }
@@ -82,14 +133,18 @@
       .rev-yoy { font-size: 0.66rem; font-variant-numeric: tabular-nums; margin-bottom: 3px; white-space: nowrap; }
       .rev-lbl { display: flex; gap: 4px; margin-top: 4px; }
       .rev-lbl span { flex: 1; text-align: center; font-size: 0.66rem; color: var(--muted); min-width: 0; }
-
       @media (max-width: 560px) {
-        /* 13 個月擠不下：手機只標偶數月與最新月 */
         .rev-col:nth-child(even):not(.latest) .rev-yoy { visibility: hidden; }
         .rev-lbl span:nth-child(even):not(:last-child) { visibility: hidden; }
         .rev-yoy, .rev-lbl span { font-size: 0.62rem; }
+        .kchart { height: 300px; }
       }
-      .line-wrap svg { width: 100%; height: 120px; display: block; }
+
+      .line-wrap svg { width: 100%; height: 110px; display: block; }
+
+      /* 估值位階 */
+      .gauge { position: relative; height: 10px; border-radius: 999px; background: linear-gradient(90deg, #6ee7b7, #e2e8f0 50%, #fca5a5); margin: 12px 0 6px; }
+      .gauge i { position: absolute; top: -4px; width: 4px; height: 18px; background: var(--ink); border-radius: 2px; transform: translateX(-50%); }
 
       table { width: 100%; border-collapse: collapse; font-size: 0.86rem; font-variant-numeric: tabular-nums; }
       th, td { padding: 8px 10px; text-align: right; border-bottom: 1px solid #f1f5f9; white-space: nowrap; }
@@ -97,9 +152,15 @@
       th { font-size: 0.75rem; color: var(--muted); font-weight: 600; background: #f8fafc; }
       .table-scroll { overflow-x: auto; }
 
-      .empty { color: var(--muted); font-size: 0.9rem; padding: 20px; }
+      .news { list-style: none; margin: 0; padding: 0; }
+      .news li { padding: 10px 0; border-top: 1px solid #f1f5f9; font-size: 0.9rem; line-height: 1.5; }
+      .news li:first-child { border-top: 0; }
+      .news a { color: var(--ink); text-decoration: none; }
+      .news a:hover { text-decoration: underline; }
+      .news .m { display: block; font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+
+      .empty { color: var(--muted); font-size: 0.88rem; padding: 12px 0; }
       .foot { color: var(--muted); font-size: 0.8rem; line-height: 1.7; }
-      .foot a { color: inherit; }
     </style>
   </head>
   <body>
@@ -118,134 +179,313 @@
       <div id="stocks"></div>
       <div class="card">
         <div class="card-body foot">
-          <strong>資料與更新</strong><br />
-          資料來源 FinMind（三大法人、融資融券、收盤價、月營收）。每個交易日 22:22（台北／新加坡時間）自動更新；
-          月營收每月 10 日前公布後會出現在下一次更新。顏色採台股慣例：<span class="up">紅＝買超／上漲</span>、<span class="down">綠＝賣超／下跌</span>。
-          數量單位為「張」（1 張＝1,000 股）。本頁僅供研究參考，不構成投資建議。
+          <strong>資料與方法</strong><br />
+          FinMind：日線、三大法人、融資融券、借券賣出、本益比、月營收、新聞；Yahoo Finance：TSM ADR 與美元/台幣。
+          每個交易日 22:22（台北／新加坡）自動更新。<br />
+          籌碼分布是以近 120 日每根 K 棒成交量攤入價格區間的<strong>估算</strong>，不是真實持股成本；
+          moomoo 的大單/中單/小單需要逐筆成交資料，這裡以三大法人與融資代替。
+          ADR 溢價＝TSM × 匯率 ÷（5 × 台股收盤）− 1，美台收盤時間不同，日間會有誤差。<br />
+          顏色採台股慣例：<span class="up">紅＝上漲／買超／偏多</span>、<span class="down">綠＝下跌／賣超／偏空</span>。
+          綜合判讀為規則式自動產生，僅供研究參考，不構成投資建議。
         </div>
       </div>
     </main>
 
     <script>
       const $ = (id) => document.getElementById(id);
+      const UP = "#dc2626", DOWN = "#059669";
 
       function esc(t) {
-        return String(t ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        return String(t ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
       }
       function num(v, digits = 0, suffix = "", signed = true) {
         if (typeof v !== "number" || Number.isNaN(v)) return "—";
         const sign = signed && v > 0 ? "+" : "";
         return `${sign}${v.toLocaleString("zh-TW", { minimumFractionDigits: digits, maximumFractionDigits: digits })}${suffix}`;
       }
+      const plain = (v, d = 0, s = "") => num(v, d, s, false);
       function tone(v) {
         if (typeof v !== "number" || v === 0) return "";
         return v > 0 ? "up" : "down";
       }
+      const TONE_LABEL = { bull: "偏多", bear: "偏空", neutral: "中性" };
       function tile(k, v, cls, s) {
         return `<div class="tile"><div class="k">${esc(k)}</div><div class="v ${cls}">${esc(v)}</div>${s ? `<div class="s">${esc(s)}</div>` : ""}</div>`;
       }
+      function tabs(id, items, on) {
+        return `<div class="tabs" data-tabs="${id}">${items.map(([k, label]) =>
+          `<button type="button" data-k="${k}" class="${k === on ? "on" : ""}">${esc(label)}</button>`).join("")}</div>`;
+      }
+      function bindTabs(id, onChange) {
+        const el = document.querySelector(`[data-tabs="${id}"]`);
+        if (!el) return;
+        el.addEventListener("click", (e) => {
+          const b = e.target.closest("button");
+          if (!b) return;
+          el.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b));
+          onChange(b.dataset.k);
+        });
+      }
 
-      function divergingBars(rows, key) {
-        if (!rows.length) return '<p class="empty">無資料</p>';
+      // ---------------- 圖表元件
+      function divergingBars(rows, key, labelKey = "t") {
+        if (!rows || !rows.length) return '<p class="empty">無資料</p>';
         const max = Math.max(1, ...rows.map((r) => Math.abs(r[key] || 0)));
         const cols = rows.map((r) => {
           const v = r[key] || 0;
           const h = `${(Math.abs(v) / max) * 100}%`;
-          const title = `${r.date}：${num(v)} 張`;
-          return `<div class="bar-col" title="${esc(title)}">
+          return `<div class="bar-col" title="${esc(`${r[labelKey]}：${num(v)} 張`)}">
             <div class="bar-half top">${v > 0 ? `<div class="bar pos" style="height:${h}"></div>` : ""}</div>
-            <div class="bar-half bottom">${v < 0 ? `<div class="bar neg" style="height:${h}"></div>` : ""}</div>
-          </div>`;
+            <div class="bar-half bottom">${v < 0 ? `<div class="bar neg" style="height:${h}"></div>` : ""}</div></div>`;
         }).join("");
-        return `<div class="bars" role="img" aria-label="每日買賣超">${cols}</div>
-          <div class="axis"><span>${esc(rows[0].date.slice(5))}</span><span>最大 ${num(max, 0, " 張", false)}</span><span>${esc(rows.at(-1).date.slice(5))}</span></div>`;
+        return `<div class="bars" role="img" aria-label="買賣超">${cols}</div>
+          <div class="axis"><span>${esc(rows[0][labelKey])}</span><span>最大 ${plain(max, 0, " 張")}</span><span>${esc(rows.at(-1)[labelKey])}</span></div>`;
       }
-
-      function lineChart(rows, key) {
-        const vals = rows.map((r) => r[key]).filter((v) => typeof v === "number");
-        if (vals.length < 2) return '<p class="empty">無資料</p>';
+      function lineChart(rows, key, color = "#ea580c", fill = "#ffedd5", labelKey = "t", unit = "") {
+        const pts0 = (rows || []).filter((r) => typeof r[key] === "number");
+        if (pts0.length < 2) return '<p class="empty">無資料</p>';
+        const vals = pts0.map((r) => r[key]);
         const min = Math.min(...vals), max = Math.max(...vals), span = max - min || 1;
         const pts = vals.map((v, i) => `${((i / (vals.length - 1)) * 100).toFixed(2)},${(95 - ((v - min) / span) * 90).toFixed(2)}`);
-        const area = `0,100 ${pts.join(" ")} 100,100`;
-        return `<div class="line-wrap"><svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="融資餘額走勢">
-            <polygon points="${area}" fill="#ffedd5" />
-            <polyline points="${pts.join(" ")}" fill="none" stroke="#ea580c" stroke-width="1.6" vector-effect="non-scaling-stroke" />
+        return `<div class="line-wrap"><svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img">
+            <polygon points="0,100 ${pts.join(" ")} 100,100" fill="${fill}" />
+            <polyline points="${pts.join(" ")}" fill="none" stroke="${color}" stroke-width="1.6" vector-effect="non-scaling-stroke" />
           </svg></div>
-          <div class="axis"><span>${esc(rows[0].date.slice(5))}</span><span>低 ${num(min, 0, "", false)}／高 ${num(max, 0, "", false)} 張</span><span>${esc(rows.at(-1).date.slice(5))}</span></div>`;
+          <div class="axis"><span>${esc(String(pts0[0][labelKey]).slice(5))}</span><span>低 ${plain(min, unit === "%" ? 1 : 0, unit)}／高 ${plain(max, unit === "%" ? 1 : 0, unit)}</span><span>${esc(String(pts0.at(-1)[labelKey]).slice(5))}</span></div>`;
       }
-
       function revenueChart(hist) {
-        if (!hist.length) return '<p class="empty">無資料</p>';
+        if (!hist || !hist.length) return '<p class="empty">無資料</p>';
         const max = Math.max(...hist.map((h) => h.revenue_100m_twd || 0)) || 1;
-        const cols = hist.map((h, i) => {
-          const latest = i === hist.length - 1 ? " latest" : "";
-          const title = `${h.month}：${num(h.revenue_100m_twd, 1, " 億", false)}，YoY ${num(h.yoy_pct, 1, "%")}`;
-          return `<div class="rev-col${latest}" title="${esc(title)}">
+        const cols = hist.map((h, i) => `<div class="rev-col${i === hist.length - 1 ? " latest" : ""}" title="${esc(`${h.month}：${plain(h.revenue_100m_twd, 1, " 億")}，YoY ${num(h.yoy_pct, 1, "%")}`)}">
             <div class="rev-yoy ${tone(h.yoy_pct)}">${typeof h.yoy_pct === "number" ? num(h.yoy_pct, 0, "%") : ""}</div>
-            <div class="rev-bar" style="height:${((h.revenue_100m_twd || 0) / max) * 80}%"></div>
-          </div>`;
-        }).join("");
+            <div class="rev-bar" style="height:${((h.revenue_100m_twd || 0) / max) * 80}%"></div></div>`).join("");
         const labels = hist.map((h) => `<span>${esc(h.month.slice(2).replace("-", "/"))}</span>`).join("");
         return `<div class="rev-bars" role="img" aria-label="月營收">${cols}</div><div class="rev-lbl">${labels}</div>`;
       }
+      function profileChart(ch) {
+        if (!ch || !ch.profile) return '<p class="empty">無資料</p>';
+        const max = Math.max(...ch.profile.map((x) => x.v)) || 1;
+        let nowIdx = 0;
+        ch.profile.forEach((x, i) => { if (x.p <= ch.close) nowIdx = i; });
+        const rows = ch.profile.map((x, i) => `<div class="prow ${x.p <= ch.close ? "profit" : "loss"}${i === nowIdx ? " now" : ""}">
+            <span>${i % 4 === 0 || i === nowIdx ? plain(x.p, 0) : ""}${i === nowIdx ? " ◀" : ""}</span>
+            <div class="bar" style="width:${(x.v / max) * 100}%"></div></div>`).join("");
+        return `<div class="profile">${rows}</div>`;
+      }
 
-      function instTable(rows) {
-        const body = rows.slice(-10).reverse().map((r) => `<tr>
-          <td>${esc(r.date.slice(5))}</td>
-          <td class="${tone(r.foreign)}">${num(r.foreign)}</td>
-          <td class="${tone(r.trust)}">${num(r.trust)}</td>
-          <td class="${tone(r.dealer)}">${num(r.dealer)}</td>
-          <td class="${tone(r.total)}"><strong>${num(r.total)}</strong></td></tr>`).join("");
-        return `<div class="table-scroll"><table><thead><tr><th>日期</th><th>外資</th><th>投信</th><th>自營</th><th>合計</th></tr></thead><tbody>${body}</tbody></table></div>`;
+      // ---------------- K 線（TradingView Lightweight Charts）
+      function sma(arr, n) {
+        return arr.map((_, i) => i < n - 1 ? null : arr.slice(i - n + 1, i + 1).reduce((a, b) => a + b, 0) / n);
+      }
+      function drawKline(el, bars, showMA) {
+        el.innerHTML = "";
+        if (!window.LightweightCharts) { el.innerHTML = '<p class="empty">圖表元件載入失敗，請重新整理。</p>'; return; }
+        if (!bars || !bars.length) { el.innerHTML = '<p class="empty">無資料</p>'; return; }
+        const chart = LightweightCharts.createChart(el, {
+          autoSize: true,
+          layout: { background: { color: "#ffffff" }, textColor: "#64748b", fontSize: 11 },
+          grid: { vertLines: { color: "#f1f5f9" }, horzLines: { color: "#f1f5f9" } },
+          rightPriceScale: { borderColor: "#e2e8f0" },
+          timeScale: { borderColor: "#e2e8f0" },
+          crosshair: { mode: 0 },
+          handleScroll: { vertTouchDrag: false },
+        });
+        const candle = chart.addCandlestickSeries({
+          upColor: UP, downColor: DOWN, borderUpColor: UP, borderDownColor: DOWN, wickUpColor: UP, wickDownColor: DOWN,
+        });
+        candle.setData(bars.map((b) => ({ time: b.t, open: b.o, high: b.h, low: b.l, close: b.c })));
+        const vol = chart.addHistogramSeries({ priceScaleId: "vol", priceFormat: { type: "volume" }, lastValueVisible: false, priceLineVisible: false });
+        chart.priceScale("vol").applyOptions({ scaleMargins: { top: 0.8, bottom: 0 } });
+        candle.priceScale().applyOptions({ scaleMargins: { top: 0.06, bottom: 0.25 } });
+        vol.setData(bars.map((b) => ({ time: b.t, value: b.v, color: b.c >= b.o ? "rgba(220,38,38,.45)" : "rgba(5,150,105,.45)" })));
+        if (showMA) {
+          const closes = bars.map((b) => b.c);
+          [[5, "#f59e0b"], [20, "#8b5cf6"], [60, "#0ea5e9"]].forEach(([n, color]) => {
+            const s = chart.addLineSeries({ color, lineWidth: 1, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false });
+            s.setData(sma(closes, n).map((v, i) => v == null ? null : { time: bars[i].t, value: v }).filter(Boolean));
+          });
+        }
+        chart.timeScale().fitContent();
+      }
+
+      // ---------------- 區塊
+      function heroCard(sid, d) {
+        const p = d.price || {}, inst = d.institutional || {}, m = d.margin || {}, rv = d.revenue || {}, L = inst.latest || {};
+        const ind = d.indicators || {}, rng = ind.range_52w || {};
+        const tiles = [
+          tile("成交量", typeof p.volume_lots === "number" ? `${p.volume_lots.toLocaleString("zh-TW")} 張` : "—", "",
+            typeof p.volume_vs_20d_avg === "number" ? `20 日均量的 ${p.volume_vs_20d_avg} 倍` : ""),
+          tile("52 週區間", rng.high ? `${plain(rng.low)} – ${plain(rng.high)}` : "—", "", rng.high ? `距高點 ${num(rng.from_high_pct, 1, "%")}` : ""),
+          tile(`三大法人 ${inst.date ? inst.date.slice(5) : ""}`, `${num(L.total)} 張`, tone(L.total), `外資 ${num(L.foreign)}｜投信 ${num(L.trust)}｜自營 ${num(L.dealer)}`),
+          tile("外資 20 日", `${num(inst.foreign_20d)} 張`, tone(inst.foreign_20d), `5日 ${num(inst.foreign_5d)}｜連續 ${num(inst.foreign_streak)} 日`),
+          tile("融資餘額", typeof m.margin_balance === "number" ? `${m.margin_balance.toLocaleString("zh-TW")} 張` : "—", "", `20日 ${num(m.margin_chg_20d_pct, 1, "%")}`),
+          tile(`月營收 ${rv.month || ""}`, `YoY ${num(rv.yoy_pct, 1, "%")}`, tone(rv.yoy_pct), `${plain(rv.revenue_100m_twd, 0, " 億")}｜累計 ${num(rv.ytd_yoy_pct, 1, "%")}`),
+        ].join("");
+        const pxTone = tone(p.chg_1d_pct);
+        return `<section class="card stock-hero"><div class="card-body">
+          <div class="stock-title">
+            <h2 style="margin:0;font-size:1.25rem">${esc(sid)} ${esc(d.name || "")}</h2>
+            <span class="px ${pxTone}">${typeof p.close === "number" ? p.close.toLocaleString("zh-TW") : "—"}</span>
+            <span class="chg ${pxTone}">${num(p.chg_1d_pct, 2, "%")}</span>
+            <span class="meta">${esc(p.date || "")}｜5日 ${num(p.chg_5d_pct, 2, "%")}｜20日 ${num(p.chg_20d_pct, 2, "%")}</span>
+          </div>
+          <div class="tiles">${tiles}</div></div></section>`;
+      }
+
+      function analysisCard(an) {
+        if (!an || !an.sections) return "";
+        const cls = an.overall === "偏多" ? "bull" : an.overall === "偏空" ? "bear" : "";
+        const secs = an.sections.map((s) => `<div class="sec"><span class="area">${esc(s.area)}</span>
+          <span class="tone ${s.tone}">${TONE_LABEL[s.tone]}</span><span>${esc(s.text)}</span></div>`).join("");
+        return `<section class="card"><div class="card-body">
+          <div class="card-head"><h3>🧭 綜合判讀</h3><span class="meta">規則式，每日更新</span></div>
+          <div class="verdict"><div class="verdict-badge ${cls}">${esc(an.overall)}<small>分數 ${num(an.score)}</small></div>
+            <p>${esc(an.summary)}</p></div>
+          <div class="sections">${secs}</div>
+          ${an.watch && an.watch.length ? `<div class="watch">📍 觀察價位：${esc(an.watch.join("、"))}</div>` : ""}
+          <div class="disclaimer">${esc(an.disclaimer || "")}</div></div></section>`;
+      }
+
+      function klineCard(sid) {
+        return `<section class="card"><div class="card-body">
+          <div class="card-head"><h3>K 線</h3>${tabs(`k-${sid}`, [["daily", "日K"], ["weekly", "週K"], ["monthly", "月K"]], "daily")}</div>
+          <div class="kchart" id="kchart-${sid}"></div>
+          <div class="legend" id="klegend-${sid}"><span><i style="background:#f59e0b"></i>MA5</span><span><i style="background:#8b5cf6"></i>MA20</span><span><i style="background:#0ea5e9"></i>MA60</span></div>
+        </div></section>`;
+      }
+
+      function indicatorCard(ind) {
+        if (!ind || !ind.readings) return "";
+        const bull = ind.readings.filter((r) => r.tone === "bull").length;
+        const bear = ind.readings.filter((r) => r.tone === "bear").length;
+        const chips = ind.readings.map((r) => `<span class="chip ${r.tone}"><b>${esc(r.name)}</b>${esc(r.label)}</span>`).join("");
+        const ma = ind.ma || {}, mc = ind.macd || {}, kd = ind.kd || {}, bb = ind.boll || {};
+        const kv = [
+          ["MA5", plain(ma.ma5, 1)], ["MA20", plain(ma.ma20, 1)], ["MA60", plain(ma.ma60, 1)], ["MA240", plain(ma.ma240, 1)],
+          ["MACD DIF", num(mc.dif, 2)], ["MACD 柱", num(mc.hist, 2)], ["RSI(6)", plain(ind.rsi6, 1)], ["RSI(14)", plain(ind.rsi14, 1)],
+          ["K / D", `${plain(kd.k, 0)} / ${plain(kd.d, 0)}`], ["PSY(12)", plain(ind.psy12, 0)],
+          ["布林上/下", `${plain(bb.upper, 0)} / ${plain(bb.lower, 0)}`], ["量比", plain(ind.vol_ratio_20d, 2)],
+        ].map(([k, v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("");
+        return `<section class="card"><div class="card-body">
+          <div class="card-head"><h3>指標解讀（日線）</h3><span class="meta"><span class="up">${bull} 看好</span>｜<span class="down">${bear} 看淡</span></span></div>
+          <div class="chips">${chips}</div><div class="kv">${kv}</div></div></section>`;
+      }
+
+      function chipsCard(ch) {
+        if (!ch || !ch.profile) return "";
+        return `<section class="card"><div class="card-body">
+          <div class="card-head"><h3>籌碼分布（估算）</h3><span class="meta">近 ${ch.days} 日</span></div>
+          <p class="hint">紅＝成本低於現價（獲利盤），綠＝套牢盤。成交量集中處常成為支撐或壓力。</p>
+          <div class="grid2" style="gap:14px">
+            <div>${profileChart(ch)}</div>
+            <div class="kv" style="grid-template-columns:1fr;align-content:start">
+              <div><span>獲利比例</span><b class="profit-big">${plain(ch.profit_ratio_pct, 1, "%")}</b></div>
+              <div><span>平均成本</span><b>${plain(ch.avg_cost, 1)}</b></div>
+              <div><span>壓力位</span><b class="down">${plain(ch.resistance, 1)}</b></div>
+              <div><span>支撐位</span><b class="up">${plain(ch.support, 1)}</b></div>
+              <div><span>70% 成交區</span><b>${plain(ch.value_area[0], 0)} – ${plain(ch.value_area[1], 0)}</b></div>
+            </div>
+          </div></div></section>`;
+      }
+
+      function flowsCard(sid, fl) {
+        if (!fl || !fl.daily) return "";
+        const s = fl.sum_60d || {};
+        return `<section class="card"><div class="card-body">
+          <div class="card-head"><h3>資金流向（三大法人合計）</h3>${tabs(`f-${sid}`, [["daily", "日"], ["weekly", "週"], ["monthly", "月"]], "daily")}</div>
+          <div id="flows-${sid}">${divergingBars(fl.daily, "total")}</div>
+          <div class="kv" style="margin-top:12px"><div><span>60 日外資</span><b class="${tone(s.foreign)}">${num(s.foreign)}</b></div>
+            <div><span>60 日投信</span><b class="${tone(s.trust)}">${num(s.trust)}</b></div>
+            <div><span>60 日自營</span><b class="${tone(s.dealer)}">${num(s.dealer)}</b></div>
+            <div><span>60 日合計</span><b class="${tone(s.total)}">${num(s.total)}</b></div></div>
+        </div></section>`;
+      }
+
+      function shortCard(d) {
+        const sh = d.short || {}, m = d.margin || {};
+        if (!sh.history && !m.history) return "";
+        return `<section class="card"><div class="card-body">
+          <div class="card-head"><h3>放空數據</h3><span class="meta">${esc(sh.date || "")}</span></div>
+          <p class="hint">借券賣出多為法人放空或避險；快速增加代表空方加碼。</p>
+          <div class="kv" style="margin-bottom:10px">
+            <div><span>借券賣出餘額</span><b>${plain(sh.sbl_short, 0, " 張")}</b></div>
+            <div><span>20 日變化</span><b class="${tone(-(sh.sbl_chg_20d_pct || 0))}">${num(sh.sbl_chg_20d_pct, 1, "%")}</b></div>
+            <div><span>融券餘額</span><b>${plain(sh.margin_short ?? m.short_balance, 0, " 張")}</b></div>
+            <div><span>券資比</span><b>${plain(m.short_margin_ratio_pct, 2, "%")}</b></div>
+          </div>
+          ${lineChart(sh.history, "sbl", "#059669", "#d1fae5")}
+        </div></section>`;
+      }
+
+      function marginCard(m) {
+        if (!m || !m.history) return "";
+        const rows = m.history.map((x) => ({ t: x.date, margin: x.margin }));
+        return `<section class="card"><div class="card-body">
+          <div class="card-head"><h3>融資餘額</h3><span class="meta">20日 ${num(m.margin_chg_20d_pct, 1, "%")}</span></div>
+          <p class="hint">散戶槓桿；外資賣超時融資增加，通常代表籌碼由法人流向散戶。</p>
+          ${lineChart(rows, "margin")}</div></section>`;
+      }
+
+      function valuationCard(v, adr) {
+        if (!v.per && !adr.premium_pct) return "";
+        const vHtml = v.per ? `<div class="card-head"><h3>估值位階</h3><span class="meta">${esc(v.date || "")}</span></div>
+          <div class="kv"><div><span>本益比</span><b>${plain(v.per, 1)} 倍</b></div><div><span>股價淨值比</span><b>${plain(v.pbr, 2)}</b></div>
+            <div><span>殖利率</span><b>${plain(v.dividend_yield, 2, "%")}</b></div><div><span>5 年百分位</span><b>${plain(v.per_percentile_5y, 0)}</b></div></div>
+          <div class="gauge" title="近 5 年本益比位階"><i style="left:${v.per_percentile_5y}%"></i></div>
+          <div class="axis"><span>低 ${plain(v.per_range_5y[0], 1)}</span><span>中位 ${plain(v.per_range_5y[1], 1)}</span><span>高 ${plain(v.per_range_5y[2], 1)}</span></div>` : "";
+        const aHtml = adr.premium_pct != null ? `<div class="card-head" style="margin-top:18px"><h3>${esc(adr.symbol || "ADR")} 溢價</h3><span class="meta">ADR ${plain(adr.adr_close, 2)} USD｜匯率 ${plain(adr.fx, 3)}</span></div>
+          <div class="kv"><div><span>目前溢價</span><b class="${tone(adr.premium_pct - adr.premium_avg_120d)}">${num(adr.premium_pct, 1, "%")}</b></div>
+            <div><span>120 日平均</span><b>${num(adr.premium_avg_120d, 1, "%")}</b></div></div>
+          ${lineChart(adr.history, "p", "#2563eb", "#dbeafe", "t", "%")}` : "";
+        return `<section class="card"><div class="card-body">${vHtml}${aHtml}</div></section>`;
+      }
+
+      function revenueCard(rv) {
+        if (!rv || !rv.history) return "";
+        return `<section class="card"><div class="card-body">
+          <div class="card-head"><h3>月營收與年增率</h3><span class="meta">MoM ${num(rv.mom_pct, 1, "%")}｜近 3 月平均 YoY ${num(rv.avg_yoy_3m_pct, 1, "%")}</span></div>
+          <p class="hint">長條＝營收（億元），上方＝YoY；最右為最新月份</p>${revenueChart(rv.history)}</div></section>`;
+      }
+
+      function instCard(inst) {
+        const rows = (inst && inst.history) || [];
+        if (!rows.length) return "";
+        const body = rows.slice(-10).reverse().map((r) => `<tr><td>${esc(r.date.slice(5))}</td>
+          <td class="${tone(r.foreign)}">${num(r.foreign)}</td><td class="${tone(r.trust)}">${num(r.trust)}</td>
+          <td class="${tone(r.dealer)}">${num(r.dealer)}</td><td class="${tone(r.total)}"><strong>${num(r.total)}</strong></td></tr>`).join("");
+        return `<section class="card"><div class="card-body"><div class="card-head"><h3>三大法人明細（近 10 日）</h3><span class="meta">單位：張</span></div>
+          <div class="table-scroll"><table><thead><tr><th>日期</th><th>外資</th><th>投信</th><th>自營</th><th>合計</th></tr></thead><tbody>${body}</tbody></table></div></div></section>`;
+      }
+
+      function newsCard(news) {
+        if (!news || !news.length) return "";
+        const items = news.map((n) => `<li><a href="${esc(n.link)}" target="_blank" rel="noopener noreferrer">${esc(n.title)}</a>
+          <span class="m">${esc(n.source)}｜${esc(n.date)}</span></li>`).join("");
+        return `<section class="card"><div class="card-body"><div class="card-head"><h3>📰 相關新聞</h3><span class="meta">近 3 日</span></div>
+          <ul class="news">${items}</ul></div></section>`;
       }
 
       function renderStock(sid, d) {
-        const p = d.price || {}, inst = d.institutional || {}, m = d.margin || {}, rv = d.revenue || {};
-        const L = inst.latest || {};
-        const tiles = [
-          tile(`收盤 ${p.date ? p.date.slice(5) : ""}`, typeof p.close === "number" ? p.close.toLocaleString("zh-TW") : "—", tone(p.chg_1d_pct),
-            `日 ${num(p.chg_1d_pct, 2, "%")}｜5日 ${num(p.chg_5d_pct, 2, "%")}｜20日 ${num(p.chg_20d_pct, 2, "%")}`),
-          tile("成交量", typeof p.volume_lots === "number" ? `${p.volume_lots.toLocaleString("zh-TW")} 張` : "—", "",
-            typeof p.volume_vs_20d_avg === "number" ? `為 20 日均量 ${p.volume_vs_20d_avg} 倍` : ""),
-          tile(`三大法人合計 ${inst.date ? inst.date.slice(5) : ""}`, `${num(L.total)} 張`, tone(L.total),
-            `外資 ${num(L.foreign)}｜投信 ${num(L.trust)}｜自營 ${num(L.dealer)}`),
-          tile("外資 20 日累計", `${num(inst.foreign_20d)} 張`, tone(inst.foreign_20d),
-            `5日 ${num(inst.foreign_5d)}｜連續 ${num(inst.foreign_streak)} 日`),
-          tile("融資餘額", typeof m.margin_balance === "number" ? `${m.margin_balance.toLocaleString("zh-TW")} 張` : "—", "",
-            `20日 ${num(m.margin_chg_20d_pct, 2, "%")}｜券資比 ${m.short_margin_ratio_pct ?? "—"}%`),
-          tile(`月營收 ${rv.month || ""}`, `${num(rv.revenue_100m_twd, 0, " 億", false)}`, "",
-            `YoY ${num(rv.yoy_pct, 1, "%")}｜MoM ${num(rv.mom_pct, 1, "%")}｜累計 ${num(rv.ytd_yoy_pct, 1, "%")}`),
-        ].join("");
-        const sig = (d.signals || []).length
-          ? d.signals.map((s) => `<span class="badge">⚠️ ${esc(s)}</span>`).join("")
-          : '<span class="badge badge-calm">目前沒有觸發警示</span>';
-        const instHist = inst.history || [];
-        const marginHist = m.history || [];
-        return `
-          <section class="card stock-hero">
-            <div class="card-head"><h2>${esc(sid)} ${esc(d.name || "")}</h2><span class="meta">資料日 ${esc(inst.date || p.date || "—")}</span></div>
-            <div class="card-body"><div class="tiles">${tiles}</div><div class="signals">${sig}</div></div>
-          </section>
-          <div class="grid2">
-            <section class="card"><div class="card-body panel">
-              <h3>外資每日買賣超</h3><p class="hint">近 ${instHist.length} 個交易日，單位：張</p>
-              ${divergingBars(instHist, "foreign")}
-            </div></section>
-            <section class="card"><div class="card-body panel">
-              <h3>融資餘額</h3><p class="hint">散戶槓桿；快速上升通常代表短線過熱</p>
-              ${lineChart(marginHist, "margin")}
-            </div></section>
-          </div>
-          <div class="grid2">
-            <section class="card"><div class="card-body panel">
-              <h3>月營收與年增率</h3><p class="hint">長條＝營收（億元），上方數字＝YoY；最右為最新月份</p>
-              ${revenueChart(rv.history || [])}
-            </div></section>
-            <section class="card"><div class="card-body panel">
-              <h3>三大法人明細（近 10 日）</h3><p class="hint">單位：張</p>
-              ${instTable(instHist)}
-            </div></section>
-          </div>`;
+        return `${heroCard(sid, d)}${analysisCard(d.analysis)}${klineCard(sid)}
+          <div class="grid2">${indicatorCard(d.indicators)}${chipsCard(d.chips)}</div>
+          <div class="grid2">${flowsCard(sid, d.flows)}${instCard(d.institutional)}</div>
+          <div class="grid2">${marginCard(d.margin)}${shortCard(d)}</div>
+          <div class="grid2">${revenueCard(d.revenue)}${valuationCard(d.valuation || {}, d.adr || {})}</div>
+          ${newsCard(d.news)}`;
+      }
+
+      function afterRender(sid, d) {
+        const el = $(`kchart-${sid}`);
+        if (el) {
+          const k = d.kline || {};
+          drawKline(el, k.daily, true);
+          bindTabs(`k-${sid}`, (tf) => {
+            drawKline(el, k[tf], tf === "daily");
+            $(`klegend-${sid}`).style.visibility = tf === "daily" ? "visible" : "hidden";
+          });
+        }
+        const fl = d.flows || {};
+        bindTabs(`f-${sid}`, (tf) => { $(`flows-${sid}`).innerHTML = divergingBars(fl[tf], "total"); });
       }
 
       async function main() {
@@ -256,13 +496,14 @@
         } catch {}
         if (!report || !report.stocks || !Object.keys(report.stocks).length) {
           $("page-meta").textContent = "尚未產生台股資料。請在 GitHub Actions 執行 TW Semis Monitor。";
-          $("stocks").innerHTML = '<div class="card"><p class="empty">等待首次報告產生…</p></div>';
+          $("stocks").innerHTML = '<div class="card"><div class="card-body"><p class="empty">等待首次報告產生…</p></div></div>';
           return;
         }
-        const n = Object.keys(report.stocks).length;
-        $("page-meta").textContent = `追蹤 ${n} 檔 · 更新 ${report.updatedAt || report.generated_at_tw || "—"}` +
-          (report.errors && report.errors.length ? ` · ⚠️ ${report.errors.length} 個資料集抓取失敗` : "");
-        $("stocks").innerHTML = Object.entries(report.stocks).map(([sid, d]) => renderStock(sid, d)).join("");
+        const entries = Object.entries(report.stocks);
+        $("page-meta").textContent = `追蹤 ${entries.length} 檔 · 更新 ${report.updatedAt || report.generated_at_tw || "—"}` +
+          (report.errors && report.errors.length ? ` · ⚠️ ${report.errors.length} 個資料來源抓取失敗` : "");
+        $("stocks").innerHTML = entries.map(([sid, d]) => renderStock(sid, d)).join("");
+        entries.forEach(([sid, d]) => afterRender(sid, d));
       }
       main();
     </script>
