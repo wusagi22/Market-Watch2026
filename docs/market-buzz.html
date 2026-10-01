@@ -139,6 +139,12 @@
       .more { display: block; margin: 12px auto 0; }
       .empty { padding: 24px; text-align: center; color: var(--muted); }
 
+      .market-tabs { display: inline-flex; gap: 4px; background: #e9ecf1; border-radius: 12px; padding: 4px; margin-top: 18px; }
+      .market-tabs button { border: 0; background: transparent; padding: 9px 18px; border-radius: 9px; font: inherit; font-weight: 700;
+        font-size: .95rem; color: var(--muted); cursor: pointer; }
+      .market-tabs button[aria-selected="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(29,36,51,.18); }
+      .tw-note { background: var(--card); border: 1px dashed var(--line); border-radius: 14px; padding: 16px 20px; color: var(--muted); font-size: .88rem; }
+      .h-time { font-variant-numeric: tabular-nums; }
       footer.method { margin-top: 40px; font-size: .8rem; color: var(--muted); max-width: 80ch; }
       footer.method p { margin: 0 0 6px; }
     </style>
@@ -156,7 +162,11 @@
     <main class="wrap">
       <header class="page">
         <h1>今天市場在擔心什麼</h1>
-        <p id="meta">讀取中…</p>
+        <div class="market-tabs" role="tablist" aria-label="市場">
+          <button type="button" role="tab" data-m="us" aria-selected="true">🇺🇸 美國市場</button>
+          <button type="button" role="tab" data-m="tw" aria-selected="false">🇹🇼 台灣市場</button>
+        </div>
+        <p id="meta" style="margin-top:12px">讀取中…</p>
       </header>
 
       <div class="moods" id="moods"></div>
@@ -187,7 +197,7 @@
       </section>
 
       <section>
-        <h2>標題最常提到的股票</h2>
+        <h2 id="tickers-title">標題最常提到的股票</h2>
         <div class="tickers" id="tickers"></div>
       </section>
 
@@ -278,7 +288,7 @@
           const title = h.url ? `<a class="h-zh" href="${esc(h.url)}" target="_blank" rel="noopener noreferrer">${esc(zh)}</a>` : `<span class="h-zh">${esc(zh)}</span>`;
           return `<li id="h-${h._i}"><span class="score ${c}" title="${LABEL[c]}">${h.score > 0 ? "+" : ""}${h.score.toFixed(2)}</span>
             <div>${title}${h.titleZh ? `<span class="h-en">${esc(h.title)}</span>` : ""}
-            <div class="h-meta"><span>${esc(src)}</span>${h.topics.map((t) => `<span class="tag">${esc(stripEmoji(t))}</span>`).join("")}</div></div></li>`;
+            <div class="h-meta">${h.published ? `<span class="h-time">${esc(h.published)}</span>` : ""}<span>${esc(src)}</span>${h.topics.map((t) => `<span class="tag">${esc(stripEmoji(t))}</span>`).join("")}</div></div></li>`;
         }).join("") : `<li class="empty" style="display:block">沒有符合條件的新聞。試試清除篩選或換個關鍵字。</li>`;
         $("more").hidden = rows.length <= state.shown;
         $("more").textContent = `顯示更多（還有 ${rows.length - state.shown} 則）`;
@@ -297,38 +307,55 @@
         if (state.topic) $("news-section").scrollIntoView({ behavior: "smooth", block: "start" });
       }
 
-      async function main() {
-        let d;
-        try {
-          const r = await fetch("/reports/market-buzz.json", { cache: "no-store" });
-          if (!r.ok) throw new Error(`HTTP ${r.status}`);
-          d = await r.json();
-        } catch (e) {
-          $("meta").textContent = `讀不到市場情緒資料（${e.message}）。請在 GitHub Actions 執行 Daily ETF Risk Brief。`;
-          return;
+      let DATA = null, market = "us";
+      const ENGINE_NAME = { finbert: "FinBERT（金融專用模型）", bigdata: "RavenPack", vader: "VADER", llm: "LLM", lexicon: "中文財經詞典" };
+
+      function view(m) {
+        if (m === "tw") {
+          const t = DATA.taiwan || {};
+          return { updatedAt: t.updatedAt, headlineCount: t.headlineCount, sourceCounts: t.sourceCounts || {}, headlines: t.headlines || [],
+            topTopics: t.topTopics || [], brief: t.brief, briefEngine: "LLM", tickers: (t.hotStocks || []).map((x) => ({ label: x.name ? `${x.name} ${x.code}` : x.code, count: x.count })),
+            engines: { [t.sentimentEngine || "lexicon"]: t.headlineCount || 0 }, moods: null };
         }
-        all = (d.headlines || []).map((h, i) => ({ ...h, _i: i, topics: h.topics || [] }));
-        const sources = Object.entries(d.sourceCounts || {});
-        $("meta").textContent = `更新於 ${d.updatedAt || "—"}，整理自 ${sources.length} 個來源、${d.headlineCount ?? all.length} 則標題`;
+        const fp = DATA.fingpt || {};
+        return { updatedAt: DATA.updatedAt, headlineCount: DATA.headlineCount, sourceCounts: DATA.sourceCounts || {}, headlines: DATA.headlines || [],
+          topTopics: DATA.topTopics || [], brief: fp.available ? fp.brief : null, briefHint: fp.hint, briefEngine: fp.engine,
+          tickers: (DATA.hotTickers || []).map((x) => ({ label: x.symbol, count: x.count })), engines: DATA.sentimentEngines || {}, moods: [DATA.fearGreed, DATA.fearGreedCrypto] };
+      }
 
-        $("moods").innerHTML = mood(d.fearGreed, false, "CNN 以股價動能、市場廣度、選擇權、垃圾債需求等 7 項指標合成。") +
-          mood(d.fearGreedCrypto, true, "衡量加密貨幣市場，和美股是不同的指標。");
-        requestAnimationFrame(() => document.querySelectorAll(".needle").forEach((n) => { n.style.left = `${n.dataset.left}%`; }));
+      function render() {
+        const v = view(market);
+        document.querySelectorAll(".market-tabs button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.m === market)));
+        all = (v.headlines || []).map((h, i) => ({ ...h, _i: i, topics: h.topics || [] }));
+        state = { tone: "all", source: "", q: "", topic: "", shown: 25 };
+        $("q").value = "";
+        document.querySelectorAll("#seg button").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.v === "all")));
+        const sources = Object.entries(v.sourceCounts);
+        $("meta").textContent = v.headlineCount
+          ? `更新於 ${v.updatedAt || "—"}，整理自 ${sources.length} 個來源、${v.headlineCount} 則標題`
+          : (market === "tw" ? "台股新聞會在下一次每日報告後出現。" : "還沒有資料。");
 
-        // 光譜 + 組成
+        // 恐慌貪婪（只有美股有）
+        if (v.moods) {
+          $("moods").innerHTML = mood(v.moods[0], false, "CNN 以股價動能、市場廣度、選擇權、垃圾債需求等 7 項指標合成。") +
+            mood(v.moods[1], true, "衡量加密貨幣市場，和美股是不同的指標。");
+          requestAnimationFrame(() => document.querySelectorAll(".needle").forEach((n) => { n.style.left = `${n.dataset.left}%`; }));
+        } else {
+          $("moods").innerHTML = `<div class="tw-note" style="grid-column:1/-1">台股沒有公認的恐慌貪婪指數，下方「情緒光譜」就是今天台股新聞的整體溫度。來源：鉅亨網、Yahoo 奇摩股市（財經M平方擋自動存取，無法納入）。</div>`;
+        }
+
+        // 光譜
         const spec = $("spectrum");
+        spec.querySelectorAll(".tick").forEach((x) => x.remove());
         all.forEach((h) => {
           const b = document.createElement("button");
-          const c = cls(h.score), mag = Math.abs(h.score);
-          b.className = `tick ${c}`;
-          b.type = "button";
-          b.style.left = `${((h.score + 1) / 2) * 100}%`;
-          const len = 14 + mag * 32;
-          b.style.top = `${46 - len / 2}px`; b.style.height = `${len}px`;
+          const c = cls(h.score), mag = Math.abs(h.score), len = 14 + mag * 32;
+          b.className = `tick ${c}`; b.type = "button";
+          b.style.left = `${((h.score + 1) / 2) * 100}%`; b.style.top = `${46 - len / 2}px`; b.style.height = `${len}px`;
           b.title = `${h.score.toFixed(2)}　${h.titleZh || h.title}`;
           b.setAttribute("aria-label", `${LABEL[c]} ${h.score.toFixed(2)}：${h.titleZh || h.title}`);
           b.addEventListener("click", () => {
-            state = { ...state, tone: "all", source: "", q: "", topic: "", shown: Math.max(state.shown, all.length) };
+            state = { tone: "all", source: "", q: "", topic: "", shown: all.length };
             $("q").value = ""; $("source").value = "";
             document.querySelectorAll("#seg button").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.v === "all")));
             document.querySelectorAll(".topic").forEach((x) => x.setAttribute("aria-pressed", "false"));
@@ -336,28 +363,25 @@
           });
           spec.appendChild(b);
         });
-        const n = all.length || 1;
-        const cnt = { bear: 0, neu: 0, bull: 0 };
+        const n = all.length || 1, cnt = { bear: 0, neu: 0, bull: 0 };
         all.forEach((h) => cnt[cls(h.score)]++);
         $("mix").innerHTML = ["bear", "neu", "bull"].map((k) => `<span style="width:${(cnt[k] / n) * 100}%;background:${COLOR[k]}"></span>`).join("");
-        $("mix-legend").innerHTML = [["bear", "負面"], ["neu", "中性"], ["bull", "正面"]].map(([k, l]) =>
-          `<span><span class="dot" style="background:${COLOR[k]}"></span>${l} <b>${cnt[k]}</b> 則（${Math.round((cnt[k] / n) * 100)}%）</span>`).join("");
-        if (!all.length) $("mix-legend").textContent = "這份資料沒有逐則標題，下次報告更新後就會出現。";
+        $("mix-legend").innerHTML = all.length ? [["bear", "負面"], ["neu", "中性"], ["bull", "正面"]].map(([k, l]) =>
+          `<span><span class="dot" style="background:${COLOR[k]}"></span>${l} <b>${cnt[k]}</b> 則（${Math.round((cnt[k] / n) * 100)}%）</span>`).join("")
+          : "還沒有逐則標題資料。";
 
         // AI 解讀
-        const fp = d.fingpt || {};
-        if (fp.available && fp.brief) {
-          $("brief").innerHTML = renderBrief(fp.brief);
-          $("engine").textContent = `由 ${fp.engine} 依今日標題生成，僅供參考，不是投資建議。`;
+        if (v.brief) {
+          $("brief").innerHTML = renderBrief(v.brief);
+          $("engine").textContent = `由 ${v.briefEngine} 依今日標題生成，僅供參考，不是投資建議。`;
         } else {
-          $("brief").innerHTML = `<p>${esc(fp.hint || "今天沒有產生 AI 解讀。")}</p>`;
+          $("brief").innerHTML = `<p>${esc(v.briefHint || "今天沒有產生 AI 解讀。")}</p>`; $("engine").textContent = "";
         }
 
         // 主題
-        const topics = d.topTopics || [];
-        const maxC = Math.max(1, ...topics.map((t) => t.count));
+        const maxC = Math.max(1, ...v.topTopics.map((t) => t.count));
         const avgOf = (t) => t.avgScore ?? (() => { const xs = all.filter((h) => h.topics.includes(t.name)); return xs.length ? xs.reduce((a, h) => a + h.score, 0) / xs.length : 0; })();
-        $("topics").innerHTML = topics.map((t) => {
+        $("topics").innerHTML = v.topTopics.slice(0, 9).map((t) => {
           const a = avgOf(t), c = cls(a), w = Math.min(Math.abs(a), 1) * 50;
           return `<button class="topic" type="button" data-t="${esc(t.name)}" aria-pressed="false">
             <span class="t-name">${esc(t.name)}</span>
@@ -367,11 +391,29 @@
         }).join("") || '<p class="empty">今天沒有分類出的主題。</p>';
         document.querySelectorAll(".topic").forEach((b) => b.addEventListener("click", () => setTopic(b.dataset.t)));
 
-        $("tickers").innerHTML = (d.hotTickers || []).map((t) => `<span class="tk">${esc(t.symbol)}<small>${t.count} 則</small></span>`).join("") ||
+        $("tickers-title").textContent = market === "tw" ? "新聞最常提到的個股" : "標題最常提到的股票";
+        $("tickers").innerHTML = v.tickers.map((t) => `<span class="tk">${esc(t.label)}<small>${t.count} 則</small></span>`).join("") ||
           '<span class="empty">今天的標題沒有明確提到個股。</span>';
 
-        // 篩選
-        $("source").innerHTML += sources.map(([s, c]) => `<option value="${esc(s)}">${esc(s)}（${c}）</option>`).join("");
+        $("source").innerHTML = '<option value="">所有來源</option>' + sources.map(([s2, c]) => `<option value="${esc(s2)}">${esc(s2)}（${c}）</option>`).join("");
+        renderNews();
+
+        const eng = Object.entries(v.engines).map(([k, c]) => `${ENGINE_NAME[k] || k} ${c} 則`).join("、");
+        $("method").innerHTML = `<p>情緒分數介於 −1 到 +1，由 ${esc(eng || "情緒模型")} 計算；高於 +0.05 視為正面，低於 −0.05 視為負面。` +
+          (market === "us" ? "英文標題的中文為機器翻譯。" : "台股標題以 LLM 批次評分，LLM 不可用時改用中文財經詞典。") + `</p>
+          <p>來源：${sources.map(([s2, c]) => `${esc(s2)} ${c} 則`).join("、") || "—"}。<a href="/reports/market-buzz.md" target="_blank" rel="noopener noreferrer">原始 Markdown 報告</a></p>`;
+      }
+
+      async function main() {
+        try {
+          const r = await fetch("/reports/market-buzz.json", { cache: "no-store" });
+          if (!r.ok) throw new Error(`HTTP ${r.status}`);
+          DATA = await r.json();
+        } catch (e) {
+          $("meta").textContent = `讀不到市場情緒資料（${e.message}）。請在 GitHub Actions 執行 Daily ETF Risk Brief。`;
+          return;
+        }
+        market = location.hash === "#tw" ? "tw" : "us";
         $("seg").addEventListener("click", (e) => {
           const b = e.target.closest("button"); if (!b) return;
           state.tone = b.dataset.v; state.shown = 25;
@@ -382,12 +424,11 @@
         $("q").addEventListener("input", (e) => { state.q = e.target.value.trim(); state.shown = 25; renderNews(); });
         $("more").addEventListener("click", () => { state.shown += 25; renderNews(); });
         $("active-topic").addEventListener("click", (e) => { if (e.target.id === "clear-topic") setTopic(state.topic); });
-        renderNews();
-        if (!all.length) $("news").innerHTML = `<li class="empty" style="display:block">這份資料是舊格式，沒有逐則標題。<a href="/reports/market-buzz.md">查看原始報告</a></li>`;
-
-        const eng = Object.entries(d.sentimentEngines || {}).map(([k, v]) => `${k === "finbert" ? "FinBERT（金融專用模型）" : k === "bigdata" ? "RavenPack" : "VADER"} ${v} 則`).join("、");
-        $("method").innerHTML = `<p>情緒分數介於 −1 到 +1，由 ${esc(eng || "情緒模型")} 計算；高於 +0.05 視為正面，低於 −0.05 視為負面。英文標題的中文為機器翻譯。</p>
-          <p>來源：${sources.map(([s, c]) => `${esc(s)} ${c} 則`).join("、")}。<a href="/reports/market-buzz.md" target="_blank" rel="noopener noreferrer">原始 Markdown 報告</a></p>`;
+        document.querySelector(".market-tabs").addEventListener("click", (e) => {
+          const b = e.target.closest("button[data-m]"); if (!b || b.dataset.m === market) return;
+          market = b.dataset.m; history.replaceState(null, "", market === "tw" ? "#tw" : "#us"); render();
+        });
+        render();
       }
       main();
     </script>
