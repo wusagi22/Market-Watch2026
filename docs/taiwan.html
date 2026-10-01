@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>台股監控 · Market Watch 2026</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", sans-serif;
+        --bg: #f8fafc;
+        --card: #fff;
+        --line: #e2e8f0;
+        --muted: #64748b;
+        --ink: #0f172a;
+        --up: #dc2626;      /* 台股慣例：紅漲 */
+        --up-ink: #b91c1c;
+        --down: #059669;    /* 綠跌 */
+        --down-ink: #047857;
+        --accent: #ea580c;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--bg); color: var(--ink); }
+      .nav {
+        display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center;
+        padding: 16px 20px; background: rgba(255, 255, 255, 0.95); border-bottom: 1px solid var(--line);
+      }
+      .nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
+      .btn {
+        display: inline-block; padding: 10px 16px; border-radius: 999px; text-decoration: none;
+        font-weight: 600; font-size: 0.9rem; border: 1px solid var(--line); color: var(--ink); background: #fff;
+      }
+      .btn-tw { background: #fff7ed; color: #c2410c; border-color: #fed7aa; }
+      .wrap { max-width: 1100px; margin: 0 auto; padding: 32px 20px 48px; }
+      h1 { margin: 0 0 8px; font-size: 1.75rem; }
+      .sub { color: var(--muted); margin: 0 0 24px; font-size: 0.92rem; line-height: 1.6; }
+      .card {
+        background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06); margin-bottom: 20px; overflow: hidden;
+      }
+      .card-head { padding: 18px 20px 0; display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: baseline; }
+      .card-head h2 { margin: 0; font-size: 1.15rem; }
+      .card-head .meta { color: var(--muted); font-size: 0.82rem; }
+      .card-body { padding: 16px 20px 20px; }
+      .stock-hero { border-color: #fed7aa; background: linear-gradient(180deg, #fff7ed 0%, #fff 60%); }
+
+      .tiles { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+      .tile { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+      .tile .k { font-size: 0.75rem; color: var(--muted); }
+      .tile .v { font-size: 1.2rem; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
+      .tile .s { font-size: 0.75rem; color: var(--muted); margin-top: 2px; font-variant-numeric: tabular-nums; }
+      .up { color: var(--up-ink); }
+      .down { color: var(--down-ink); }
+
+      .signals { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+      .badge {
+        display: inline-flex; padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+        background: #fffbeb; color: #b45309; border: 1px solid #fde68a;
+      }
+      .badge-calm { background: #f1f5f9; color: #475569; border-color: var(--line); }
+
+      .grid2 { display: grid; gap: 20px; grid-template-columns: 1fr 1fr; }
+      @media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } }
+      .panel h3 { margin: 0 0 4px; font-size: 0.98rem; }
+      .panel .hint { margin: 0 0 12px; font-size: 0.78rem; color: var(--muted); }
+
+      /* 正負長條圖（HTML，不會因縮放變形） */
+      .bars { display: flex; align-items: stretch; gap: 3px; height: 140px; }
+      .bar-col { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+      .bar-half { flex: 1; display: flex; }
+      .bar-half.top { align-items: flex-end; }
+      .bar-half.bottom { align-items: flex-start; border-top: 1px solid #cbd5e1; }
+      .bar { width: 100%; border-radius: 2px; min-height: 1px; }
+      .bar.pos { background: var(--up); }
+      .bar.neg { background: var(--down); }
+      .axis { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--muted); margin-top: 6px; }
+
+      .rev-bars { display: flex; align-items: flex-end; gap: 4px; height: 150px; }
+      .rev-col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; min-width: 0; }
+      .rev-bar { width: 100%; background: #fdba74; border-radius: 3px 3px 0 0; }
+      .rev-col.latest .rev-bar { background: var(--accent); }
+      .rev-yoy { font-size: 0.66rem; font-variant-numeric: tabular-nums; margin-bottom: 3px; white-space: nowrap; }
+      .rev-lbl { display: flex; gap: 4px; margin-top: 4px; }
+      .rev-lbl span { flex: 1; text-align: center; font-size: 0.66rem; color: var(--muted); min-width: 0; }
+
+      @media (max-width: 560px) {
+        /* 13 個月擠不下：手機只標偶數月與最新月 */
+        .rev-col:nth-child(even):not(.latest) .rev-yoy { visibility: hidden; }
+        .rev-lbl span:nth-child(even):not(:last-child) { visibility: hidden; }
+        .rev-yoy, .rev-lbl span { font-size: 0.62rem; }
+      }
+      .line-wrap svg { width: 100%; height: 120px; display: block; }
+
+      table { width: 100%; border-collapse: collapse; font-size: 0.86rem; font-variant-numeric: tabular-nums; }
+      th, td { padding: 8px 10px; text-align: right; border-bottom: 1px solid #f1f5f9; white-space: nowrap; }
+      th:first-child, td:first-child { text-align: left; }
+      th { font-size: 0.75rem; color: var(--muted); font-weight: 600; background: #f8fafc; }
+      .table-scroll { overflow-x: auto; }
+
+      .empty { color: var(--muted); font-size: 0.9rem; padding: 20px; }
+      .foot { color: var(--muted); font-size: 0.8rem; line-height: 1.7; }
+      .foot a { color: inherit; }
+    </style>
+  </head>
+  <body>
+    <nav class="nav">
+      <strong>Market Watch 2026 · 台股</strong>
+      <div class="nav-links">
+        <a class="btn" href="/">← ETF 觀察名單</a>
+        <a class="btn" href="/etf-risk.html">ETF 風險簡報</a>
+        <a class="btn btn-tw" href="/reports/tw-semis.json" target="_blank" rel="noopener noreferrer">原始 JSON</a>
+      </div>
+    </nav>
+
+    <main class="wrap">
+      <h1>🇹🇼 台股監控</h1>
+      <p class="sub" id="page-meta">載入中…</p>
+      <div id="stocks"></div>
+      <div class="card">
+        <div class="card-body foot">
+          <strong>資料與更新</strong><br />
+          資料來源 FinMind（三大法人、融資融券、收盤價、月營收）。每個交易日 22:22（台北／新加坡時間）自動更新；
+          月營收每月 10 日前公布後會出現在下一次更新。顏色採台股慣例：<span class="up">紅＝買超／上漲</span>、<span class="down">綠＝賣超／下跌</span>。
+          數量單位為「張」（1 張＝1,000 股）。本頁僅供研究參考，不構成投資建議。
+        </div>
+      </div>
+    </main>
+
+    <script>
+      const $ = (id) => document.getElementById(id);
+
+      function esc(t) {
+        return String(t ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      }
+      function num(v, digits = 0, suffix = "", signed = true) {
+        if (typeof v !== "number" || Number.isNaN(v)) return "—";
+        const sign = signed && v > 0 ? "+" : "";
+        return `${sign}${v.toLocaleString("zh-TW", { minimumFractionDigits: digits, maximumFractionDigits: digits })}${suffix}`;
+      }
+      function tone(v) {
+        if (typeof v !== "number" || v === 0) return "";
+        return v > 0 ? "up" : "down";
+      }
+      function tile(k, v, cls, s) {
+        return `<div class="tile"><div class="k">${esc(k)}</div><div class="v ${cls}">${esc(v)}</div>${s ? `<div class="s">${esc(s)}</div>` : ""}</div>`;
+      }
+
+      function divergingBars(rows, key) {
+        if (!rows.length) return '<p class="empty">無資料</p>';
+        const max = Math.max(1, ...rows.map((r) => Math.abs(r[key] || 0)));
+        const cols = rows.map((r) => {
+          const v = r[key] || 0;
+          const h = `${(Math.abs(v) / max) * 100}%`;
+          const title = `${r.date}：${num(v)} 張`;
+          return `<div class="bar-col" title="${esc(title)}">
+            <div class="bar-half top">${v > 0 ? `<div class="bar pos" style="height:${h}"></div>` : ""}</div>
+            <div class="bar-half bottom">${v < 0 ? `<div class="bar neg" style="height:${h}"></div>` : ""}</div>
+          </div>`;
+        }).join("");
+        return `<div class="bars" role="img" aria-label="每日買賣超">${cols}</div>
+          <div class="axis"><span>${esc(rows[0].date.slice(5))}</span><span>最大 ${num(max, 0, " 張", false)}</span><span>${esc(rows.at(-1).date.slice(5))}</span></div>`;
+      }
+
+      function lineChart(rows, key) {
+        const vals = rows.map((r) => r[key]).filter((v) => typeof v === "number");
+        if (vals.length < 2) return '<p class="empty">無資料</p>';
+        const min = Math.min(...vals), max = Math.max(...vals), span = max - min || 1;
+        const pts = vals.map((v, i) => `${((i / (vals.length - 1)) * 100).toFixed(2)},${(95 - ((v - min) / span) * 90).toFixed(2)}`);
+        const area = `0,100 ${pts.join(" ")} 100,100`;
+        return `<div class="line-wrap"><svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="融資餘額走勢">
+            <polygon points="${area}" fill="#ffedd5" />
+            <polyline points="${pts.join(" ")}" fill="none" stroke="#ea580c" stroke-width="1.6" vector-effect="non-scaling-stroke" />
+          </svg></div>
+          <div class="axis"><span>${esc(rows[0].date.slice(5))}</span><span>低 ${num(min, 0, "", false)}／高 ${num(max, 0, "", false)} 張</span><span>${esc(rows.at(-1).date.slice(5))}</span></div>`;
+      }
+
+      function revenueChart(hist) {
+        if (!hist.length) return '<p class="empty">無資料</p>';
+        const max = Math.max(...hist.map((h) => h.revenue_100m_twd || 0)) || 1;
+        const cols = hist.map((h, i) => {
+          const latest = i === hist.length - 1 ? " latest" : "";
+          const title = `${h.month}：${num(h.revenue_100m_twd, 1, " 億", false)}，YoY ${num(h.yoy_pct, 1, "%")}`;
+          return `<div class="rev-col${latest}" title="${esc(title)}">
+            <div class="rev-yoy ${tone(h.yoy_pct)}">${typeof h.yoy_pct === "number" ? num(h.yoy_pct, 0, "%") : ""}</div>
+            <div class="rev-bar" style="height:${((h.revenue_100m_twd || 0) / max) * 80}%"></div>
+          </div>`;
+        }).join("");
+        const labels = hist.map((h) => `<span>${esc(h.month.slice(2).replace("-", "/"))}</span>`).join("");
+        return `<div class="rev-bars" role="img" aria-label="月營收">${cols}</div><div class="rev-lbl">${labels}</div>`;
+      }
+
+      function instTable(rows) {
+        const body = rows.slice(-10).reverse().map((r) => `<tr>
+          <td>${esc(r.date.slice(5))}</td>
+          <td class="${tone(r.foreign)}">${num(r.foreign)}</td>
+          <td class="${tone(r.trust)}">${num(r.trust)}</td>
+          <td class="${tone(r.dealer)}">${num(r.dealer)}</td>
+          <td class="${tone(r.total)}"><strong>${num(r.total)}</strong></td></tr>`).join("");
+        return `<div class="table-scroll"><table><thead><tr><th>日期</th><th>外資</th><th>投信</th><th>自營</th><th>合計</th></tr></thead><tbody>${body}</tbody></table></div>`;
+      }
+
+      function renderStock(sid, d) {
+        const p = d.price || {}, inst = d.institutional || {}, m = d.margin || {}, rv = d.revenue || {};
+        const L = inst.latest || {};
+        const tiles = [
+          tile(`收盤 ${p.date ? p.date.slice(5) : ""}`, typeof p.close === "number" ? p.close.toLocaleString("zh-TW") : "—", tone(p.chg_1d_pct),
+            `日 ${num(p.chg_1d_pct, 2, "%")}｜5日 ${num(p.chg_5d_pct, 2, "%")}｜20日 ${num(p.chg_20d_pct, 2, "%")}`),
+          tile("成交量", typeof p.volume_lots === "number" ? `${p.volume_lots.toLocaleString("zh-TW")} 張` : "—", "",
+            typeof p.volume_vs_20d_avg === "number" ? `為 20 日均量 ${p.volume_vs_20d_avg} 倍` : ""),
+          tile(`三大法人合計 ${inst.date ? inst.date.slice(5) : ""}`, `${num(L.total)} 張`, tone(L.total),
+            `外資 ${num(L.foreign)}｜投信 ${num(L.trust)}｜自營 ${num(L.dealer)}`),
+          tile("外資 20 日累計", `${num(inst.foreign_20d)} 張`, tone(inst.foreign_20d),
+            `5日 ${num(inst.foreign_5d)}｜連續 ${num(inst.foreign_streak)} 日`),
+          tile("融資餘額", typeof m.margin_balance === "number" ? `${m.margin_balance.toLocaleString("zh-TW")} 張` : "—", "",
+            `20日 ${num(m.margin_chg_20d_pct, 2, "%")}｜券資比 ${m.short_margin_ratio_pct ?? "—"}%`),
+          tile(`月營收 ${rv.month || ""}`, `${num(rv.revenue_100m_twd, 0, " 億", false)}`, "",
+            `YoY ${num(rv.yoy_pct, 1, "%")}｜MoM ${num(rv.mom_pct, 1, "%")}｜累計 ${num(rv.ytd_yoy_pct, 1, "%")}`),
+        ].join("");
+        const sig = (d.signals || []).length
+          ? d.signals.map((s) => `<span class="badge">⚠️ ${esc(s)}</span>`).join("")
+          : '<span class="badge badge-calm">目前沒有觸發警示</span>';
+        const instHist = inst.history || [];
+        const marginHist = m.history || [];
+        return `
+          <section class="card stock-hero">
+            <div class="card-head"><h2>${esc(sid)} ${esc(d.name || "")}</h2><span class="meta">資料日 ${esc(inst.date || p.date || "—")}</span></div>
+            <div class="card-body"><div class="tiles">${tiles}</div><div class="signals">${sig}</div></div>
+          </section>
+          <div class="grid2">
+            <section class="card"><div class="card-body panel">
+              <h3>外資每日買賣超</h3><p class="hint">近 ${instHist.length} 個交易日，單位：張</p>
+              ${divergingBars(instHist, "foreign")}
+            </div></section>
+            <section class="card"><div class="card-body panel">
+              <h3>融資餘額</h3><p class="hint">散戶槓桿；快速上升通常代表短線過熱</p>
+              ${lineChart(marginHist, "margin")}
+            </div></section>
+          </div>
+          <div class="grid2">
+            <section class="card"><div class="card-body panel">
+              <h3>月營收與年增率</h3><p class="hint">長條＝營收（億元），上方數字＝YoY；最右為最新月份</p>
+              ${revenueChart(rv.history || [])}
+            </div></section>
+            <section class="card"><div class="card-body panel">
+              <h3>三大法人明細（近 10 日）</h3><p class="hint">單位：張</p>
+              ${instTable(instHist)}
+            </div></section>
+          </div>`;
+      }
+
+      async function main() {
+        let report = null;
+        try {
+          const res = await fetch("/reports/tw-semis.json", { cache: "no-store" });
+          if (res.ok) report = await res.json();
+        } catch {}
+        if (!report || !report.stocks || !Object.keys(report.stocks).length) {
+          $("page-meta").textContent = "尚未產生台股資料。請在 GitHub Actions 執行 TW Semis Monitor。";
+          $("stocks").innerHTML = '<div class="card"><p class="empty">等待首次報告產生…</p></div>';
+          return;
+        }
+        const n = Object.keys(report.stocks).length;
+        $("page-meta").textContent = `追蹤 ${n} 檔 · 更新 ${report.updatedAt || report.generated_at_tw || "—"}` +
+          (report.errors && report.errors.length ? ` · ⚠️ ${report.errors.length} 個資料集抓取失敗` : "");
+        $("stocks").innerHTML = Object.entries(report.stocks).map(([sid, d]) => renderStock(sid, d)).join("");
+      }
+      main();
+    </script>
+  </body>
+</html>
