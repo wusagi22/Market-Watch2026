@@ -98,4 +98,4 @@ jobs:
         if: ${{ steps.commit.outputs.pushed == 'true' && github.ref_name == 'main' }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh workflow run deploy-cloudflare-pages.yml --ref main
+        run: gh workflow run deploy-cloudflare-pages.yml --repo "${{ github.repository }}" --ref main

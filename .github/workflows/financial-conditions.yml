@@ -24,6 +24,7 @@ concurrency:
 
 permissions:
   contents: write
+  actions: write # 觸發 Cloudflare Pages 部署
 
 jobs:
   build:
@@ -55,10 +56,15 @@ jobs:
       - name: Install dependencies
         run: pip install "pandas>=2.0" requests
 
+      - name: Offline tests
+        working-directory: etf-monitor
+        run: python test_financial_conditions.py
+
       - name: Build financial conditions report
         run: python etf-monitor/financial_conditions.py
 
       - name: Commit report
+        id: commit
         if: ${{ github.event_name == 'schedule' || inputs.commit_report }}
         run: |
           set -e
@@ -78,6 +84,7 @@ jobs:
             if git rebase -X theirs "origin/$BRANCH"; then
               if git push origin "HEAD:refs/heads/$BRANCH"; then
                 echo "第 $attempt 次嘗試推送成功"
+                echo "pushed=true" >> "$GITHUB_OUTPUT"
                 exit 0
               fi
             else
@@ -88,3 +95,11 @@ jobs:
           done
           echo "重試 5 次後仍無法推送"
           exit 1
+
+      # GITHUB_TOKEN 推的 commit 不會觸發 on: push 的部署 workflow，
+      # 所以報告推上去後手動 dispatch，網站才會看到新數據。
+      - name: Trigger Cloudflare Pages deploy
+        if: ${{ steps.commit.outputs.pushed == 'true' && github.ref_name == 'main' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run deploy-cloudflare-pages.yml --repo "${{ github.repository }}" --ref main

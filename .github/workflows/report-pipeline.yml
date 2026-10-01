@@ -9,6 +9,7 @@ on:
         default: true
 permissions:
   contents: write
+  actions: write # 觸發 Cloudflare Pages 部署
 jobs:
   generate:
     runs-on: ubuntu-latest
@@ -110,6 +111,7 @@ jobs:
       - name: Run ETF Risk Analysis
         run: python etf-monitor/main.py
       - name: Commit reports
+        id: commit
         if: ${{ inputs.commit_reports }}
         run: |
           set -e
@@ -127,6 +129,7 @@ jobs:
             if git rebase -X theirs "origin/$BRANCH"; then
               if git push origin "HEAD:refs/heads/$BRANCH"; then
                 echo "Pushed report commit on attempt $attempt"
+                echo "pushed=true" >> "$GITHUB_OUTPUT"
                 exit 0
               fi
             else
@@ -137,3 +140,11 @@ jobs:
           done
           echo "Failed to push report commit after 5 attempts"
           exit 1
+
+      # GITHUB_TOKEN 推的 commit 不會觸發 on: push 的部署 workflow，
+      # 所以報告推上去後手動 dispatch，網站才會看到新數據。
+      - name: Trigger Cloudflare Pages deploy
+        if: ${{ steps.commit.outputs.pushed == 'true' && github.ref_name == 'main' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run deploy-cloudflare-pages.yml --repo "${{ github.repository }}" --ref main
