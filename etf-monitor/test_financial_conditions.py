@@ -76,7 +76,16 @@ def test_whole_side_missing_raises():
     raise AssertionError("expected RuntimeError")
 
 
+def test_parse_fred_api():
+    body = {"observations": [{"date": "2026-08-01", "value": "21.5"},
+                             {"date": "2026-07-01", "value": "."},
+                             {"date": "2026-06-01", "value": "20.1"}]}
+    s = fc.parse_fred_api(body, "M2SL")
+    assert list(s.values) == [20.1, 21.5] and s.name == "M2SL"
+
+
 if __name__ == "__main__":
+    test_parse_fred_api()
     test_build()
     test_missing_series_tolerated()
     test_whole_side_missing_raises()
