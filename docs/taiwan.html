@@ -177,6 +177,14 @@
       .msg.ok { color: #047857; }
       .msg.err { color: #b91c1c; }
       .msg a { color: inherit; }
+      /* 盤中結構 */
+      .ichart { width: 100%; height: 280px; }
+      .session { border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+      .session h4 { margin: 0 0 8px; font-size: .95rem; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+      .session ul { margin: 8px 0 0; padding-left: 1.1em; font-size: .86rem; line-height: 1.6; }
+      .fibs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; font-size: .76rem; font-variant-numeric: tabular-nums; }
+      .fibs span { background: #f1f5f9; border-radius: 6px; padding: 2px 8px; color: #475569; }
+      .fibs span.hit { background: #fff7ed; color: #c2410c; font-weight: 700; }
       .empty { color: var(--muted); font-size: 0.88rem; padding: 12px 0; }
       .foot { color: var(--muted); font-size: 0.8rem; line-height: 1.7; }
     </style>
@@ -385,6 +393,64 @@
         </div></section>`;
       }
 
+      function intradayCard(sid, it) {
+        if (!it || !it.open30) return `<section class="card"><div class="card-body"><div class="card-head"><h3>盤中結構</h3></div>
+          <p class="empty">還沒有盤中資料，下次更新後會出現。</p></div></section>`;
+        const o = it.open30, t = it.tail30, f = it.fib || {};
+        const sessionBox = (title, x) => `<div class="session"><h4>${esc(title)} <span class="tone ${x.tone}">${TONE_LABEL[x.tone]}</span></h4>
+          <div style="font-weight:600;font-size:.9rem">${esc(x.label)}</div><ul>${x.reads.map((r) => `<li>${esc(r)}</li>`).join("")}</ul></div>`;
+        const fibs = f.levels ? Object.entries(f.levels).map(([k, v]) =>
+          `<span class="${f.level === k + "%" ? "hit" : ""}">${k}%：${plain(v, 1)}</span>`).join("") : "";
+        const av = (it.avwap || []).map((a) => `<tr><td>${esc(a.anchor)}<br><span class="meta">${esc(a.since)} 起</span></td>
+          <td>${plain(a.vwap, 1)}</td><td class="${tone(a.close_vs_pct)}">${num(a.close_vs_pct, 2, "%")}</td></tr>`).join("");
+        const hist = (it.history || []).map((h) => `<tr><td>${esc(h.date.slice(5))}</td>
+          <td class="${tone(h.gap)}">${num(h.gap, 2, "%")}</td><td class="${tone(h.open30)}">${num(h.open30, 2, "%")}</td>
+          <td class="${tone(h.tail30)}">${num(h.tail30, 2, "%")}</td><td class="${tone(h.auction)}">${num(h.auction, 2, "%")}</td></tr>`).join("");
+        return `<section class="card"><div class="card-body">
+          <div class="card-head"><h3>盤中結構（${esc(it.date)}）</h3><span class="meta">5 分 K｜全日 VWAP ${plain(it.vwap, 1)}｜成本集中 ${plain(it.poc, 0)}</span></div>
+          <p class="hint">${esc(it.source)}。灰底為開盤 30 分（09:00–09:30）與尾盤 30 分（13:00–13:30），虛線為全日 VWAP。</p>
+          <div class="ichart" id="ichart-${sid}"></div>
+          <div class="grid2" style="margin-top:14px;gap:14px">${sessionBox("開盤 30 分鐘：主力態度", o)}${sessionBox("尾盤 30 分鐘：反攻力道", t)}</div>
+          ${fibs ? `<div class="fibs"><span>斐波那契（${esc(f.label || "")}，${plain(f.low, 1)}–${plain(f.high, 1)}）</span>${fibs}</div>` : ""}
+          <div class="grid2" style="margin-top:16px;gap:14px">
+            <div><h4 style="margin:0 0 6px;font-size:.9rem">Anchored VWAP（60 日）</h4>
+              <div class="table-scroll"><table><thead><tr><th>錨點</th><th>VWAP</th><th>收盤相對</th></tr></thead><tbody>${av}</tbody></table></div>
+              <p class="hint" style="margin:6px 0 0">收盤在多數 AVWAP 之上＝該期間進場者多數獲利，籌碼較穩。</p></div>
+            <div><h4 style="margin:0 0 6px;font-size:.9rem">近 10 日開盤與尾盤</h4>
+              <div class="table-scroll"><table><thead><tr><th>日期</th><th>開盤跳空</th><th>開盤30分</th><th>尾盤30分</th><th>集合競價</th></tr></thead><tbody>${hist}</tbody></table></div></div>
+          </div></div></section>`;
+      }
+
+      function drawIntraday(el, it) {
+        if (!el || !it || !it.bars || !it.bars.length) return;
+        if (!window.LightweightCharts) { el.innerHTML = '<p class="empty">圖表元件載入失敗，請重新整理。</p>'; return; }
+        const chart = LightweightCharts.createChart(el, {
+          autoSize: true,
+          layout: { background: { color: "#ffffff" }, textColor: "#64748b", fontSize: 11 },
+          grid: { vertLines: { color: "#f1f5f9" }, horzLines: { color: "#f1f5f9" } },
+          rightPriceScale: { borderColor: "#e2e8f0" },
+          timeScale: { borderColor: "#e2e8f0", timeVisible: true, secondsVisible: false },
+          handleScroll: { vertTouchDrag: false },
+        });
+        const bars = it.bars;
+        // 開盤／尾盤 30 分鐘底色：用全高的直方圖畫在獨立刻度
+        const band = chart.addHistogramSeries({ priceScaleId: "band", lastValueVisible: false, priceLineVisible: false });
+        chart.priceScale("band").applyOptions({ scaleMargins: { top: 0, bottom: 0 }, visible: false });
+        const hhmm = (ts) => new Date(ts * 1000).toISOString().slice(11, 16);
+        band.setData(bars.map((b) => { const t = hhmm(b.t); const on = t < "09:30" || t >= "13:00";
+          return { time: b.t, value: on ? 1 : 0, color: on ? "rgba(148,163,184,.15)" : "rgba(0,0,0,0)" }; }));
+        const candle = chart.addCandlestickSeries({ upColor: UP, downColor: DOWN, borderUpColor: UP, borderDownColor: DOWN, wickUpColor: UP, wickDownColor: DOWN });
+        candle.setData(bars.map((b) => ({ time: b.t, open: b.o, high: b.h, low: b.l, close: b.c })));
+        candle.priceScale().applyOptions({ scaleMargins: { top: 0.08, bottom: 0.25 } });
+        const vol = chart.addHistogramSeries({ priceScaleId: "vol", priceFormat: { type: "volume" }, lastValueVisible: false, priceLineVisible: false });
+        chart.priceScale("vol").applyOptions({ scaleMargins: { top: 0.8, bottom: 0 } });
+        vol.setData(bars.map((b) => ({ time: b.t, value: b.v, color: b.c >= b.o ? "rgba(220,38,38,.45)" : "rgba(5,150,105,.45)" })));
+        let pv = 0, vv = 0;
+        const vw = chart.addLineSeries({ color: "#334155", lineWidth: 1, lineStyle: 2, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false });
+        vw.setData(bars.map((b) => { pv += ((b.h + b.l + b.c) / 3) * b.v; vv += b.v; return { time: b.t, value: vv ? pv / vv : b.c }; }));
+        chart.timeScale().fitContent();
+      }
+
       function indicatorCard(ind) {
         if (!ind || !ind.readings) return "";
         const bull = ind.readings.filter((r) => r.tone === "bull").length;
@@ -497,7 +563,7 @@
       }
 
       function renderStock(sid, d) {
-        return `${heroCard(sid, d)}${analysisCard(d.analysis)}${klineCard(sid)}
+        return `${heroCard(sid, d)}${analysisCard(d.analysis)}${klineCard(sid)}${intradayCard(sid, d.intraday)}
           <div class="grid2">${indicatorCard(d.indicators)}${chipsCard(d.chips)}</div>
           <div class="grid2">${flowsCard(sid, d.flows)}${instCard(d.institutional)}</div>
           <div class="grid2">${marginCard(d.margin)}${shortCard(d)}</div>
@@ -515,6 +581,7 @@
             $(`klegend-${sid}`).style.visibility = tf === "daily" ? "visible" : "hidden";
           });
         }
+        drawIntraday($(`ichart-${sid}`), d.intraday);
         const fl = d.flows || {};
         bindTabs(`f-${sid}`, (tf) => { $(`flows-${sid}`).innerHTML = divergingBars(fl[tf], "total"); });
       }
