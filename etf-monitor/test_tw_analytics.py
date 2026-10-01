@@ -173,6 +173,23 @@ def test_crosscheck_conflict_overrides():
     assert of["verdict_tone"] == "bear" and of["tone"] == "bear"
 
 
+def test_chip_pulse_label_and_squeeze():
+    cmp = {"institutional": {"rows": [
+        {"key": "foreign", "today": 3091}, {"key": "trust", "today": 596}, {"key": "dealer", "today": 602}, {"key": "total", "today": 4289}]},
+        "margin": {"rows": [
+            {"label": "融資餘額", "value": 30696, "dod": {"diff": 562, "pct": 1.86}},
+            {"label": "融券餘額", "value": 18, "dod": {"diff": 3, "pct": 20}},
+            {"label": "券資比(%)", "value": 0.06, "dod": {"diff": 0.01, "pct": 0}}]}}
+    p = ta.chip_pulse(cmp)
+    assert p["label"] == "法人推升但散戶追價" and p["stance"] == "中性偏多，留意浮額"
+    assert "外資主導 +3,091 張" in p["bullets"][0] and "+1.9%" in p["bullets"][1]
+    assert "幾無軋空條件" in p["bullets"][2]
+    cmp["institutional"]["rows"][3]["today"] = -100
+    cmp["margin"]["rows"][2]["value"] = 35.0
+    p = ta.chip_pulse(cmp)
+    assert p["label"] == "法人賣、散戶接手" and p["tone"] == "bear" and "條件成熟" in p["bullets"][2]
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):
