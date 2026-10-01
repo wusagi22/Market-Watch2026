@@ -26,7 +26,7 @@ def fake_yahoo():
 
 
 def test_build_with_lexicon():
-    tw = tn.build(NOW, cnyes=fake_cnyes, yahoo=fake_yahoo, llm=lambda t: None, brief_fn=lambda *a: None)
+    tw = tn.build(NOW, cnyes=fake_cnyes, yahoo=fake_yahoo, llm=lambda t: None, brief_fn=lambda *a: None, names=lambda: {})
     titles = [h["title"] for h in tw["headlines"]]
     assert len(titles) == 3, titles                       # 去重 + 排除 30 小時前的舊聞
     assert tw["sentimentEngine"] == "lexicon"
@@ -43,9 +43,29 @@ def test_build_with_lexicon():
 def test_llm_scores_used_and_source_failure_isolated():
     def boom():
         raise RuntimeError("down")
-    tw = tn.build(NOW, cnyes=fake_cnyes, yahoo=boom, llm=lambda t: [0.5] * len(t), brief_fn=lambda *a: "## 今日台股主軸")
+    tw = tn.build(NOW, cnyes=fake_cnyes, yahoo=boom, llm=lambda t: [0.5] * len(t), brief_fn=lambda *a: "## 今日台股主軸", names=lambda: {})
     assert tw["sentimentEngine"] == "llm" and all(h["score"] == 0.5 for h in tw["headlines"])
     assert len(tw["errors"]) == 1 and tw["brief"]
+
+
+def test_batched_llm_with_partial_failure():
+    items = [item(f"台股新聞 {i} 上漲") for i in range(60)]
+    calls = []
+    def llm(titles):
+        calls.append(len(titles))
+        return None if len(calls) == 2 else [0.3] * len(titles)   # 第 2 批失敗
+    engine = tn.score(items, llm)
+    assert calls == [25, 25, 10]
+    assert sum(1 for x in items if x["engine"] == "llm") == 35 and engine == "llm"
+    assert all(x["engine"] == "lexicon" for x in items[25:50])
+
+
+def test_names_filled_for_unknown_codes():
+    its = [item("某公司", stocks=["2033"]), item("台積電大漲", stocks=["2330"])]
+    for x in its:
+        x["score"] = 0
+    out = tn.hot_stocks(its, names=lambda: {"2033": "佳大"})
+    assert {"code": "2033", "name": "佳大", "count": 1} in out
 
 
 def test_lexicon_examples():
