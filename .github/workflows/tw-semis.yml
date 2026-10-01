@@ -50,6 +50,31 @@ jobs:
       - name: Install dependencies
         run: pip install requests "pandas>=2.0" numpy yfinance "psycopg[binary]>=3.1"
 
+      - name: Probe Yahoo intraday (temporary)
+        run: |
+          pip install yfinance pandas >/dev/null 2>&1
+          python - <<'PY'
+          import yfinance as yf, pandas as pd
+          def note(t, m): print(f"::notice title={t}::{m}")
+          for sym, iv, per in [("2330.TW","1m","7d"),("2330.TW","5m","60d"),("2330.TW","30m","60d"),("2330.TW","60m","730d"),("2454.TW","5m","5d"),("TSM","5m","5d")]:
+              try:
+                  d = yf.download(sym, interval=iv, period=per, progress=False, auto_adjust=False)
+                  if d.empty: note(f"{sym} {iv}", "EMPTY"); continue
+                  idx = d.index.tz_convert("Asia/Taipei") if d.index.tz is not None else d.index
+                  days = pd.Series(idx.date).nunique()
+                  last_day = idx[idx.date == idx[-1].date()]
+                  vol = d["Volume"].iloc[:, 0] if hasattr(d["Volume"], "columns") else d["Volume"]
+                  note(f"{sym} {iv} {per}", f"rows={len(d)} days={days} first={idx[0]:%m-%d %H:%M} last={idx[-1]:%m-%d %H:%M} lastday_bars={len(last_day)} lastday_first={last_day[0]:%H:%M} lastday_last={last_day[-1]:%H:%M} zero_vol={(vol==0).sum()}")
+                  if sym == "2330.TW" and iv == "5m":
+                      tail = d.loc[d.index[-8:]]
+                      c = tail["Close"].iloc[:, 0] if hasattr(tail["Close"], "columns") else tail["Close"]
+                      v = tail["Volume"].iloc[:, 0] if hasattr(tail["Volume"], "columns") else tail["Volume"]
+                      t = (tail.index.tz_convert("Asia/Taipei") if tail.index.tz is not None else tail.index)
+                      note("2330 5m last bars", " | ".join(f"{a:%H:%M} c={b:.0f} v={int(x)}" for a, b, x in zip(t, c, v)))
+              except Exception as e:
+                  note(f"{sym} {iv}", f"FAIL {type(e).__name__}: {e}")
+          PY
+
       - name: Offline tests
         working-directory: etf-monitor
         run: |
