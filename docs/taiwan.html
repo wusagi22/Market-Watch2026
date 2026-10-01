@@ -415,7 +415,7 @@
           <span style="text-align:right">${esc(hiLabel)}<br><b style="color:var(--ink)">${plain(hi, 2)}</b></span></div>
           <div class="track"><div class="fill" style="left:${a}%;width:${Math.max(b - a, 1.2)}%;background:${color}"></div>
             <span class="pin" style="left:${Math.max(8, Math.min(92, pos(cur)))}%">最新 <span style="color:${color}">${plain(cur, 2)}</span></span>
-            ${typeof open === "number" ? `<span class="mark" style="left:${pos(open)}%"></span><span class="mark-l" style="left:${pos(open)}%">開盤 ${plain(open, 2)}</span>` : ""}
+            ${typeof open === "number" ? `<span class="mark" style="left:${pos(open)}%"></span><span class="mark-l" style="left:${Math.max(8, Math.min(92, pos(open)))}%">開盤 ${plain(open, 2)}</span>` : ""}
           </div></div>`;
       }
 
@@ -476,10 +476,11 @@
           const rows = ins.rows.map((r) => `<tr><td><b>${esc(r.label)}</b></td>
             <td>${sgn(r.today)}</td><td>${sgn(r.yesterday)}</td><td>${sgn(r.dod)}</td>
             <td>${sgn(r.mtd)}</td><td>${sgn(r.prev_mtd)}</td><td>${sgn(r.mom)}</td>
-            <td>${r.yoy == null ? "—" : sgn(r.yoy)}</td></tr>`).join("");
-          html += `<h4 style="margin:0 0 4px;font-size:.95rem">三大法人買賣超（張）</h4>
-            <p class="hint" style="margin:0 0 8px">${esc(ins.note)}。本月 ${esc(ins.mtd_range)}，上月同期 ${esc(ins.prev_range)}${ins.py_range ? `，去年同期 ${esc(ins.py_range)}` : ""}</p>
-            <div class="table-scroll"><table class="cmp"><thead><tr><th>法人</th><th>今日</th><th>昨日</th><th>較昨日</th><th>本月至今</th><th>上月同期</th><th>MoM 差</th><th>YoY 差</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+            <td>${r.prev_ytd_same == null ? "—" : sgn(r.prev_ytd_same)}</td><td>${r.yoy == null ? "—" : sgn(r.yoy)}</td></tr>`).join("");
+          html += `<h4 style="margin:0 0 4px;font-size:.95rem">三大法人買賣超（張）｜MTD 累積比較（Month-to-Date）</h4>
+            <p class="hint" style="margin:0 0 8px">MoM 差 = 本月 MTD − 上月同進度 MTD；YoY 差 = 本月 MTD − 去年同進度 MTD。
+              本月 MTD ${esc(ins.mtd_range)}，上月同進度 ${esc(ins.prev_range)}${ins.py_range ? `，去年同進度 ${esc(ins.py_range)}` : ""}</p>
+            <div class="table-scroll"><table class="cmp"><thead><tr><th>法人</th><th>今日</th><th>昨日</th><th>較昨日</th><th>本月 MTD</th><th>上月同進度</th><th>MoM 差</th><th>去年同進度</th><th>YoY 差</th></tr></thead><tbody>${rows}</tbody></table></div>`;
         }
         const mg = cp.margin;
         if (mg) {
@@ -493,6 +494,12 @@
           html += `<h4 style="margin:18px 0 4px;font-size:.95rem">券資變化</h4>
             <p class="hint" style="margin:0 0 8px">${esc(mg.note)}。融資、融券增加以綠色表示（散戶槓桿或空方增加），減少以紅色表示。</p>
             <div class="table-scroll"><table class="cmp"><thead><tr><th>指標</th><th>今日</th><th>較昨日</th><th>較上月</th><th>較去年</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+        }
+        const pl = cp.pulse;
+        if (pl && pl.bullets) {
+          html += `<div class="session" style="margin-top:16px;border-color:${pl.tone === "bull" ? "#fecaca" : pl.tone === "bear" ? "#a7f3d0" : "#fde68a"};background:${pl.tone === "bull" ? "#fef7f7" : pl.tone === "bear" ? "#f3fbf7" : "#fffbeb"}">
+            <h4>💡 今日籌碼綜合判讀：【${esc(pl.label)}】 <span class="tone ${pl.tone}">${esc(pl.stance)}</span></h4>
+            <ul>${pl.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul></div>`;
         }
         return `<section class="card"><div class="card-body"><div class="card-head"><h3>籌碼變化比較</h3><span class="meta">${esc((ins || mg).date || "")}</span></div>${html}
           <p class="hint" style="margin:12px 0 0">主力券商（分點）資料需 FinMind Sponsor 方案，目前未提供。</p></div></section>`;
