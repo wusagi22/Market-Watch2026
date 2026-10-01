@@ -1228,6 +1228,27 @@ def write_market_buzz(
     print(f"📰 {MD_OUT} 已更新")
 
 
+def _headlines_payload(headlines: list[dict], topics: dict) -> list[dict]:
+    """每則標題附上所屬主題（一則可屬多個主題）與情緒分數。"""
+    topic_of: dict[int, list[str]] = {}
+    for name, d in topics.items():
+        for item in d["items"]:
+            topic_of.setdefault(id(item), []).append(name)
+    out = []
+    for h in headlines:
+        out.append({
+            "title": h["title"],
+            "titleZh": h.get("title_zh") or "",
+            "source": h["source"],
+            "publisher": h.get("publisher") or "",
+            "url": h.get("url") or "",
+            "score": round(float(h.get("score", 0)), 3),
+            "engine": h.get("sentiment_engine", "vader"),
+            "topics": topic_of.get(id(h), []),
+        })
+    return sorted(out, key=lambda x: abs(x["score"]), reverse=True)
+
+
 def write_market_buzz_json(
     topics: dict,
     fear_greed: dict,
@@ -1244,7 +1265,7 @@ def write_market_buzz_json(
     bd_count = eng_counts.get("bigdata", 0)
     by_source = Counter(h["source"] for h in headlines)
     payload = {
-        "version": 3,
+        "version": 4,
         "updatedAt": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "headlineCount": total_count,
         "fingpt": {
@@ -1277,10 +1298,13 @@ def write_market_buzz_json(
         "fearGreed": fear_greed,               # 股市（CNN）— 與 v1 欄位相容
         "fearGreedCrypto": fear_greed_crypto,  # 加密貨幣（alternative.me）
         "topTopics": [
-            {"name": name, "count": d["count"], "sentiment": d["sentiment"]}
+            {"name": name, "count": d["count"], "sentiment": d["sentiment"],
+             "avgScore": d["avg_score"]}
             for name, d in list(topics.items())[:8]
         ],
         "hotTickers": [{"symbol": t, "count": c} for t, c in hot_tickers[:10]],
+        # v4：逐則標題，供網頁版報告做篩選與排序
+        "headlines": _headlines_payload(headlines, topics),
     }
     text = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
     for path in JSON_OUTS:
