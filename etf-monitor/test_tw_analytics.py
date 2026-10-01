@@ -114,6 +114,36 @@ def test_intraday_strong_open_holds():
     assert any(s["area"] == "盤中" for s in an["sections"])
 
 
+def _q(chg, ratio):
+    return {"date": "2026-10-01", "change_pct": chg, "prev_close": 2480.0, "outer_ratio_pct": ratio,
+            "outer_volume": 7226, "inner_volume": 9465}
+
+
+def _intra(gap_open, last5, auction):
+    return {"date": "2026-10-01", "bars": [{"o": gap_open, "c": gap_open}, {"o": last5, "c": last5}],
+            "tail30": {"auction": {"price_chg_pct": auction}}}
+
+
+def test_orderflow_price_up_weak_ask_with_buying():
+    of = ta.orderflow_read(_q(1.21, 43.3), _intra(2490, 2505, 0.2), {"latest": {"foreign": 3091, "total": 4289}})
+    assert of["pattern"] == "up_weak_ask" and of["tone"] == "bull"
+    assert any("被動掛單承接" in p for p in of["points"])
+    assert any("壓回低接" in p for p in of["points"])
+    assert of["breakdown"]["gap_pct"] == round((2490 / 2480 - 1) * 100, 2)
+
+
+def test_orderflow_price_up_weak_ask_with_selling():
+    of = ta.orderflow_read(_q(1.0, 40), _intra(2500, 2495, 0.6), {"latest": {"foreign": -2000, "total": -2500}})
+    assert of["tone"] == "bear" and any("掩護" in p for p in of["points"])
+    assert any("集合競價" in p for p in of["points"])
+
+
+def test_orderflow_mirror_and_aligned():
+    of = ta.orderflow_read(_q(-1.0, 60), None, {"latest": {"foreign": -1, "total": -5}})
+    assert of["pattern"] == "down_strong_ask" and of["tone"] == "bear"
+    assert ta.orderflow_read(_q(1.0, 60), None, None)["pattern"] == "aligned"
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):
