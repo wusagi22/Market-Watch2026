@@ -1257,6 +1257,7 @@ def write_market_buzz_json(
     headlines: list[dict],
     total_count: int,
     fingpt_brief: str | None = None,
+    taiwan: dict | None = None,
 ) -> None:
     """輸出 market-buzz.json 供 Pages UI 讀取。"""
     engine = fingpt_mode()
@@ -1305,6 +1306,8 @@ def write_market_buzz_json(
         "hotTickers": [{"symbol": t, "count": c} for t, c in hot_tickers[:10]],
         # v4：逐則標題，供網頁版報告做篩選與排序
         "headlines": _headlines_payload(headlines, topics),
+        # 台灣市場分頁（鉅亨網 + Yahoo 奇摩股市，見 tw_news.py）
+        "taiwan": taiwan or {},
     }
     text = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
     for path in JSON_OUTS:
@@ -1370,8 +1373,23 @@ def run_market_buzz() -> None:
     print_buzz_summary(topics, fear_greed, fear_greed_crypto, hot_tickers)
     write_market_buzz(topics, fear_greed, fear_greed_crypto, hot_tickers,
                       headlines, len(headlines), fingpt_brief=brief)
+
+    # 台股：獨立抓取與評分，失敗不影響美股報告
+    taiwan = {}
+    try:
+        import tw_news
+        print("\n🇹🇼 抓取台股新聞（鉅亨網、Yahoo 奇摩股市）…")
+        taiwan = tw_news.build()
+        print(f"  🇹🇼 {taiwan['headlineCount']} 則，情緒引擎：{taiwan['sentimentEngine']}"
+              + (f"；錯誤：{taiwan['errors']}" if taiwan["errors"] else ""))
+        extra = tw_news.markdown(taiwan)
+        if extra:
+            MD_OUT.write_text(MD_OUT.read_text(encoding="utf-8") + "\n".join(extra) + "\n", encoding="utf-8")
+    except Exception as exc:  # noqa: BLE001
+        print(f"⚠️ 台股新聞失敗，略過：{exc}")
+
     write_market_buzz_json(topics, fear_greed, fear_greed_crypto, hot_tickers,
-                           headlines, len(headlines), fingpt_brief=brief)
+                           headlines, len(headlines), fingpt_brief=brief, taiwan=taiwan)
 
 
 if __name__ == "__main__":
