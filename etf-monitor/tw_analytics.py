@@ -651,3 +651,158 @@ def intraday(bars: pd.DataFrame, daily: pd.DataFrame, chips: dict | None = None)
                      "tail30": s["tail30"]["chg_pct"], "auction": (s["tail30"]["auction"] or {}).get("price_chg_pct"),
                      "close_vs_open_vwap": s["open30"]["day_close_vs_vwap_pct"]} for s in hist][::-1],
     }
+
+
+# ================================================================ 詳細報價（仿看盤軟體）
+def _tick(p: float) -> float:
+    """台股升降單位。"""
+    return 0.01 if p < 10 else 0.05 if p < 50 else 0.1 if p < 100 else 0.5 if p < 500 else 1 if p < 1000 else 5
+
+
+def _limit(prev: float, up: bool) -> float:
+    raw = prev * (1.1 if up else 0.9)
+    t = _tick(raw)
+    return round((math.floor(raw / t) if up else math.ceil(raw / t)) * t, 2)
+
+
+def _fin_latest(rows: list[dict], types: tuple[str, ...], names: tuple[str, ...] = ()) -> pd.Series:
+    """財報 rows → 依日期排序的數列（同一 type）。type 對不到時用中文 origin_name 比對。"""
+    pick = [r for r in rows if r.get("type") in types]
+    if not pick and names:
+        pick = [r for r in rows if any(n in (r.get("origin_name") or "") for n in names)]
+    if not pick:
+        return pd.Series(dtype=float)
+    s = pd.Series({r["date"]: float(r["value"]) for r in pick}).sort_index()
+    return s
+
+
+def quote_detail(price_rows: list[dict], px: pd.DataFrame, fin_rows: list[dict], bs_rows: list[dict],
+                 val: dict, cnyes_quote: dict | None = None) -> dict:
+    if px.empty or len(px) < 2:
+        return {}
+    last, prev = px.iloc[-1], px.iloc[-2]
+    raw_last = sorted(price_rows, key=lambda r: r["date"])[-1]
+    money = float(raw_last.get("Trading_money") or 0)
+    vol_sh = float(last.volume)
+    prev_close = float(prev.close)
+    out = {
+        "date": px.index[-1].strftime("%Y-%m-%d"),
+        "open": round(float(last.open), 2), "high": round(float(last.high), 2), "low": round(float(last.low), 2),
+        "close": round(float(last.close), 2), "prev_close": round(prev_close, 2),
+        "change": round(float(last.close) - prev_close, 2),
+        "change_pct": round((float(last.close) / prev_close - 1) * 100, 2),
+        "volume_lots": int(round(vol_sh / LOT)),
+        "turnover_100m": round(money / 1e8, 2) if money else None,                      # 成交額（億）
+        "avg_price": round(money / vol_sh, 2) if money and vol_sh else None,            # 均價
+        "amplitude_pct": round((float(last.high) - float(last.low)) / prev_close * 100, 2),
+        "limit_up": (cnyes_quote or {}).get("limit_up") or _limit(prev_close, True),
+        "limit_down": (cnyes_quote or {}).get("limit_down") or _limit(prev_close, False),
+        "high_52w": round(float(px["high"].tail(240).max()), 2),
+        "low_52w": round(float(px["low"].tail(240).min()), 2),
+        "vol_avg_60d_lots": int(round(px["volume"].tail(60).mean() / LOT)),
+    }
+    out["vol_vs_60d_pct"] = round(out["volume_lots"] / out["vol_avg_60d_lots"] * 100, 1) if out["vol_avg_60d_lots"] else None
+
+    # 財報（單季）
+    eps = _fin_latest(fin_rows, ("EPS",), ("基本每股盈餘",))
+    rev = _fin_latest(fin_rows, ("Revenue",), ("營業收入合計",))
+    gp = _fin_latest(fin_rows, ("GrossProfit",), ("營業毛利",))
+    op = _fin_latest(fin_rows, ("OperatingIncome",), ("營業利益",))
+    ni = _fin_latest(fin_rows, ("IncomeAfterTaxes", "EquityAttributableToOwnersOfParent"), ("本期淨利",))
+    if len(eps):
+        out["eps_quarter"] = round(float(eps.iloc[-1]), 2)
+        out["eps_quarter_date"] = eps.index[-1]
+        out["eps_ttm"] = round(float(eps.tail(4).sum()), 2) if len(eps) >= 4 else None
+    if len(rev) and rev.iloc[-1]:
+        q = rev.index[-1]
+        r = float(rev.iloc[-1])
+        for key, s in (("gross_margin_pct", gp), ("operating_margin_pct", op), ("net_margin_pct", ni)):
+            if q in s.index:
+                out[key] = round(float(s[q]) / r * 100, 2)
+
+    # 股本、淨值 → 發行股數、市值、每股淨值、週轉率
+    cap = _fin_latest(bs_rows, ("OrdinaryShare",), ("普通股股本",))
+    eq = _fin_latest(bs_rows, ("EquityAttributableToOwnersOfParent",), ("歸屬於母公司業主之權益",))
+    if len(cap) and cap.iloc[-1] > 0:
+        shares = float(cap.iloc[-1]) / 10            # 面額 10 元
+        out["shares_10k"] = round(shares / 1e4, 2)    # 萬股
+        out["market_cap_100m"] = round(shares * out["close"] / 1e8, 0)
+        out["turnover_rate_pct"] = round(vol_sh / shares * 100, 3)
+        if len(eq):
+            bvps = float(eq.iloc[-1]) / shares
+            out["bvps"] = round(bvps, 2)
+            out["pbr"] = round(out["close"] / bvps, 2) if bvps > 0 else None
+    if val:
+        out["per"] = val.get("per")
+        out["dividend_yield"] = val.get("dividend_yield")
+        if val.get("dividend_yield"):
+            out["annual_dividend"] = round(out["close"] * val["dividend_yield"] / 100, 2)
+        out.setdefault("pbr", val.get("pbr"))
+    return out
+
+
+# ================================================================ 日／月／年 變化比較
+def _cmp(cur, prev):
+    if cur is None or prev is None:
+        return {"value": cur, "prev": prev, "diff": None, "pct": None}
+    return {"value": cur, "prev": prev, "diff": round(cur - prev, 2),
+            "pct": round((cur / prev - 1) * 100, 2) if prev not in (0, None) else None}
+
+
+def comparisons(inst_daily: list[dict], margin_rows: list[dict]) -> dict:
+    """
+    三大法人：今日 vs 昨日；本月累計 vs 上月同期；今年同月同期 vs 去年同期（MoM／YoY）。
+    融資、融券、券資比：今日 vs 昨日、vs 約 1 個月前（20 交易日）、vs 約 1 年前（240 交易日）。
+    """
+    out: dict = {}
+    if inst_daily:
+        df = pd.DataFrame(inst_daily)
+        df["date"] = pd.to_datetime(df["date"])
+        df = df.set_index("date").sort_index()
+        last_d = df.index[-1]
+
+        def period_sum(start, end):
+            return df[(df.index >= start) & (df.index <= end)].sum()
+
+        m_start = last_d.replace(day=1)
+        pm_start = (m_start - pd.offsets.MonthBegin(1))
+        pm_end = min(pm_start + (last_d - m_start), m_start - pd.Timedelta(days=1))
+        py_start, py_end = m_start - pd.DateOffset(years=1), last_d - pd.DateOffset(years=1)
+        cur_m, prev_m, prev_y = period_sum(m_start, last_d), period_sum(pm_start, pm_end), period_sum(py_start, py_end)
+        has_py = (df.index <= py_end).any() and df.index[0] <= py_start
+        rows = []
+        for key, label in (("foreign", "外資"), ("trust", "投信"), ("dealer", "自營商"), ("total", "三大法人合計")):
+            today = int(df[key].iloc[-1])
+            yday = int(df[key].iloc[-2]) if len(df) > 1 else None
+            rows.append({
+                "key": key, "label": label, "today": today, "yesterday": yday,
+                "dod": today - yday if yday is not None else None,
+                "mtd": int(cur_m[key]), "prev_mtd": int(prev_m[key]), "mom": int(cur_m[key] - prev_m[key]),
+                "prev_ytd_same": int(prev_y[key]) if has_py else None,
+                "yoy": int(cur_m[key] - prev_y[key]) if has_py else None,
+            })
+        out["institutional"] = {
+            "date": last_d.strftime("%Y-%m-%d"), "unit": "張", "rows": rows,
+            "mtd_range": f"{m_start:%m/%d}–{last_d:%m/%d}",
+            "prev_range": f"{pm_start:%m/%d}–{pm_end:%m/%d}",
+            "py_range": f"{py_start:%Y/%m/%d}–{py_end:%m/%d}" if has_py else None,
+            "note": "MoM＝本月至今 vs 上月同期；YoY＝本月至今 vs 去年同月同期",
+        }
+    if margin_rows:
+        mdf = pd.DataFrame(sorted(margin_rows, key=lambda r: r["date"]))
+        mb = pd.to_numeric(mdf.get("MarginPurchaseTodayBalance"), errors="coerce")
+        sb = pd.to_numeric(mdf.get("ShortSaleTodayBalance"), errors="coerce")
+        ratio = (sb / mb.replace(0, np.nan) * 100).round(2)
+        series = {"融資餘額": mb, "融券餘額": sb, "券資比(%)": ratio}
+        rows = []
+        for label, s in series.items():
+            s = s.dropna()
+            if s.empty:
+                continue
+            cur = float(s.iloc[-1])
+            at = lambda n: float(s.iloc[-1 - n]) if len(s) > n else None  # noqa: E731
+            rows.append({"label": label, "unit": "%" if "%" in label else "張", "value": cur,
+                         "dod": _cmp(cur, at(1)), "mom": _cmp(cur, at(20)), "yoy": _cmp(cur, at(240))})
+        out["margin"] = {"date": mdf["date"].iloc[-1], "rows": rows,
+                         "note": "較昨日／約 1 個月前（20 交易日）／約 1 年前（240 交易日）"}
+    return out
