@@ -176,6 +176,17 @@
           grid-template-columns: 1fr;
         }
       }
+      .to-top {
+        position: fixed; right: 16px; bottom: 20px; z-index: 1000;
+        width: 44px; height: 44px; border-radius: 50%;
+        border: 1px solid var(--line, #e2e8f0); background: var(--card, #fff); color: var(--ink, #0f172a);
+        font-size: 20px; line-height: 1; cursor: pointer;
+        box-shadow: 0 4px 12px rgba(15, 23, 42, .15);
+        opacity: 0; pointer-events: none; transform: translateY(8px);
+        transition: opacity .2s, transform .2s;
+      }
+      .to-top.show { opacity: 1; pointer-events: auto; transform: none; }
+      .to-top:hover { border-color: var(--accent, #ea580c); color: var(--accent, #ea580c); }
     </style>
   </head>
   <body>
@@ -379,6 +390,16 @@
       }
 
       void init();
+    </script>
+    <button id="toTop" class="to-top" type="button" title="回到頂部" aria-label="回到頂部">↑</button>
+    <script>
+      (() => {
+        const b = document.getElementById("toTop");
+        const f = () => b.classList.toggle("show", window.scrollY > 400);
+        window.addEventListener("scroll", f, { passive: true });
+        f();
+        b.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+      })();
     </script>
   </body>
 </html>
