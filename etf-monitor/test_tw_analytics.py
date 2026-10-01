@@ -173,21 +173,39 @@ def test_crosscheck_conflict_overrides():
     assert of["verdict_tone"] == "bear" and of["tone"] == "bear"
 
 
-def test_chip_pulse_label_and_squeeze():
-    cmp = {"institutional": {"rows": [
-        {"key": "foreign", "today": 3091}, {"key": "trust", "today": 596}, {"key": "dealer", "today": 602}, {"key": "total", "today": 4289}]},
-        "margin": {"rows": [
-            {"label": "融資餘額", "value": 30696, "dod": {"diff": 562, "pct": 1.86}},
-            {"label": "融券餘額", "value": 18, "dod": {"diff": 3, "pct": 20}},
-            {"label": "券資比(%)", "value": 0.06, "dod": {"diff": 0.01, "pct": 0}}]}}
-    p = ta.chip_pulse(cmp)
-    assert p["label"] == "法人推升但散戶追價" and p["stance"] == "中性偏多，留意浮額"
-    assert "外資主導 +3,091 張" in p["bullets"][0] and "+1.9%" in p["bullets"][1]
-    assert "幾無軋空條件" in p["bullets"][2]
-    cmp["institutional"]["rows"][3]["today"] = -100
-    cmp["margin"]["rows"][2]["value"] = 35.0
-    p = ta.chip_pulse(cmp)
-    assert p["label"] == "法人賣、散戶接手" and p["tone"] == "bear" and "條件成熟" in p["bullets"][2]
+def _cmp(f, tr, de, fy, total_y, m_diff, m_pct, ratio):
+    total = f + tr + de
+    return {"institutional": {"rows": [
+        {"key": "foreign", "today": f, "yesterday": fy}, {"key": "trust", "today": tr, "yesterday": 0},
+        {"key": "dealer", "today": de, "yesterday": 0},
+        {"key": "total", "today": total, "yesterday": total_y, "dod": total - total_y}]},
+        "margin": {"rows": [{"label": "融資餘額", "value": 30696, "dod": {"diff": m_diff, "pct": m_pct}},
+                            {"label": "融券餘額", "value": 18, "dod": {"diff": 3, "pct": 20}},
+                            {"label": "券資比(%)", "value": ratio, "dod": {"diff": 0, "pct": 0}}]}}
+
+
+def test_chip_pulse_oct1_example():
+    p = ta.chip_pulse(_cmp(3091, 596, 602, 703, 1865, 562, 1.86, 0.06), volume_lots=20666)
+    assert p["label"] == "內外資與散戶共襄盛舉（偏多但浮額增加）"
+    assert p["state"] == "法人多頭買進，融資微幅追價"
+    assert "外資買超擴大至 +3,091 張" in p["key"] and "帶動三大法人合計淨買超 +4,289 張（較昨日 +2,424 張）" in p["key"]
+    assert "融資同步增持 562 張" in p["key"]
+    assert "幾無券單軋空題材" in p["watch"] and "外資買超是否具連續性" in p["watch"]
+
+
+def test_chip_pulse_four_states_and_zero_cases():
+    assert ta.chip_pulse(_cmp(100, 0, 0, 50, 50, -10, -1, 0.5))["label"].startswith("籌碼高度集中")
+    assert ta.chip_pulse(_cmp(-100, 0, 0, -50, -50, 10, 1, 0.5))["label"].startswith("高檔調節")
+    assert ta.chip_pulse(_cmp(-100, 0, 0, -50, -50, -10, -1, 0.5))["label"].startswith("破底停損")
+    # 法人買超但融資持平：不能被歸為破底停損
+    assert ta.chip_pulse(_cmp(100, 0, 0, 50, 50, 0, 0, 0.5))["label"] == "法人買超、散戶觀望"
+    # 小數字不構成格局（川湖 -6 張／339 張；奇鋐融資 -0.6%）
+    small = ta.chip_pulse(_cmp(0, -29, 23, 0, 8, 20, 2.9, 0.29), volume_lots=339)
+    assert small["label"] == "法人觀望、散戶加碼" and "視為觀望" in small["key"]
+    flat = ta.chip_pulse(_cmp(5, 0, 0, -256, -256, -22, -0.6, 1.0), volume_lots=100)
+    assert flat["label"] == "法人買超、散戶觀望" and "視為持平" in flat["key"]
+    p = ta.chip_pulse(_cmp(-100, 0, 0, 20, 20, 10, 9, 30.0))
+    assert "由買轉賣超" in p["key"] and "具備高軋空潛能" in p["watch"] and "大幅接盤" in p["state"]
 
 
 if __name__ == "__main__":
