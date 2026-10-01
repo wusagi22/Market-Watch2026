@@ -46,13 +46,15 @@ jobs:
         with:
           python-version: "3.12"
 
-      # 只需要 requests，不必裝整份 requirements.txt
+      # 不必裝整份 requirements.txt（torch/transformers 很重）
       - name: Install dependencies
-        run: pip install requests
+        run: pip install requests "pandas>=2.0" numpy yfinance
 
       - name: Offline tests
         working-directory: etf-monitor
-        run: python test_tw_semis.py
+        run: |
+          python test_tw_analytics.py
+          python test_tw_semis.py
 
       - name: Build TW semis report
         env:
