@@ -102,35 +102,11 @@
         font-size: 0.88rem;
         color: #64748b;
       }
-      .tw-card {
-        border: 1px solid #fed7aa;
-        background: linear-gradient(180deg, #fff7ed 0%, #fff 100%);
-        border-radius: 14px;
-        padding: 18px 20px;
+      .btn-tw {
+        background: #fff7ed;
+        color: #c2410c;
+        border-color: #fed7aa;
       }
-      .tw-card h2 { margin: 0 0 6px; font-size: 1.05rem; }
-      .tw-stock + .tw-stock { border-top: 1px solid #f1f5f9; margin-top: 16px; padding-top: 16px; }
-      .tw-stock h3 { margin: 0 0 10px; font-size: 0.95rem; }
-      .tw-grid {
-        display: grid;
-        gap: 10px;
-        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      }
-      .tw-tile {
-        background: #fff;
-        border: 1px solid #e2e8f0;
-        border-radius: 10px;
-        padding: 10px 12px;
-      }
-      .tw-tile .k { font-size: 0.75rem; color: #64748b; }
-      .tw-tile .v { font-size: 1.1rem; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
-      .tw-tile .s { font-size: 0.75rem; color: #64748b; margin-top: 2px; font-variant-numeric: tabular-nums; }
-      .tw-up { color: #b91c1c; }   /* 台股慣例：紅漲 */
-      .tw-down { color: #047857; } /* 綠跌 */
-      .tw-bars { margin-top: 12px; }
-      .tw-bars svg { width: 100%; height: 56px; display: block; }
-      .tw-bars .cap { font-size: 0.75rem; color: #64748b; margin-bottom: 4px; }
-      .tw-signals { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
       .btn-risk {
         background: #eff6ff;
         color: #1d4ed8;
@@ -731,6 +707,7 @@
         </a>
         <a class="btn" href="/strategy-lab.html">策略實驗室</a>
         <a class="btn" href="/defense-detail.html">下跌策略詳情</a>
+        <a class="btn btn-tw" href="/taiwan.html">🇹🇼 台股監控</a>
       </div>
     </nav>
 
@@ -764,19 +741,6 @@
             </a>
           </div>
           <div id="fingpt-brief" class="fingpt-brief"></div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-body tw-card">
-          <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:flex-start; margin-bottom:12px">
-            <div>
-              <h2>🇹🇼 台股半導體籌碼與營收</h2>
-              <p id="tw-semis-meta" class="fingpt-meta">載入中…</p>
-            </div>
-            <a class="btn btn-buzz" href="/reports/tw-semis.json" target="_blank" rel="noopener noreferrer">原始 JSON</a>
-          </div>
-          <div id="tw-semis-body"></div>
         </div>
       </div>
 
@@ -968,76 +932,6 @@
           fp.hint ||
           "FinGPT 簡報尚未產生。請設定 OPENROUTER_API_KEY 後重新執行報告。"
         }</p>`;
-      }
-
-      // ---------------- 台股半導體（tw-semis.json，由 etf-monitor/tw_semis.py 產生）
-      const TW_META = document.getElementById("tw-semis-meta");
-      const TW_BODY = document.getElementById("tw-semis-body");
-
-      async function fetchTwSemis() {
-        try {
-          const response = await fetch("/reports/tw-semis.json");
-          if (!response.ok) return null;
-          return await response.json();
-        } catch {
-          return null;
-        }
-      }
-
-      function twNum(v, digits = 0, suffix = "") {
-        if (typeof v !== "number" || Number.isNaN(v)) return "—";
-        const sign = v > 0 ? "+" : "";
-        return `${sign}${v.toLocaleString("zh-TW", { maximumFractionDigits: digits, minimumFractionDigits: digits })}${suffix}`;
-      }
-      function twTone(v) {
-        if (typeof v !== "number" || v === 0) return "";
-        return v > 0 ? "tw-up" : "tw-down";
-      }
-      function twTile(label, value, tone, sub) {
-        return `<div class="tw-tile"><div class="k">${escapeHtml(label)}</div><div class="v ${tone}">${escapeHtml(value)}</div>${sub ? `<div class="s">${escapeHtml(sub)}</div>` : ""}</div>`;
-      }
-      function twBars(history) {
-        const rows = (history || []).slice(-20);
-        if (!rows.length) return "";
-        const max = Math.max(1, ...rows.map((r) => Math.abs(r.foreign || 0)));
-        const w = 100 / rows.length;
-        const bars = rows
-          .map((r, i) => {
-            const v = r.foreign || 0;
-            const h = (Math.abs(v) / max) * 26;
-            const y = v >= 0 ? 28 - h : 28;
-            const color = v >= 0 ? "#dc2626" : "#059669";
-            return `<rect x="${(i * w + w * 0.15).toFixed(2)}" y="${y.toFixed(2)}" width="${(w * 0.7).toFixed(2)}" height="${Math.max(h, 0.5).toFixed(2)}" fill="${color}"><title>${escapeHtml(r.date)}：${twNum(v)} 張</title></rect>`;
-          })
-          .join("");
-        return `<div class="tw-bars"><div class="cap">外資近 ${rows.length} 日買賣超（張）</div><svg viewBox="0 0 100 56" preserveAspectRatio="none" role="img" aria-label="外資買賣超"><line x1="0" x2="100" y1="28" y2="28" stroke="#cbd5e1" stroke-width="0.3"/>${bars}</svg></div>`;
-      }
-
-      function renderTwSemis(report) {
-        if (!TW_META || !TW_BODY) return;
-        if (!report || !report.stocks) {
-          TW_META.textContent = "尚未產生 tw-semis.json。請執行 TW Semis Monitor workflow 或 python etf-monitor/tw_semis.py";
-          TW_BODY.innerHTML = '<p class="fingpt-empty">等待首次報告產生…</p>';
-          return;
-        }
-        TW_META.textContent = `更新 ${report.updatedAt || report.generated_at_tw || "—"} · 資料來源 FinMind · 紅＝買超／上漲，綠＝賣超／下跌`;
-        TW_BODY.innerHTML = Object.entries(report.stocks)
-          .map(([sid, d]) => {
-            const p = d.price || {}, inst = d.institutional || {}, m = d.margin || {}, rv = d.revenue || {};
-            const L = inst.latest || {};
-            const tiles = [
-              twTile("收盤", typeof p.close === "number" ? p.close.toLocaleString("zh-TW") : "—", twTone(p.chg_1d_pct), `日 ${twNum(p.chg_1d_pct, 2, "%")}｜20日 ${twNum(p.chg_20d_pct, 2, "%")}`),
-              twTile(`外資 ${inst.date ? inst.date.slice(5) : ""}`, `${twNum(L.foreign)} 張`, twTone(L.foreign), `投信 ${twNum(L.trust)}｜自營 ${twNum(L.dealer)}`),
-              twTile("外資 20 日累計", `${twNum(inst.foreign_20d)} 張`, twTone(inst.foreign_20d), `5日 ${twNum(inst.foreign_5d)}｜連續 ${twNum(inst.foreign_streak)} 日`),
-              twTile("融資餘額", typeof m.margin_balance === "number" ? `${m.margin_balance.toLocaleString("zh-TW")} 張` : "—", "", `20日 ${twNum(m.margin_chg_20d_pct, 2, "%")}｜券資比 ${m.short_margin_ratio_pct ?? "—"}%`),
-              twTile(`月營收 ${rv.month || ""}`, `YoY ${twNum(rv.yoy_pct, 1, "%")}`, twTone(rv.yoy_pct), `${typeof rv.revenue_100m_twd === "number" ? rv.revenue_100m_twd.toLocaleString("zh-TW") + " 億" : "—"}｜累計 ${twNum(rv.ytd_yoy_pct, 1, "%")}`),
-            ].join("");
-            const sig = (d.signals || []).length
-              ? `<div class="tw-signals">${d.signals.map((x) => `<span class="status-badge badge-mid">${escapeHtml(x)}</span>`).join("")}</div>`
-              : "";
-            return `<div class="tw-stock"><h3>${escapeHtml(sid)} ${escapeHtml(d.name || "")}</h3><div class="tw-grid">${tiles}</div>${twBars(inst.history)}${sig}</div>`;
-          })
-          .join("");
       }
 
       const FALLBACK_SCENARIOS = [
@@ -1889,7 +1783,6 @@
 
       renderWatchlist();
       void fetchMarketBuzz().then(renderMarketBuzz);
-      void fetchTwSemis().then(renderTwSemis);
     </script>
   </body>
 </html>
