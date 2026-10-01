@@ -820,7 +820,7 @@ def comparisons(inst_daily: list[dict], margin_rows: list[dict]) -> dict:
 
 
 # ================================================================ 價量與內外盤背離解讀
-def orderflow_read(quote: dict, intra: dict | None, inst: dict | None) -> dict:
+def orderflow_read(quote: dict, intra: dict | None, inst: dict | None, px: pd.DataFrame | None = None) -> dict:
     """
     股價方向與外盤比不一致時，拆解漲跌來源（開盤跳空／盤中連續交易／收盤集合競價），
     再依三大法人買賣超判斷是「低接吸籌」還是「拉高掩護出貨」。
@@ -901,5 +901,154 @@ def orderflow_read(quote: dict, intra: dict | None, inst: dict | None) -> dict:
         pts.append("主動成交的方向與收盤漲跌一致，盤勢沒有明顯背離。")
         if inst_txt:
             pts.append(f"籌碼面：{inst_txt}。")
+    checks = crosscheck(quote, intra, inst, px)
+    bull = sum(1 for c in checks if c["signal"] == 1)
+    bear = sum(1 for c in checks if c["signal"] == -1)
+    if bull - bear >= 2:
+        verdict, vt = f"交叉驗證 {bull} 項支持多方、{bear} 項支持空方：偏向「主力吸籌／低接」", "bull"
+    elif bear - bull >= 2:
+        verdict, vt = f"交叉驗證 {bull} 項支持多方、{bear} 項支持空方：偏向「掩護出貨／賣壓未消」", "bear"
+    else:
+        verdict, vt = f"交叉驗證 {bull} 項支持多方、{bear} 項支持空方：訊號分歧，暫不下定論", "neutral"
+    # 交叉驗證若和第一層判讀相反，以驗證結果為準並說明
+    if tone != vt and vt != "neutral":
+        pts.append(f"注意：交叉驗證結果與上方的內外盤判讀方向不同，以交叉驗證為準。")
+        tone = vt
+    elif vt == "neutral" and tone != "neutral":
+        pts.append("交叉驗證訊號分歧，上方判讀的可信度降低。")
     return {"pattern": pattern, "title": title, "tone": tone, "points": pts, "breakdown": parts,
-            "caveat": "內外盤只反映誰主動成交，看不到委託簿與撤單，以上為推論；建議搭配後續幾日法人與價格確認。"}
+            "checks": checks, "verdict": verdict, "verdict_tone": vt,
+            "caveat": "內外盤只反映誰主動成交；五檔只有收盤快照、看不到盤中撤單；大單明細與券商分點需付費資料。以上為推論，建議搭配後續幾日確認。"}
+
+
+def _pivots(prev: pd.Series) -> dict:
+    """CDP 逆勢操作系統：以前一日高低收計算。"""
+    h, l, c = float(prev.high), float(prev.low), float(prev.close)
+    cdp = (h + l + 2 * c) / 4
+    return {"AH": cdp + (h - l), "NH": 2 * cdp - l, "CDP": cdp, "NL": 2 * cdp - h, "AL": cdp - (h - l), "prev_high": h, "prev_low": l}
+
+
+def crosscheck(quote: dict, intra: dict | None, inst: dict | None, px: pd.DataFrame | None) -> list[dict]:
+    """
+    把內外盤和其他指標並列，每項給 signal：+1 支持多方（吸籌／承接）、-1 支持空方（出貨／賣壓）、0 中性、None 無資料。
+    """
+    out = []
+    close, r = quote.get("close"), quote.get("outer_ratio_pct")
+
+    def add(name, reading, signal, why):
+        out.append({"name": name, "reading": reading, "signal": signal, "why": why})
+
+    # 1. VWAP（官方均價）
+    vw = quote.get("avg_price")
+    if vw and close:
+        d = (close / vw - 1) * 100
+        if close >= vw and (r or 0) >= 55:
+            add("VWAP 均價", f"收盤 {close:,.1f} vs 均價 {vw:,.1f}（{d:+.2f}%）", 1, "站上均價且外盤比 >55%，有效的多方推升")
+        elif close >= vw:
+            add("VWAP 均價", f"收盤 {close:,.1f} vs 均價 {vw:,.1f}（{d:+.2f}%）", 1, "收在均價之上，當日進場者多數獲利，多方守住平均成本")
+        elif (r or 0) >= 50:
+            add("VWAP 均價", f"收盤 {close:,.1f} vs 均價 {vw:,.1f}（{d:+.2f}%）", -1, "外盤不弱卻收在均價之下，主動買盤被上方賣單吸收、力道衰退")
+        else:
+            add("VWAP 均價", f"收盤 {close:,.1f} vs 均價 {vw:,.1f}（{d:+.2f}%）", -1, "收在均價之下，當日買方平均被套")
+    else:
+        add("VWAP 均價", "—", None, "無資料")
+
+    # 2. 收盤五檔委買委賣
+    bids, asks = quote.get("book_bids") or [], quote.get("book_asks") or []
+    bsum = sum((b.get("size") or 0) for b in bids)
+    asum = sum((a.get("size") or 0) for a in asks)
+    if bsum and asum:
+        ratio = bsum / asum
+        reading = f"委買 {bsum:,} / 委賣 {asum:,} 張（{ratio:.2f} 倍，收盤快照）"
+        if ratio <= 0.67 and (r or 0) >= 55:
+            add("五檔委買委賣", reading, 1, "上方大賣單 + 外盤大吃單：主動買方在消化上方賣壓（可能是誘空壓盤吸籌）")
+        elif ratio >= 1.5 and (r or 50) <= 45:
+            add("五檔委買委賣", reading, -1, "下方大買單墊高 + 內盤大量賣出：主力可能倒貨給下方被動買單（誘多）")
+        elif ratio >= 1.5:
+            add("五檔委買委賣", reading, 1, "收盤時委買明顯多於委賣，下方承接力強")
+        elif ratio <= 0.67:
+            add("五檔委買委賣", reading, -1, "收盤時委賣明顯多於委買，上方賣壓仍在")
+        else:
+            add("五檔委買委賣", reading, 0, "委買委賣大致平衡")
+    else:
+        add("五檔委買委賣", "—", None, "無資料（需 Fugle）")
+
+    # 3. 分價量表：內盤是否集中在成交密集區，且該區守住
+    pv = [v for v in (quote.get("price_volumes") or []) if v.get("price") is not None and v.get("volume")]
+    if pv:
+        hvn = max(pv, key=lambda v: v["volume"])
+        below = [v for v in pv if close and v["price"] < close]
+        inner_below = sum((v.get("at_bid") or 0) for v in below)
+        outer_below = sum((v.get("at_ask") or 0) for v in below)
+        reading = f"成交最密集價位 {hvn['price']:,.1f}（{hvn['volume']:,} 張；內 {hvn.get('at_bid') or 0:,}／外 {hvn.get('at_ask') or 0:,}）"
+        if close and close >= hvn["price"] and inner_below > outer_below:
+            add("分價量表", reading, 1, "內盤賣單打在成交密集區但沒有跌破，收盤守在其上：密集區支撐有效")
+        elif close and close < hvn["price"]:
+            add("分價量表", reading, -1, "收盤落在成交密集區之下，該區轉為上方壓力")
+        else:
+            add("分價量表", reading, 0, "密集區之下以外盤為主，未見賣壓測試支撐")
+    else:
+        add("分價量表", "—", None, "無資料（需 Fugle）")
+
+    # 4. 平均每筆成交張數（無法分買賣方，只作參考）
+    tx, vol = quote.get("transactions"), quote.get("fugle_volume")
+    if tx and vol:
+        add("平均每筆張數", f"{vol / tx:.1f} 張／筆（{tx:,} 筆）", 0, "免費資料只有全日總筆數，無法分辨大單是買是賣，僅供參考")
+    else:
+        add("平均每筆張數", "—", None, "無資料")
+
+    # 5. OBV 價量背離（20 日）
+    if px is not None and len(px) > 25:
+        c = px["close"]
+        obv = (np.sign(c.diff().fillna(0)) * px["volume"]).cumsum()
+        p_chg = (c.iloc[-1] / c.iloc[-21] - 1) * 100
+        o_chg = obv.iloc[-1] - obv.iloc[-21]
+        reading = f"20 日股價 {p_chg:+.1f}%，OBV {'上升' if o_chg > 0 else '下降'}"
+        if p_chg > 0 and o_chg < 0:
+            add("OBV 價量", reading, -1, "價漲但 OBV 下降：上漲缺乏量能支持，買盤不夠真")
+        elif p_chg < 0 and o_chg > 0:
+            add("OBV 價量", reading, 1, "價跌但 OBV 上升：下跌時有資金逆勢承接")
+        else:
+            add("OBV 價量", reading, 1 if o_chg > 0 else -1, "價格與 OBV 同向，量能確認趨勢")
+    else:
+        add("OBV 價量", "—", None, "無資料")
+
+    # 6. CDP／昨高昨低／開盤區間
+    if px is not None and len(px) >= 2 and close:
+        pv_ = _pivots(px.iloc[-2])
+        orb = None
+        if intra and intra.get("open30") and intra.get("date") == quote.get("date"):
+            orb = (intra["open30"].get("low"), intra["open30"].get("high"))
+        pos = ("突破 AH" if close >= pv_["AH"] else "NH 之上" if close >= pv_["NH"] else "CDP 之上" if close >= pv_["CDP"]
+               else "NL 之上" if close >= pv_["NL"] else "AL 之上" if close >= pv_["AL"] else "跌破 AL")
+        extra = []
+        if close > pv_["prev_high"]:
+            extra.append("站上昨高")
+        elif close < pv_["prev_low"]:
+            extra.append("跌破昨低")
+        if orb and orb[1] and close > orb[1]:
+            extra.append("突破開盤 30 分高點")
+        elif orb and orb[0] and close < orb[0]:
+            extra.append("跌破開盤 30 分低點")
+        reading = f"收盤位於 {pos}（CDP {pv_['CDP']:,.1f}、NH {pv_['NH']:,.1f}、NL {pv_['NL']:,.1f}）" + ("；" + "、".join(extra) if extra else "")
+        sig = 1 if (close >= pv_["CDP"] and "跌破開盤 30 分低點" not in extra) else -1
+        why = ("關卡之上且未跌破開盤區間，突破較可信" if sig == 1 else "收在 CDP 之下或跌破開盤區間，屬假突破或轉弱")
+        if (r or 50) < 50 and sig == 1:
+            why += "；外盤偏弱卻守住關卡，是被動買單在關卡附近承接"
+        add("CDP／關卡", reading, sig, why)
+    else:
+        add("CDP／關卡", "—", None, "無資料")
+
+    # 7. 盤後三大法人
+    L = (inst or {}).get("latest") or {}
+    if L.get("total") is not None:
+        t, f = L["total"], L.get("foreign", 0)
+        sig = 1 if t > 0 and f >= 0 else -1 if t < 0 and f <= 0 else 0
+        add("盤後三大法人", f"外資 {f:+,}、投信 {L.get('trust', 0):+,}、自營 {L.get('dealer', 0):+,}（合計 {t:+,} 張）", sig,
+            "法人買超：盤中內盤賣壓由法人承接（壓回低接）" if sig == 1 else
+            "法人賣超：盤中拉抬可能是掩護出貨" if sig == -1 else "外資與合計方向不一致")
+    else:
+        add("盤後三大法人", "—", None, "無資料")
+
+    add("大單明細／券商分點", "—", None, "需逐筆或分點資料（FinMind Sponsor），免費來源無法提供")
+    return out
