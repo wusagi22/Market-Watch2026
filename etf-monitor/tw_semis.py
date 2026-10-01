@@ -269,6 +269,8 @@ def to_markdown(report: dict) -> str:
     for sid, d in report["stocks"].items():
         p, i, mg, rv = d.get("price", {}), d.get("institutional", {}), d.get("margin", {}), d.get("revenue", {})
         out.append(f"### {sid} {d['name']}")
+        if (d.get("profile") or {}).get("description"):
+            out.append(f"_{d['profile'].get('industryType', '')}｜{d['profile']['description']}_")
         if p:
             out.append(f"- 收盤 {p['close']:,}（日 {fmt(p['chg_1d_pct'], '%')}｜5日 {fmt(p['chg_5d_pct'], '%')}｜20日 {fmt(p['chg_20d_pct'], '%')}）")
         if i:
@@ -332,6 +334,44 @@ def fetch_yahoo_intraday(sid: str):
     raise RuntimeError(f"Yahoo 找不到 {sid}.TW / {sid}.TWO 的 5 分 K")
 
 
+CNYES_UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/537.36 Chrome/126 Safari/537.36"}
+
+
+def fetch_cnyes_profile(sid: str) -> dict:
+    """鉅亨網公司資料：主要經營業務、產業別、董事長等。"""
+    r = requests.get(f"https://marketinfo.api.cnyes.com/mi/api/v1/TWS:{sid}:STOCK/info", headers=CNYES_UA, timeout=20)
+    r.raise_for_status()
+    d = r.json().get("data") or {}
+    keep = ("companyName", "industryType", "stockType", "description", "president", "generalManager", "listingDateS", "startAtS")
+    return {k: d.get(k) for k in keep if d.get(k)}
+
+
+def fetch_cnyes_quote(sid: str) -> dict:
+    """鉅亨網報價：漲停／跌停（官方價）。欄位是數字代碼：75 漲停、76 跌停、200067 成交額。"""
+    r = requests.get(f"https://ws.api.cnyes.com/ws/api/v1/quote/quotes/TWS:{sid}:STOCK", headers=CNYES_UA, timeout=20)
+    r.raise_for_status()
+    q = (r.json().get("data") or [{}])[0]
+    return {"limit_up": q.get("75"), "limit_down": q.get("76"), "turnover": q.get("200067")}
+
+
+def fetch_cnyes_news(name: str, limit: int = 15, days: int = 7) -> list[dict]:
+    """鉅亨網新聞快訊：以公司簡稱搜尋（用代號會搜到不相干的數字）。"""
+    r = requests.get("https://ess.api.cnyes.com/ess/api/v1/news/keyword",
+                     params={"q": name, "limit": limit, "page": 1}, headers=CNYES_UA, timeout=20)
+    r.raise_for_status()
+    cutoff = time.time() - days * 86400
+    out = []
+    for it in (r.json().get("data") or {}).get("items", []):
+        ts = it.get("publishAt") or 0
+        title = (it.get("title") or "").strip()
+        if not title or ts < cutoff or name not in (title + (it.get("summary") or "")):
+            continue
+        out.append({"date": datetime.fromtimestamp(ts, TZ_TW).strftime("%m-%d %H:%M"), "title": title,
+                    "summary": (it.get("summary") or "").replace("&#10;", " ")[:120],
+                    "link": f"https://news.cnyes.com/news/id/{it.get('newsId')}", "source": "鉅亨網"})
+    return out
+
+
 def fetch_news(sid: str, today: date, token: str | None, fetcher, days: int = 3) -> list[dict]:
     """FinMind 新聞一次只能查一天；抓最近幾天並去重。"""
     seen, out = set(), []
@@ -352,7 +392,8 @@ def fetch_news(sid: str, today: date, token: str | None, fetcher, days: int = 3)
 
 def run(stock_ids: list[str], token: str | None, today: date | None = None, fetcher=fetch,
         yahoo=fetch_yahoo_close, names: dict[str, str] | None = None,
-        intraday_fetch=fetch_yahoo_intraday) -> dict:
+        intraday_fetch=fetch_yahoo_intraday, cnyes_profile=fetch_cnyes_profile,
+        cnyes_quote=fetch_cnyes_quote, cnyes_news=fetch_cnyes_news) -> dict:
     today = today or datetime.now(TZ_TW).date()
     ago = lambda days: (today - timedelta(days=days)).isoformat()  # noqa: E731
     stocks = {}
@@ -375,8 +416,10 @@ def run(stock_ids: list[str], token: str | None, today: date | None = None, fetc
     for sid in stock_ids:
         d = {"name": (names or {}).get(sid) or NAMES.get(sid, sid)}
         price_rows = get(sid, "TaiwanStockPrice", ago(3 * 365 + 40))   # 3 年，供月 K 與 52 週區間
-        inst_rows = get(sid, "TaiwanStockInstitutionalInvestorsBuySell", ago(200))
-        margin_rows = get(sid, "TaiwanStockMarginPurchaseShortSale", ago(60))
+        inst_rows = get(sid, "TaiwanStockInstitutionalInvestorsBuySell", ago(420))   # 420 天：供 YoY 比較
+        margin_rows = get(sid, "TaiwanStockMarginPurchaseShortSale", ago(400))
+        fin_rows = get(sid, "TaiwanStockFinancialStatements", ago(2 * 365))
+        bs_rows = get(sid, "TaiwanStockBalanceSheet", ago(365))
         rev_rows = get(sid, "TaiwanStockMonthRevenue", date(today.year - 2, 1, 1).isoformat())
         per_rows = get(sid, "TaiwanStockPER", ago(5 * 365))
         short_rows = get(sid, "TaiwanDailyShortSaleBalances", ago(120))
@@ -399,6 +442,11 @@ def run(stock_ids: list[str], token: str | None, today: date | None = None, fetc
             sym, ratio = ADR[sid]
             d["adr"] = safe(f"{sid}/adr", lambda: {"symbol": sym, **ta.adr_premium(
                 px["close"], yahoo(sym), yahoo("TWD=X"), ratio)}, {})
+        d["profile"] = safe(f"{sid}/profile", lambda: cnyes_profile(sid), {})
+        cq = safe(f"{sid}/cnyes_quote", lambda: cnyes_quote(sid), {})
+        d["quote"] = safe(f"{sid}/quote", lambda: ta.quote_detail(price_rows, px, fin_rows, bs_rows, d["valuation"], cq), {}) if not px.empty else {}
+        d["compare"] = safe(f"{sid}/compare", lambda: ta.comparisons(inst_by_day(inst_rows), margin_rows), {})
+        d["cnyes_news"] = safe(f"{sid}/cnyes_news", lambda: cnyes_news(d["name"]), [])
         d["news"] = safe(f"{sid}/news", lambda: fetch_news(sid, today, token, fetcher), [])
         d["intraday"] = safe(f"{sid}/intraday", lambda: ta.intraday(intraday_fetch(sid), px, d["chips"]), {}) if not px.empty else {}
         d["analysis"] = safe(f"{sid}/analysis", lambda: ta.analysis(

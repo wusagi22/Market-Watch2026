@@ -25,6 +25,19 @@ def fake_fetch(dataset, sid, start, token, end=None):
     if dataset == "TaiwanDailyShortSaleBalances":
         return [{"date": d, "stock_id": sid, "MarginShortSalesCurrentDayBalance": 300,
                  "SBLShortSalesCurrentDayBalance": 20_000_000 + i * 500_000} for i, d in enumerate(days)]
+    if dataset == "TaiwanStockFinancialStatements":
+        out = []
+        for q, e in zip(["2025-12-31", "2026-03-31", "2026-06-30", "2026-09-30"], [3.0, 3.5, 4.0, 4.5]):
+            out += [{"date": q, "stock_id": sid, "type": "EPS", "value": e, "origin_name": "基本每股盈餘"},
+                    {"date": q, "stock_id": sid, "type": "Revenue", "value": 1000.0, "origin_name": "營業收入合計"},
+                    {"date": q, "stock_id": sid, "type": "GrossProfit", "value": 600.0, "origin_name": "營業毛利"},
+                    {"date": q, "stock_id": sid, "type": "OperatingIncome", "value": 500.0, "origin_name": "營業利益"},
+                    {"date": q, "stock_id": sid, "type": "IncomeAfterTaxes", "value": 400.0, "origin_name": "本期淨利"}]
+        return out
+    if dataset == "TaiwanStockBalanceSheet":
+        return [{"date": "2026-06-30", "stock_id": sid, "type": "OrdinaryShare", "value": 259_300_000_000, "origin_name": "普通股股本"},
+                {"date": "2026-06-30", "stock_id": sid, "type": "EquityAttributableToOwnersOfParent", "value": 2_593_000_000_000,
+                 "origin_name": "歸屬於母公司業主之權益合計"}]
     if dataset == "TaiwanStockNews":
         return [{"date": f"{start} 09:00:00", "stock_id": sid, "title": f"台積電新聞 {start}",
                  "source": "測試", "link": "https://example.com"}]
@@ -75,8 +88,15 @@ def fake_intraday(sid):
     return pd.concat(rows)
 
 
+CNYES = {
+    "cnyes_profile": lambda sid: {"industryType": "半導體業", "description": "製造與銷售積體電路"},
+    "cnyes_quote": lambda sid: {"limit_up": 600.0, "limit_down": 490.0},
+    "cnyes_news": lambda name: [{"date": "10-01 12:00", "title": f"{name}快訊", "summary": "", "link": "https://news.cnyes.com", "source": "鉅亨網"}],
+}
+
+
 def test_run():
-    r = t.run(["2330"], None, today=date(2026, 9, 30), fetcher=fake_fetch, yahoo=fake_yahoo, intraday_fetch=fake_intraday)
+    r = t.run(["2330"], None, today=date(2026, 9, 30), fetcher=fake_fetch, yahoo=fake_yahoo, intraday_fetch=fake_intraday, **CNYES)
     s = r["stocks"]["2330"]
     assert r["errors"] == []
     # 法人：外資最後一天 +5000 張，投信 +300，自營 -200 + 50 = -150
@@ -92,13 +112,20 @@ def test_run():
     assert "外資連 4 日買超" in s["signals"]
     assert any("動能放緩" in x for x in s["signals"])
     # 新增區塊都要有內容
-    for k in ("kline", "indicators", "chips", "flows", "short", "valuation", "adr", "news", "analysis", "intraday"):
+    for k in ("kline", "indicators", "chips", "flows", "short", "valuation", "adr", "news", "analysis", "intraday",
+              "profile", "quote", "compare", "cnyes_news"):
         assert s[k], k
     assert len(s["kline"]["daily"]) == 130 and s["kline"]["monthly"]
     assert 0 <= s["chips"]["profit_ratio_pct"] <= 100
     assert s["short"]["sbl_short"] == 20_000 + 29 * 500   # 股 → 張
     assert s["valuation"]["per_percentile_5y"] > 95       # PER 單調上升 → 最新在高檔
     assert len(s["news"]) == 3
+    q = s["quote"]
+    assert q["limit_up"] == 600.0 and q["eps_ttm"] == round(sum([3.0, 3.5, 4.0, 4.5]), 2)
+    assert q["gross_margin_pct"] == 60.0 and q["shares_10k"] == 2_593_000.0 and q["bvps"] == 100.0
+    inst = s["compare"]["institutional"]["rows"][0]
+    assert inst["label"] == "外資" and inst["dod"] == inst["today"] - inst["yesterday"]
+    assert {r["label"] for r in s["compare"]["margin"]["rows"]} == {"融資餘額", "融券餘額", "券資比(%)"}
     assert s["analysis"]["overall"] in ("偏多", "中性", "偏空")
     json.dumps(r, ensure_ascii=False)
     print(t.to_markdown(r))
@@ -109,7 +136,7 @@ def test_dataset_failure_is_isolated():
         if dataset == "TaiwanStockMarginPurchaseShortSale":
             raise RuntimeError("boom")
         return fake_fetch(dataset, *a)
-    r = t.run(["2330"], None, today=date(2026, 9, 30), fetcher=flaky, yahoo=fake_yahoo, intraday_fetch=fake_intraday)
+    r = t.run(["2330"], None, today=date(2026, 9, 30), fetcher=flaky, yahoo=fake_yahoo, intraday_fetch=fake_intraday, **CNYES)
     assert r["stocks"]["2330"]["margin"] == {}
     assert r["stocks"]["2330"]["revenue"]
     assert len(r["errors"]) == 1, r["errors"]

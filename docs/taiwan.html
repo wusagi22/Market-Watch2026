@@ -177,6 +177,34 @@
       .msg.ok { color: #047857; }
       .msg.err { color: #b91c1c; }
       .msg a { color: inherit; }
+      /* 公司簡介 */
+      .biz { margin: -4px 0 14px; font-size: .86rem; color: #334155; line-height: 1.6; max-width: 80ch; }
+      .biz .ind { display: inline-block; background: #fff; border: 1px solid #fed7aa; color: #c2410c; border-radius: 6px;
+        padding: 1px 8px; font-size: .76rem; font-weight: 700; margin-right: 6px; }
+      .biz .desc { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+      .biz.open .desc { -webkit-line-clamp: unset; }
+      .biz button { border: 0; background: none; color: var(--accent); font: inherit; font-size: .8rem; padding: 0; cursor: pointer; }
+
+      /* 詳細報價 */
+      .quote { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 28px; font-variant-numeric: tabular-nums; }
+      .quote > div { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid #f1f5f9; font-size: .9rem; }
+      .quote span { color: var(--muted); }
+      .quote b { font-weight: 600; }
+      .qsep { grid-column: 1 / -1; height: 10px; border: 0 !important; }
+      @media (max-width: 640px) { .quote { grid-template-columns: repeat(2, 1fr); gap: 0 18px; } }
+      .rangebar { margin-top: 22px; padding-bottom: 14px; }
+      .rangebar .ends { display: flex; justify-content: space-between; font-size: .8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+      .rangebar .track { position: relative; height: 10px; background: #eef1f5; border-radius: 999px; margin: 26px 0 6px; }
+      .rangebar .fill { position: absolute; top: 0; bottom: 0; border-radius: 999px; }
+      .rangebar .pin { position: absolute; top: -26px; transform: translateX(-50%); background: #fff; border: 1px solid var(--line);
+        border-radius: 8px; padding: 1px 8px; font-size: .78rem; font-weight: 700; white-space: nowrap; box-shadow: 0 1px 2px rgba(15,23,42,.08); }
+      .rangebar .mark { position: absolute; top: 12px; width: 1px; height: 12px; background: #94a3b8; }
+      .rangebar .mark-l { position: absolute; top: 24px; transform: translateX(-50%); font-size: .74rem; color: var(--muted); white-space: nowrap; }
+
+      /* 比較表 */
+      .cmp td.sub { color: var(--muted); font-size: .76rem; }
+      .cmp th { white-space: normal; }
+
       /* 盤中結構 */
       .ichart { width: 100%; height: 280px; }
       .session { border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
@@ -369,7 +397,88 @@
             <span class="chg ${pxTone}">${num(p.chg_1d_pct, 2, "%")}</span>
             <span class="meta">${esc(p.date || "")}｜5日 ${num(p.chg_5d_pct, 2, "%")}｜20日 ${num(p.chg_20d_pct, 2, "%")}</span>
           </div>
+          ${bizLine(d.profile)}
           <div class="tiles">${tiles}</div></div></section>`;
+      }
+
+      function bizLine(pf) {
+        if (!pf || !pf.description) return "";
+        return `<div class="biz">${pf.industryType ? `<span class="ind">${esc(pf.industryType)}</span>` : ""}<span class="desc">主要經營業務：${esc(pf.description)}</span>
+          <button type="button" onclick="this.parentElement.classList.toggle('open');this.textContent=this.parentElement.classList.contains('open')?'收合':'展開'">展開</button></div>`;
+      }
+
+      function rangeBar(lo, hi, cur, open, loLabel, hiLabel, color) {
+        if (![lo, hi, cur].every((x) => typeof x === "number") || hi <= lo) return "";
+        const pos = (v) => Math.max(0, Math.min(100, ((v - lo) / (hi - lo)) * 100));
+        const a = typeof open === "number" ? Math.min(pos(open), pos(cur)) : 0, b = typeof open === "number" ? Math.max(pos(open), pos(cur)) : pos(cur);
+        return `<div class="rangebar"><div class="ends"><span>${esc(loLabel)}<br><b style="color:var(--ink)">${plain(lo, 2)}</b></span>
+          <span style="text-align:right">${esc(hiLabel)}<br><b style="color:var(--ink)">${plain(hi, 2)}</b></span></div>
+          <div class="track"><div class="fill" style="left:${a}%;width:${Math.max(b - a, 1.2)}%;background:${color}"></div>
+            <span class="pin" style="left:${Math.max(8, Math.min(92, pos(cur)))}%">最新 <span style="color:${color}">${plain(cur, 2)}</span></span>
+            ${typeof open === "number" ? `<span class="mark" style="left:${pos(open)}%"></span><span class="mark-l" style="left:${pos(open)}%">開盤 ${plain(open, 2)}</span>` : ""}
+          </div></div>`;
+      }
+
+      function quoteCard(q) {
+        if (!q || !q.close) return "";
+        const c = q.change > 0 ? "up" : q.change < 0 ? "down" : "";
+        const cell = (k, v, cls = "") => `<div><span>${esc(k)}</span><b class="${cls}">${esc(v)}</b></div>`;
+        const cells = [
+          cell("今開", plain(q.open, 2)), cell("最高", plain(q.high, 2), "up"), cell("成交量", `${plain(q.volume_lots)} 張`),
+          cell("昨收", plain(q.prev_close, 2)), cell("最低", plain(q.low, 2), "down"), cell("成交額", q.turnover_100m != null ? `${plain(q.turnover_100m, 2)} 億` : "—"),
+          cell("均價", plain(q.avg_price, 2)), cell("本益比", plain(q.per, 2)), cell("市值", q.market_cap_100m != null ? (q.market_cap_100m >= 10000 ? `${plain(q.market_cap_100m / 10000, 2)} 兆` : `${plain(q.market_cap_100m)} 億`) : "—"),
+          '<div class="qsep"></div>',
+          cell("振幅", plain(q.amplitude_pct, 2, "%")), cell("週轉率", plain(q.turnover_rate_pct, 2, "%")), cell("發行股", q.shares_10k != null ? `${plain(q.shares_10k, 0)} 萬` : "—"),
+          cell("漲停", plain(q.limit_up, 2), "up"), cell("52W 高", plain(q.high_52w, 2), "up"), cell("漲跌", `${num(q.change, 2)}（${num(q.change_pct, 2, "%")}）`, c),
+          cell("跌停", plain(q.limit_down, 2), "down"), cell("52W 低", plain(q.low_52w, 2), "down"), cell("季均量", `${plain(q.vol_avg_60d_lots)} 張`),
+          '<div class="qsep"></div>',
+          cell("近四季 EPS", plain(q.eps_ttm, 2)), cell("當季 EPS", plain(q.eps_quarter, 2)), cell("毛利率", plain(q.gross_margin_pct, 2, "%")),
+          cell("每股淨值", plain(q.bvps, 2)), cell("本淨比", plain(q.pbr, 2)), cell("營益率", plain(q.operating_margin_pct, 2, "%")),
+          cell("年股利", plain(q.annual_dividend, 2)), cell("殖利率", plain(q.dividend_yield, 2, "%")), cell("淨利率", plain(q.net_margin_pct, 2, "%")),
+        ].join("");
+        const volPct = q.vol_vs_60d_pct;
+        const volBar = typeof volPct === "number" ? `<div class="rangebar"><div class="ends"><span>當日量<br><b style="color:var(--ink)">${plain(q.volume_lots)}</b></span>
+            <span style="text-align:right">季均量<br><b style="color:var(--ink)">${plain(q.vol_avg_60d_lots)}</b></span></div>
+            <div class="track"><div class="fill" style="left:0;width:${Math.min(volPct, 100)}%;background:#3b82f6"></div>
+            <span class="pin" style="left:${Math.min(volPct, 100)}%">${plain(volPct, 1, "%")}</span></div></div>` : "";
+        const color = q.change >= 0 ? UP : DOWN;
+        return `<section class="card"><div class="card-body">
+          <div class="card-head"><h3>詳細報價</h3><span class="meta">${esc(q.date)}${q.eps_quarter_date ? `｜財報 ${esc(q.eps_quarter_date)}` : ""}</span></div>
+          <div class="quote">${cells}</div>
+          ${volBar}${rangeBar(q.low, q.high, q.close, q.open, "日低", "日高", color)}${rangeBar(q.low_52w, q.high_52w, q.close, null, "52 週低", "52 週高", color)}
+          <p class="hint" style="margin:14px 0 0">內外盤量與主力券商需要逐筆／分點資料，免費來源沒有提供。</p>
+        </div></section>`;
+      }
+
+      function compareCard(cp) {
+        if (!cp || (!cp.institutional && !cp.margin)) return "";
+        const sgn = (v, d = 0, s = "") => `<span class="${tone(v)}">${num(v, d, s)}</span>`;
+        let html = "";
+        const ins = cp.institutional;
+        if (ins) {
+          const rows = ins.rows.map((r) => `<tr><td><b>${esc(r.label)}</b></td>
+            <td>${sgn(r.today)}</td><td>${sgn(r.yesterday)}</td><td>${sgn(r.dod)}</td>
+            <td>${sgn(r.mtd)}</td><td>${sgn(r.prev_mtd)}</td><td>${sgn(r.mom)}</td>
+            <td>${r.yoy == null ? "—" : sgn(r.yoy)}</td></tr>`).join("");
+          html += `<h4 style="margin:0 0 4px;font-size:.95rem">三大法人買賣超（張）</h4>
+            <p class="hint" style="margin:0 0 8px">${esc(ins.note)}。本月 ${esc(ins.mtd_range)}，上月同期 ${esc(ins.prev_range)}${ins.py_range ? `，去年同期 ${esc(ins.py_range)}` : ""}</p>
+            <div class="table-scroll"><table class="cmp"><thead><tr><th>法人</th><th>今日</th><th>昨日</th><th>較昨日</th><th>本月至今</th><th>上月同期</th><th>MoM 差</th><th>YoY 差</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+        }
+        const mg = cp.margin;
+        if (mg) {
+          const c = (x, unit, invert) => {
+            if (!x || x.diff == null) return "<td>—</td>";
+            const t = invert ? tone(-x.diff) : "";
+            return `<td><span class="${t}">${num(x.diff, unit === "%" ? 2 : 0)}</span><br><span class="meta">${num(x.pct, 1, "%")}</span></td>`;
+          };
+          const rows = mg.rows.map((r) => `<tr><td><b>${esc(r.label)}</b></td><td>${plain(r.value, r.unit === "%" ? 2 : 0)}</td>
+            ${c(r.dod, r.unit, true)}${c(r.mom, r.unit, true)}${c(r.yoy, r.unit, true)}</tr>`).join("");
+          html += `<h4 style="margin:18px 0 4px;font-size:.95rem">券資變化</h4>
+            <p class="hint" style="margin:0 0 8px">${esc(mg.note)}。融資、融券增加以綠色表示（散戶槓桿或空方增加），減少以紅色表示。</p>
+            <div class="table-scroll"><table class="cmp"><thead><tr><th>指標</th><th>今日</th><th>較昨日</th><th>較上月</th><th>較去年</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+        }
+        return `<section class="card"><div class="card-body"><div class="card-head"><h3>籌碼變化比較</h3><span class="meta">${esc((ins || mg).date || "")}</span></div>${html}
+          <p class="hint" style="margin:12px 0 0">主力券商（分點）資料需 FinMind Sponsor 方案，目前未提供。</p></div></section>`;
       }
 
       function analysisCard(an) {
@@ -555,7 +664,13 @@
           <div class="table-scroll"><table><thead><tr><th>日期</th><th>外資</th><th>投信</th><th>自營</th><th>合計</th></tr></thead><tbody>${body}</tbody></table></div></div></section>`;
       }
 
-      function newsCard(news) {
+      function newsCard(news, flash) {
+        if (flash && flash.length) {
+          const items = flash.map((n) => `<li><a href="${esc(n.link)}" target="_blank" rel="noopener noreferrer">${esc(n.title)}</a>
+            ${n.summary ? `<span class="m" style="color:#475569">${esc(n.summary)}</span>` : ""}<span class="m">${esc(n.source)}｜${esc(n.date)}</span></li>`).join("");
+          return `<section class="card"><div class="card-body"><div class="card-head"><h3>📰 鉅亨網新聞快訊</h3><span class="meta">近 7 日</span></div>
+            <ul class="news">${items}</ul></div></section>`;
+        }
         if (!news || !news.length) return "";
         const items = news.map((n) => `<li><a href="${esc(n.link)}" target="_blank" rel="noopener noreferrer">${esc(n.title)}</a>
           <span class="m">${esc(n.source)}｜${esc(n.date)}</span></li>`).join("");
@@ -564,12 +679,12 @@
       }
 
       function renderStock(sid, d) {
-        return `${heroCard(sid, d)}${analysisCard(d.analysis)}${klineCard(sid)}${intradayCard(sid, d.intraday)}
+        return `${heroCard(sid, d)}${quoteCard(d.quote)}${analysisCard(d.analysis)}${compareCard(d.compare)}${klineCard(sid)}${intradayCard(sid, d.intraday)}
           <div class="grid2">${indicatorCard(d.indicators)}${chipsCard(d.chips)}</div>
           <div class="grid2">${flowsCard(sid, d.flows)}${instCard(d.institutional)}</div>
           <div class="grid2">${marginCard(d.margin)}${shortCard(d)}</div>
           <div class="grid2">${revenueCard(d.revenue)}${valuationCard(d.valuation || {}, d.adr || {})}</div>
-          ${newsCard(d.news)}`;
+          ${newsCard(d.news, d.cnyes_news)}`;
       }
 
       function afterRender(sid, d) {
