@@ -428,7 +428,9 @@ def analysis(ind: dict, chips: dict, flows: dict, margin: dict, short: dict,
 
 # ================================================================ 盤中結構（5 分 K）
 # Yahoo 的台股 5 分 K 到 13:20 那根（13:20–13:25）為止，沒有 13:25–13:30 收盤集合競價。
-# 集合競價的價格 ＝ 日線收盤 − 最後一根 5 分 K 收盤；量 ＝ 日線總量 − 盤中加總（估算）。
+# 集合競價的價格 ＝ 日線收盤 − 最後一根 5 分 K 收盤（精確）。
+# 量不估算：實測 Yahoo 5 分 K 加總只有官方日成交量約六成，「日量 − 盤中加總」會嚴重高估集合競價量。
+# 因此開盤／尾盤的量占比都以 Yahoo 盤中量為分母，只用來跟自己的歷史平均比較。
 FIB = (0.236, 0.382, 0.5, 0.618, 0.786)
 
 
@@ -509,11 +511,8 @@ def intraday(bars: pd.DataFrame, daily: pd.DataFrame, chips: dict | None = None)
         close = dclose if dclose is not None else last5
         auction = None
         if dclose is not None:
-            a_vol = max(dvol - intra_vol, 0) if dvol is not None else None
-            auction = {"price_chg_pct": round((dclose / last5 - 1) * 100, 2),
-                       "volume_lots": int(round(a_vol / LOT)) if a_vol is not None else None,
-                       "volume_share_pct": round(a_vol / dvol * 100, 1) if a_vol is not None and dvol else None}
-        total_vol = dvol if dvol else intra_vol
+            auction = {"price_chg_pct": round((dclose / last5 - 1) * 100, 2)}
+        total_vol = intra_vol
         o_vwap = _vwap(o30) if len(o30) else None
         o_close = float(o30["close"].iloc[-1]) if len(o30) else None
         t_open = float(t30["open"].iloc[0]) if len(t30) else None
@@ -538,7 +537,7 @@ def intraday(bars: pd.DataFrame, daily: pd.DataFrame, chips: dict | None = None)
             "tail30": {
                 "chg_pct": round((close / t_open - 1) * 100, 2) if t_open else None,   # 含集合競價
                 "continuous_chg_pct": round((last5 / t_open - 1) * 100, 2) if t_open else None,
-                "volume_share_pct": round((t30["volume"].sum() + max((dvol or 0) - intra_vol, 0)) / total_vol * 100, 1) if total_vol else None,
+                "volume_share_pct": round(t30["volume"].sum() / total_vol * 100, 1) if total_vol else None,
                 "auction": auction,
             },
             "fib": _fib_read(day, close),
@@ -567,7 +566,7 @@ def intraday(bars: pd.DataFrame, daily: pd.DataFrame, chips: dict | None = None)
         reads_open.append(f"前 30 分鐘 {o['chg_pct']:+.2f}%")
     heavy = o["volume_share_pct"] is not None and o_avg_share and o["volume_share_pct"] > o_avg_share * 1.2
     if o["volume_share_pct"] is not None:
-        reads_open.append(f"量占全日 {o['volume_share_pct']:.0f}%（近 10 日平均 {o_avg_share or 0:.0f}%）{'，進場積極' if heavy else ''}")
+        reads_open.append(f"量占盤中 {o['volume_share_pct']:.0f}%（近 10 日平均 {o_avg_share or 0:.0f}%）{'，進場積極' if heavy else ''}")
     if o["day_close_vs_vwap_pct"] is not None:
         held = o["day_close_vs_vwap_pct"] >= 0
         reads_open.append(f"收盤{'守住' if held else '跌破'}開盤 VWAP {o['vwap']:,.1f}（{o['day_close_vs_vwap_pct']:+.2f}%）")
@@ -593,12 +592,16 @@ def intraday(bars: pd.DataFrame, daily: pd.DataFrame, chips: dict | None = None)
         reads_tail.append(f"13:00–13:25 {t['continuous_chg_pct']:+.2f}%")
     a = t.get("auction")
     if a:
-        reads_tail.append(f"收盤集合競價 {a['price_chg_pct']:+.2f}%" + (f"、約 {a['volume_lots']:,} 張（全日 {a['volume_share_pct']:.1f}%）" if a.get("volume_lots") is not None else ""))
+        reads_tail.append(f"收盤集合競價 {a['price_chg_pct']:+.2f}%")
     if t["volume_share_pct"] is not None:
-        reads_tail.append(f"尾盤量占全日 {t['volume_share_pct']:.0f}%（近 10 日平均 {t_avg_share or 0:.0f}%）")
+        reads_tail.append(f"13:00 後量占盤中 {t['volume_share_pct']:.0f}%（近 10 日平均 {t_avg_share or 0:.0f}%）")
     fib = cur["fib"]
-    if fib.get("mode") in ("rebound", "pullback"):
-        reads_tail.append(f"{fib['label']}：收盤{'反彈' if fib['mode'] == 'rebound' else '回落'}到日內區間的 {fib['ratio_pct']:.0f}%（{fib['level']}）")
+    if fib.get("mode") == "pullback" and fib["ratio_pct"] < 23.6:
+        reads_tail.append(f"收在日內高點附近（僅回吐 {fib['ratio_pct']:.0f}%），買盤撐到最後")
+    elif fib.get("mode") == "rebound" and fib["ratio_pct"] < 23.6:
+        reads_tail.append(f"收在日內低點附近（僅反彈 {fib['ratio_pct']:.0f}%），沒有反攻")
+    elif fib.get("mode") in ("rebound", "pullback"):
+        reads_tail.append(f"{fib['label']}：收盤{'反彈' if fib['mode'] == 'rebound' else '回落'}了日內區間的 {fib['ratio_pct']:.0f}%（過 {fib['level']}）")
     tc = t["chg_pct"]
     if tc is None:
         t_tone, t_label = "neutral", "資料不足"

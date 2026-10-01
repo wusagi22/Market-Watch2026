@@ -99,9 +99,9 @@ def test_intraday_gap_up_fade_and_tail_rebound():
     assert t["tone"] == "bull"
     assert it["close"] == 101.0 and len(it["bars"]) == 53
     assert {a["anchor"] for a in it["avwap"]} == {"60 日低點", "60 日高點", "60 日起點"}
-    # 集合競價量 = 日線 3000 萬股 − 盤中加總
-    intra = today["volume"].sum()
-    assert t["auction"]["volume_lots"] == round((30_000_000 - intra) / 1000)
+    # 不估算集合競價量（Yahoo 盤中量不完整）；量占比以盤中量為分母
+    assert "volume_lots" not in t["auction"]
+    assert 0 < o["volume_share_pct"] < 100 and 0 < t["volume_share_pct"] < 100
 
 
 def test_intraday_strong_open_holds():
@@ -109,6 +109,7 @@ def test_intraday_strong_open_holds():
     today = intraday_day("2026-09-30", [100.1, 102, 103, 103.5])
     it = ta.intraday(pd.concat([prev, today]), daily_for([("2026-09-29", 100.0), ("2026-09-30", 103.5)]))
     assert it["open30"]["tone"] == "bull"
+    assert any("高點附近" in r for r in it["tail30"]["reads"])
     an = ta.analysis({}, {}, {}, {}, {}, {}, {}, {}, it)
     assert any(s["area"] == "盤中" for s in an["sections"])
 
