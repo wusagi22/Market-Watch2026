@@ -490,7 +490,7 @@ def run(stock_ids: list[str], token: str | None, today: date | None = None, fetc
             d["quote"]["orderflow"] = safe(f"{sid}/orderflow", lambda: ta.orderflow_read(d["quote"], None, d["institutional"]), {})
         d["compare"] = safe(f"{sid}/compare", lambda: ta.comparisons(inst_by_day(inst_rows), margin_rows), {})
         if d["compare"]:
-            d["compare"]["pulse"] = safe(f"{sid}/pulse", lambda: ta.chip_pulse(d["compare"]), {})
+            d["compare"]["pulse"] = safe(f"{sid}/pulse", lambda: ta.chip_pulse(d["compare"], (d.get("quote") or {}).get("volume_lots")), {})
         d["cnyes_news"] = safe(f"{sid}/cnyes_news", lambda: cnyes_news(d["name"]), [])
         d["news"] = safe(f"{sid}/news", lambda: fetch_news(sid, today, token, fetcher), [])
         d["intraday"] = safe(f"{sid}/intraday", lambda: ta.intraday(intraday_fetch(sid), px, d["chips"]), {}) if not px.empty else {}
