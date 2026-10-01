@@ -1058,60 +1058,113 @@ def crosscheck(quote: dict, intra: dict | None, inst: dict | None, px: pd.DataFr
     return out
 
 
-# ================================================================ 今日籌碼綜合判讀
-def chip_pulse(cmp: dict) -> dict:
+# ================================================================ 今日籌碼快評
+def _mag(pct: float | None) -> str:
+    a = abs(pct or 0)
+    return "微幅" if a < 3 else "明顯" if a < 8 else "大幅"
+
+
+def _trend_word(today: int, yday: int | None, buy: str = "買超", sell: str = "賣超") -> str:
+    word = buy if today > 0 else sell
+    if yday is None or yday == 0:
+        return f"{word} {today:+,} 張"
+    if (today > 0) != (yday > 0):
+        return f"由{'賣' if today > 0 else '買'}轉{word} {today:+,} 張"
+    return f"{word}{'擴大' if abs(today) > abs(yday) else '縮小'}至 {today:+,} 張"
+
+
+INST_MIN_SHARE = 3.0    # 法人淨買賣超占當日成交量 < 3% 視為觀望
+MARGIN_MIN_PCT = 1.0    # 融資日變化 < 1% 視為持平
+
+
+def chip_pulse(cmp: dict, volume_lots: int | None = None) -> dict:
     """
-    法人方向 × 融資（散戶槓桿）方向 → 格局標籤；再以融券／券資比判斷軋空條件。
+    今日籌碼快評：法人買賣超 × 融資增減的四種格局，加上軋空條件。
+    法人或融資「完全持平」另成中性情境，不會被歸入破底停損。
     """
     ins = {r["key"]: r for r in (cmp.get("institutional") or {}).get("rows", [])}
     mg = {r["label"]: r for r in (cmp.get("margin") or {}).get("rows", [])}
     if "total" not in ins or "融資餘額" not in mg:
         return {}
-    total = ins["total"]["today"]
-    parts = {k: ins[k]["today"] for k in ("foreign", "trust", "dealer") if k in ins}
-    names = {"foreign": "外資", "trust": "投信", "dealer": "自營商"}
-    lead = max(parts, key=lambda k: abs(parts[k])) if parts else None
+    t = ins["total"]
+    inst_net, inst_y, inst_dod = t["today"], t.get("yesterday"), t.get("dod")
     m = mg["融資餘額"]["dod"]
-    m_diff, m_pct = m.get("diff") or 0, m.get("pct")
-    short = mg.get("融券餘額", {}).get("value")
-    ratio = mg.get("券資比(%)", {}).get("value")
+    margin_diff, m_pct = int(m.get("diff") or 0), m.get("pct")
+    ratio = mg.get("券資比(%)", {}).get("value") or 0.0
+    names = {"foreign": "外資", "trust": "投信", "dealer": "自營商"}
+    parts = {k: ins[k] for k in names if k in ins}
+    lead = max(parts, key=lambda k: abs(parts[k]["today"])) if parts else None
 
-    inst_dir = 1 if total > 0 else -1 if total < 0 else 0
-    marg_dir = 1 if m_diff > 0 else -1 if m_diff < 0 else 0
-    table = {
-        (1, 1): ("法人推升但散戶追價", "中性偏多，留意浮額", "neutral",
-                 "呈現法人與散戶同步偏多格局，短線浮額增加，回檔時融資容易成為賣壓"),
-        (1, -1): ("法人買、散戶退場", "偏多，籌碼集中", "bull",
-                  "融資減少而法人承接，籌碼由散戶流向法人，結構健康"),
-        (1, 0): ("法人買超、散戶觀望", "偏多", "bull", "融資持平，上漲主要由法人推動"),
-        (-1, 1): ("法人賣、散戶接手", "偏空，籌碼渙散", "bear",
-                  "法人調節而融資增加，籌碼由法人流向散戶，後續賣壓風險較高"),
-        (-1, -1): ("法人與散戶同步退場", "偏空，留意止跌訊號", "bear",
-                   "法人賣超且融資減少，市場信心不足；若之後融資持續下降、法人轉買，常是止跌訊號"),
-        (-1, 0): ("法人賣超、散戶觀望", "偏空", "bear", "融資持平，下跌主要由法人調節造成"),
-        (0, 1): ("法人觀望、散戶加碼", "中性，留意追高", "neutral", "法人沒有表態，散戶融資增加，追價風險較高"),
-        (0, -1): ("法人觀望、散戶減碼", "中性", "neutral", "雙方都沒有積極進場"),
-        (0, 0): ("多空觀望", "中性", "neutral", "法人與散戶都沒有明顯動作"),
-    }
-    label, stance, tone, retail_note = table[(inst_dir, marg_dir)]
+    # 重要性門檻：數字太小的買賣超／融資變化不構成格局，避免把 -6 張說成「大額調節」
+    notes = []
+    inst_dir = (inst_net > 0) - (inst_net < 0)
+    if volume_lots and inst_net and abs(inst_net) / volume_lots * 100 < INST_MIN_SHARE:
+        notes.append(f"法人淨額僅占成交量 {abs(inst_net) / volume_lots * 100:.1f}%，視為觀望")
+        inst_dir = 0
+    marg_dir = (margin_diff > 0) - (margin_diff < 0)
+    if margin_diff and m_pct is not None and abs(m_pct) < MARGIN_MIN_PCT:
+        notes.append(f"融資變化僅 {m_pct:+.1f}%，視為持平")
+        marg_dir = 0
 
-    bullets = []
-    if inst_dir:
-        lead_txt = f"（{names[lead]}主導 {parts[lead]:+,} 張）" if lead else ""
-        bullets.append(f"法人動向：三大法人合計{'買超' if total > 0 else '賣超'} {total:+,} 張{lead_txt}")
+    if inst_dir > 0 and marg_dir < 0:
+        signal, tone = "籌碼高度集中（強烈多頭）", "bull"
+        state = f"法人買進，融資{_mag(m_pct)}退場"
+        desc = "法人持續吃貨吸收浮額，散戶融資退場，籌碼沉澱有利續漲。"
+        watch = "觀察法人買超是否延續、融資是否持續下降，籌碼集中度能否維持。"
+    elif inst_dir > 0 and marg_dir > 0:
+        signal, tone = "內外資與散戶共襄盛舉（偏多但浮額增加）", "neutral"
+        state = f"法人多頭買進，融資{_mag(m_pct)}追價"
+        desc = "雖然買盤主要由機構法人驅動，但融資亦跟進進場，需觀察盤中是否由散戶追高，提防短線震盪洗盤。"
+        watch = f"{names[lead] if lead else '法人'}買超是否具連續性，以及融資是否過度膨脹導致籌碼凌亂。"
+    elif inst_dir < 0 and marg_dir > 0:
+        signal, tone = "高檔調節 / 散戶接刀（空方警訊）", "bear"
+        state = f"法人調節賣出，融資{_mag(m_pct)}接盤"
+        desc = (f"法人調節賣超，散戶融資{_mag(m_pct)}增加接盤，籌碼由集中轉發散，"
+                + ("易引發融資多殺多。" if abs(m_pct or 0) >= 3 else "若持續擴大，易引發融資多殺多。"))
+        watch = "留意法人是否持續調節，以及股價轉弱時融資多殺多的風險。"
+    elif inst_dir < 0 and marg_dir < 0:
+        signal, tone = "破底停損 / 融資斷頭潮（恐慌整理）", "bear"
+        state = f"法人賣出，融資{_mag(m_pct)}停損退場"
+        desc = "法人賣壓持續，融資停損退場。"
+        watch = "靜待融資減幅擴大與法人賣超收斂，以尋找落底點。"
+    elif inst_dir == 0 and marg_dir == 0:
+        signal, tone = "多空觀望", "neutral"
+        state = "法人與融資變化都不明顯" if notes else "法人與融資皆無變化"
+        desc, watch = "法人與散戶都沒有明顯動作。", "等待法人表態。"
+    elif inst_dir == 0:
+        signal, tone = "法人觀望、散戶" + ("加碼" if margin_diff > 0 else "減碼"), "neutral"
+        state = f"法人{'動作不明顯' if notes else '無動作'}，融資{_mag(m_pct)}{'增加' if margin_diff > 0 else '減少'}"
+        desc = "法人沒有表態，籌碼變化來自散戶。" + ("追價風險較高。" if margin_diff > 0 else "")
+        watch = "等待法人表態後再判斷方向。"
     else:
-        bullets.append("法人動向：三大法人合計買賣超為 0，無明確方向")
-    pct_txt = f"（{m_pct:+.1f}%）" if m_pct is not None else ""
-    bullets.append(f"散戶槓桿：融資{'增加' if m_diff > 0 else '減少' if m_diff < 0 else '持平'} {m_diff:+,.0f} 張{pct_txt}，{retail_note}")
-    if short is not None and ratio is not None:
-        if ratio < 1:
-            sq = f"融券僅 {short:,.0f} 張（券資比 {ratio:.2f}%），幾無軋空條件，純現貨與多單主導"
-        elif ratio < 10:
-            sq = f"融券 {short:,.0f} 張（券資比 {ratio:.2f}%），軋空動能有限"
-        elif ratio < 30:
-            sq = f"融券 {short:,.0f} 張（券資比 {ratio:.2f}%），具一定軋空條件，股價上漲時空方回補可能放大漲勢"
-        else:
-            sq = f"融券 {short:,.0f} 張（券資比 {ratio:.2f}%），券資比偏高，軋空行情的條件成熟"
-        bullets.append("軋空動能：" + sq)
-    return {"label": label, "stance": stance, "tone": tone, "bullets": bullets,
-            "headline": f"今日籌碼綜合判讀：【{label}】（{stance}）"}
+        signal, tone = ("法人買超、散戶觀望" if inst_dir > 0 else "法人賣超、散戶觀望"), ("bull" if inst_dir > 0 else "bear")
+        state = f"法人{'買進' if inst_dir > 0 else '賣出'}，融資持平"
+        desc = f"籌碼變化主要由法人{'買進' if inst_dir > 0 else '調節'}造成，散戶沒有明顯跟進。"
+        watch = "觀察法人動向是否延續。"
+
+    # 關鍵解讀：主導法人的變化 + 合計 + 融資
+    key = []
+    if lead:
+        key.append(f"{names[lead]}{_trend_word(parts[lead]['today'], parts[lead].get('yesterday'))}")
+    tot = f"三大法人合計淨{'買超' if inst_net >= 0 else '賣超'} {inst_net:+,} 張"
+    if inst_dod is not None:
+        tot += f"（較昨日 {inst_dod:+,} 張）"
+    key.append(("帶動" if lead and (parts[lead]["today"] > 0) == (inst_net > 0) else "") + tot)
+    key_txt = "，".join(key) + f"；融資{'同步增持' if margin_diff > 0 and inst_net > 0 else '增加' if margin_diff > 0 else '減少' if margin_diff < 0 else '持平'} {abs(margin_diff):,} 張"
+    key_txt += f"（{m_pct:+.1f}%）。" if m_pct is not None else "。"
+    key_txt += desc
+    if notes:
+        key_txt += "（" + "；".join(notes) + "）"
+
+    # 軋空
+    if ratio > 25.0:
+        squeeze = f"⚠️ 券資比達 {ratio:.1f}%，具備高軋空潛能。"
+    elif ratio < 1.0:
+        squeeze = f"券資比僅 {ratio:.2f}%，此檔標的幾無券單軋空題材。"
+    else:
+        squeeze = f"券資比 {ratio:.2f}%，軋空動能有限。"
+
+    return {"label": signal, "stance": {"bull": "偏多", "bear": "偏空", "neutral": "中性"}[tone], "tone": tone,
+            "state": state, "key": key_txt, "watch": squeeze + "後續觀察重點：" + watch,
+            "bullets": [f"籌碼狀態：{state}", f"關鍵解讀：{key_txt}", f"後續觀察：{squeeze}後續觀察重點：{watch}"],
+            "headline": f"今日籌碼快評：【{signal}】"}

@@ -498,8 +498,8 @@
         const pl = cp.pulse;
         if (pl && pl.bullets) {
           html += `<div class="session" style="margin-top:16px;border-color:${pl.tone === "bull" ? "#fecaca" : pl.tone === "bear" ? "#a7f3d0" : "#fde68a"};background:${pl.tone === "bull" ? "#fef7f7" : pl.tone === "bear" ? "#f3fbf7" : "#fffbeb"}">
-            <h4>💡 今日籌碼綜合判讀：【${esc(pl.label)}】 <span class="tone ${pl.tone}">${esc(pl.stance)}</span></h4>
-            <ul>${pl.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul></div>`;
+            <h4>💡 今日籌碼快評：【${esc(pl.label)}】 <span class="tone ${pl.tone}">${esc(pl.stance)}</span></h4>
+            <ul><li><b>籌碼狀態：</b>${esc(pl.state)}</li><li><b>關鍵解讀：</b>${esc(pl.key)}</li><li><b>後續觀察：</b>${esc(pl.watch)}</li></ul></div>`;
         }
         return `<section class="card"><div class="card-body"><div class="card-head"><h3>籌碼變化比較</h3><span class="meta">${esc((ins || mg).date || "")}</span></div>${html}
           <p class="hint" style="margin:12px 0 0">主力券商（分點）資料需 FinMind Sponsor 方案，目前未提供。</p></div></section>`;
