@@ -24,6 +24,16 @@ export function optionsResponse(): Response {
 }
 
 export async function triggerEtfReport(env: GitHubEnv) {
+  return triggerWorkflow(env, "run-report.yml", { commit_reports: "true" },
+    "已觸發 ETF 風險報告 workflow，約 2–5 分鐘後完成。");
+}
+
+export async function triggerWorkflow(
+  env: GitHubEnv,
+  workflowFile: string,
+  inputs: Record<string, string>,
+  successMessage: string,
+) {
   const token = env.REPORT_TRIGGER_TOKEN?.trim();
   if (!token) {
     const keys = Object.keys(env).filter((key) => key !== "REPORT_TRIGGER_TOKEN");
@@ -39,7 +49,7 @@ export async function triggerEtfReport(env: GitHubEnv) {
   }
 
   const response = await fetch(
-    `https://api.github.com/repos/${owner}/${repoName}/actions/workflows/run-report.yml/dispatches`,
+    `https://api.github.com/repos/${owner}/${repoName}/actions/workflows/${workflowFile}/dispatches`,
     {
       method: "POST",
       headers: {
@@ -51,9 +61,7 @@ export async function triggerEtfReport(env: GitHubEnv) {
       },
       body: JSON.stringify({
         ref: "main",
-        inputs: {
-          commit_reports: "true",
-        },
+        inputs,
       }),
     },
   );
@@ -65,7 +73,7 @@ export async function triggerEtfReport(env: GitHubEnv) {
 
   return {
     ok: true,
-    message: "已觸發 ETF 風險報告 workflow，約 2–5 分鐘後完成。",
-    actionsUrl: `https://github.com/${owner}/${repoName}/actions/workflows/run-report.yml`,
+    message: successMessage,
+    actionsUrl: `https://github.com/${owner}/${repoName}/actions/workflows/${workflowFile}`,
   };
 }

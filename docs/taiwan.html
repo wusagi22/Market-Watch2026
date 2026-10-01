@@ -159,6 +159,24 @@
       .news a:hover { text-decoration: underline; }
       .news .m { display: block; font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
 
+      /* 觀察名單 */
+      .wl-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+      .wl-item { display: inline-flex; align-items: center; gap: 6px; padding: 6px 6px 6px 12px; border-radius: 999px;
+        border: 1px solid #fed7aa; background: #fff7ed; font-size: 0.88rem; }
+      .wl-item a { color: var(--ink); text-decoration: none; font-weight: 600; }
+      .wl-item .pending { font-size: 0.72rem; color: var(--muted); font-weight: 400; }
+      .wl-item button { border: 0; background: transparent; color: var(--muted); cursor: pointer; font-size: 1rem; line-height: 1;
+        width: 24px; height: 24px; border-radius: 999px; }
+      .wl-item button:hover { background: #fee2e2; color: var(--up-ink); }
+      .wl-form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+      .wl-form input { flex: 1 1 180px; min-width: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; font-size: 0.95rem; }
+      .btn-primary { background: #ea580c; color: #fff; border-color: #ea580c; cursor: pointer; }
+      .btn-primary:disabled, .btn-ghost:disabled { opacity: 0.6; cursor: not-allowed; }
+      .btn-ghost { background: #fff; cursor: pointer; }
+      .msg { margin-top: 10px; font-size: 0.85rem; line-height: 1.5; }
+      .msg.ok { color: #047857; }
+      .msg.err { color: #b91c1c; }
+      .msg a { color: inherit; }
       .empty { color: var(--muted); font-size: 0.88rem; padding: 12px 0; }
       .foot { color: var(--muted); font-size: 0.8rem; line-height: 1.7; }
     </style>
@@ -176,6 +194,19 @@
     <main class="wrap">
       <h1>🇹🇼 台股監控</h1>
       <p class="sub" id="page-meta">載入中…</p>
+
+      <section class="card"><div class="card-body">
+        <div class="card-head"><h3>⭐ 台股觀察名單</h3><span class="meta" id="wl-meta"></span></div>
+        <div class="wl-list" id="wl-list"><span class="empty">載入中…</span></div>
+        <form class="wl-form" id="wl-form" autocomplete="off">
+          <input id="wl-input" inputmode="numeric" placeholder="輸入台股代號，例如 2454、3711、00878" aria-label="台股代號" />
+          <button class="btn btn-primary" id="wl-add" type="submit">加入</button>
+          <button class="btn btn-ghost" id="wl-refresh" type="button">立即更新資料</button>
+        </form>
+        <div class="msg" id="wl-msg"></div>
+        <p class="hint" style="margin:10px 0 0">新增後會在下一次更新時抓取資料（每個交易日 22:22 自動執行，或按「立即更新資料」約 3 分鐘）。</p>
+      </div></section>
+
       <div id="stocks"></div>
       <div class="card">
         <div class="card-body foot">
@@ -322,7 +353,7 @@
           tile(`月營收 ${rv.month || ""}`, `YoY ${num(rv.yoy_pct, 1, "%")}`, tone(rv.yoy_pct), `${plain(rv.revenue_100m_twd, 0, " 億")}｜累計 ${num(rv.ytd_yoy_pct, 1, "%")}`),
         ].join("");
         const pxTone = tone(p.chg_1d_pct);
-        return `<section class="card stock-hero"><div class="card-body">
+        return `<section class="card stock-hero" id="stock-${esc(sid)}"><div class="card-body">
           <div class="stock-title">
             <h2 style="margin:0;font-size:1.25rem">${esc(sid)} ${esc(d.name || "")}</h2>
             <span class="px ${pxTone}">${typeof p.close === "number" ? p.close.toLocaleString("zh-TW") : "—"}</span>
@@ -488,12 +519,84 @@
         bindTabs(`f-${sid}`, (tf) => { $(`flows-${sid}`).innerHTML = divergingBars(fl[tf], "total"); });
       }
 
+      // ---------------- 觀察名單（Neon tw_watchlist，經 /api/tw-watchlist）
+      let reportStocks = {};
+      function wlMsg(html, kind) {
+        const el = $("wl-msg"); el.className = `msg ${kind || ""}`; el.innerHTML = html || "";
+      }
+      async function api(path, opts = {}) {
+        const res = await fetch(`/api${path}`, { headers: { "Content-Type": "application/json", Accept: "application/json" }, ...opts });
+        const data = res.status === 204 ? {} : await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+        return data;
+      }
+      function renderWatchlist(items, max) {
+        $("wl-meta").textContent = `${items.length} / ${max} 檔`;
+        $("wl-list").innerHTML = items.map((it) => {
+          const has = !!reportStocks[it.code];
+          return `<span class="wl-item">
+            ${has ? `<a href="#stock-${esc(it.code)}">${esc(it.code)} ${esc(it.name || "")}</a>`
+                  : `<span>${esc(it.code)} ${esc(it.name || "")} <span class="pending">（等待更新）</span></span>`}
+            <button type="button" data-del="${esc(it.code)}" title="從名單移除" aria-label="移除 ${esc(it.code)}">×</button></span>`;
+        }).join("") || '<span class="empty">名單是空的</span>';
+        $("wl-add").disabled = items.length >= max;
+      }
+      async function loadWatchlist() {
+        try {
+          const data = await api("/tw-watchlist");
+          renderWatchlist(data.items || [], data.max || 15);
+        } catch (e) {
+          $("wl-list").innerHTML = `<span class="empty">無法讀取名單：${esc(e.message)}</span>`;
+        }
+      }
+      $("wl-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const code = $("wl-input").value.trim();
+        if (!code) return;
+        $("wl-add").disabled = true;
+        wlMsg("新增中…");
+        try {
+          const item = await api("/tw-watchlist", { method: "POST", body: JSON.stringify({ code }) });
+          $("wl-input").value = "";
+          wlMsg(`已加入 ${esc(item.code)} ${esc(item.name || "")}。按「立即更新資料」即可抓取，或等今晚自動更新。`, "ok");
+          await loadWatchlist();
+        } catch (err) {
+          wlMsg(`新增失敗：${esc(err.message)}`, "err");
+          $("wl-add").disabled = false;
+        }
+      });
+      $("wl-list").addEventListener("click", async (e) => {
+        const code = e.target.closest("button[data-del]")?.dataset.del;
+        if (!code || !confirm(`要從台股觀察名單移除 ${code} 嗎？`)) return;
+        try {
+          await api(`/tw-watchlist/${encodeURIComponent(code)}`, { method: "DELETE" });
+          wlMsg(`已移除 ${esc(code)}，下次更新後頁面就不會再顯示。`, "ok");
+          await loadWatchlist();
+        } catch (err) {
+          wlMsg(`移除失敗：${esc(err.message)}`, "err");
+        }
+      });
+      $("wl-refresh").addEventListener("click", async () => {
+        $("wl-refresh").disabled = true;
+        wlMsg("觸發中…");
+        try {
+          const data = await api("/reports/tw-trigger", { method: "POST" });
+          wlMsg(`${esc(data.message)} <a href="${esc(data.actionsUrl)}" target="_blank" rel="noopener noreferrer">查看進度</a>`, "ok");
+        } catch (err) {
+          wlMsg(`觸發失敗：${esc(err.message)}`, "err");
+        } finally {
+          setTimeout(() => { $("wl-refresh").disabled = false; }, 30000);
+        }
+      });
+
       async function main() {
         let report = null;
         try {
           const res = await fetch("/reports/tw-semis.json", { cache: "no-store" });
           if (res.ok) report = await res.json();
         } catch {}
+        reportStocks = (report && report.stocks) || {};
+        loadWatchlist();
         if (!report || !report.stocks || !Object.keys(report.stocks).length) {
           $("page-meta").textContent = "尚未產生台股資料。請在 GitHub Actions 執行 TW Semis Monitor。";
           $("stocks").innerHTML = '<div class="card"><div class="card-body"><p class="empty">等待首次報告產生…</p></div></div>';

@@ -48,7 +48,7 @@ jobs:
 
       # 不必裝整份 requirements.txt（torch/transformers 很重）
       - name: Install dependencies
-        run: pip install requests "pandas>=2.0" numpy yfinance
+        run: pip install requests "pandas>=2.0" numpy yfinance "psycopg[binary]>=3.1"
 
       - name: Offline tests
         working-directory: etf-monitor
@@ -59,7 +59,9 @@ jobs:
       - name: Build TW semis report
         env:
           FINMIND_TOKEN: ${{ secrets.FINMIND_TOKEN }}
-          TW_SEMIS_IDS: ${{ vars.TW_SEMIS_IDS || '2330' }}
+          # 名單來自 Neon tw_watchlist（台股頁可新增/刪除）；設定 vars.TW_SEMIS_IDS 會覆蓋
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          TW_SEMIS_IDS: ${{ vars.TW_SEMIS_IDS }}
         run: python etf-monitor/tw_semis.py
 
       - name: Commit report
