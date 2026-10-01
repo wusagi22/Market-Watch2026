@@ -14,7 +14,9 @@ tw_semis.py — 台股個股監控（預設台積電 2330）
 資料來源：FinMind API v4（免費方案即可，每檔約 10 次請求）；ADR 與匯率來自 Yahoo Finance
 環境變數：
   FINMIND_TOKEN   選用，註冊後流量上限 300 → 600 次/小時
-  TW_SEMIS_IDS    選用，預設 "2330"，逗號分隔可加其他股票，例如 "2330,2454,3711"
+  TW_SEMIS_IDS    選用，逗號分隔代號（例 "2330,2454"）；有設定就優先使用
+  DATABASE_URL    選用，從 Neon 的 tw_watchlist 表讀取名單（台股頁可直接新增/刪除）
+  兩者都沒有時預設追蹤 2330
 """
 from __future__ import annotations
 
@@ -41,7 +43,28 @@ DEALER = {"Dealer_self", "Dealer_Hedging"}
 
 
 # ---------------------------------------------------------------- fetch
-ADR = {"2330": ("TSM", 5)}  # 台股代號 → (ADR 代號, 1 ADR 對應普通股數)
+# 台股代號 → (ADR 代號, 1 ADR 對應普通股數)
+ADR = {"2330": ("TSM", 5), "2303": ("UMC", 5), "3711": ("ASX", 2), "2412": ("CHT", 10)}
+
+
+def load_watchlist() -> list[tuple[str, str | None]]:
+    """名單來源優先序：TW_SEMIS_IDS → Neon tw_watchlist → 預設 2330。"""
+    env_ids = [s.strip() for s in os.getenv("TW_SEMIS_IDS", "").split(",") if s.strip()]
+    if env_ids:
+        return [(i, None) for i in env_ids]
+    url = os.getenv("DATABASE_URL", "").strip()
+    if url:
+        try:
+            import psycopg
+            with psycopg.connect(url) as conn, conn.cursor() as cur:
+                cur.execute("SELECT code, name FROM tw_watchlist ORDER BY id ASC")
+                rows = [(str(c), n) for c, n in cur.fetchall() if c]
+            if rows:
+                print(f"台股名單（Neon）：{', '.join(c for c, _ in rows)}")
+                return rows
+        except Exception as e:  # noqa: BLE001 — 表還沒建立或連線失敗就用預設
+            print(f"⚠️ 無法讀取 Neon tw_watchlist，改用預設：{e}", file=sys.stderr)
+    return [("2330", "台積電")]
 
 
 def fetch(dataset: str, stock_id: str, start: str, token: str | None, retries: int = 3, end: str | None = None) -> list[dict]:
@@ -305,7 +328,7 @@ def fetch_news(sid: str, today: date, token: str | None, fetcher, days: int = 3)
 
 
 def run(stock_ids: list[str], token: str | None, today: date | None = None, fetcher=fetch,
-        yahoo=fetch_yahoo_close) -> dict:
+        yahoo=fetch_yahoo_close, names: dict[str, str] | None = None) -> dict:
     today = today or datetime.now(TZ_TW).date()
     ago = lambda days: (today - timedelta(days=days)).isoformat()  # noqa: E731
     stocks = {}
@@ -326,7 +349,7 @@ def run(stock_ids: list[str], token: str | None, today: date | None = None, fetc
             return default
 
     for sid in stock_ids:
-        d = {"name": NAMES.get(sid, sid)}
+        d = {"name": (names or {}).get(sid) or NAMES.get(sid, sid)}
         price_rows = get(sid, "TaiwanStockPrice", ago(3 * 365 + 40))   # 3 年，供月 K 與 52 週區間
         inst_rows = get(sid, "TaiwanStockInstitutionalInvestorsBuySell", ago(200))
         margin_rows = get(sid, "TaiwanStockMarginPurchaseShortSale", ago(60))
@@ -372,8 +395,8 @@ OUTPUT_MD = ROOT / "etf-monitor" / "TW_SEMIS.md"
 
 
 def main() -> int:
-    ids = [s.strip() for s in os.getenv("TW_SEMIS_IDS", "2330").split(",") if s.strip()]
-    report = run(ids, os.getenv("FINMIND_TOKEN") or None)
+    wl = load_watchlist()
+    report = run([c for c, _ in wl], os.getenv("FINMIND_TOKEN") or None, names={c: n for c, n in wl if n})
     md = to_markdown(report)
     all_empty = all(not any(v for k, v in s.items() if k in ("price", "institutional", "margin", "revenue")) for s in report["stocks"].values())
     if report["errors"]:
