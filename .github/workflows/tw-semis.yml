@@ -59,6 +59,7 @@ jobs:
       - name: Build TW semis report
         env:
           FINMIND_TOKEN: ${{ secrets.FINMIND_TOKEN }}
+          FUGLE_API_KEY: ${{ secrets.FUGLE_API_KEY }}
           # 名單來自 Neon tw_watchlist（台股頁可新增/刪除）；設定 vars.TW_SEMIS_IDS 會覆蓋
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           TW_SEMIS_IDS: ${{ vars.TW_SEMIS_IDS }}
