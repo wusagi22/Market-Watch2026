@@ -367,8 +367,21 @@ def fetch_fugle_quote(sid: str) -> dict:
     r.raise_for_status()
     q = r.json()
     t = q.get("total") or {}
-    return {"date": q.get("date"), "at_bid": t.get("tradeVolumeAtBid"), "at_ask": t.get("tradeVolumeAtAsk"),
-            "volume": t.get("tradeVolume"), "transactions": t.get("transaction")}
+    out = {"date": q.get("date"), "at_bid": t.get("tradeVolumeAtBid"), "at_ask": t.get("tradeVolumeAtAsk"),
+           "volume": t.get("tradeVolume"), "transactions": t.get("transaction"),
+           # 收盤當下的五檔（盤中變化看不到）
+           "bids": [{"price": b.get("price"), "size": b.get("size")} for b in (q.get("bids") or [])[:5]],
+           "asks": [{"price": a.get("price"), "size": a.get("size")} for a in (q.get("asks") or [])[:5]]}
+    # 分價量表：每個價位的成交量與內外盤（同一方案、一次請求）
+    try:
+        rv = requests.get(f"https://api.fugle.tw/marketdata/v1.0/stock/intraday/volumes/{sid}",
+                          headers={"X-API-KEY": key}, timeout=20)
+        rv.raise_for_status()
+        out["volumes"] = [{"price": v.get("price"), "volume": v.get("volume"), "at_bid": v.get("volumeAtBid"),
+                           "at_ask": v.get("volumeAtAsk")} for v in (rv.json().get("data") or [])]
+    except Exception as e:  # noqa: BLE001
+        out["volumes_error"] = str(e)
+    return out
 
 
 def fetch_cnyes_news(name: str, limit: int = 15, days: int = 7) -> list[dict]:
@@ -466,6 +479,8 @@ def run(stock_ids: list[str], token: str | None, today: date | None = None, fetc
         if d["quote"] and fq.get("at_bid") is not None and fq.get("date") == d["quote"].get("date"):
             ib, oa = int(fq["at_bid"]), int(fq["at_ask"])
             d["quote"].update({"inner_volume": ib, "outer_volume": oa, "fugle_volume": fq.get("volume"),
+                               "transactions": fq.get("transactions"), "book_bids": fq.get("bids"), "book_asks": fq.get("asks"),
+                               "price_volumes": fq.get("volumes"),
                                "outer_ratio_pct": round(oa / (ib + oa) * 100, 1) if ib + oa else None})
         if d["quote"].get("outer_ratio_pct") is not None:
             d["quote"]["orderflow"] = safe(f"{sid}/orderflow", lambda: ta.orderflow_read(d["quote"], None, d["institutional"]), {})
@@ -474,7 +489,8 @@ def run(stock_ids: list[str], token: str | None, today: date | None = None, fetc
         d["news"] = safe(f"{sid}/news", lambda: fetch_news(sid, today, token, fetcher), [])
         d["intraday"] = safe(f"{sid}/intraday", lambda: ta.intraday(intraday_fetch(sid), px, d["chips"]), {}) if not px.empty else {}
         if d["quote"].get("outer_ratio_pct") is not None:
-            d["quote"]["orderflow"] = safe(f"{sid}/orderflow", lambda: ta.orderflow_read(d["quote"], d["intraday"], d["institutional"]), {})
+            d["quote"]["orderflow"] = safe(f"{sid}/orderflow", lambda: ta.orderflow_read(
+                d["quote"], d["intraday"], d["institutional"], px), {})
         d["analysis"] = safe(f"{sid}/analysis", lambda: ta.analysis(
             d["indicators"], d["chips"], d["flows"], d["margin"], d["short"],
             d["revenue"], d["valuation"], d["adr"], d["intraday"], d["quote"]), {})
