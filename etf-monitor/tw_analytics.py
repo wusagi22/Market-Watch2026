@@ -404,12 +404,16 @@ def analysis(ind: dict, chips: dict, flows: dict, margin: dict, short: dict,
         tone = "bull" if pts >= 1 else "bear" if pts <= -1 else "neutral"
         add("盤中", tone, f"開盤：{o['label']}；尾盤：{t['label']}（{intra['date']}）")
 
-    # 9. 內外盤（富果）
+    # 9. 內外盤（富果）＋背離解讀
     if quote and quote.get("outer_ratio_pct") is not None:
-        r = quote["outer_ratio_pct"]
-        tone = "bull" if r >= 55 else "bear" if r <= 45 else "neutral"
-        add("內外盤", tone, f"外盤 {quote['outer_volume']:,} 張、內盤 {quote['inner_volume']:,} 張，外盤比 {r:.1f}%"
-            + ("，買方主動追價" if tone == "bull" else "，賣方主動殺價" if tone == "bear" else "，買賣力道均衡"))
+        of = quote.get("orderflow") or {}
+        if of.get("pattern") in ("up_weak_ask", "down_strong_ask"):
+            add("內外盤", of["tone"], of["title"] + "：" + of["points"][-1].replace("籌碼面：", ""))
+        else:
+            r = quote["outer_ratio_pct"]
+            tone = "bull" if r >= 55 else "bear" if r <= 45 else "neutral"
+            add("內外盤", tone, f"外盤 {quote['outer_volume']:,} 張、內盤 {quote['inner_volume']:,} 張，外盤比 {r:.1f}%"
+                + ("，買方主動追價" if tone == "bull" else "，賣方主動殺價" if tone == "bear" else "，買賣力道均衡"))
 
     score = sum(1 if s["tone"] == "bull" else -1 if s["tone"] == "bear" else 0 for s in sec)
     n = len(sec) or 1
@@ -813,3 +817,89 @@ def comparisons(inst_daily: list[dict], margin_rows: list[dict]) -> dict:
         out["margin"] = {"date": mdf["date"].iloc[-1], "rows": rows,
                          "note": "較昨日／約 1 個月前（20 交易日）／約 1 年前（240 交易日）"}
     return out
+
+
+# ================================================================ 價量與內外盤背離解讀
+def orderflow_read(quote: dict, intra: dict | None, inst: dict | None) -> dict:
+    """
+    股價方向與外盤比不一致時，拆解漲跌來源（開盤跳空／盤中連續交易／收盤集合競價），
+    再依三大法人買賣超判斷是「低接吸籌」還是「拉高掩護出貨」。
+    這是盤勢推論，不是確認：內外盤只能看出誰主動成交，看不到委託簿。
+    """
+    if not quote or quote.get("outer_ratio_pct") is None or quote.get("change_pct") is None:
+        return {}
+    r, chg = quote["outer_ratio_pct"], quote["change_pct"]
+    L = (inst or {}).get("latest") or {}
+    foreign, total = L.get("foreign"), L.get("total")
+
+    # 漲跌拆解
+    parts = {}
+    if intra and intra.get("bars") and intra.get("date") == quote.get("date"):
+        b = intra["bars"]
+        prev = quote["prev_close"]
+        parts = {
+            "gap_pct": round((b[0]["o"] / prev - 1) * 100, 2),
+            "continuous_pct": round((b[-1]["c"] / b[0]["o"] - 1) * 100, 2),
+            "auction_pct": (intra.get("tail30", {}).get("auction") or {}).get("price_chg_pct"),
+        }
+
+    def breakdown():
+        if not parts:
+            return None
+        a = parts["auction_pct"]
+        return (f"漲跌拆解：開盤跳空 {parts['gap_pct']:+.2f}%、盤中連續交易 {parts['continuous_pct']:+.2f}%"
+                + (f"、收盤集合競價 {a:+.2f}%" if a is not None else ""))
+
+    inst_txt = (f"外資 {foreign:+,} 張、三大法人合計 {total:+,} 張" if foreign is not None and total is not None else None)
+    pts: list[str] = []
+
+    if chg > 0 and r < 50:
+        pattern, title = "up_weak_ask", f"價漲但外盤弱（外盤比 {r:.1f}%）"
+        pts.append("被動掛單承接：外盤比低於 50% 而股價收漲，盤中買盤多以限價委買在下方等待，而非主動市價追價；"
+                   "賣方雖主動殺價成交（內盤大），但沒有引發買方撤單，下方承接的流動性充足。")
+        bd = breakdown()
+        if bd:
+            auction_share = round(parts["gap_pct"] + (parts["auction_pct"] or 0), 2)
+            cont = parts["continuous_pct"]
+            if abs(auction_share - cont) < 0.15:
+                pts.append(f"漲幅約一半來自開盤跳空與收盤集合競價、一半來自盤中連續交易，"
+                           f"集合競價時段的推升力道不容忽視。{bd}。")
+            elif auction_share > cont:
+                pts.append(f"漲幅主要來自開盤與收盤的集合競價，盤中連續交易屬拉鋸整理。{bd}。")
+            else:
+                pts.append(f"漲幅主要在盤中連續交易完成，集合競價貢獻有限。{bd}。")
+        if total is not None and (foreign or 0) > 0 and total > 0:
+            tone = "bull"
+            pts.append(f"籌碼面：{inst_txt}，法人買超，屬典型「壓回低接／拉回吸籌」格局。")
+        elif total is not None and total < 0:
+            tone = "bear"
+            pts.append(f"籌碼面：{inst_txt}，法人賣超，需提防「拉開盤、拉尾盤，掩護盤中逢高調節出貨」的走勢。")
+        else:
+            tone = "neutral"
+            if inst_txt:
+                pts.append(f"籌碼面：{inst_txt}，外資與法人方向不一致，先觀察後續兩三天的法人動向再判斷。")
+    elif chg < 0 and r > 50:
+        pattern, title = "down_strong_ask", f"價跌但外盤強（外盤比 {r:.1f}%）"
+        pts.append("上方賣壓沉重：外盤比高於 50% 而股價收跌，買方主動追價成交卻推不動價格，"
+                   "代表上方有大量限價委賣持續供應，價格被壓住。")
+        bd = breakdown()
+        if bd:
+            pts.append(bd + "。")
+        if total is not None and total < 0:
+            tone = "bear"
+            pts.append(f"籌碼面：{inst_txt}，法人賣超，散戶主動買、法人在上方掛賣，屬「逢高出貨」格局。")
+        elif total is not None and total > 0:
+            tone = "neutral"
+            pts.append(f"籌碼面：{inst_txt}，法人買超，較可能是法人與散戶換手，跌勢未必延續。")
+        else:
+            tone = "neutral"
+    else:
+        pattern = "aligned"
+        dir_ = "上漲" if chg > 0 else "下跌" if chg < 0 else "平盤"
+        title = f"價格與內外盤同向（{dir_}、外盤比 {r:.1f}%）"
+        tone = "bull" if chg > 0 and r >= 50 else "bear" if chg < 0 and r <= 50 else "neutral"
+        pts.append("主動成交的方向與收盤漲跌一致，盤勢沒有明顯背離。")
+        if inst_txt:
+            pts.append(f"籌碼面：{inst_txt}。")
+    return {"pattern": pattern, "title": title, "tone": tone, "points": pts, "breakdown": parts,
+            "caveat": "內外盤只反映誰主動成交，看不到委託簿與撤單，以上為推論；建議搭配後續幾日法人與價格確認。"}
