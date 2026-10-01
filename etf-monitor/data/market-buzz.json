@@ -1,11 +1,11 @@
 {
-  "version": 3,
-  "updatedAt": "2026-10-01 05:21:31",
-  "headlineCount": 72,
+  "version": 4,
+  "updatedAt": "2026-10-01 09:07:32",
+  "headlineCount": 70,
   "fingpt": {
     "engine": "openrouter",
     "available": true,
-    "brief": "# 今日市場簡報\n\n## 今日市場主軸\n1. 市場情緒偏向恐懼，Fear&Greed指數為31。\n2. 利率上升及通脹預期惡化，消費者信心大幅下滑。\n3. AI及科技股持續上漲，部分公司股價自七月以來上漲超過10%。\n\n## 風險\n- 利率上升可能進一步壓制消費者支出，影響整體經濟增長。\n- 地緣政治緊張局勢可能導致能源價格波動，進一步影響市場情緒。\n\n## 機會\n- AI及相關科技股仍具增長潛力，特別是在企業數位轉型的背景下。\n- 日本芯片製造商因Micron財報利好，可能成為市場的亮點。\n\n## 行動建議\n對於VOO及大盤投資人，建議密切關注科技股的表現及利率變化，以調整投資策略。",
+    "brief": "# 今日市場簡報\n\n## 市場主軸\n1. **市場情緒偏向恐懼**：恐懼與貪婪指數降至30，顯示投資者情緒低迷。\n2. **利率影響**：美國聯邦儲備系統的利率政策持續施壓，消費者信心指數顯著下滑。\n3. **科技股表現分化**：儘管整體市場偏空，AI相關科技股如NVIDIA和AMD仍顯示出增長潛力。\n\n## 風險／機會\n- **風險**：持續的利率上升可能進一步壓制消費者支出，影響企業盈利。\n- **機會**：AI技術的進步和相關股票的增長潛力，可能為投資者帶來新的機會。\n\n## 行動建議\n對於VOO及大盤投資人，建議密切關注利率變化及科技股的動態，以調整投資策略。",
     "hint": null
   },
   "bigdata": {
@@ -17,10 +17,10 @@
   "gdelt": {
     "enabled": true,
     "timespan": "24h",
-    "headlines": 5
+    "headlines": 3
   },
   "sentimentEngines": {
-    "finbert": 72
+    "finbert": 70
   },
   "sourceCounts": {
     "Yahoo Finance": 20,
@@ -28,10 +28,10 @@
     "MarketWatch": 10,
     "Investing.com": 10,
     "Seeking Alpha": 7,
-    "GDELT": 5
+    "GDELT": 3
   },
   "fearGreed": {
-    "value": 31,
+    "value": 30,
     "label": "Fear",
     "emoji": "😟 恐慌",
     "market": "US Stocks (CNN)"
@@ -45,52 +45,64 @@
   "topTopics": [
     {
       "name": "📈 利率 / Fed",
-      "count": 17,
-      "sentiment": "😟 偏空"
-    },
-    {
-      "name": "🤖 AI / 科技",
-      "count": 12,
-      "sentiment": "😊 偏多"
+      "count": 18,
+      "sentiment": "😟 偏空",
+      "avgScore": -0.38
     },
     {
       "name": "📊 股市整體",
-      "count": 11,
-      "sentiment": "😟 偏空"
+      "count": 10,
+      "sentiment": "😟 偏空",
+      "avgScore": -0.313
     },
     {
-      "name": "⚡ 能源 / 大宗",
-      "count": 6,
-      "sentiment": "😟 偏空"
+      "name": "🤖 AI / 科技",
+      "count": 8,
+      "sentiment": "😊 偏多",
+      "avgScore": 0.208
     },
     {
       "name": "🏦 財報 / 企業",
       "count": 5,
-      "sentiment": "😟 偏空"
+      "sentiment": "😐 中性",
+      "avgScore": -0.044
+    },
+    {
+      "name": "⚡ 能源 / 大宗",
+      "count": 4,
+      "sentiment": "😟 偏空",
+      "avgScore": -0.331
     },
     {
       "name": "🌍 地緣政治",
-      "count": 4,
-      "sentiment": "😐 中性"
+      "count": 3,
+      "sentiment": "😟 偏空",
+      "avgScore": -0.211
     },
     {
       "name": "₿ 加密貨幣",
       "count": 2,
-      "sentiment": "😊 偏多"
+      "sentiment": "😊 偏多",
+      "avgScore": 0.275
     },
     {
       "name": "🏠 房地產",
-      "count": 1,
-      "sentiment": "😐 中性"
+      "count": 2,
+      "sentiment": "😐 中性",
+      "avgScore": 0.0
     }
   ],
   "hotTickers": [
     {
-      "symbol": "INTC",
-      "count": 2
+      "symbol": "GOOGL",
+      "count": 3
     },
     {
       "symbol": "MU",
+      "count": 2
+    },
+    {
+      "symbol": "INTC",
       "count": 2
     },
     {
@@ -120,10 +132,800 @@
     {
       "symbol": "NKE",
       "count": 1
+    }
+  ],
+  "headlines": [
+    {
+      "title": "Consumer outlook plunges in September as inflation outlook worsens",
+      "titleZh": "消費者前景在9月急劇下滑，因通脹前景惡化",
+      "source": "CNBC Markets",
+      "publisher": "",
+      "url": "https://www.cnbc.com/2026/09/11/consumer-outlook-plunges-in-september-as-inflation-outlook-worsens.html",
+      "score": -0.968,
+      "engine": "finbert",
+      "topics": [
+        "📈 利率 / Fed"
+      ]
     },
     {
-      "symbol": "GOOGL",
-      "count": 1
+      "title": "Zealand Pharma shares fall 12% after obesity drug trial flags side effects",
+      "titleZh": "肥胖症藥物試驗顯示副作用後，Zealand Pharma 股價下跌 12%",
+      "source": "Investing.com",
+      "publisher": "",
+      "url": "https://www.investing.com/news/stock-market-news/zealand-pharma-shares-fall-12-after-obesity-drug-trial-flags-side-effects-93CH-4926560",
+      "score": -0.962,
+      "engine": "finbert",
+      "topics": []
+    },
+    {
+      "title": "Indonesia stocks lower at close of trade; IDX Composite Index down 0.78%",
+      "titleZh": "印尼股市收盤走低； IDX綜合指數下跌0.78%",
+      "source": "Investing.com",
+      "publisher": "",
+      "url": "https://www.investing.com/news/stock-market-news/indonesia-stocks-lower-at-close-of-trade-idx-composite-index-down-078-4926549",
+      "score": -0.959,
+      "engine": "finbert",
+      "topics": []
+    },
+    {
+      "title": "Why Japan’s markets flipped the usual script after central bank rate hike",
+      "titleZh": "為什麼日本市場在央行加息後翻轉了通常的劇本",
+      "source": "CNBC Markets",
+      "publisher": "",
+      "url": "https://www.cnbc.com/2026/09/18/japan-rate-hike-stocks-rise-bond-yields-yen-fall.html",
+      "score": -0.927,
+      "engine": "finbert",
+      "topics": [
+        "📈 利率 / Fed",
+        "📊 股市整體"
+      ]
+    },
+    {
+      "title": "Tesla September registrations rise across Europe, extending recovery",
+      "titleZh": "特斯拉 9 月歐洲註冊量增加，延續復甦",
+      "source": "Investing.com",
+      "publisher": "",
+      "url": "https://www.investing.com/news/stock-market-news/tesla-september-registrations-rise-across-europe-extending-recovery-4926450",
+      "score": 0.906,
+      "engine": "finbert",
+      "topics": []
+    },
+    {
+      "title": "Inflation is outpacing wage growth again, squeezing Americans’ paychecks",
+      "titleZh": "通貨膨脹再次超過薪資成長，擠壓了美國人的薪資",
+      "source": "CNBC Markets",
+      "publisher": "",
+      "url": "https://www.cnbc.com/2026/09/12/inflation-is-outpacing-wage-growth-again-squeezing-americans-paychecks.html",
+      "score": -0.885,
+      "engine": "finbert",
+      "topics": [
+        "📈 利率 / Fed"
+      ]
+    },
+    {
+      "title": "Stock futures mixed as October begins, Micron reports strong earnings",
+      "titleZh": "十月伊始，股指漲跌互現，美光科技公佈強勁獲利",
+      "source": "Seeking Alpha",
+      "publisher": "",
+      "url": "https://seekingalpha.com/news/4648859-stock-futures-mixed-as-october-begins-micron-reports-strong-earnings?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
+      "score": 0.878,
+      "engine": "finbert",
+      "topics": [
+        "🏦 財報 / 企業"
+      ]
+    },
+    {
+      "title": "Counting the votes: Warsh faces a tough battle as the Fed girds for expected interest rate hike",
+      "titleZh": "計算選票：Warsh面臨艱難戰鬥，美聯儲準備預期的加息",
+      "source": "CNBC Markets",
+      "publisher": "",
+      "url": "https://www.cnbc.com/2026/09/14/counting-the-votes-warsh-faces-tough-battle-as-fed-girds-for-expected-rate-hike.html",
+      "score": 0.869,
+      "engine": "finbert",
+      "topics": [
+        "📈 利率 / Fed"
+      ]
+    },
+    {
+      "title": "Alphabet shares up in premarket trade after Gemini 4 Argon launch",
+      "titleZh": "Gemini 4 Argon 推出後，Alphabet 股價在盤前交易中上漲",
+      "source": "Investing.com",
+      "publisher": "",
+      "url": "https://www.investing.com/news/stock-market-news/alphabet-shares-up-in-premarket-trade-after-gemini-4-argon-launch-4926548",
+      "score": 0.866,
+      "engine": "finbert",
+      "topics": []
+    },
+    {
+      "title": "Federal Reserve watchdog finds no criminal violations for building renovation cost overruns",
+      "titleZh": "聯邦儲備監察機構發現建築翻新成本超支並無刑事違規",
+      "source": "GDELT",
+      "publisher": "theguardian.com",
+      "url": "https://www.theguardian.com/business/2026/sep/30/federal-reserve-watchdog-building-renovation",
+      "score": -0.864,
+      "engine": "finbert",
+      "topics": [
+        "📈 利率 / Fed"
+      ]
+    },
+    {
+      "title": "Proxy adviser calls for Australia’s ASX shareholders to reject pay report",
+      "titleZh": "代理顧問呼籲澳洲澳交所股東拒絕薪酬報告",
+      "source": "Investing.com",
+      "publisher": "",
+      "url": "https://www.investing.com/news/stock-market-news/proxy-adviser-calls-for-australias-asx-shareholders-to-reject-pay-report-4926529",
+      "score": -0.746,
+      "engine": "finbert",
+      "topics": []
+    },
+    {
+      "title": "Consumers hit by one-two punch of oil and rates from Iran war. The estimated bill is $1,700 per household",
+      "titleZh": "消費者受到伊朗戰爭帶來的油價和利率雙重打擊，估計每戶家庭的開支為1,700美元",
+      "source": "CNBC Markets",
+      "publisher": "",
+      "url": "https://www.cnbc.com/2026/09/16/oil-prices-treasury-yields-consumers-iran.html",
+      "score": -0.632,
+      "engine": "finbert",
+      "topics": [
+        "📈 利率 / Fed",
+        "⚡ 能源 / 大宗",
+        "🌍 地緣政治"
+      ]
+    },
+    {
+      "title": "'Science fiction': Transport companies — the backbone of economy — are sounding alarm on fuel prices",
+      "titleZh": "「科幻小說」：運輸公司——經濟的支柱——對燃料價格發出警報",
+      "source": "CNBC Markets",
+      "publisher": "",
+      "url": "https://www.cnbc.com/2026/09/16/transport-economy-diesel-prices-iran.html",
+      "score": -0.567,
+      "engine": "finbert",
+      "topics": []
+    },
+    {
+      "title": "Bank of England defies Fed’s rate-hike lead, leaving rates unchanged",
+      "titleZh": "英國央行不理聯準會的加息領導，維持利率不變",
+      "source": "CNBC Markets",
+      "publisher": "",
+      "url": "https://www.cnbc.com/2026/09/17/bank-of-england-interest-rate-decision-fed-rate-hike-uk-inflation.html",
+      "score": -0.559,
+      "engine": "finbert",
+      "topics": [
+        "📈 利率 / Fed",
+        "⚡ 能源 / 大宗"
+      ]
+    },
+    {
+      "title": "Ennis (EBF) Grows Sales but Earns Less. Are Legal Items Hiding a Better Business?",
+      "titleZh": "Ennis (EBF) 銷售增長但利潤下降。法律項目是否隱藏了更好的業務？",
+      "source": "Yahoo Finance",
+      "publisher": "",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/ennis-ebf-grows-sales-earns-015226342.html",
+      "score": -0.55,
+      "engine": "finbert",
+      "topics": []
+    },
+    {
+      "title": "Strive CEO: Bitcoin Could ‘Go to Infinity' as Dollar Debt Crisis Breaks",
+      "titleZh": "Strive CEO：比特幣可能在美元債務危機爆發時「無限上升」",
+      "source": "Yahoo Finance",
+      "publisher": "",
+      "url": "https://finance.yahoo.com/markets/crypto/articles/strive-ceo-bitcoin-could-infinity-015100441.html",
+      "score": 0.55,
+      "engine": "finbert",
+      "topics": [
+        "₿ 加密貨幣"
+      ]
+    },
+    {
+      "title": "Westinghouse Air Brake (WAB) Signs $700 Million-Plus Rail Services Deal. Can Profits Grow?",
+      "titleZh": "西屋空氣剎車 (WAB) 簽署超過 7 億美元的鐵路服務協議。利潤能否增長？",
+      "source": "Yahoo Finance",
+      "publisher": "",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/westinghouse-air-brake-wab-signs-014350177.html",
+      "score": 0.55,
+      "engine": "finbert",
+      "topics": [
+        "🏦 財報 / 企業"
+      ]
+    },
+    {
+      "title": "This Little-Known AI Chip Stock Doubled. Its New Chips Now Double Optical Speed",
+      "titleZh": "這家鮮為人知的 AI 晶片股票翻了一番。其新晶片現在將光學速度翻倍",
+      "source": "Yahoo Finance",
+      "publisher": "",
+      "url": "https://finance.yahoo.com/technology/ai/articles/little-known-ai-chip-stock-042916921.html",
+      "score": 0.55,
+      "engine": "finbert",
+      "topics": [
+        "🤖 AI / 科技"
+      ]
+    },
+    {
+      "title": "May Mobility's SPAC Merger: Is This a Road to Nowhere for Investors?",
+      "titleZh": "May Mobility 的 SPAC 合併：這對投資者來說是否是一條無路可走的道路？",
+      "source": "Yahoo Finance",
+      "publisher": "",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/may-mobilitys-spac-merger-road-015000118.html",
+      "score": -0.55,
+      "engine": "finbert",
+      "topics": [
+        "🏦 財報 / 企業"
+      ]
+    },
+    {
+      "title": "Pat Gelsinger Just Backed a $100 Million Challenge to Nvidia’s AI Networking Moat. AMD Could Benefit",
+      "titleZh": "Pat Gelsinger 剛剛支持一項 1 億美元的挑戰，針對 Nvidia 的 AI 網絡護城河。AMD 可能受益",
+      "source": "Yahoo Finance",
+      "publisher": "",
+      "url": "https://finance.yahoo.com/technology/ai/articles/pat-gelsinger-just-backed-100-042433352.html",
+      "score": 0.55,
+      "engine": "finbert",
+      "topics": [
+        "🤖 AI / 科技"
+      ]
+    },
+    {
+      "title": "Why AutoZone Stock Rallied Today",
+      "titleZh": "為什麼 AutoZone 股票今天上漲",
+      "source": "Yahoo Finance",
+      "publisher": "",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/why-autozone-stock-rallied-today-020051614.html",
+      "score": 0.55,
+      "engine": "finbert",
+      "topics": []
+    },
+    {
+      "title": "Why Bernstein Still Sees 46% Upside in Zscaler (ZS) but Downgraded Palo Alto (PANW)",
+      "titleZh": "為什麼 Bernstein 仍然看到 Zscaler (ZS) 有 46% 的上漲空間，但下調了 Palo Alto (PANW) 的評級",
+      "source": "Yahoo Finance",
+      "publisher": "",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/why-bernstein-still-sees-46-041316215.html",
+      "score": 0.55,
+      "engine": "finbert",
+      "topics": []
+    },
+    {
+      "title": "“The New Clippy”: Benioff Uses Salesforce’s Biggest Product Launch in Years to Challenge Microsoft",
+      "titleZh": "「新的 Clippy」：Benioff 利用 Salesforce 多年來最大的產品發布來挑戰微軟",
+      "source": "Yahoo Finance",
+      "publisher": "",
+      "url": "https://finance.yahoo.com/technology/ai/articles/clippy-benioff-uses-salesforce-biggest-044653952.html",
+      "score": 0.55,
+      "engine": "finbert",
+      "topics": [
+        "🤖 AI / 科技"
+      ]
+    },
+    {
+      "title": "Nike (NKE): Wall Street Tests Whether the Turnaround Can Outrun Weak Demand Ahead of Q1 Results",
+      "titleZh": "Nike (NKE)：華爾街測試這次轉型是否能在第一季業績前跑贏疲弱需求",
+      "source": "Yahoo Finance",
+      "publisher": "",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/nike-nke-wall-street-tests-040747520.html",
+      "score": -0.55,
+      "engine": "finbert",
+      "topics": [
+        "🏦 財報 / 企業"
+      ]
+    },
+    {
+      "title": "BMO Sees Loan Demand Surge as Returns Rise Toward 2027 Targets",
+      "titleZh": "BMO 預見貸款需求激增，回報率朝 2027 目標上升",
+      "source": "Yahoo Finance",
+      "publisher": "",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/bmo-sees-loan-demand-surge-020206941.html",
+      "score": 0.55,
+      "engine": "finbert",
+      "topics": []
+    },
+    {
+      "title": "Goldman Leads Bidding for $37 Billion Palmer Square, a CLO Powerhouse",
+      "titleZh": "高盛主導對 370 億美元 Palmer Square 的競標，這是一家 CLO 巨頭",
+      "source": "Yahoo Finance",
+      "publisher": "",
+      "url": "https://finance.yahoo.com/markets/options/articles/goldman-leads-bidding-37-billion-040100673.html",
+      "score": 0.55,
+      "engine": "finbert",
+      "topics": []
+    },
+    {
+      "title": "Cars have become unaffordable for many Americans. Here’s what the numbers show.",
+      "titleZh": "對許多美國人來說，汽車已變得無法負擔。數據顯示了什麼？",
+      "source": "MarketWatch",
+      "publisher": "",
+      "url": "https://www.marketwatch.com/story/heres-the-most-you-should-be-spending-on-your-car-payment-whether-you-make-60-000-or-over-150-000-ee1c228c?mod=mw_rss_topstories",
+      "score": -0.55,
+      "engine": "finbert",
+      "topics": []
+    },
+    {
+      "title": "Google shows it’s not out of the AI race just yet",
+      "titleZh": "谷歌顯示它尚未退出AI競賽",
+      "source": "MarketWatch",
+      "publisher": "",
+      "url": "https://www.marketwatch.com/story/google-shows-its-not-out-of-the-ai-race-just-yet-75e19860?mod=mw_rss_topstories",
+      "score": 0.55,
+      "engine": "finbert",
+      "topics": [
+        "🤖 AI / 科技"
+      ]
+    },
+    {
+      "title": "The 15 worst-performing S&P 500 stocks during a dismal September",
+      "titleZh": "九月表現最差的15隻標準普爾500指數股票",
+      "source": "MarketWatch",
+      "publisher": "",
+      "url": "https://www.marketwatch.com/story/the-15-worst-performing-s-p-500-stocks-during-a-dismal-september-991f8a07?mod=mw_rss_topstories",
+      "score": -0.55,
+      "engine": "finbert",
+      "topics": [
+        "📊 股市整體"
+      ]
+    },
+    {
+      "title": "Trump touts economic wins in battleground states — like a $54 billion Alaskan pipeline — as the midterms draw closer",
+      "titleZh": "川普在中期選舉臨近之際，宣揚在搖擺州的經濟成就——如540億美元的阿拉斯加管道",
+      "source": "MarketWatch",
+      "publisher": "",
+      "url": "https://www.marketwatch.com/story/trump-touts-economic-wins-in-battleground-states-like-a-54-billion-alaskan-pipeline-as-the-midterms-draw-closer-46db0149?mod=mw_rss_topstories",
+      "score": 0.55,
+      "engine": "finbert",
+      "topics": []
+    },
+    {
+      "title": "A brutal September for bonds points to an even darker October",
+      "titleZh": "九月對債券來說是殘酷的，預示著十月將更加黑暗",
+      "source": "MarketWatch",
+      "publisher": "",
+      "url": "https://www.marketwatch.com/story/a-brutal-september-for-bonds-points-to-an-even-darker-october-239d0fb5?mod=mw_rss_topstories",
+      "score": -0.55,
+      "engine": "finbert",
+      "topics": [
+        "📈 利率 / Fed",
+        "📊 股市整體"
+      ]
+    },
+    {
+      "title": "China posts weakest industrial profit growth this year, expanding 4.2% in August",
+      "titleZh": "中國今年工業利潤增長最弱，八月擴張4.2%",
+      "source": "CNBC Markets",
+      "publisher": "",
+      "url": "https://www.cnbc.com/2026/09/28/china-posts-weakest-industrial-profit-growth-this-year-expanding-4point2percent-in-august-.html",
+      "score": -0.55,
+      "engine": "finbert",
+      "topics": [
+        "🏦 財報 / 企業",
+        "🌍 地緣政治"
+      ]
+    },
+    {
+      "title": "China saw 'surprise' jump in U.S. orders ahead of Trump-Xi summit, private survey shows",
+      "titleZh": "中國在特朗普-習近平峰會前看到美國訂單的「驚喜」增長，私人調查顯示。",
+      "source": "CNBC Markets",
+      "publisher": "",
+      "url": "https://www.cnbc.com/2026/09/25/china-exports-surplus-trade-tariffs-.html",
+      "score": 0.55,
+      "engine": "finbert",
+      "topics": [
+        "🌍 地緣政治"
+      ]
+    },
+    {
+      "title": "Surging Treasury yields pose a brand new problem for Kevin Warsh and the Fed",
+      "titleZh": "激增的國債收益率為 Kevin Warsh 和美聯儲帶來全新問題",
+      "source": "CNBC Markets",
+      "publisher": "",
+      "url": "https://www.cnbc.com/2026/09/24/surging-treasury-yields-are-posing-a-brand-new-problem-for-kevin-warsh-and-the-fed.html",
+      "score": -0.55,
+      "engine": "finbert",
+      "topics": [
+        "📈 利率 / Fed",
+        "📊 股市整體"
+      ]
+    },
+    {
+      "title": "Global debt tops $365 trillion as economists sound alarm over 'vicious cycle'",
+      "titleZh": "全球債務超過 365 萬億美元，經濟學家對「惡性循環」發出警報",
+      "source": "CNBC Markets",
+      "publisher": "",
+      "url": "https://www.cnbc.com/2026/09/24/global-debt-bond-yields-inflation.html",
+      "score": -0.55,
+      "engine": "finbert",
+      "topics": [
+        "🤖 AI / 科技"
+      ]
+    },
+    {
+      "title": "France's fresh budget battle threatens to topple another government",
+      "titleZh": "法國的新預算戰鬥威脅要推翻另一個政府",
+      "source": "CNBC Markets",
+      "publisher": "",
+      "url": "https://www.cnbc.com/2026/09/24/france-budget-debt-deficit-government.html",
+      "score": -0.55,
+      "engine": "finbert",
+      "topics": [
+        "📈 利率 / Fed"
+      ]
+    },
+    {
+      "title": "World heads into food crises 'blind' as U.S. aid cuts squeeze UN food agency, experts warn",
+      "titleZh": "專家警告：隨著美國援助削減，聯合國糧食機構面臨食物危機，世界正「盲目」進入危機。",
+      "source": "CNBC Markets",
+      "publisher": "",
+      "url": "https://www.cnbc.com/2026/09/24/hormuz-blacksea-ukraine-iran-food-security-united-nations-.html",
+      "score": -0.55,
+      "engine": "finbert",
+      "topics": [
+        "📈 利率 / Fed"
+      ]
+    },
+    {
+      "title": "Here's what happens to the economy when Treasury yields soar like they are now",
+      "titleZh": "當國債收益率像現在這樣飆升時，經濟會發生什麼",
+      "source": "CNBC Markets",
+      "publisher": "",
+      "url": "https://www.cnbc.com/2026/09/23/what-happens-to-the-economy-when-treasury-yields-soar.html",
+      "score": -0.55,
+      "engine": "finbert",
+      "topics": [
+        "📈 利率 / Fed"
+      ]
+    },
+    {
+      "title": "France’s wine production nears a 70-year low, leaving winemakers with tough choices",
+      "titleZh": "法國的葡萄酒產量接近 70 年來的最低點，讓釀酒師面臨艱難選擇",
+      "source": "CNBC Markets",
+      "publisher": "",
+      "url": "https://www.cnbc.com/2026/09/20/france-wine-production-70-year-low-heatwaves-drought.html",
+      "score": -0.55,
+      "engine": "finbert",
+      "topics": [
+        "📊 股市整體"
+      ]
+    },
+    {
+      "title": "Consumer sentiment is in the dumps despite a solid economy. Goldman Sachs blames 'lower happiness'",
+      "titleZh": "儘管經濟穩健，但消費者信心卻低迷。高盛指責“幸福感下降”",
+      "source": "CNBC Markets",
+      "publisher": "",
+      "url": "https://www.cnbc.com/2026/09/19/goldman-sachs-happiness-struggling-consumer-sentiment.html",
+      "score": -0.55,
+      "engine": "finbert",
+      "topics": []
+    },
+    {
+      "title": "Why de-dollarization discussions are more talk, less action",
+      "titleZh": "為什麼去美元化的討論更多是口頭，而非行動",
+      "source": "CNBC Markets",
+      "publisher": "",
+      "url": "https://www.cnbc.com/2026/09/16/de-dollarization-brics-china-russia-trump.html",
+      "score": 0.396,
+      "engine": "finbert",
+      "topics": []
+    },
+    {
+      "title": "Teva and Samsung Bioepis partner on up to six biosimilars",
+      "titleZh": "Teva 和 Samsung Bioepis 合作開發多達六種生物相似藥",
+      "source": "Seeking Alpha",
+      "publisher": "",
+      "url": "https://seekingalpha.com/news/4648864-teva-and-samsung-bioepis-partner-on-up-to-six-biosimilars?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
+      "score": 0.246,
+      "engine": "finbert",
+      "topics": []
+    },
+    {
+      "title": "Indonesia's new finance minister faces an uphill battle on fiscal credibility",
+      "titleZh": "印尼新任財政部長面臨財政可信度的艱難挑戰",
+      "source": "CNBC Markets",
+      "publisher": "",
+      "url": "https://www.cnbc.com/2026/09/16/indonesia-finance-minister-msci-prabowo-.html",
+      "score": -0.232,
+      "engine": "finbert",
+      "topics": []
+    },
+    {
+      "title": "Why is Alphabet stock climbing today?",
+      "titleZh": "為什麼 Alphabet 股價今天上漲？",
+      "source": "Investing.com",
+      "publisher": "",
+      "url": "https://www.investing.com/news/stock-market-news/why-is-alphabet-stock-climbing-today-93CH-4926530",
+      "score": -0.157,
+      "engine": "finbert",
+      "topics": []
+    },
+    {
+      "title": "UK inflation jumps to 3.1% as energy costs soar",
+      "titleZh": "英國通脹上升至3.1%，能源成本飆升",
+      "source": "CNBC Markets",
+      "publisher": "",
+      "url": "https://www.cnbc.com/2026/09/16/uk-august-inflation-energy-gasoline.html",
+      "score": -0.133,
+      "engine": "finbert",
+      "topics": [
+        "📈 利率 / Fed",
+        "⚡ 能源 / 大宗"
+      ]
+    },
+    {
+      "title": "Why is Vicor stock surging today?",
+      "titleZh": "為什麼 Vicor 股票今天飆升？",
+      "source": "Investing.com",
+      "publisher": "",
+      "url": "https://www.investing.com/news/stock-market-news/why-is-vicor-stock-surging-today-93CH-4926539",
+      "score": -0.092,
+      "engine": "finbert",
+      "topics": []
+    },
+    {
+      "title": "Short-Term Treasury Ladder ETF declares monthly distribution of $0.1470",
+      "titleZh": "短期國債階梯 ETF 宣布每月分配 0.1470 美元",
+      "source": "Seeking Alpha",
+      "publisher": "",
+      "url": "https://seekingalpha.com/news/4648867-short-term-treasury-ladder-etf-declares-monthly-distribution-of-01470?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
+      "score": -0.046,
+      "engine": "finbert",
+      "topics": [
+        "📈 利率 / Fed"
+      ]
+    },
+    {
+      "title": "Investment Grade Corporate Bond ETF declares monthly distribution of $0.1060",
+      "titleZh": "投資等級公司債 ETF 宣布每月分配 0.1060 美元",
+      "source": "Seeking Alpha",
+      "publisher": "",
+      "url": "https://seekingalpha.com/news/4648862-investment-grade-corporate-bond-etf-declares-monthly-distribution-of-01060?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
+      "score": 0.037,
+      "engine": "finbert",
+      "topics": [
+        "📈 利率 / Fed"
+      ]
+    },
+    {
+      "title": "Thursday big stock stories : What likely to move the market",
+      "titleZh": "星期四的大型股票故事：可能影響市場的因素",
+      "source": "GDELT",
+      "publisher": "cnbc.com",
+      "url": "https://www.cnbc.com/2026/09/30/thursdays-big-stock-stories-whats-likely-to-move-the-market.html",
+      "score": -0.034,
+      "engine": "finbert",
+      "topics": [
+        "📊 股市整體"
+      ]
+    },
+    {
+      "title": "YOUR LAST CHANCE: ONLY HOURS TO GO to secure 55% off InvestingPro",
+      "titleZh": "您的最後機會：僅剩幾個小時即可獲得 InvestingPro 55% 折扣",
+      "source": "Investing.com",
+      "publisher": "",
+      "url": "https://www.investing.com/news/stock-market-news/your-last-chance-only-hours-to-go-to-secure-55-off-investingpro-4926526",
+      "score": 0.033,
+      "engine": "finbert",
+      "topics": []
+    },
+    {
+      "title": "212%+ gains and counting: A new list of AI-picked stocks for October is NOW LIVE",
+      "titleZh": "超過 212% 的漲幅且還在增加：人工智慧精選的 10 月份股票新名單現已上線",
+      "source": "Investing.com",
+      "publisher": "",
+      "url": "https://www.investing.com/news/stock-market-news/212-gains-and-counting-a-new-list-of-aipicked-stocks-for-october-is-now-live-4926427",
+      "score": 0.015,
+      "engine": "finbert",
+      "topics": [
+        "🤖 AI / 科技"
+      ]
+    },
+    {
+      "title": "3 things to look out for on Thursday ( SP500 :)",
+      "titleZh": "星期四需要注意的三件事 ( SP500 :)",
+      "source": "GDELT",
+      "publisher": "seekingalpha.com",
+      "url": "https://seekingalpha.com/news/4648703-3-things-to-look-out-for-on-thursday",
+      "score": 0.015,
+      "engine": "finbert",
+      "topics": [
+        "📊 股市整體"
+      ]
+    },
+    {
+      "title": "SuperIncome® Preferred ETF declares monthly distribution of $0.0520",
+      "titleZh": "SuperIncome® Preferred ETF 宣布每月分配 0.0520 美元",
+      "source": "Seeking Alpha",
+      "publisher": "",
+      "url": "https://seekingalpha.com/news/4648863-superincome-preferred-etf-declares-monthly-distribution-of-00520?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
+      "score": 0.014,
+      "engine": "finbert",
+      "topics": []
+    },
+    {
+      "title": "Emerging Markets Bond ETF declares monthly distribution of $0.1110",
+      "titleZh": "新興市場債券 ETF 宣布每月分配 0.1110 美元",
+      "source": "Seeking Alpha",
+      "publisher": "",
+      "url": "https://seekingalpha.com/news/4648861-emerging-markets-bond-etf-declares-monthly-distribution-of-01110?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
+      "score": 0.014,
+      "engine": "finbert",
+      "topics": [
+        "📈 利率 / Fed",
+        "📊 股市整體"
+      ]
+    },
+    {
+      "title": "Variable Rate Preferred ETF declares monthly distribution of $0.1300",
+      "titleZh": "可變利率優先 ETF 宣布每月分配 0.1300 美元",
+      "source": "Seeking Alpha",
+      "publisher": "",
+      "url": "https://seekingalpha.com/news/4648860-variable-rate-preferred-etf-declares-monthly-distribution-of-01300?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
+      "score": -0.011,
+      "engine": "finbert",
+      "topics": []
+    },
+    {
+      "title": "FINAL HOUR: Get InvestingPro for less than $2 per week before our sale ends TODAY",
+      "titleZh": "最後一小時：在今天的促銷活動結束之前，每週以低於 2 美元的價格獲取 InvestingPro",
+      "source": "Investing.com",
+      "publisher": "",
+      "url": "https://www.investing.com/news/stock-market-news/final-hour-get-investingpro-for-less-than-2-per-week-before-our-sale-ends-today-4926565",
+      "score": 0.009,
+      "engine": "finbert",
+      "topics": []
+    },
+    {
+      "title": "Vista Gold (VGZ) Agrees to Sale. Can its Buyer Fund the Mt Todd Gold Mine?",
+      "titleZh": "Vista Gold (VGZ) 同意出售。其買家能否資助 Mt Todd 金礦？",
+      "source": "Yahoo Finance",
+      "publisher": "",
+      "url": "https://finance.yahoo.com/markets/commodities/articles/vista-gold-vgz-agrees-sale-014206537.html",
+      "score": 0.0,
+      "engine": "finbert",
+      "topics": [
+        "⚡ 能源 / 大宗"
+      ]
+    },
+    {
+      "title": "Titan International (TWI) Signs ITM Sale. How Much of the $285 Million is New Cash?",
+      "titleZh": "Titan International (TWI) 簽署 ITM 銷售協議。2.85 億美元中有多少是新現金？",
+      "source": "Yahoo Finance",
+      "publisher": "",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/titan-international-twi-signs-itm-012718577.html",
+      "score": 0.0,
+      "engine": "finbert",
+      "topics": []
+    },
+    {
+      "title": "SK Hynix Is Eyeing Intel’s (INTC) Ohio Site. Why Micron (MU) Should Pay Attention",
+      "titleZh": "SK Hynix 正在關注 Intel (INTC) 俄亥俄州的場地。為什麼 Micron (MU) 應該注意",
+      "source": "Yahoo Finance",
+      "publisher": "",
+      "url": "https://finance.yahoo.com/technology/articles/sk-hynix-eyeing-intel-intc-043316388.html",
+      "score": 0.0,
+      "engine": "finbert",
+      "topics": []
+    },
+    {
+      "title": "Lumentum Jumped Nearly 10% While Corning Barely Moved. Is the AI Optics Trade Splitting Apart?",
+      "titleZh": "Lumentum 上漲近 10%，而康寧幾乎沒有變動。AI 光學交易是否正在分裂？",
+      "source": "Yahoo Finance",
+      "publisher": "",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/lumentum-jumped-nearly-10-while-041957023.html",
+      "score": 0.0,
+      "engine": "finbert",
+      "topics": [
+        "🤖 AI / 科技"
+      ]
+    },
+    {
+      "title": "Intel (INTC) Could Get a Fresh Valuation for Altera. AMD (AMD) Is the Rival to Watch",
+      "titleZh": "英特爾 (INTC) 可能會為 Altera 獲得新的估值。AMD (AMD) 是值得關注的競爭對手",
+      "source": "Yahoo Finance",
+      "publisher": "",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/intel-intc-could-fresh-valuation-041710849.html",
+      "score": 0.0,
+      "engine": "finbert",
+      "topics": []
+    },
+    {
+      "title": "Sports Betting Looks for a Parlay Into Funds",
+      "titleZh": "體育博彩尋求與基金的聯合",
+      "source": "Yahoo Finance",
+      "publisher": "",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/sports-betting-looks-parlay-funds-040100974.html",
+      "score": 0.0,
+      "engine": "finbert",
+      "topics": []
+    },
+    {
+      "title": "Wedbush Goes Old School with Analog Economy ETF",
+      "titleZh": "Wedbush 以傳統方式推出類比經濟 ETF",
+      "source": "Yahoo Finance",
+      "publisher": "",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/wedbush-goes-old-school-analog-040300728.html",
+      "score": 0.0,
+      "engine": "finbert",
+      "topics": []
+    },
+    {
+      "title": "For Sale: What Asset Managers Want in Indie ETF Shops",
+      "titleZh": "出售：資產管理公司在獨立 ETF 商店中想要什麼",
+      "source": "Yahoo Finance",
+      "publisher": "",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/sale-asset-managers-want-indie-040200939.html",
+      "score": 0.0,
+      "engine": "finbert",
+      "topics": []
+    },
+    {
+      "title": "Angelina Jolie sells L.A. mansion with illustrious Hollywood history for $24.75 million",
+      "titleZh": "安潔莉娜裘莉以 2475 萬美元出售擁有好萊塢輝煌歷史的洛杉磯豪宅",
+      "source": "MarketWatch",
+      "publisher": "",
+      "url": "https://www.marketwatch.com/story/angelina-jolie-sells-l-a-mansion-with-illustrious-hollywood-history-for-24-75-million-d0e38495?mod=mw_rss_topstories",
+      "score": 0.0,
+      "engine": "finbert",
+      "topics": [
+        "📊 股市整體",
+        "🏠 房地產"
+      ]
+    },
+    {
+      "title": "‘I’m never selling’: I’m 47 and buy bitcoin with every dollar I earn. Am I crazy?",
+      "titleZh": "「我永遠不會賣出」：我 47 歲，每賺一美元就買比特幣。我瘋了嗎？",
+      "source": "MarketWatch",
+      "publisher": "",
+      "url": "https://www.marketwatch.com/story/im-never-selling-im-47-and-buy-bitcoin-with-every-dollar-i-earn-am-i-crazy-364d2a64?mod=mw_rss_topstories",
+      "score": 0.0,
+      "engine": "finbert",
+      "topics": [
+        "₿ 加密貨幣"
+      ]
+    },
+    {
+      "title": "‘I have $400,000 in equity’: I’m 80. Should I sell my house because of dangerous stairs — or spend thousands renovating?",
+      "titleZh": "「我有 40 萬美元的淨資產」：我已經 80 歲了。我應該因為樓梯危險而賣掉我的房子，還是花數千美元進行翻修？",
+      "source": "MarketWatch",
+      "publisher": "",
+      "url": "https://www.marketwatch.com/story/i-have-a-low-interest-rate-im-80-years-old-should-i-move-out-of-my-house-because-of-dangerous-stairs-389c3c7b?mod=mw_rss_topstories",
+      "score": 0.0,
+      "engine": "finbert",
+      "topics": [
+        "🏠 房地產"
+      ]
+    },
+    {
+      "title": "I’m 71 and still working. I earn $108,000 a year. Am I doing the right thing?",
+      "titleZh": "我71歲仍在工作。我每年賺108,000美元。我做的是對的事嗎？",
+      "source": "MarketWatch",
+      "publisher": "",
+      "url": "https://www.marketwatch.com/story/im-71-and-still-working-i-earn-108-000-a-year-am-i-doing-the-right-thing-aaedcaa4?mod=mw_rss_topstories",
+      "score": 0.0,
+      "engine": "finbert",
+      "topics": []
+    },
+    {
+      "title": "How the ‘AI put’ has become the only thing that matters for stocks",
+      "titleZh": "“AI保護”如何成為股票市場唯一重要的事情",
+      "source": "MarketWatch",
+      "publisher": "",
+      "url": "https://www.marketwatch.com/story/this-is-the-big-risk-that-stock-investors-should-be-watching-as-rising-bond-yields-menace-markets-904cae0a?mod=mw_rss_topstories",
+      "score": 0.0,
+      "engine": "finbert",
+      "topics": [
+        "📈 利率 / Fed",
+        "🤖 AI / 科技"
+      ]
+    },
+    {
+      "title": "Switzerland is keeping rates at 0% — for now",
+      "titleZh": "瑞士目前將利率保持在 0%",
+      "source": "CNBC Markets",
+      "publisher": "",
+      "url": "https://www.cnbc.com/2026/09/24/swiss-national-bank-interest-rates-inflation.html",
+      "score": 0.0,
+      "engine": "finbert",
+      "topics": [
+        "📈 利率 / Fed",
+        "📊 股市整體"
+      ]
     }
   ]
 }
