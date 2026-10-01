@@ -1,0 +1,101 @@
+name: TW Semis Monitor
+
+# 台積電（2330）籌碼 + 月營收監控，資料來源 FinMind（免費方案即可）
+# 法人買賣超約 15:00 公布、融資融券晚間才齊，所以排在晚上跑。
+# 月營收每月 10 日前公布，每天一起抓（只多 1 次請求），公布後自動更新。
+on:
+  schedule:
+    # 14:22 UTC 週一至週五 = 台北/新加坡 22:22
+    - cron: "22 14 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      commit_report:
+        description: Commit and push the generated report
+        required: false
+        type: boolean
+        default: true
+
+concurrency:
+  group: tw-semis
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: write # 用來觸發 Cloudflare Pages 部署
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    env:
+      GIT_AUTHOR_NAME: github-actions[bot]
+      GIT_AUTHOR_EMAIL: github-actions[bot]@users.noreply.github.com
+      GIT_COMMITTER_NAME: github-actions[bot]
+      GIT_COMMITTER_EMAIL: github-actions[bot]@users.noreply.github.com
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # 只需要 requests，不必裝整份 requirements.txt
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Offline tests
+        working-directory: etf-monitor
+        run: python test_tw_semis.py
+
+      - name: Build TW semis report
+        env:
+          FINMIND_TOKEN: ${{ secrets.FINMIND_TOKEN }}
+          TW_SEMIS_IDS: ${{ vars.TW_SEMIS_IDS || '2330' }}
+        run: python etf-monitor/tw_semis.py
+
+      - name: Commit report
+        id: commit
+        if: ${{ github.event_name == 'schedule' || inputs.commit_report }}
+        run: |
+          set -e
+          BRANCH="${GITHUB_REF_NAME:-main}"
+          git add etf-monitor/TW_SEMIS.md \
+                  etf-monitor/data/tw-semis.json \
+                  docs/reports/tw-semis.json
+          if git diff --cached --quiet; then
+            echo "沒有變更，略過 commit"
+            exit 0
+          fi
+          git commit -m "chore: update tw semis $(date -u +%Y-%m-%d)"
+          # 與其他排程撞在一起時重試，沿用 report-pipeline 的模式
+          for attempt in 1 2 3 4 5; do
+            git fetch origin "$BRANCH"
+            if git rebase -X theirs "origin/$BRANCH"; then
+              if git push origin "HEAD:refs/heads/$BRANCH"; then
+                echo "第 $attempt 次嘗試推送成功"
+                echo "pushed=true" >> "$GITHUB_OUTPUT"
+                exit 0
+              fi
+            else
+              git rebase --abort || true
+            fi
+            echo "推送失敗（第 $attempt 次），重試中…"
+            sleep 3
+          done
+          echo "重試 5 次後仍無法推送"
+          exit 1
+
+      # GITHUB_TOKEN 推的 commit 不會觸發 on: push 的部署 workflow，
+      # 所以這裡手動 dispatch，讓網站當晚就看得到新數據。
+      - name: Trigger Cloudflare Pages deploy
+        if: ${{ steps.commit.outputs.pushed == 'true' && github.ref_name == 'main' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run deploy-cloudflare-pages.yml --repo "${{ github.repository }}" --ref main
