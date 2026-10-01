@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>市場情緒 · Market Watch 2026</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", sans-serif;
+        --paper: #f6f7f9;
+        --card: #ffffff;
+        --ink: #1d2433;
+        --muted: #667085;
+        --line: #e4e7ec;
+        --bull: #0f8b6d;
+        --bull-soft: #e7f5f0;
+        --bear: #d4493b;
+        --bear-soft: #fcecea;
+        --neu: #8a94a6;
+        --neu-soft: #eef0f3;
+        --accent: #4338ca;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--paper); color: var(--ink); line-height: 1.55; }
+      a { color: inherit; }
+      :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+      .nav { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center;
+        padding: 16px 20px; background: rgba(255,255,255,.95); border-bottom: 1px solid var(--line); }
+      .nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
+      .btn { display: inline-block; padding: 9px 15px; border-radius: 999px; text-decoration: none; font-weight: 600;
+        font-size: .88rem; border: 1px solid var(--line); background: #fff; color: var(--ink); }
+
+      .wrap { max-width: 1040px; margin: 0 auto; padding: 32px 20px 56px; }
+      header.page h1 { margin: 0; font-size: 2rem; letter-spacing: -.01em; }
+      header.page p { margin: 6px 0 0; color: var(--muted); font-size: .92rem; }
+
+      section { margin-top: 36px; }
+      section > h2 { margin: 0 0 4px; font-size: 1.15rem; }
+      section > .lede { margin: 0 0 14px; color: var(--muted); font-size: .86rem; }
+      .panel { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+
+      /* ---------- 恐慌貪婪量尺 ---------- */
+      .moods { display: grid; grid-template-columns: 1.6fr 1fr; gap: 16px; margin-top: 24px; }
+      @media (max-width: 760px) { .moods { grid-template-columns: 1fr; } }
+      .mood { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px 16px; }
+      .mood .row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+      .mood .name { font-weight: 600; font-size: .92rem; }
+      .mood .val { font-variant-numeric: tabular-nums; font-weight: 800; font-size: 2.6rem; line-height: 1; }
+      .mood.secondary .val { font-size: 1.9rem; }
+      .mood .state { font-weight: 700; font-size: .95rem; }
+      .scale { position: relative; height: 12px; border-radius: 999px; margin: 18px 0 6px;
+        background: linear-gradient(90deg, #d4493b 0%, #e8907f 25%, #c9ced6 45%, #c9ced6 55%, #6cc0a6 75%, #0f8b6d 100%); }
+      .needle { position: absolute; top: -7px; width: 4px; height: 26px; background: var(--ink); border-radius: 2px;
+        transform: translateX(-50%); box-shadow: 0 0 0 3px #fff; transition: left .9s cubic-bezier(.2,.8,.2,1); }
+      .ticks { display: flex; justify-content: space-between; font-size: .72rem; color: var(--muted); }
+      .mood .note { margin: 10px 0 0; font-size: .78rem; color: var(--muted); }
+      @media (prefers-reduced-motion: reduce) { .needle { transition: none; } }
+
+      /* ---------- 情緒光譜 ---------- */
+      .spectrum { position: relative; height: 92px; margin: 8px 0 4px; }
+      .spectrum .axis { position: absolute; left: 0; right: 0; top: 46px; height: 1px; background: var(--line); }
+      .spectrum .zero { position: absolute; left: 50%; top: 10px; bottom: 10px; width: 1px; background: #c9ced6; }
+      .tick { position: absolute; width: 3px; border-radius: 2px; transform: translateX(-50%); cursor: pointer; opacity: .85; border: 0; padding: 0; }
+      .tick:hover, .tick:focus-visible { opacity: 1; width: 5px; }
+      .tick.bull { background: var(--bull); }
+      .tick.bear { background: var(--bear); }
+      .tick.neu { background: var(--neu); }
+      .spec-labels { display: flex; justify-content: space-between; font-size: .75rem; color: var(--muted); }
+      .mix { display: flex; height: 10px; border-radius: 999px; overflow: hidden; margin: 16px 0 8px; }
+      .mix span { display: block; }
+      .mix-legend { display: flex; flex-wrap: wrap; gap: 18px; font-size: .86rem; }
+      .mix-legend b { font-variant-numeric: tabular-nums; }
+      .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
+
+      /* ---------- FinGPT 解讀 ---------- */
+      .brief { max-width: 68ch; font-size: .96rem; }
+      .brief h3 { font-size: 1rem; margin: 18px 0 6px; }
+      .brief h3:first-child { margin-top: 0; }
+      .brief ul, .brief ol { margin: 0 0 8px; padding-left: 1.3em; }
+      .brief li { margin: 3px 0; }
+      .brief p { margin: 0 0 8px; }
+      .engine { margin-top: 12px; font-size: .78rem; color: var(--muted); }
+
+      /* ---------- 主題 ---------- */
+      .topics { display: grid; gap: 2px; }
+      .topic { display: grid; grid-template-columns: minmax(130px, 1.2fr) 2fr 1.6fr 64px; gap: 14px; align-items: center;
+        padding: 10px 12px; border-radius: 10px; border: 1px solid transparent; background: transparent; width: 100%;
+        text-align: left; font: inherit; color: inherit; cursor: pointer; }
+      .topic:hover { background: var(--neu-soft); }
+      .topic[aria-pressed="true"] { background: #eef0ff; border-color: #c7cbf5; }
+      .topic .t-name { font-weight: 600; }
+      .topic .t-count { display: flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; font-size: .85rem; color: var(--muted); }
+      .topic .t-count i { display: block; height: 8px; border-radius: 4px; background: #c7cbf5; }
+      .div { position: relative; height: 8px; background: var(--neu-soft); border-radius: 4px; }
+      .div::after { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1px; background: #c9ced6; }
+      .div i { position: absolute; top: 0; bottom: 0; border-radius: 4px; }
+      .topic .t-sent { font-size: .82rem; font-weight: 700; text-align: right; }
+      .topics-head { display: grid; grid-template-columns: minmax(130px, 1.2fr) 2fr 1.6fr 64px; gap: 14px; padding: 0 12px 6px;
+        font-size: .75rem; color: var(--muted); }
+      @media (max-width: 640px) {
+        .topic, .topics-head { grid-template-columns: 1fr 1fr 56px; }
+        .topic .t-count, .topics-head .h-count { display: none; }
+      }
+
+      .tickers { display: flex; flex-wrap: wrap; gap: 8px; }
+      .tk { display: inline-flex; align-items: baseline; gap: 6px; padding: 6px 12px; border-radius: 8px; background: var(--card);
+        border: 1px solid var(--line); font-weight: 700; font-size: .92rem; }
+      .tk small { font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+      /* ---------- 標題清單 ---------- */
+      .filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+      .seg { display: inline-flex; background: #e9ecf1; border-radius: 999px; padding: 3px; }
+      .seg button { border: 0; background: transparent; padding: 6px 13px; border-radius: 999px; font: inherit; font-size: .84rem;
+        font-weight: 600; color: var(--muted); cursor: pointer; }
+      .seg button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(29,36,51,.15); }
+      .filters select, .filters input { font: inherit; font-size: .88rem; padding: 7px 10px; border: 1px solid var(--line);
+        border-radius: 8px; background: #fff; color: var(--ink); }
+      .filters input { flex: 1 1 200px; min-width: 0; }
+      .active-topic { font-size: .84rem; color: var(--accent); }
+      .active-topic button { border: 0; background: none; color: inherit; text-decoration: underline; cursor: pointer; font: inherit; }
+      .count-line { font-size: .82rem; color: var(--muted); margin: 0 0 6px; }
+
+      .news { list-style: none; margin: 0; padding: 0; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+      .news li { display: grid; grid-template-columns: 54px 1fr; gap: 14px; padding: 14px 18px; border-top: 1px solid var(--line); }
+      .news li:first-child { border-top: 0; }
+      .news li.flash { animation: flash 1.6s ease-out; }
+      @keyframes flash { from { background: #eef0ff; } to { background: transparent; } }
+      .score { font-variant-numeric: tabular-nums; font-weight: 800; font-size: .9rem; text-align: center; padding: 4px 0; border-radius: 8px; align-self: start; }
+      .score.bull { color: var(--bull); background: var(--bull-soft); }
+      .score.bear { color: var(--bear); background: var(--bear-soft); }
+      .score.neu { color: var(--muted); background: var(--neu-soft); }
+      .h-zh { font-weight: 600; font-size: .98rem; text-decoration: none; }
+      a.h-zh:hover { text-decoration: underline; }
+      .h-en { display: block; color: var(--muted); font-size: .82rem; margin-top: 2px; }
+      .h-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; font-size: .75rem; color: var(--muted); }
+      .h-meta .tag { background: var(--neu-soft); border-radius: 6px; padding: 1px 7px; }
+      .more { display: block; margin: 12px auto 0; }
+      .empty { padding: 24px; text-align: center; color: var(--muted); }
+
+      footer.method { margin-top: 40px; font-size: .8rem; color: var(--muted); max-width: 80ch; }
+      footer.method p { margin: 0 0 6px; }
+    </style>
+  </head>
+  <body>
+    <nav class="nav">
+      <strong>Market Watch 2026</strong>
+      <div class="nav-links">
+        <a class="btn" href="/">← 觀察名單</a>
+        <a class="btn" href="/etf-risk.html">ETF 風險簡報</a>
+        <a class="btn" href="/taiwan.html">🇹🇼 台股監控</a>
+      </div>
+    </nav>
+
+    <main class="wrap">
+      <header class="page">
+        <h1>今天市場在擔心什麼</h1>
+        <p id="meta">讀取中…</p>
+      </header>
+
+      <div class="moods" id="moods"></div>
+
+      <section>
+        <h2>情緒光譜</h2>
+        <p class="lede">每一條線是一則新聞標題，越靠右越正面、越靠左越負面。點一下可以跳到那則新聞。</p>
+        <div class="panel">
+          <div class="spectrum" id="spectrum"><div class="axis"></div><div class="zero"></div></div>
+          <div class="spec-labels"><span>負面 −1</span><span>0</span><span>正面 +1</span></div>
+          <div class="mix" id="mix"></div>
+          <div class="mix-legend" id="mix-legend"></div>
+        </div>
+      </section>
+
+      <section id="brief-section">
+        <h2>AI 解讀</h2>
+        <div class="panel"><div class="brief" id="brief"></div><div class="engine" id="engine"></div></div>
+      </section>
+
+      <section>
+        <h2>討論主題</h2>
+        <p class="lede">點選主題可以只看該主題的新聞。</p>
+        <div class="panel">
+          <div class="topics-head"><span>主題</span><span class="h-count">則數</span><span>平均情緒</span><span style="text-align:right">傾向</span></div>
+          <div class="topics" id="topics"></div>
+        </div>
+      </section>
+
+      <section>
+        <h2>標題最常提到的股票</h2>
+        <div class="tickers" id="tickers"></div>
+      </section>
+
+      <section id="news-section">
+        <h2>新聞標題</h2>
+        <div class="filters">
+          <div class="seg" id="seg" role="group" aria-label="情緒篩選">
+            <button type="button" data-v="all" aria-pressed="true">全部</button>
+            <button type="button" data-v="bear" aria-pressed="false">負面</button>
+            <button type="button" data-v="neu" aria-pressed="false">中性</button>
+            <button type="button" data-v="bull" aria-pressed="false">正面</button>
+          </div>
+          <select id="source" aria-label="來源"><option value="">所有來源</option></select>
+          <input id="q" type="search" placeholder="搜尋標題（中英文皆可）" aria-label="搜尋標題" />
+        </div>
+        <p class="active-topic" id="active-topic" hidden></p>
+        <p class="count-line" id="count-line"></p>
+        <ul class="news" id="news"></ul>
+        <button class="btn more" id="more" type="button" hidden>顯示更多</button>
+      </section>
+
+      <footer class="method" id="method"></footer>
+    </main>
+
+    <script>
+      const $ = (id) => document.getElementById(id);
+      const esc = (t) => String(t ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      const TH = 0.05;  // 與 market_buzz.py 相同的門檻
+      const cls = (s) => (s > TH ? "bull" : s < -TH ? "bear" : "neu");
+      const LABEL = { bull: "偏多", bear: "偏空", neu: "中性" };
+      const COLOR = { bull: "var(--bull)", bear: "var(--bear)", neu: "var(--neu)" };
+      const stripEmoji = (s) => String(s || "").replace(/^[^\p{L}\p{N}]+/u, "").trim();
+
+      const FG_STATE = (v) => v <= 24 ? ["極度恐慌", "bear"] : v <= 44 ? ["恐慌", "bear"] : v <= 55 ? ["中性", "neu"] : v <= 74 ? ["貪婪", "bull"] : ["極度貪婪", "bull"];
+
+      function mood(fg, secondary, note) {
+        if (!fg || fg.value == null) return "";
+        const [state, c] = FG_STATE(fg.value);
+        return `<div class="mood ${secondary ? "secondary" : ""}">
+          <div class="row"><span class="name">${esc(secondary ? "加密貨幣恐慌貪婪" : "美股恐慌貪婪指數")}</span><span class="state" style="color:${COLOR[c]}">${state}</span></div>
+          <div class="row" style="margin-top:8px"><span class="val">${fg.value}</span><span style="color:var(--muted);font-size:.8rem">${esc(fg.market || "")}</span></div>
+          <div class="scale"><span class="needle" data-left="${fg.value}" style="left:50%"></span></div>
+          <div class="ticks"><span>極度恐慌</span><span>中性</span><span>極度貪婪</span></div>
+          ${note ? `<p class="note">${esc(note)}</p>` : ""}</div>`;
+      }
+
+      function renderBrief(md) {
+        const out = []; let list = null;
+        const close = () => { if (list) { out.push(`</${list}>`); list = null; } };
+        const inline = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+        for (const raw of String(md || "").split("\n")) {
+          const t = raw.trim();
+          if (!t) { close(); continue; }
+          if (/^#\s/.test(t)) { close(); continue; }                 // 大標題重複頁面標題，略過
+          if (/^#{2,4}\s/.test(t)) { close(); out.push(`<h3>${inline(t.replace(/^#+\s/, ""))}</h3>`); continue; }
+          const ol = t.match(/^\d+[.)]\s+(.*)/), ul = t.match(/^[-*]\s+(.*)/);
+          if (ol || ul) {
+            const want = ol ? "ol" : "ul";
+            if (list !== want) { close(); out.push(`<${want}>`); list = want; }
+            out.push(`<li>${inline((ol || ul)[1])}</li>`); continue;
+          }
+          close(); out.push(`<p>${inline(t)}</p>`);
+        }
+        close();
+        return out.join("");
+      }
+
+      // ---------- 狀態與篩選
+      let all = [], state = { tone: "all", source: "", q: "", topic: "", shown: 25 };
+
+      function filtered() {
+        const q = state.q.toLowerCase();
+        return all.filter((h) =>
+          (state.tone === "all" || cls(h.score) === state.tone) &&
+          (!state.source || h.source === state.source) &&
+          (!state.topic || h.topics.includes(state.topic)) &&
+          (!q || h.title.toLowerCase().includes(q) || (h.titleZh || "").toLowerCase().includes(q)));
+      }
+
+      function renderNews(flashIdx) {
+        const rows = filtered();
+        $("count-line").textContent = rows.length === all.length ? `共 ${all.length} 則，依情緒強度排序` : `符合條件 ${rows.length} / ${all.length} 則`;
+        const show = rows.slice(0, state.shown);
+        $("news").innerHTML = show.length ? show.map((h) => {
+          const c = cls(h.score);
+          const src = h.publisher ? `${h.source}（${h.publisher}）` : h.source;
+          const zh = h.titleZh || h.title;
+          const title = h.url ? `<a class="h-zh" href="${esc(h.url)}" target="_blank" rel="noopener noreferrer">${esc(zh)}</a>` : `<span class="h-zh">${esc(zh)}</span>`;
+          return `<li id="h-${h._i}"><span class="score ${c}" title="${LABEL[c]}">${h.score > 0 ? "+" : ""}${h.score.toFixed(2)}</span>
+            <div>${title}${h.titleZh ? `<span class="h-en">${esc(h.title)}</span>` : ""}
+            <div class="h-meta"><span>${esc(src)}</span>${h.topics.map((t) => `<span class="tag">${esc(stripEmoji(t))}</span>`).join("")}</div></div></li>`;
+        }).join("") : `<li class="empty" style="display:block">沒有符合條件的新聞。試試清除篩選或換個關鍵字。</li>`;
+        $("more").hidden = rows.length <= state.shown;
+        $("more").textContent = `顯示更多（還有 ${rows.length - state.shown} 則）`;
+        $("active-topic").hidden = !state.topic;
+        $("active-topic").innerHTML = state.topic ? `只顯示「${esc(stripEmoji(state.topic))}」 <button type="button" id="clear-topic">清除</button>` : "";
+        if (flashIdx != null) {
+          const el = $(`h-${flashIdx}`);
+          if (el) { el.classList.add("flash"); el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" }); }
+        }
+      }
+
+      function setTopic(t) {
+        state.topic = state.topic === t ? "" : t; state.shown = 25;
+        document.querySelectorAll(".topic").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.t === state.topic)));
+        renderNews();
+        if (state.topic) $("news-section").scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      async function main() {
+        let d;
+        try {
+          const r = await fetch("/reports/market-buzz.json", { cache: "no-store" });
+          if (!r.ok) throw new Error(`HTTP ${r.status}`);
+          d = await r.json();
+        } catch (e) {
+          $("meta").textContent = `讀不到市場情緒資料（${e.message}）。請在 GitHub Actions 執行 Daily ETF Risk Brief。`;
+          return;
+        }
+        all = (d.headlines || []).map((h, i) => ({ ...h, _i: i, topics: h.topics || [] }));
+        const sources = Object.entries(d.sourceCounts || {});
+        $("meta").textContent = `更新於 ${d.updatedAt || "—"}，整理自 ${sources.length} 個來源、${d.headlineCount ?? all.length} 則標題`;
+
+        $("moods").innerHTML = mood(d.fearGreed, false, "CNN 以股價動能、市場廣度、選擇權、垃圾債需求等 7 項指標合成。") +
+          mood(d.fearGreedCrypto, true, "衡量加密貨幣市場，和美股是不同的指標。");
+        requestAnimationFrame(() => document.querySelectorAll(".needle").forEach((n) => { n.style.left = `${n.dataset.left}%`; }));
+
+        // 光譜 + 組成
+        const spec = $("spectrum");
+        all.forEach((h) => {
+          const b = document.createElement("button");
+          const c = cls(h.score), mag = Math.abs(h.score);
+          b.className = `tick ${c}`;
+          b.type = "button";
+          b.style.left = `${((h.score + 1) / 2) * 100}%`;
+          const len = 14 + mag * 32;
+          b.style.top = `${46 - len / 2}px`; b.style.height = `${len}px`;
+          b.title = `${h.score.toFixed(2)}　${h.titleZh || h.title}`;
+          b.setAttribute("aria-label", `${LABEL[c]} ${h.score.toFixed(2)}：${h.titleZh || h.title}`);
+          b.addEventListener("click", () => {
+            state = { ...state, tone: "all", source: "", q: "", topic: "", shown: Math.max(state.shown, all.length) };
+            $("q").value = ""; $("source").value = "";
+            document.querySelectorAll("#seg button").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.v === "all")));
+            document.querySelectorAll(".topic").forEach((x) => x.setAttribute("aria-pressed", "false"));
+            renderNews(h._i);
+          });
+          spec.appendChild(b);
+        });
+        const n = all.length || 1;
+        const cnt = { bear: 0, neu: 0, bull: 0 };
+        all.forEach((h) => cnt[cls(h.score)]++);
+        $("mix").innerHTML = ["bear", "neu", "bull"].map((k) => `<span style="width:${(cnt[k] / n) * 100}%;background:${COLOR[k]}"></span>`).join("");
+        $("mix-legend").innerHTML = [["bear", "負面"], ["neu", "中性"], ["bull", "正面"]].map(([k, l]) =>
+          `<span><span class="dot" style="background:${COLOR[k]}"></span>${l} <b>${cnt[k]}</b> 則（${Math.round((cnt[k] / n) * 100)}%）</span>`).join("");
+        if (!all.length) $("mix-legend").textContent = "這份資料沒有逐則標題，下次報告更新後就會出現。";
+
+        // AI 解讀
+        const fp = d.fingpt || {};
+        if (fp.available && fp.brief) {
+          $("brief").innerHTML = renderBrief(fp.brief);
+          $("engine").textContent = `由 ${fp.engine} 依今日標題生成，僅供參考，不是投資建議。`;
+        } else {
+          $("brief").innerHTML = `<p>${esc(fp.hint || "今天沒有產生 AI 解讀。")}</p>`;
+        }
+
+        // 主題
+        const topics = d.topTopics || [];
+        const maxC = Math.max(1, ...topics.map((t) => t.count));
+        const avgOf = (t) => t.avgScore ?? (() => { const xs = all.filter((h) => h.topics.includes(t.name)); return xs.length ? xs.reduce((a, h) => a + h.score, 0) / xs.length : 0; })();
+        $("topics").innerHTML = topics.map((t) => {
+          const a = avgOf(t), c = cls(a), w = Math.min(Math.abs(a), 1) * 50;
+          return `<button class="topic" type="button" data-t="${esc(t.name)}" aria-pressed="false">
+            <span class="t-name">${esc(t.name)}</span>
+            <span class="t-count"><i style="width:${(t.count / maxC) * 100}%"></i>${t.count}</span>
+            <span class="div" title="平均 ${a.toFixed(2)}"><i style="${a >= 0 ? `left:50%;width:${w}%` : `left:${50 - w}%;width:${w}%`};background:${COLOR[c]}"></i></span>
+            <span class="t-sent" style="color:${COLOR[c]}">${LABEL[c]}</span></button>`;
+        }).join("") || '<p class="empty">今天沒有分類出的主題。</p>';
+        document.querySelectorAll(".topic").forEach((b) => b.addEventListener("click", () => setTopic(b.dataset.t)));
+
+        $("tickers").innerHTML = (d.hotTickers || []).map((t) => `<span class="tk">${esc(t.symbol)}<small>${t.count} 則</small></span>`).join("") ||
+          '<span class="empty">今天的標題沒有明確提到個股。</span>';
+
+        // 篩選
+        $("source").innerHTML += sources.map(([s, c]) => `<option value="${esc(s)}">${esc(s)}（${c}）</option>`).join("");
+        $("seg").addEventListener("click", (e) => {
+          const b = e.target.closest("button"); if (!b) return;
+          state.tone = b.dataset.v; state.shown = 25;
+          document.querySelectorAll("#seg button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+          renderNews();
+        });
+        $("source").addEventListener("change", (e) => { state.source = e.target.value; state.shown = 25; renderNews(); });
+        $("q").addEventListener("input", (e) => { state.q = e.target.value.trim(); state.shown = 25; renderNews(); });
+        $("more").addEventListener("click", () => { state.shown += 25; renderNews(); });
+        $("active-topic").addEventListener("click", (e) => { if (e.target.id === "clear-topic") setTopic(state.topic); });
+        renderNews();
+        if (!all.length) $("news").innerHTML = `<li class="empty" style="display:block">這份資料是舊格式，沒有逐則標題。<a href="/reports/market-buzz.md">查看原始報告</a></li>`;
+
+        const eng = Object.entries(d.sentimentEngines || {}).map(([k, v]) => `${k === "finbert" ? "FinBERT（金融專用模型）" : k === "bigdata" ? "RavenPack" : "VADER"} ${v} 則`).join("、");
+        $("method").innerHTML = `<p>情緒分數介於 −1 到 +1，由 ${esc(eng || "情緒模型")} 計算；高於 +0.05 視為正面，低於 −0.05 視為負面。英文標題的中文為機器翻譯。</p>
+          <p>來源：${sources.map(([s, c]) => `${esc(s)} ${c} 則`).join("、")}。<a href="/reports/market-buzz.md" target="_blank" rel="noopener noreferrer">原始 Markdown 報告</a></p>`;
+      }
+      main();
+    </script>
+  </body>
+</html>
