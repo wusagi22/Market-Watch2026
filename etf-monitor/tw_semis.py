@@ -1,0 +1,306 @@
+#!/usr/bin/env python3
+"""
+tw_semis.py — 台積電 (2330) 台股籌碼 + 月營收監控
+
+每日：三大法人買賣超、融資融券餘額、收盤價
+每月：月營收年增率 (YoY)、月增率 (MoM)、累計年增率、3 個月平均 YoY
+輸出（沿用 financial-conditions 的路徑慣例）：
+  - etf-monitor/data/tw-semis.json → 原始資料
+  - docs/reports/tw-semis.json     → Cloudflare Pages 前端 (/reports/tw-semis.json)
+  - etf-monitor/TW_SEMIS.md        → 可讀版，也可直接嵌入 Obsidian 日報
+
+資料來源：FinMind API v4（免費方案即可，約 4 次請求 / 次執行）
+環境變數：
+  FINMIND_TOKEN   選用，註冊後流量上限 300 → 600 次/小時
+  TW_SEMIS_IDS    選用，預設 "2330"，逗號分隔可加其他股票，例如 "2330,2454,3711"
+"""
+from __future__ import annotations
+
+import json
+import os
+import sys
+import time
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+import requests
+
+API_URL = "https://api.finmindtrade.com/api/v4/data"
+TZ_TW = timezone(timedelta(hours=8))
+
+NAMES = {"2330": "台積電", "2454": "聯發科", "3711": "日月光投控", "2303": "聯電", "3034": "聯詠"}
+
+# 三大法人名稱對照（FinMind 的 name 欄位）
+FOREIGN = {"Foreign_Investor", "Foreign_Dealer_Self"}
+TRUST = {"Investment_Trust"}
+DEALER = {"Dealer_self", "Dealer_Hedging"}
+
+
+# ---------------------------------------------------------------- fetch
+def fetch(dataset: str, stock_id: str, start: str, token: str | None, retries: int = 3) -> list[dict]:
+    params = {"dataset": dataset, "data_id": stock_id, "start_date": start}
+    headers = {}
+    if token:
+        params["token"] = token
+        headers["Authorization"] = f"Bearer {token}"
+    last_err = None
+    for attempt in range(retries):
+        try:
+            r = requests.get(API_URL, params=params, headers=headers, timeout=30)
+            r.raise_for_status()
+            body = r.json()
+            if body.get("status") not in (200, None):
+                raise RuntimeError(f"{dataset}: {body.get('msg')}")
+            return body.get("data", []) or []
+        except Exception as e:  # noqa: BLE001
+            last_err = e
+            time.sleep(2 * (attempt + 1))
+    raise RuntimeError(f"FinMind fetch failed for {dataset}/{stock_id}: {last_err}")
+
+
+# ---------------------------------------------------------------- helpers
+def lots(shares: float) -> int:
+    """股 → 張（1 張 = 1000 股）"""
+    return int(round(shares / 1000))
+
+
+def pct(new: float | None, old: float | None) -> float | None:
+    if new is None or old in (None, 0):
+        return None
+    return round((new / old - 1) * 100, 2)
+
+
+def streak(values: list[int]) -> int:
+    """最近連續買超 (+N) 或賣超 (-N) 的天數；values 由舊到新"""
+    n = 0
+    for v in reversed(values):
+        if v == 0:
+            break
+        if n == 0:
+            n = 1 if v > 0 else -1
+        elif (v > 0) == (n > 0):
+            n += 1 if n > 0 else -1
+        else:
+            break
+    return n
+
+
+# ---------------------------------------------------------------- sections
+def build_institutional(rows: list[dict]) -> dict:
+    by_day: dict[str, dict[str, int]] = {}
+    for r in rows:
+        d = by_day.setdefault(r["date"], {"foreign": 0, "trust": 0, "dealer": 0})
+        net = lots(float(r.get("buy", 0)) - float(r.get("sell", 0)))
+        name = r.get("name", "")
+        if name in FOREIGN:
+            d["foreign"] += net
+        elif name in TRUST:
+            d["trust"] += net
+        elif name in DEALER:
+            d["dealer"] += net
+    days = sorted(by_day)
+    if not days:
+        return {}
+    for d in days:
+        by_day[d]["total"] = sum(by_day[d].values())
+    foreign_series = [by_day[d]["foreign"] for d in days]
+    total_series = [by_day[d]["total"] for d in days]
+    last = days[-1]
+    return {
+        "date": last,
+        "unit": "張",
+        "latest": by_day[last],
+        "foreign_5d": sum(foreign_series[-5:]),
+        "foreign_20d": sum(foreign_series[-20:]),
+        "total_5d": sum(total_series[-5:]),
+        "total_20d": sum(total_series[-20:]),
+        "foreign_streak": streak(foreign_series),
+        "history": [{"date": d, **by_day[d]} for d in days[-20:]],
+    }
+
+
+def build_margin(rows: list[dict]) -> dict:
+    rows = sorted(rows, key=lambda r: r["date"])
+    if not rows:
+        return {}
+    bal = [int(r.get("MarginPurchaseTodayBalance", 0)) for r in rows]
+    short = [int(r.get("ShortSaleTodayBalance", 0)) for r in rows]
+    last = rows[-1]
+    limit = float(last.get("MarginPurchaseLimit", 0) or 0)
+    return {
+        "date": last["date"],
+        "unit": "張",
+        "margin_balance": bal[-1],
+        "margin_chg_1d": bal[-1] - bal[-2] if len(bal) > 1 else None,
+        "margin_chg_5d": bal[-1] - bal[-6] if len(bal) > 5 else None,
+        "margin_chg_20d_pct": pct(bal[-1], bal[-21]) if len(bal) > 20 else None,
+        "margin_usage_pct": round(bal[-1] / limit * 100, 2) if limit else None,
+        "short_balance": short[-1],
+        "short_margin_ratio_pct": round(short[-1] / bal[-1] * 100, 2) if bal[-1] else None,
+        "history": [{"date": r["date"], "margin": b, "short": s} for r, b, s in zip(rows[-20:], bal[-20:], short[-20:])],
+    }
+
+
+def build_price(rows: list[dict]) -> dict:
+    rows = sorted(rows, key=lambda r: r["date"])
+    if not rows:
+        return {}
+    closes = [float(r["close"]) for r in rows]
+    vol = [lots(float(r.get("Trading_Volume", 0))) for r in rows]
+    return {
+        "date": rows[-1]["date"],
+        "close": closes[-1],
+        "chg_1d_pct": pct(closes[-1], closes[-2]) if len(closes) > 1 else None,
+        "chg_5d_pct": pct(closes[-1], closes[-6]) if len(closes) > 5 else None,
+        "chg_20d_pct": pct(closes[-1], closes[-21]) if len(closes) > 20 else None,
+        "volume_lots": vol[-1],
+        "volume_vs_20d_avg": round(vol[-1] / (sum(vol[-20:]) / len(vol[-20:])), 2) if vol[-20:] and sum(vol[-20:]) else None,
+    }
+
+
+def build_revenue(rows: list[dict]) -> dict:
+    # 以「營收所屬年月」為 key（FinMind 的 date 是公布月份，revenue_year/month 才是實際月份）
+    m: dict[tuple[int, int], float] = {}
+    for r in rows:
+        y, mo = int(r.get("revenue_year", 0)), int(r.get("revenue_month", 0))
+        if y and mo:
+            m[(y, mo)] = float(r["revenue"])
+    if not m:
+        return {}
+    keys = sorted(m)
+    y, mo = keys[-1]
+    prev_mo = (y, mo - 1) if mo > 1 else (y - 1, 12)
+
+    def yoy(k):
+        return pct(m.get(k), m.get((k[0] - 1, k[1])))
+
+    ytd = sum(m.get((y, i), 0) for i in range(1, mo + 1))
+    ytd_prev = sum(m.get((y - 1, i), 0) for i in range(1, mo + 1))
+    last3 = [k for k in keys[-3:]]
+    yoys3 = [v for v in (yoy(k) for k in last3) if v is not None]
+    hist = [{"month": f"{k[0]}-{k[1]:02d}", "revenue_100m_twd": round(m[k] / 1e8, 1), "yoy_pct": yoy(k)} for k in keys[-13:]]
+    return {
+        "month": f"{y}-{mo:02d}",
+        "revenue_100m_twd": round(m[(y, mo)] / 1e8, 1),
+        "yoy_pct": yoy((y, mo)),
+        "mom_pct": pct(m[(y, mo)], m.get(prev_mo)),
+        "ytd_yoy_pct": pct(ytd, ytd_prev) if ytd_prev else None,
+        "avg_yoy_3m_pct": round(sum(yoys3) / len(yoys3), 2) if yoys3 else None,
+        "history": hist,
+    }
+
+
+def signals(inst: dict, margin: dict, rev: dict) -> list[str]:
+    s = []
+    if inst:
+        st = inst["foreign_streak"]
+        if st >= 3:
+            s.append(f"外資連 {st} 日買超")
+        elif st <= -3:
+            s.append(f"外資連 {-st} 日賣超")
+        if inst["foreign_20d"] < 0 and inst["foreign_5d"] > 0:
+            s.append("外資 20 日淨賣但近 5 日轉買")
+        elif inst["foreign_20d"] > 0 and inst["foreign_5d"] < 0:
+            s.append("外資 20 日淨買但近 5 日轉賣")
+    if margin and margin.get("margin_chg_20d_pct") is not None and margin["margin_chg_20d_pct"] >= 10:
+        s.append(f"融資 20 日增加 {margin['margin_chg_20d_pct']}%，散戶槓桿升溫")
+    if rev:
+        if rev.get("yoy_pct") is not None and rev.get("avg_yoy_3m_pct") is not None:
+            if rev["yoy_pct"] < rev["avg_yoy_3m_pct"] - 10:
+                s.append("月營收年增率明顯低於近 3 月平均，動能放緩")
+            elif rev["yoy_pct"] > rev["avg_yoy_3m_pct"] + 10:
+                s.append("月營收年增率明顯高於近 3 月平均，動能加速")
+        if rev.get("yoy_pct") is not None and rev["yoy_pct"] < 0:
+            s.append("月營收年減")
+    return s
+
+
+# ---------------------------------------------------------------- markdown
+def fmt(v, suffix=""):
+    if v is None:
+        return "—"
+    if isinstance(v, int):
+        return f"{v:+,}{suffix}"
+    return f"{v:+,.2f}{suffix}"
+
+
+def to_markdown(report: dict) -> str:
+    out = [f"## 台股半導體監控（{report['generated_at_tw'][:10]}）", ""]
+    for sid, d in report["stocks"].items():
+        p, i, mg, rv = d.get("price", {}), d.get("institutional", {}), d.get("margin", {}), d.get("revenue", {})
+        out.append(f"### {sid} {d['name']}")
+        if p:
+            out.append(f"- 收盤 {p['close']:,}（日 {fmt(p['chg_1d_pct'], '%')}｜5日 {fmt(p['chg_5d_pct'], '%')}｜20日 {fmt(p['chg_20d_pct'], '%')}）")
+        if i:
+            L = i["latest"]
+            out.append(f"- 法人（{i['date']}，張）：外資 {L['foreign']:+,}｜投信 {L['trust']:+,}｜自營 {L['dealer']:+,}｜合計 {L['total']:+,}")
+            out.append(f"- 外資累計：5日 {i['foreign_5d']:+,}｜20日 {i['foreign_20d']:+,}｜連續 {i['foreign_streak']:+d} 日")
+        if mg:
+            out.append(f"- 融資餘額 {mg['margin_balance']:,} 張（日 {fmt(mg['margin_chg_1d'])}｜5日 {fmt(mg['margin_chg_5d'])}｜20日 {fmt(mg['margin_chg_20d_pct'], '%')}）；券資比 {mg['short_margin_ratio_pct'] if mg['short_margin_ratio_pct'] is not None else '—'}%")
+        if rv:
+            out.append(f"- 月營收 {rv['month']}：{rv['revenue_100m_twd']:,} 億元；YoY {fmt(rv['yoy_pct'], '%')}｜MoM {fmt(rv['mom_pct'], '%')}｜累計 YoY {fmt(rv['ytd_yoy_pct'], '%')}")
+        if d.get("signals"):
+            out.append("- ⚠️ " + "；".join(d["signals"]))
+        out.append("")
+    out.append("_資料來源：FinMind_")
+    return "\n".join(out)
+
+
+# ---------------------------------------------------------------- main
+def run(stock_ids: list[str], token: str | None, today: date | None = None, fetcher=fetch) -> dict:
+    today = today or datetime.now(TZ_TW).date()
+    start_daily = (today - timedelta(days=45)).isoformat()   # ~30 交易日，足夠算 20 日
+    start_rev = date(today.year - 2, 1, 1).isoformat()        # 兩年以上，足夠算 YoY 與累計
+    stocks = {}
+    errors = []
+    for sid in stock_ids:
+        d = {"name": NAMES.get(sid, sid)}
+        for key, dataset, start, builder in (
+            ("price", "TaiwanStockPrice", start_daily, build_price),
+            ("institutional", "TaiwanStockInstitutionalInvestorsBuySell", start_daily, build_institutional),
+            ("margin", "TaiwanStockMarginPurchaseShortSale", start_daily, build_margin),
+            ("revenue", "TaiwanStockMonthRevenue", start_rev, build_revenue),
+        ):
+            try:
+                d[key] = builder(fetcher(dataset, sid, start, token))
+            except Exception as e:  # noqa: BLE001 — 單一資料集失敗不影響其他
+                errors.append(f"{sid}/{dataset}: {e}")
+                d[key] = {}
+        d["signals"] = signals(d["institutional"], d["margin"], d["revenue"])
+        stocks[sid] = d
+    return {
+        "generated_at_tw": datetime.now(TZ_TW).isoformat(timespec="seconds"),
+        "updatedAt": datetime.now(TZ_TW).strftime("%Y-%m-%d %H:%M (台北)"),
+        "source": "FinMind",
+        "stocks": stocks,
+        "errors": errors,
+    }
+
+
+ROOT = Path(__file__).resolve().parent.parent
+OUTPUTS_JSON = [ROOT / "etf-monitor" / "data" / "tw-semis.json", ROOT / "docs" / "reports" / "tw-semis.json"]
+OUTPUT_MD = ROOT / "etf-monitor" / "TW_SEMIS.md"
+
+
+def main() -> int:
+    ids = [s.strip() for s in os.getenv("TW_SEMIS_IDS", "2330").split(",") if s.strip()]
+    report = run(ids, os.getenv("FINMIND_TOKEN") or None)
+    md = to_markdown(report)
+    all_empty = all(not any(v for k, v in s.items() if k in ("price", "institutional", "margin", "revenue")) for s in report["stocks"].values())
+    if report["errors"]:
+        print("Errors:\n  " + "\n  ".join(report["errors"]), file=sys.stderr)
+    if all_empty:
+        # 全部失敗就不覆寫舊檔，避免前端變成空白；回傳錯誤碼讓 Actions 標紅
+        print("All datasets empty — keeping previous outputs.", file=sys.stderr)
+        return 1
+    payload = json.dumps(report, ensure_ascii=False, indent=2)
+    for path in OUTPUTS_JSON:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(payload, encoding="utf-8")
+    OUTPUT_MD.write_text(md, encoding="utf-8")
+    print(md)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
