@@ -1,0 +1,279 @@
+#!/usr/bin/env python3
+"""
+tw_news.py — 台股每日市場討論（給「今天市場在擔心什麼」頁的台灣市場分頁）
+
+來源（皆已實測可從 GitHub Actions 存取）：
+  - 鉅亨網 API：台股新聞、頭條、國際股、總經
+  - Yahoo 奇摩股市 RSS：台股盤勢
+  （財經M平方有 Cloudflare 驗證頁，自動化程式無法存取，不納入）
+
+情緒：有 LLM（OpenRouter 等，見 fingpt_bridge）時一次批次評分；
+      沒有或失敗時用中文財經關鍵字詞典評分。
+"""
+from __future__ import annotations
+
+import json
+import math
+import re
+import time
+from collections import Counter
+from datetime import datetime, timedelta, timezone
+
+import requests
+
+TZ_TW = timezone(timedelta(hours=8))
+UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/537.36 Chrome/126 Safari/537.36"}
+WINDOW_HOURS = 30
+
+CNYES_CATS = {"tw_stock": "鉅亨網・台股", "headline": "鉅亨網・頭條", "tw_macro": "鉅亨網・總經", "wd_stock": "鉅亨網・國際"}
+YAHOO_RSS = "https://tw.stock.yahoo.com/rss?category=tw-market"
+
+# Yahoo 的分類偶爾混入社會／娛樂新聞，標題至少要有一個財經詞才收
+FINANCE_HINT = re.compile(
+    r"台股|股|指數|大盤|加權|櫃買|漲|跌|營收|財報|法人|外資|投信|自營|殖利率|央行|利率|匯率|新台幣|ETF|"
+    r"半導體|晶片|台積電|電子|金融|期貨|選擇權|上市|上櫃|EPS|獲利|配息|除息|AI|伺服器|記憶體|美債|聯準會|Fed"
+)
+
+TOPICS = {
+    "🤖 半導體 / AI": ["半導體", "晶片", "晶圓", "AI", "伺服器", "記憶體", "DRAM", "台積電", "輝達", "Nvidia", "先進封裝",
+                     "CoWoS", "IC設計", "算力", "GPU", "ASIC", "矽光子"],
+    "💰 法人 / 資金": ["外資", "投信", "自營", "法人", "買超", "賣超", "融資", "融券", "資金", "ETF", "籌碼", "主力"],
+    "📊 大盤 / 指數": ["台股", "大盤", "加權", "指數", "櫃買", "創高", "新高", "萬點", "點", "收盤"],
+    "🏦 營收 / 財報": ["營收", "財報", "EPS", "獲利", "毛利", "法說", "配息", "除息", "股利", "財測", "年增", "月增"],
+    "📈 利率 / 匯率": ["央行", "利率", "升息", "降息", "聯準會", "Fed", "美債", "殖利率", "匯率", "新台幣", "通膨", "CPI"],
+    "⚡ 能源 / 原物料": ["油價", "原油", "天然氣", "電價", "綠能", "風電", "黃金", "銅", "鋼"],
+    "🌍 地緣 / 政策": ["關稅", "川普", "兩岸", "中國", "美中", "制裁", "出口管制", "戰爭", "選舉", "立法院", "政策"],
+    "🚢 航運 / 傳產": ["航運", "貨櫃", "長榮", "陽明", "萬海", "運價", "塑化", "紡織", "汽車"],
+    "🏠 房地產 / 金融": ["房市", "房貸", "營建", "建商", "金控", "銀行", "壽險", "保險"],
+}
+
+# 常見個股：名稱 → 代號（標題多寫名稱）
+STOCK_NAMES = {
+    "台積電": "2330", "鴻海": "2317", "聯發科": "2454", "廣達": "2382", "緯創": "3231", "台達電": "2308",
+    "日月光": "3711", "聯電": "2303", "國巨": "2327", "長榮": "2603", "陽明": "2609", "萬海": "2615",
+    "富邦金": "2881", "國泰金": "2882", "中信金": "2891", "華碩": "2357", "技嘉": "2376", "緯穎": "6669",
+    "世芯": "3661", "創意": "3443", "南亞科": "2408", "華邦電": "2344", "力積電": "6770", "大立光": "3008",
+    "欣興": "3037", "景碩": "3189", "中華電": "2412", "台塑": "1301", "中鋼": "2002", "英業達": "2356",
+    "仁寶": "2324", "光寶科": "2301", "瑞昱": "2379", "智邦": "2345", "奇鋐": "3017", "台光電": "2383",
+    "金像電": "2368", "川湖": "2059", "嘉澤": "3533", "信驊": "5274", "京元電": "2449", "群創": "3481", "友達": "2409",
+}
+CODE_IN_TITLE = re.compile(r"[（(](\d{4,6})[)）]")
+
+POS = {"大漲": 2, "飆": 2, "漲停": 2, "創新高": 2, "創高": 1.5, "新高": 1.5, "噴": 1.5, "亮燈": 1.5, "強勢": 1.5,
+       "上漲": 1, "漲": 1, "勁揚": 1.5, "走高": 1, "反彈": 1, "回升": 1, "利多": 1.5, "看好": 1, "成長": 1,
+       "年增": 1, "優於預期": 1.5, "超預期": 1.5, "買超": 1, "加碼": 1, "上修": 1.5, "樂觀": 1, "旺": 1, "站回": 1, "收復": 1}
+NEG = {"大跌": 2, "重挫": 2, "崩": 2, "跌停": 2, "暴跌": 2, "殺": 1.5, "破底": 1.5, "新低": 1.5, "走弱": 1.5,
+       "下跌": 1, "跌": 1, "走低": 1, "回檔": 1, "利空": 1.5, "看壞": 1, "衰退": 1.5, "年減": 1, "不如預期": 1.5,
+       "低於預期": 1.5, "賣超": 1, "減碼": 1, "下修": 1.5, "悲觀": 1, "警訊": 1.5, "賣壓": 1.5, "疑慮": 1, "風險": 0.5,
+       "震盪": 0.5, "失守": 1.5, "跌破": 1.5, "假象": 1}
+
+
+# ---------------------------------------------------------------- 抓取
+def _norm(t: str) -> str:
+    return re.sub(r"[\s\W_]+", "", t).lower()[:40]
+
+
+def fetch_cnyes(cat: str, limit: int = 30) -> list[dict]:
+    r = requests.get(f"https://api.cnyes.com/media/api/v1/newslist/category/{cat}", params={"limit": limit},
+                     headers=UA, timeout=20)
+    r.raise_for_status()
+    out = []
+    for it in r.json().get("items", {}).get("data", []):
+        title = (it.get("title") or "").strip()
+        if not title:
+            continue
+        ts = it.get("publishAt")
+        stocks = []
+        for s in it.get("stock") or []:
+            code = s.get("code") if isinstance(s, dict) else s
+            if code and re.fullmatch(r"\d{4,6}", str(code)):
+                stocks.append(str(code))
+        out.append({"title": title, "summary": re.sub(r"<[^>]+>", "", it.get("summary") or "")[:160],
+                    "url": f"https://news.cnyes.com/news/id/{it.get('newsId')}", "source": CNYES_CATS[cat],
+                    "published": datetime.fromtimestamp(ts, TZ_TW) if ts else None, "stocks": stocks})
+    return out
+
+
+def fetch_yahoo() -> list[dict]:
+    import feedparser
+    r = requests.get(YAHOO_RSS, headers=UA, timeout=20)
+    r.raise_for_status()
+    out = []
+    for e in feedparser.parse(r.content).entries:
+        title = (e.get("title") or "").strip()
+        if not title or not FINANCE_HINT.search(title):
+            continue
+        pub = None
+        if e.get("published_parsed"):
+            pub = datetime.fromtimestamp(time.mktime(e.published_parsed), timezone.utc).astimezone(TZ_TW)
+        out.append({"title": title, "summary": re.sub(r"<[^>]+>", "", e.get("summary", ""))[:160],
+                    "url": e.get("link", ""), "source": "Yahoo奇摩股市", "published": pub, "stocks": []})
+    return out
+
+
+def fetch_all(now: datetime | None = None, cnyes=fetch_cnyes, yahoo=fetch_yahoo) -> tuple[list[dict], list[str]]:
+    now = now or datetime.now(TZ_TW)
+    items, errors, seen = [], [], set()
+    jobs = [(name, (lambda c=c: cnyes(c))) for c, name in CNYES_CATS.items()] + [("Yahoo奇摩股市", yahoo)]
+    for name, fn in jobs:
+        try:
+            for it in fn():
+                key = _norm(it["title"])
+                if key in seen:
+                    continue
+                if it["published"] and now - it["published"] > timedelta(hours=WINDOW_HOURS):
+                    continue
+                seen.add(key)
+                items.append(it)
+        except Exception as e:  # noqa: BLE001 — 單一來源失敗不影響其他
+            errors.append(f"{name}: {type(e).__name__}: {e}")
+    return items, errors
+
+
+# ---------------------------------------------------------------- 情緒
+def lexicon_score(text: str) -> float:
+    pos = sum(w for k, w in POS.items() if k in text)
+    neg = sum(w for k, w in NEG.items() if k in text)
+    # 「漲」「跌」是子字串，若已命中更強的詞就別重複計
+    if any(k in text for k in ("大漲", "漲停", "上漲")):
+        pos -= POS["漲"] if "漲" in text else 0
+    if any(k in text for k in ("大跌", "跌停", "下跌", "跌破")):
+        neg -= NEG["跌"] if "跌" in text else 0
+    raw = pos - neg
+    return round(math.tanh(raw / 2.5), 3)
+
+
+def llm_scores(titles: list[str]) -> list[float] | None:
+    """一次批次請 LLM 評分；任何失敗都回 None，由詞典接手。"""
+    try:
+        from fingpt_bridge import _openai_chat, fingpt_mode
+    except Exception:  # noqa: BLE001
+        return None
+    if fingpt_mode() not in ("openai", "openrouter"):
+        return None
+    numbered = "\n".join(f"{i + 1}. {t}" for i, t in enumerate(titles))
+    content = _openai_chat([
+        {"role": "system", "content": (
+            "你是台股財經新聞情緒分析師。對每則標題，判斷它對台灣股市或相關個股的影響，"
+            "給一個 -1 到 1 的分數（-1 很負面、0 中性、1 很正面）。"
+            "只輸出 JSON 陣列，長度必須等於標題數，例如 [0.4,-0.2,0]。")},
+        {"role": "user", "content": numbered},
+    ], max_tokens=12 * len(titles) + 20)
+    if not content:
+        return None
+    m = re.search(r"\[[\s\S]*\]", content)
+    try:
+        arr = json.loads(m.group(0)) if m else None
+    except json.JSONDecodeError:
+        return None
+    if not isinstance(arr, list) or len(arr) != len(titles):
+        return None
+    try:
+        return [max(-1.0, min(1.0, float(x))) for x in arr]
+    except (TypeError, ValueError):
+        return None
+
+
+def score(items: list[dict], llm=llm_scores) -> str:
+    scores = llm([it["title"] for it in items]) if items else None
+    engine = "llm" if scores else "lexicon"
+    for i, it in enumerate(items):
+        it["score"] = round(scores[i], 3) if scores else lexicon_score(it["title"] + " " + it["summary"])
+        it["engine"] = engine
+    return engine
+
+
+# ---------------------------------------------------------------- 分類
+def classify(items: list[dict]) -> list[dict]:
+    rows = []
+    for name, kws in TOPICS.items():
+        hit = [it for it in items if any(k.lower() in it["title"].lower() for k in kws)]
+        for it in hit:
+            it.setdefault("topics", []).append(name)
+        if hit:
+            avg = sum(it["score"] for it in hit) / len(hit)
+            rows.append({"name": name, "count": len(hit), "avgScore": round(avg, 3),
+                         "sentiment": "😊 偏多" if avg > 0.05 else "😟 偏空" if avg < -0.05 else "😐 中性"})
+    for it in items:
+        it.setdefault("topics", [])
+    return sorted(rows, key=lambda r: -r["count"])
+
+
+def hot_stocks(items: list[dict]) -> list[dict]:
+    code_name = {v: k for k, v in STOCK_NAMES.items()}
+    c: Counter = Counter()
+    for it in items:
+        found = set(it.get("stocks") or [])
+        found |= {STOCK_NAMES[n] for n in STOCK_NAMES if n in it["title"]}
+        found |= set(CODE_IN_TITLE.findall(it["title"]))
+        c.update(found)
+    return [{"code": code, "name": code_name.get(code, ""), "count": n} for code, n in c.most_common(12)]
+
+
+def brief(items: list[dict], topics: list[dict], stocks: list[dict]) -> str | None:
+    try:
+        from fingpt_bridge import _openai_chat, fingpt_mode
+    except Exception:  # noqa: BLE001
+        return None
+    if fingpt_mode() not in ("openai", "openrouter") or not items:
+        return None
+    top = sorted(items, key=lambda x: abs(x["score"]), reverse=True)[:20]
+    prompt = (
+        "根據以下今日台股新聞標題，用繁體中文寫給台股投資人的簡報：\n"
+        "## 今日台股主軸（3 點內）\n## 風險\n## 機會\n## 觀察重點（一句，不要喊單）\n\n"
+        "主題統計：" + "；".join(f"{t['name']} {t['count']} 則 {t['sentiment']}" for t in topics[:6]) + "\n"
+        "最常被提到：" + "、".join(f"{s['name'] or s['code']}" for s in stocks[:8]) + "\n\n"
+        "標題：\n- " + "\n- ".join(f"{t['title']}（{t['score']:+.2f}）" for t in top)
+    )
+    return _openai_chat([
+        {"role": "system", "content": "你是台股市場分析師，寫精簡、具體、不誇張的繁體中文簡報，不給買賣建議。"},
+        {"role": "user", "content": prompt},
+    ], max_tokens=700)
+
+
+# ---------------------------------------------------------------- 主流程
+def build(now: datetime | None = None, cnyes=fetch_cnyes, yahoo=fetch_yahoo, llm=llm_scores, brief_fn=brief) -> dict:
+    now = now or datetime.now(TZ_TW)
+    items, errors = fetch_all(now, cnyes, yahoo)
+    engine = score(items, llm)
+    topics = classify(items)
+    stocks = hot_stocks(items)
+    text = None
+    try:
+        text = brief_fn(items, topics, stocks)
+    except Exception as e:  # noqa: BLE001
+        errors.append(f"brief: {e}")
+    return {
+        "updatedAt": now.strftime("%Y-%m-%d %H:%M:%S"),
+        "headlineCount": len(items),
+        "sentimentEngine": engine,
+        "sourceCounts": dict(Counter(it["source"] for it in items).most_common()),
+        "topTopics": topics,
+        "hotStocks": stocks,
+        "brief": text,
+        "errors": errors,
+        "headlines": sorted([
+            {"title": it["title"], "titleZh": "", "source": it["source"], "publisher": "", "url": it["url"],
+             "score": it["score"], "engine": it["engine"], "topics": it["topics"],
+             "published": it["published"].strftime("%m-%d %H:%M") if it["published"] else ""}
+            for it in items], key=lambda x: abs(x["score"]), reverse=True),
+    }
+
+
+def markdown(tw: dict) -> list[str]:
+    if not tw or not tw.get("headlineCount"):
+        return []
+    out = ["", "---", "", f"## 🇹🇼 台股市場討論（{tw['headlineCount']} 則，情緒引擎：{'LLM' if tw['sentimentEngine'] == 'llm' else '中文詞典'}）", "",
+           "| 主題 | 則數 | 情緒 |", "|------|:----:|:----:|"]
+    out += [f"| {t['name']} | {t['count']} | {t['sentiment']} |" for t in tw["topTopics"]]
+    if tw.get("hotStocks"):
+        out += ["", "最常被提到：" + "、".join(f"{s['name']}({s['code']}) {s['count']}" for s in tw["hotStocks"][:8])]
+    if tw.get("brief"):
+        out += ["", tw["brief"]]
+    out += ["", "### 情緒最強的標題", ""]
+    out += [f"- {h['score']:+.2f} [{h['title']}]({h['url']})（{h['source']}）" for h in tw["headlines"][:15]]
+    return out
+
+
+if __name__ == "__main__":
+    print(json.dumps(build(), ensure_ascii=False, indent=2)[:3000])
