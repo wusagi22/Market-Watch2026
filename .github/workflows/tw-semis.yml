@@ -50,6 +50,42 @@ jobs:
       - name: Install dependencies
         run: pip install requests "pandas>=2.0" numpy yfinance "psycopg[binary]>=3.1"
 
+      - name: Probe TW news sources (temporary)
+        run: |
+          pip install feedparser >/dev/null 2>&1
+          python - <<'PY'
+          import requests, feedparser, re, json
+          UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/537.36 Chrome/126 Safari/537.36"}
+          def note(t, m): print(f"::notice title={t}::{m}"[:900])
+          rss = {
+            "yahoo_tw_market": "https://tw.stock.yahoo.com/rss?category=tw-market",
+            "yahoo_news": "https://tw.stock.yahoo.com/rss?category=news",
+            "yahoo_intl": "https://tw.stock.yahoo.com/rss?category=intl-markets",
+            "mm_blog_rss": "https://www.macromicro.me/blog/rss",
+            "mm_rss": "https://www.macromicro.me/rss",
+          }
+          for k, u in rss.items():
+              try:
+                  r = requests.get(u, headers=UA, timeout=20)
+                  f = feedparser.parse(r.content)
+                  note(k, f"HTTP {r.status_code} {len(r.content)}B entries={len(f.entries)} | " + " / ".join(e.get('title','')[:30] for e in f.entries[:3]))
+              except Exception as e:
+                  note(k, f"FAIL {type(e).__name__}")
+          for cat in ("tw_stock", "headline", "wd_stock", "tw_macro"):
+              try:
+                  r = requests.get(f"https://api.cnyes.com/media/api/v1/newslist/category/{cat}?limit=5", headers=UA, timeout=20)
+                  j = r.json(); items = j.get("items", {}).get("data", [])
+                  note(f"cnyes {cat}", f"HTTP {r.status_code} n={len(items)} keys={list(items[0].keys())[:12] if items else []} | " + " / ".join(i.get('title','')[:30] for i in items[:3]))
+              except Exception as e:
+                  note(f"cnyes {cat}", f"FAIL {type(e).__name__}: {str(e)[:80]}")
+          for k, u in {"mm_home": "https://www.macromicro.me/", "mm_blog": "https://www.macromicro.me/blog", "mm_sitemap": "https://www.macromicro.me/sitemap.xml"}.items():
+              try:
+                  r = requests.get(u, headers=UA, timeout=20)
+                  note(k, f"HTTP {r.status_code} {len(r.content)}B cf={'cf-ray' in r.headers} title={re.search(r'<title>(.*?)</title>', r.text, re.S).group(1)[:40] if '<title>' in r.text else ''}")
+              except Exception as e:
+                  note(k, f"FAIL {type(e).__name__}")
+          PY
+
       - name: Offline tests
         working-directory: etf-monitor
         run: |
