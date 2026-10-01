@@ -981,7 +981,11 @@ def crosscheck(quote: dict, intra: dict | None, inst: dict | None, px: pd.DataFr
         inner_below = sum((v.get("at_bid") or 0) for v in below)
         outer_below = sum((v.get("at_ask") or 0) for v in below)
         reading = f"成交最密集價位 {hvn['price']:,.1f}（{hvn['volume']:,} 張；內 {hvn.get('at_bid') or 0:,}／外 {hvn.get('at_ask') or 0:,}）"
-        if close and close >= hvn["price"] and inner_below > outer_below:
+        h_in, h_out = hvn.get("at_bid") or 0, hvn.get("at_ask") or 0
+        if close and close >= hvn["price"] and h_in > h_out * 1.5:
+            add("分價量表", reading, 1, f"賣方在 {hvn['price']:,.1f} 主動賣出 {h_in:,} 張（外盤僅 {h_out:,}），價格仍守在此價位之上："
+                                       "被動買單在密集區承接，支撐有效")
+        elif close and close >= hvn["price"] and inner_below > outer_below:
             add("分價量表", reading, 1, "內盤賣單打在成交密集區但沒有跌破，收盤守在其上：密集區支撐有效")
         elif close and close < hvn["price"]:
             add("分價量表", reading, -1, "收盤落在成交密集區之下，該區轉為上方壓力")

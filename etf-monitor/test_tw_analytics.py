@@ -159,6 +159,11 @@ def test_crosscheck_full():
     assert sig["VWAP 均價"] == 1 and sig["分價量表"] == 1 and sig["盤後三大法人"] == 1 and sig["大單明細／券商分點"] is None
     assert sig["五檔委買委賣"] == -1     # 委買多 + 內盤大 → 誘多疑慮
     assert of["verdict_tone"] == "bull"
+    # 密集區就在收盤價、內盤遠大於外盤 → 承接證據
+    q2 = {**q, "price_volumes": [{"price": 2510.0, "volume": 5370, "at_bid": 4219, "at_ask": 1151},
+                                 {"price": 2505.0, "volume": 2818, "at_bid": 873, "at_ask": 1945}]}
+    c = next(c for c in ta.orderflow_read(q2, None, None, px)["checks"] if c["name"] == "分價量表")
+    assert c["signal"] == 1 and "4,219" in c["why"]
 
 
 def test_crosscheck_conflict_overrides():
