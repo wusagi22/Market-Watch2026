@@ -5,10 +5,29 @@ from datetime import date, timedelta
 import tw_semis as t
 
 
-def fake_fetch(dataset, sid, start, token):
+import numpy as np
+import pandas as pd
+
+
+def fake_fetch(dataset, sid, start, token, end=None):
     days = [(date(2026, 8, 20) + timedelta(days=i)).isoformat() for i in range(30)]
     if dataset == "TaiwanStockPrice":
-        return [{"date": d, "stock_id": sid, "close": 1000 + i * 5, "Trading_Volume": 30_000_000 + i * 100_000} for i, d in enumerate(days)]
+        idx = pd.bdate_range("2023-08-01", "2026-09-30")
+        rng = np.random.default_rng(1)
+        close = 500 * np.exp(np.cumsum(rng.normal(0.0012, 0.015, len(idx))))
+        return [{"date": d.date().isoformat(), "stock_id": sid, "open": c * 0.995, "max": c * 1.01,
+                 "min": c * 0.985, "close": c, "Trading_Volume": 30_000_000 + i * 1000}
+                for i, (d, c) in enumerate(zip(idx, close))]
+    if dataset == "TaiwanStockPER":
+        idx = pd.bdate_range("2021-10-01", "2026-09-30")
+        return [{"date": d.date().isoformat(), "stock_id": sid, "PER": 15 + 10 * i / len(idx),
+                 "PBR": 5.0, "dividend_yield": 1.5} for i, d in enumerate(idx)]
+    if dataset == "TaiwanDailyShortSaleBalances":
+        return [{"date": d, "stock_id": sid, "MarginShortSalesCurrentDayBalance": 300,
+                 "SBLShortSalesCurrentDayBalance": 20_000_000 + i * 500_000} for i, d in enumerate(days)]
+    if dataset == "TaiwanStockNews":
+        return [{"date": f"{start} 09:00:00", "stock_id": sid, "title": f"台積電新聞 {start}",
+                 "source": "測試", "link": "https://example.com"}]
     if dataset == "TaiwanStockInstitutionalInvestorsBuySell":
         rows = []
         for i, d in enumerate(days):
@@ -41,8 +60,15 @@ def fake_fetch(dataset, sid, start, token):
     raise ValueError(dataset)
 
 
+def fake_yahoo(symbol, period="1y"):
+    idx = pd.bdate_range("2025-10-01", "2026-09-30")
+    if symbol == "TWD=X":
+        return pd.Series(31.0, index=idx)
+    return pd.Series(np.linspace(80, 170, len(idx)), index=idx)
+
+
 def test_run():
-    r = t.run(["2330"], None, today=date(2026, 9, 30), fetcher=fake_fetch)
+    r = t.run(["2330"], None, today=date(2026, 9, 30), fetcher=fake_fetch, yahoo=fake_yahoo)
     s = r["stocks"]["2330"]
     assert r["errors"] == []
     # 法人：外資最後一天 +5000 張，投信 +300，自營 -200 + 50 = -150
@@ -57,6 +83,15 @@ def test_run():
     assert abs(s["revenue"]["yoy_pct"] - 10.5) < 0.01
     assert "外資連 4 日買超" in s["signals"]
     assert any("動能放緩" in x for x in s["signals"])
+    # 新增區塊都要有內容
+    for k in ("kline", "indicators", "chips", "flows", "short", "valuation", "adr", "news", "analysis"):
+        assert s[k], k
+    assert len(s["kline"]["daily"]) == 130 and s["kline"]["monthly"]
+    assert 0 <= s["chips"]["profit_ratio_pct"] <= 100
+    assert s["short"]["sbl_short"] == 20_000 + 29 * 500   # 股 → 張
+    assert s["valuation"]["per_percentile_5y"] > 95       # PER 單調上升 → 最新在高檔
+    assert len(s["news"]) == 3
+    assert s["analysis"]["overall"] in ("偏多", "中性", "偏空")
     json.dumps(r, ensure_ascii=False)
     print(t.to_markdown(r))
 
@@ -66,10 +101,10 @@ def test_dataset_failure_is_isolated():
         if dataset == "TaiwanStockMarginPurchaseShortSale":
             raise RuntimeError("boom")
         return fake_fetch(dataset, *a)
-    r = t.run(["2330"], None, today=date(2026, 9, 30), fetcher=flaky)
+    r = t.run(["2330"], None, today=date(2026, 9, 30), fetcher=flaky, yahoo=fake_yahoo)
     assert r["stocks"]["2330"]["margin"] == {}
     assert r["stocks"]["2330"]["revenue"]
-    assert len(r["errors"]) == 1
+    assert len(r["errors"]) == 1, r["errors"]
 
 
 if __name__ == "__main__":

@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
 """
-tw_semis.py — 台積電 (2330) 台股籌碼 + 月營收監控
+tw_semis.py — 台股個股監控（預設台積電 2330）
 
-每日：三大法人買賣超、融資融券餘額、收盤價
+每日：日/週/月 K、技術指標（MA、MACD、RSI、KD、PSY、布林）、估算籌碼分布、
+      三大法人日/週/月資金流向、融資、融券與借券賣出、PER 歷史位階、
+      TSM ADR 溢價、個股新聞，以及規則式綜合判讀（見 tw_analytics.py）
 每月：月營收年增率 (YoY)、月增率 (MoM)、累計年增率、3 個月平均 YoY
 輸出（沿用 financial-conditions 的路徑慣例）：
   - etf-monitor/data/tw-semis.json → 原始資料
   - docs/reports/tw-semis.json     → Cloudflare Pages 前端 (/reports/tw-semis.json)
   - etf-monitor/TW_SEMIS.md        → 可讀版，也可直接嵌入 Obsidian 日報
 
-資料來源：FinMind API v4（免費方案即可，約 4 次請求 / 次執行）
+資料來源：FinMind API v4（免費方案即可，每檔約 10 次請求）；ADR 與匯率來自 Yahoo Finance
 環境變數：
   FINMIND_TOKEN   選用，註冊後流量上限 300 → 600 次/小時
   TW_SEMIS_IDS    選用，預設 "2330"，逗號分隔可加其他股票，例如 "2330,2454,3711"
@@ -25,6 +27,8 @@ from pathlib import Path
 
 import requests
 
+import tw_analytics as ta
+
 API_URL = "https://api.finmindtrade.com/api/v4/data"
 TZ_TW = timezone(timedelta(hours=8))
 
@@ -37,8 +41,13 @@ DEALER = {"Dealer_self", "Dealer_Hedging"}
 
 
 # ---------------------------------------------------------------- fetch
-def fetch(dataset: str, stock_id: str, start: str, token: str | None, retries: int = 3) -> list[dict]:
+ADR = {"2330": ("TSM", 5)}  # 台股代號 → (ADR 代號, 1 ADR 對應普通股數)
+
+
+def fetch(dataset: str, stock_id: str, start: str, token: str | None, retries: int = 3, end: str | None = None) -> list[dict]:
     params = {"dataset": dataset, "data_id": stock_id, "start_date": start}
+    if end:
+        params["end_date"] = end
     headers = {}
     if token:
         params["token"] = token
@@ -86,7 +95,7 @@ def streak(values: list[int]) -> int:
 
 
 # ---------------------------------------------------------------- sections
-def build_institutional(rows: list[dict]) -> dict:
+def inst_by_day(rows: list[dict]) -> list[dict]:
     by_day: dict[str, dict[str, int]] = {}
     for r in rows:
         d = by_day.setdefault(r["date"], {"foreign": 0, "trust": 0, "dealer": 0})
@@ -98,11 +107,19 @@ def build_institutional(rows: list[dict]) -> dict:
             d["trust"] += net
         elif name in DEALER:
             d["dealer"] += net
-    days = sorted(by_day)
-    if not days:
+    out = []
+    for day in sorted(by_day):
+        v = by_day[day]
+        out.append({"date": day, **v, "total": v["foreign"] + v["trust"] + v["dealer"]})
+    return out
+
+
+def build_institutional(rows: list[dict]) -> dict:
+    daily = inst_by_day(rows)
+    if not daily:
         return {}
-    for d in days:
-        by_day[d]["total"] = sum(by_day[d].values())
+    by_day = {x["date"]: {k: x[k] for k in ("foreign", "trust", "dealer", "total")} for x in daily}
+    days = [x["date"] for x in daily]
     foreign_series = [by_day[d]["foreign"] for d in days]
     total_series = [by_day[d]["total"] for d in days]
     last = days[-1]
@@ -149,7 +166,7 @@ def build_price(rows: list[dict]) -> dict:
     vol = [lots(float(r.get("Trading_Volume", 0))) for r in rows]
     return {
         "date": rows[-1]["date"],
-        "close": closes[-1],
+        "close": round(closes[-1], 2),
         "chg_1d_pct": pct(closes[-1], closes[-2]) if len(closes) > 1 else None,
         "chg_5d_pct": pct(closes[-1], closes[-6]) if len(closes) > 5 else None,
         "chg_20d_pct": pct(closes[-1], closes[-21]) if len(closes) > 20 else None,
@@ -241,37 +258,109 @@ def to_markdown(report: dict) -> str:
             out.append(f"- 月營收 {rv['month']}：{rv['revenue_100m_twd']:,} 億元；YoY {fmt(rv['yoy_pct'], '%')}｜MoM {fmt(rv['mom_pct'], '%')}｜累計 YoY {fmt(rv['ytd_yoy_pct'], '%')}")
         if d.get("signals"):
             out.append("- ⚠️ " + "；".join(d["signals"]))
+        an = d.get("analysis") or {}
+        if an:
+            tone = {"bull": "▲偏多", "bear": "▼偏空", "neutral": "・中性"}
+            out.append(f"- **綜合判讀：{an['overall']}** — {an['summary']}")
+            for sct in an["sections"]:
+                out.append(f"  - {tone[sct['tone']]} {sct['area']}：{sct['text']}")
+            if an.get("watch"):
+                out.append(f"  - 觀察價位：{'、'.join(an['watch'])}")
         out.append("")
-    out.append("_資料來源：FinMind_")
+    out.append("_資料來源：FinMind、Yahoo Finance。規則式自動判讀，僅供研究參考，不構成投資建議。_")
     return "\n".join(out)
 
 
 # ---------------------------------------------------------------- main
-def run(stock_ids: list[str], token: str | None, today: date | None = None, fetcher=fetch) -> dict:
+def fetch_yahoo_close(symbol: str, period: str = "1y"):
+    """ADR / 匯率收盤序列；yfinance 沒裝或失敗就回 None，不影響其他資料。"""
+    try:
+        import yfinance as yf
+        df = yf.download(symbol, period=period, progress=False, auto_adjust=False)
+        s = df["Close"]
+        if hasattr(s, "columns"):
+            s = s.iloc[:, 0]
+        s.index = s.index.tz_localize(None) if getattr(s.index, "tz", None) else s.index
+        return s.dropna()
+    except Exception as e:  # noqa: BLE001
+        raise RuntimeError(f"Yahoo {symbol}: {e}") from e
+
+
+def fetch_news(sid: str, today: date, token: str | None, fetcher, days: int = 3) -> list[dict]:
+    """FinMind 新聞一次只能查一天；抓最近幾天並去重。"""
+    seen, out = set(), []
+    for i in range(days):
+        day = (today - timedelta(days=i)).isoformat()
+        try:
+            rows = fetcher("TaiwanStockNews", sid, day, token, end=day)
+        except TypeError:  # 測試用的 fetcher 不支援 end
+            rows = fetcher("TaiwanStockNews", sid, day, token)
+        for r in rows:
+            t = (r.get("title") or "").strip()
+            if t and t not in seen:
+                seen.add(t)
+                out.append({"date": str(r.get("date", ""))[:16], "title": t,
+                            "source": r.get("source", ""), "link": r.get("link", "")})
+    return sorted(out, key=lambda x: x["date"], reverse=True)[:8]
+
+
+def run(stock_ids: list[str], token: str | None, today: date | None = None, fetcher=fetch,
+        yahoo=fetch_yahoo_close) -> dict:
     today = today or datetime.now(TZ_TW).date()
-    start_daily = (today - timedelta(days=45)).isoformat()   # ~30 交易日，足夠算 20 日
-    start_rev = date(today.year - 2, 1, 1).isoformat()        # 兩年以上，足夠算 YoY 與累計
+    ago = lambda days: (today - timedelta(days=days)).isoformat()  # noqa: E731
     stocks = {}
     errors = []
+
+    def get(sid, dataset, start):
+        try:
+            return fetcher(dataset, sid, start, token)
+        except Exception as e:  # noqa: BLE001 — 單一資料集失敗不影響其他
+            errors.append(f"{sid}/{dataset}: {e}")
+            return []
+
+    def safe(label, fn, default):
+        try:
+            return fn()
+        except Exception as e:  # noqa: BLE001
+            errors.append(f"{label}: {e}")
+            return default
+
     for sid in stock_ids:
         d = {"name": NAMES.get(sid, sid)}
-        for key, dataset, start, builder in (
-            ("price", "TaiwanStockPrice", start_daily, build_price),
-            ("institutional", "TaiwanStockInstitutionalInvestorsBuySell", start_daily, build_institutional),
-            ("margin", "TaiwanStockMarginPurchaseShortSale", start_daily, build_margin),
-            ("revenue", "TaiwanStockMonthRevenue", start_rev, build_revenue),
-        ):
-            try:
-                d[key] = builder(fetcher(dataset, sid, start, token))
-            except Exception as e:  # noqa: BLE001 — 單一資料集失敗不影響其他
-                errors.append(f"{sid}/{dataset}: {e}")
-                d[key] = {}
+        price_rows = get(sid, "TaiwanStockPrice", ago(3 * 365 + 40))   # 3 年，供月 K 與 52 週區間
+        inst_rows = get(sid, "TaiwanStockInstitutionalInvestorsBuySell", ago(200))
+        margin_rows = get(sid, "TaiwanStockMarginPurchaseShortSale", ago(60))
+        rev_rows = get(sid, "TaiwanStockMonthRevenue", date(today.year - 2, 1, 1).isoformat())
+        per_rows = get(sid, "TaiwanStockPER", ago(5 * 365))
+        short_rows = get(sid, "TaiwanDailyShortSaleBalances", ago(120))
+
+        d["price"] = build_price(price_rows)
+        d["institutional"] = build_institutional(inst_rows)
+        d["margin"] = build_margin(margin_rows)
+        d["revenue"] = build_revenue(rev_rows)
         d["signals"] = signals(d["institutional"], d["margin"], d["revenue"])
+
+        px = ta.price_frame(price_rows)
+        d["kline"] = safe(f"{sid}/kline", lambda: ta.kline_sets(px), {}) if not px.empty else {}
+        d["indicators"] = safe(f"{sid}/indicators", lambda: ta.indicators(px), {}) if not px.empty else {}
+        d["chips"] = safe(f"{sid}/chips", lambda: ta.cost_distribution(px), {}) if not px.empty else {}
+        d["flows"] = safe(f"{sid}/flows", lambda: ta.fund_flows(inst_by_day(inst_rows)), {})
+        d["short"] = safe(f"{sid}/short", lambda: ta.short_data(short_rows), {})
+        d["valuation"] = safe(f"{sid}/valuation", lambda: ta.valuation(per_rows), {})
+        d["adr"] = {}
+        if sid in ADR and not px.empty:
+            sym, ratio = ADR[sid]
+            d["adr"] = safe(f"{sid}/adr", lambda: {"symbol": sym, **ta.adr_premium(
+                px["close"], yahoo(sym), yahoo("TWD=X"), ratio)}, {})
+        d["news"] = safe(f"{sid}/news", lambda: fetch_news(sid, today, token, fetcher), [])
+        d["analysis"] = safe(f"{sid}/analysis", lambda: ta.analysis(
+            d["indicators"], d["chips"], d["flows"], d["margin"], d["short"],
+            d["revenue"], d["valuation"], d["adr"]), {})
         stocks[sid] = d
     return {
         "generated_at_tw": datetime.now(TZ_TW).isoformat(timespec="seconds"),
         "updatedAt": datetime.now(TZ_TW).strftime("%Y-%m-%d %H:%M (台北)"),
-        "source": "FinMind",
+        "source": "FinMind, Yahoo Finance",
         "stocks": stocks,
         "errors": errors,
     }
