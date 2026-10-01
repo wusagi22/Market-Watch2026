@@ -467,10 +467,14 @@ def run(stock_ids: list[str], token: str | None, today: date | None = None, fetc
             ib, oa = int(fq["at_bid"]), int(fq["at_ask"])
             d["quote"].update({"inner_volume": ib, "outer_volume": oa, "fugle_volume": fq.get("volume"),
                                "outer_ratio_pct": round(oa / (ib + oa) * 100, 1) if ib + oa else None})
+        if d["quote"].get("outer_ratio_pct") is not None:
+            d["quote"]["orderflow"] = safe(f"{sid}/orderflow", lambda: ta.orderflow_read(d["quote"], None, d["institutional"]), {})
         d["compare"] = safe(f"{sid}/compare", lambda: ta.comparisons(inst_by_day(inst_rows), margin_rows), {})
         d["cnyes_news"] = safe(f"{sid}/cnyes_news", lambda: cnyes_news(d["name"]), [])
         d["news"] = safe(f"{sid}/news", lambda: fetch_news(sid, today, token, fetcher), [])
         d["intraday"] = safe(f"{sid}/intraday", lambda: ta.intraday(intraday_fetch(sid), px, d["chips"]), {}) if not px.empty else {}
+        if d["quote"].get("outer_ratio_pct") is not None:
+            d["quote"]["orderflow"] = safe(f"{sid}/orderflow", lambda: ta.orderflow_read(d["quote"], d["intraday"], d["institutional"]), {})
         d["analysis"] = safe(f"{sid}/analysis", lambda: ta.analysis(
             d["indicators"], d["chips"], d["flows"], d["margin"], d["short"],
             d["revenue"], d["valuation"], d["adr"], d["intraday"], d["quote"]), {})

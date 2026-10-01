@@ -446,9 +446,18 @@
         return `<section class="card"><div class="card-body">
           <div class="card-head"><h3>詳細報價</h3><span class="meta">${esc(q.date)}${q.eps_quarter_date ? `｜財報 ${esc(q.eps_quarter_date)}` : ""}</span></div>
           <div class="quote">${cells}</div>
+          ${orderflowBox(q.orderflow)}
           ${volBar}${rangeBar(q.low, q.high, q.close, q.open, "日低", "日高", color)}${rangeBar(q.low_52w, q.high_52w, q.close, null, "52 週低", "52 週高", color)}
           <p class="hint" style="margin:14px 0 0">${q.outer_volume != null ? "內外盤量來自富果 Fugle。" : "內外盤量尚無資料（需設定 FUGLE_API_KEY）。"}主力券商需要分點資料，免費來源沒有提供。</p>
         </div></section>`;
+      }
+
+      function orderflowBox(of) {
+        if (!of || !of.points) return "";
+        return `<div class="session" style="margin-top:16px;border-color:${of.pattern === "aligned" ? "var(--line)" : "#fed7aa"};background:${of.pattern === "aligned" ? "#fff" : "#fffbf5"}">
+          <h4>盤勢意涵：${esc(of.title)} <span class="tone ${of.tone}">${TONE_LABEL[of.tone]}</span></h4>
+          <ul>${of.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>
+          <p class="hint" style="margin:8px 0 0">${esc(of.caveat)}</p></div>`;
       }
 
       function compareCard(cp) {

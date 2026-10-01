@@ -125,7 +125,9 @@ def test_run():
     assert q["limit_up"] == 600.0 and q["eps_ttm"] == round(sum([3.0, 3.5, 4.0, 4.5]), 2)
     assert q["gross_margin_pct"] == 60.0 and q["shares_10k"] == 2_593_000.0 and q["bvps"] == 100.0
     assert q["inner_volume"] == 12000 and q["outer_ratio_pct"] == 60.0
-    assert any(x["area"] == "內外盤" and x["tone"] == "bull" for x in s["analysis"]["sections"])
+    # 模擬資料：股價 -0.35%、外盤比 60%、法人買超 → 價跌但外盤強、法人換手（中性）
+    assert q["orderflow"]["pattern"] == "down_strong_ask" and q["orderflow"]["tone"] == "neutral"
+    assert any(x["area"] == "內外盤" and "價跌但外盤強" in x["text"] for x in s["analysis"]["sections"])
     inst = s["compare"]["institutional"]["rows"][0]
     assert inst["label"] == "外資" and inst["dod"] == inst["today"] - inst["yesterday"]
     assert {r["label"] for r in s["compare"]["margin"]["rows"]} == {"融資餘額", "融券餘額", "券資比(%)"}
