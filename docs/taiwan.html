@@ -194,6 +194,10 @@
       .qfund { margin-top: 10px; }
       .qfund > summary { cursor: pointer; color: var(--muted); font-size: .85rem; padding: 6px 0; user-select: none; }
       .qfund > summary:hover { color: var(--ink); }
+      .optchain table { width: 100%; }
+      .optchain td, .optchain th { text-align: center !important; }
+      .optchain td.k { font-weight: 600; background: #f8fafc; }
+      .optchain tr.atm td { font-weight: 700; background: #fef9c3; }
       @media (max-width: 640px) { .quote { grid-template-columns: repeat(2, 1fr); gap: 0 18px; } }
       .rangebar { margin-top: 22px; padding-bottom: 14px; }
       .rangebar .ends { display: flex; justify-content: space-between; font-size: .8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -797,6 +801,17 @@
         </div>`;
       }
 
+      function optionChainBox(ch) {
+        if (!ch || !ch.rows || !ch.rows.length) return "";
+        const px = (o) => !o ? "—" : o.close != null ? plain(o.close, 2) : `<span class="meta" title="當日無成交，顯示結算價">${plain(o.settle, 2)}*</span>`;
+        const sub = (o) => !o ? "" : `<small class="meta">${plain(o.volume)}／${plain(o.oi)}</small>`;
+        const rows = ch.rows.map((r) => `<tr${r.atm ? ' class="atm"' : ""}>
+          <td>${px(r.call)}<br>${sub(r.call)}</td><td class="k">${plain(r.strike, r.strike % 1 ? 1 : 0)}</td><td>${px(r.put)}<br>${sub(r.put)}</td></tr>`).join("");
+        return `<details class="qfund optchain"><summary>期權報價（近月 ${esc(ch.contract)}｜${esc(ch.expiry)} 到期，剩 ${ch.days_to_expiry} 天）</summary>
+          <div class="table-scroll"><table class="cmp"><thead><tr><th>買權 Call</th><th>履約價</th><th>賣權 Put</th></tr></thead><tbody>${rows}</tbody></table></div>
+          <p class="hint" style="margin:6px 0 0">價格為收盤價；* 為當日無成交、改顯示結算價。小字＝成交量／未平倉（口）。${ch.spot != null ? `標的價 ${plain(ch.spot, 2)}，粗體列為價平。` : ""}</p></details>`;
+      }
+
       function turnoverFutoptCard(tv, fo, st) {
         tv = tv || {}; fo = fo || {};
         if (!tv.rate_pct && !fo.futures && !fo.options) return "";
@@ -842,7 +857,8 @@
               <div><span>壓力／支撐</span><b>${plain(op.call_max_strike)}／${plain(op.put_max_strike)}</b></div>
             </div>
             <div class="session" style="margin-top:10px;${boxStyle(op.stance)}"><h4>🎯 ${esc(op.label)} <span class="tone ${op.stance}">${STANCE_TXT[op.stance]}</span></h4>
-              <p style="margin:4px 0 0">${esc(op.read)}</p></div>`;
+              <p style="margin:4px 0 0">${esc(op.read)}</p></div>
+            ${optionChainBox(op.chain)}`;
         }
         html += structureBox(st);
         if (!fu && !op) html += `<p class="hint" style="margin:14px 0 0">此檔沒有個股期貨／選擇權，未平倉動態請參考上方台指期權。</p>`;

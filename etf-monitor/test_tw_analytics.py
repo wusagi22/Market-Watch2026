@@ -314,3 +314,20 @@ if __name__ == "__main__":
         if name.startswith("test_"):
             fn()
     print("ALL TESTS PASSED")
+
+
+def test_stock_options_chain():
+    rows = []
+    for k in range(2300, 2800, 50):
+        for cp in ("call", "put"):
+            rows.append({"date": "2026-10-01", "contract_date": "202610", "strike_price": k, "call_put": cp,
+                         "open_interest": 60, "volume": 3 if k == 2550 else 0, "close": 40 if k == 2550 else 0,
+                         "settlement_price": 35, "trading_session": "position"})
+    rows.append({"date": "2026-10-01", "contract_date": "202611", "strike_price": 2550, "call_put": "call",
+                 "open_interest": 10, "close": 90, "settlement_price": 90, "trading_session": "position"})
+    ch = ta.stock_options(rows, spot=2540)["chain"]
+    assert ch["contract"] == "202610" and ch["days_to_expiry"] == 20
+    assert len(ch["rows"]) == 9 and [r["strike"] for r in ch["rows"] if r["atm"]] == [2550.0]
+    atm = next(r for r in ch["rows"] if r["atm"])
+    assert atm["call"]["close"] == 40 and atm["call"]["volume"] == 3
+    assert ch["rows"][0]["put"]["close"] is None and ch["rows"][0]["put"]["settle"] == 35

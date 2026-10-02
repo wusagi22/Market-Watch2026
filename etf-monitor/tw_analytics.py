@@ -1360,7 +1360,42 @@ def _strike_peaks(df: pd.DataFrame) -> dict:
     return out
 
 
-def stock_options(rows: list[dict]) -> dict:
+def option_chain(day_df: pd.DataFrame, spot: float | None, n: int = 4) -> dict:
+    """近月 T 字報價：價平上下各 n 檔履約價的買／賣權收盤、結算、量、未平倉。收盤 0 視為當日無成交。"""
+    if day_df.empty:
+        return {}
+    last = pd.to_datetime(day_df["date"].iloc[0]).date()
+    exp = {c: _expiry_date(c) for c in day_df["contract_date"].astype(str).unique()}
+    live = sorted((e, c) for c, e in exp.items() if e and e >= last)
+    if not live:
+        return {}
+    e, code = live[0]
+    df = day_df[day_df["contract_date"].astype(str) == code].copy()
+    df["strike_price"] = pd.to_numeric(df["strike_price"], errors="coerce")
+    strikes = sorted(df["strike_price"].dropna().unique())
+    if not strikes:
+        return {}
+    ref = spot if spot else strikes[len(strikes) // 2]
+    i = min(range(len(strikes)), key=lambda k: abs(strikes[k] - ref))
+    pick = strikes[max(0, i - n): i + n + 1]
+    rows = []
+    for k in pick:
+        r = {"strike": float(k), "atm": bool(k == strikes[i])}
+        for cp in ("call", "put"):
+            x = df[(df["strike_price"] == k) & (df["call_put"] == cp)]
+            if x.empty:
+                r[cp] = None
+                continue
+            x = x.iloc[0]
+            close = float(x.get("close", 0) or 0)
+            r[cp] = {"close": close or None, "settle": float(x.get("settlement_price", 0) or 0) or None,
+                     "volume": int(x.get("volume", 0) or 0), "oi": int(x.get("open_interest", 0) or 0)}
+        rows.append(r)
+    return {"contract": code, "expiry": e.isoformat(), "days_to_expiry": (e - last).days,
+            "spot": round(float(spot), 2) if spot else None, "rows": rows}
+
+
+def stock_options(rows: list[dict], spot: float | None = None) -> dict:
     df = _pos_rows(rows)
     if df.empty:
         return {}
@@ -1375,6 +1410,10 @@ def stock_options(rows: list[dict]) -> dict:
     if len(by) > 1 and by["call"].iloc[-2]:
         pc_prev = round(float(by["put"].iloc[-2] / by["call"].iloc[-2]), 2)
     out = {"date": last, "call_oi": c, "put_oi": p, "pc_ratio": pc, "pc_ratio_prev": pc_prev, **_strike_peaks(df[df["date"] == last])}
+    try:
+        out["chain"] = option_chain(df[df["date"] == last], spot)
+    except Exception:   # 報價表是附加資訊，失敗不影響 OI 判讀
+        out["chain"] = {}
     total = c + p
     if total < 500:
         out.update({"label": "流動性低", "stance": "neutral",
