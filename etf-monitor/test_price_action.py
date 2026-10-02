@@ -155,3 +155,13 @@ def test_decision_ladder_shape():
                                             "回測守住還是失敗？", "形成什麼架構？", "Entry / Stop / Target"]
     assert L["decision"]["action"] in {"LONG", "SHORT", "WAIT", "PREP_LONG", "PREP_SHORT"}
     assert (L["plan"] is None) == (L["decision"]["action"] == "WAIT")
+
+
+def test_decision_ladder_is_json_serializable():
+    import json
+
+    import pa_decision as pdl
+    for seed in (1, 5, 11, 42):
+        res = pa.analyze(random_walk(seed=seed))
+        for i in range(40, len(res["features"]), 7):
+            json.dumps(pdl.ladder(res, i))
