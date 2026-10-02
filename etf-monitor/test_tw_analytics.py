@@ -230,6 +230,8 @@ def test_futopt_codes_and_quadrants():
             {"code": "NYO", "type": "TaiwanOptionDaily", "name": "元大台灣50ETF選擇權"},
             {"code": "FRF", "type": "TaiwanFuturesDaily", "name": "台達電期貨"}]
     assert ta.futopt_codes(info, "台積電") == ("CDF", "CDO")
+    # 真實資料：台積電另有 ADO（舊代號），要選與期貨同前綴的 CDO
+    assert ta.futopt_codes([{"code": "ADO", "type": "TaiwanOptionDaily", "name": "台積電選擇權"}] + info, "台積電") == ("CDF", "CDO")
     assert ta.futopt_codes(info, "元大台灣50") == ("NYF", "NYO")
     assert ta.futopt_codes(info, "台達電") == ("FRF", None)
     assert ta.futopt_codes(info, "奇鋐") == (None, None)
@@ -237,6 +239,16 @@ def test_futopt_codes_and_quadrants():
     assert ta._oi_quadrant(True, -3)[0] == "價漲＋未平倉減：空單回補"
     assert ta._oi_quadrant(False, 3)[1] == "bear"
     assert ta._oi_quadrant(False, 0.5)[0] == "期貨未平倉持平" or "持平" in ta._oi_quadrant(False, 0.5)[0]
+
+
+def test_thin_stock_futures_not_directional():
+    rows = []
+    for i, d in enumerate(["2026-09-29", "2026-09-30", "2026-10-01"]):
+        rows.append({"date": d, "contract_date": "202610", "open_interest": 263 + 13 * (i == 2), "volume": 5,
+                     "settlement_price": 100, "trading_session": "position"})
+    spot = pd.Series([101.0, 100.0, 99.0], index=pd.to_datetime(["2026-09-29", "2026-09-30", "2026-10-01"]))
+    r = ta.stock_futures(rows, spot)
+    assert r["oi"] == 276 and r["label"] == "未平倉量小" and r["stance"] == "neutral"
 
 
 def test_stock_options_illiquid():

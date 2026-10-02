@@ -744,7 +744,7 @@
               <div class="table-scroll"><table class="cmp"><thead><tr><th>法人</th><th>淨部位</th><th>較昨日</th><th>近 5 日</th></tr></thead><tbody>${instRows}</tbody></table></div></div>
             <div><h4 style="margin:0 0 6px;font-size:.9rem">外資台指期淨部位（近 40 日）</h4>${lineChart(ti.foreign_history, "v", "#2563eb", "#dbeafe")}</div>
           </div>
-          <p class="hint" style="margin:12px 0 0">淨部位＝多單未平倉 − 空單未平倉（大台 TX）。P/C 比以 Put ÷ Call 未平倉計算；壓力／支撐取最近月合約未平倉最大的履約價。
+          <p class="hint" style="margin:12px 0 0">淨部位＝多單未平倉 − 空單未平倉（大台 TX）。P/C 比以 Put ÷ Call 未平倉計算；壓力／支撐取當月到期（月選＋週選）未平倉最大的履約價。
             期權籌碼反映的是部位與避險需求，不等於方向預測。</p>
         </div></section>`;
       }
@@ -801,7 +801,7 @@
         return `<section class="card"><div class="card-body">
           <div class="card-head"><h3>換手率與期權未平倉</h3><span class="meta">${esc(tv.date || (fu || {}).date || "")}</span></div>
           ${html}
-          <p class="hint" style="margin:12px 0 0">換手率＝成交股數 ÷ 發行股數，以自身一年分布判斷高低（大型股天生換手低）。期貨四象限：價漲／跌 × 未平倉增／減。</p>
+          <p class="hint" style="margin:12px 0 0">換手率＝成交股數 ÷ 發行股數，以自身一年分布判斷高低（大型股天生換手低）。期貨四象限：價漲／跌 × 未平倉增／減；總未平倉低於 1,000 口或日變化不到 50 口不判方向。個股期貨價差會反映預期股利，除息前常見逆價差。</p>
         </div></section>`;
       }
 
