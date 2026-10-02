@@ -43,6 +43,8 @@
 
 輸出欄位 `signal_quality`（0–3：收盤位置、K 棒方向、長度正常）與 `close_confirm`（觸價棒收盤也站穩訊號棒高點），可當更嚴格的二次濾網。
 
+**注意：** `close_confirm` 要等觸價棒收完才知道，所以用它篩選時只能以**收盤價**進場（`evaluate(close_confirm=True)` 會自動改用收盤價）。若仍用觸價價格進場、事後再用收盤篩選，就是未來函數——在無優勢的隨機漫步上會憑空變出 +0.26R（t=4.4），`test_no_edge_on_random_walk` 專門擋這個。
+
 ## 4. 用法
 
 ```bash
@@ -61,8 +63,8 @@ evaluate(res, close_confirm=True)        # R 倍數統計（保守撮合）
 
 `test_price_action.py` 的 `test_no_lookahead_signals_identical_on_prefix` 是核心保證：把資料截斷後重跑，截斷點之前的訊號、型態、特徵必須完全一樣。
 
-## 5. 初步結果（僅供檢查管線，不是有效回測）
+## 5. 回測
 
-`data/tw-semis.json` 9 檔、日 K 約 130 根（2026-03 ~ 10）：76 筆訊號平均 +0.26R；加 `close_confirm` 後 47 筆平均 +0.50R。週 K（約 104 根）：50 筆 +0.16R → 28 筆 +0.66R。
+長期回測見 `backtest/price_action_bt.py`（2010 起、美／台／星 38 檔、扣成本、對照隨機進場），由 `.github/workflows/price-action-bt.yml` 在 GitHub 上跑，結果寫入 `PRICE_ACTION_BT.md`。
 
-樣本太小、9 檔都是高度相關的半導體股、期間是強勢多頭，**不能當作策略有效的證據**。要下結論需要 10 年以上、跨多頭／空頭／盤整的資料，並扣交易成本，可接 `backtest/` 做。
+先前用 9 檔、130 根日 K 算出的「收盤確認後 +0.50R」含有上述未來函數，已作廢。

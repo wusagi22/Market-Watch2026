@@ -301,8 +301,10 @@ def analyze(df: pd.DataFrame, params: dict | None = None) -> dict:
 
 
 # ------------------------------------------------------------------ 評估（R 倍數）
-def evaluate(res: dict, min_quality: int = 0, close_confirm: bool = False) -> dict:
-    """保守撮合：觸價當根若也碰到停損算停損；之後每根先檢查停損再檢查目標；開盤跳空穿越停損以開盤價出場。"""
+def evaluate(res: dict, min_quality: int = 0, close_confirm: bool = False, cost_pct: float = 0.0,
+             return_trades: bool = False) -> dict:
+    """保守撮合：觸價當根若也碰到停損算停損；之後每根先檢查停損再檢查目標；開盤跳空穿越停損以開盤價出場。
+    cost_pct：來回總成本（手續費＋稅＋滑價，佔成交金額 %），換算成 R 後扣除。"""
     d, sig, p = res["features"], res["signals"], res["params"]
     if sig.empty:
         return {"trades": 0}
@@ -313,12 +315,20 @@ def evaluate(res: dict, min_quality: int = 0, close_confirm: bool = False) -> di
             continue
         side = 1 if s.side == "long" else -1
         t, e, st, tg = s.bar_index, s.entry, s.stop, s.target_2r
+        if close_confirm:
+            # 收盤確認要等觸價棒收完才知道 → 只能以收盤價進場（用觸價價格會是未來函數）
+            e = c[t]
+            if (e - st) * side <= 0:
+                continue
+            tg = e + side * p["rr"] * (e - st) * side
         risk = (e - st) * side
-        if (l[t] <= st) if side == 1 else (h[t] >= st):
+        exit_j = t
+        if not close_confirm and ((l[t] <= st) if side == 1 else (h[t] >= st)):
             r = -1.0
         else:
             r = None
             for j in range(t + 1, min(len(d), t + 1 + p["time_stop"])):
+                exit_j = j
                 if (o[j] <= st) if side == 1 else (o[j] >= st):
                     r = (o[j] - e) * side / risk
                     break
@@ -330,17 +340,24 @@ def evaluate(res: dict, min_quality: int = 0, close_confirm: bool = False) -> di
                     break
             if r is None:
                 last = min(len(d) - 1, t + p["time_stop"])
-                if last == t:
-                    continue                    # 剛觸發、還沒有後續 K 棒 → 不計
+                if last == t or last - t < p["time_stop"] and last == len(d) - 1:
+                    continue                    # 資料結束前還沒走完 → 不計（避免用未完成的部位）
                 r = (c[last] - e) * side / risk
-        rows.append({"setup": s.setup, "side": s.side, "r": r})
+                exit_j = last
+        r -= cost_pct / 100 * e / risk
+        rows.append({"date": d.index[t], "setup": s.setup, "side": s.side, "r": r,
+                     "risk_atr": s.risk_atr, "bars_held": exit_j - t,
+                     "close_confirm": bool(s.close_confirm), "quality": int(s.signal_quality)})
     if not rows:
         return {"trades": 0}
     t = pd.DataFrame(rows)
     by = t.groupby("setup")["r"].agg(trades="count", win_rate=lambda x: round((x > 0).mean(), 3),
                                      avg_r=lambda x: round(x.mean(), 3))
-    return {"trades": len(t), "win_rate": round(float((t["r"] > 0).mean()), 3),
-            "avg_r": round(float(t["r"].mean()), 3), "by_setup": by.reset_index().to_dict("records")}
+    out = {"trades": len(t), "win_rate": round(float((t["r"] > 0).mean()), 3),
+           "avg_r": round(float(t["r"].mean()), 3), "by_setup": by.reset_index().to_dict("records")}
+    if return_trades:
+        out["trade_list"] = t
+    return out
 
 
 def snapshot(res: dict, recent: int = 5) -> dict:

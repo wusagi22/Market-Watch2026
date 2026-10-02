@@ -1,0 +1,61 @@
+name: Price Action Backtest
+
+# 價格行為訊號（etf-monitor/price_action.py）的長期回測：2010 起、美／台／星，扣成本、對照隨機進場。
+# 手動執行，或推送到 claude/price-action 分支且改到相關檔案時自動跑；結果 commit 回同一分支。
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/price-action]
+    paths:
+      - etf-monitor/price_action.py
+      - etf-monitor/backtest/price_action_bt.py
+      - .github/workflows/price-action-bt.yml
+
+concurrency:
+  group: price-action-bt-${{ github.ref_name }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GIT_AUTHOR_NAME: github-actions[bot]
+      GIT_AUTHOR_EMAIL: github-actions[bot]@users.noreply.github.com
+      GIT_COMMITTER_NAME: github-actions[bot]
+      GIT_COMMITTER_EMAIL: github-actions[bot]@users.noreply.github.com
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install "pandas>=2.0" numpy yfinance pytest
+
+      - name: Offline tests (incl. no-lookahead checks)
+        working-directory: etf-monitor
+        run: python -m pytest -q test_price_action.py
+
+      - name: Run backtest
+        working-directory: etf-monitor
+        run: python -m backtest.price_action_bt
+
+      - name: Commit results
+        run: |
+          set -e
+          git add etf-monitor/PRICE_ACTION_BT.md docs/reports/price-action-backtest.json
+          if git diff --cached --quiet; then echo "沒有變更"; exit 0; fi
+          git commit -m "chore: price action backtest $(date -u +%Y-%m-%d)"
+          for attempt in 1 2 3; do
+            git fetch origin "$GITHUB_REF_NAME"
+            git rebase "origin/$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && exit 0
+            sleep 5
+          done
+          exit 1
