@@ -68,7 +68,9 @@ def load_watchlist() -> list[tuple[str, str | None]]:
 
 
 def fetch(dataset: str, stock_id: str, start: str, token: str | None, retries: int = 3, end: str | None = None) -> list[dict]:
-    params = {"dataset": dataset, "data_id": stock_id, "start_date": start}
+    params = {"dataset": dataset, "start_date": start}
+    if stock_id:
+        params["data_id"] = stock_id
     if end:
         params["end_date"] = end
     headers = {}
@@ -447,6 +449,23 @@ def run(stock_ids: list[str], token: str | None, today: date | None = None, fetc
             errors.append(f"{label}: {e}")
             return default
 
+    # 大盤期權（一次）：台指期未平倉、法人台指期部位、TXO 未平倉
+    futopt_info = get("", "TaiwanFutOptDailyInfo", ago(10))
+    market = {}
+    tx_rows = get("TX", "TaiwanFuturesDaily", ago(60))
+    tx_dates = sorted({r["date"] for r in tx_rows if r.get("trading_session") == "position" and r.get("open_interest")})
+    if tx_dates:
+        def txo_day(day):
+            try:
+                return fetcher("TaiwanOptionDaily", "TXO", day, token, end=day)
+            except Exception as e:  # noqa: BLE001
+                errors.append(f"TXO/{day}: {e}")
+                return []
+        market = safe("market/futopt", lambda: ta.market_futopt(
+            tx_rows, get("TX", "TaiwanFuturesInstitutionalInvestors", ago(60)),
+            txo_day(tx_dates[-1]), txo_day(tx_dates[-2]) if len(tx_dates) > 1 else [],
+            get("TXO", "TaiwanOptionInstitutionalInvestors", ago(10))), {})
+
     for sid in stock_ids:
         d = {"name": (names or {}).get(sid) or NAMES.get(sid, sid)}
         price_rows = get(sid, "TaiwanStockPrice", ago(3 * 365 + 40))   # 3 年，供月 K 與 52 週區間
@@ -488,6 +507,21 @@ def run(stock_ids: list[str], token: str | None, today: date | None = None, fetc
                                "outer_ratio_pct": round(oa / (ib + oa) * 100, 1) if ib + oa else None})
         if d["quote"].get("outer_ratio_pct") is not None:
             d["quote"]["orderflow"] = safe(f"{sid}/orderflow", lambda: ta.orderflow_read(d["quote"], None, d["institutional"]), {})
+        sh_rows = get(sid, "TaiwanStockShareholding", ago(10))
+        shares = next((float(r["NumberOfSharesIssued"]) for r in reversed(sh_rows) if r.get("NumberOfSharesIssued")), None)
+        if not shares and (d["quote"] or {}).get("shares_10k"):
+            shares = d["quote"]["shares_10k"] * 1e4
+        d["turnover"] = safe(f"{sid}/turnover", lambda: ta.turnover_read(px, shares), {}) if not px.empty else {}
+        if d["turnover"] and sh_rows and sh_rows[-1].get("ForeignInvestmentSharesRatio") is not None:
+            d["turnover"]["foreign_ratio_pct"] = float(sh_rows[-1]["ForeignInvestmentSharesRatio"])
+        fut_code, opt_code = ta.futopt_codes(futopt_info, d["name"])
+        d["futopt"] = {"futures_code": fut_code, "options_code": opt_code}
+        if fut_code:
+            d["futopt"]["futures"] = safe(f"{sid}/futures", lambda: ta.stock_futures(
+                get(fut_code, "TaiwanFuturesDaily", ago(60)), px["close"] if not px.empty else None), {})
+        if opt_code:
+            d["futopt"]["options"] = safe(f"{sid}/options", lambda: ta.stock_options(
+                get(opt_code, "TaiwanOptionDaily", ago(14))), {})
         d["compare"] = safe(f"{sid}/compare", lambda: ta.comparisons(inst_by_day(inst_rows), margin_rows), {})
         if d["compare"]:
             d["compare"]["pulse"] = safe(f"{sid}/pulse", lambda: ta.chip_pulse(d["compare"], (d.get("quote") or {}).get("volume_lots")), {})
@@ -504,8 +538,9 @@ def run(stock_ids: list[str], token: str | None, today: date | None = None, fetc
     return {
         "generated_at_tw": datetime.now(TZ_TW).isoformat(timespec="seconds"),
         "updatedAt": datetime.now(TZ_TW).strftime("%Y-%m-%d %H:%M (台北)"),
-        "source": "FinMind, Yahoo Finance",
+        "source": "FinMind（含期交所期權）, Yahoo Finance",
         "stocks": stocks,
+        "market": market,
         "errors": errors,
     }
 

@@ -259,7 +259,7 @@
       <div class="card">
         <div class="card-body foot">
           <strong>資料與方法</strong><br />
-          FinMind：日線、三大法人、融資融券、借券賣出、本益比、月營收、新聞；Yahoo Finance：TSM ADR 與美元/台幣。
+          FinMind：日線、三大法人、融資融券、借券賣出、本益比、月營收、新聞、持股與發行股數、期交所期貨／選擇權未平倉；Yahoo Finance：TSM ADR 與美元/台幣。
           每個交易日 22:22（台北／新加坡）自動更新。<br />
           籌碼分布是以近 120 日每根 K 棒成交量攤入價格區間的<strong>估算</strong>，不是真實持股成本；
           moomoo 的大單/中單/小單需要逐筆成交資料，這裡以三大法人與融資代替。
@@ -330,7 +330,7 @@
             <polygon points="0,100 ${pts.join(" ")} 100,100" fill="${fill}" />
             <polyline points="${pts.join(" ")}" fill="none" stroke="${color}" stroke-width="1.6" vector-effect="non-scaling-stroke" />
           </svg></div>
-          <div class="axis"><span>${esc(String(pts0[0][labelKey]).slice(5))}</span><span>低 ${plain(min, unit === "%" ? 1 : 0, unit)}／高 ${plain(max, unit === "%" ? 1 : 0, unit)}</span><span>${esc(String(pts0.at(-1)[labelKey]).slice(5))}</span></div>`;
+          <div class="axis"><span>${esc(String(pts0[0][labelKey]).slice(5))}</span><span>低 ${plain(min, unit === "%" ? (max < 1 ? 2 : 1) : 0, unit)}／高 ${plain(max, unit === "%" ? (max < 1 ? 2 : 1) : 0, unit)}</span><span>${esc(String(pts0.at(-1)[labelKey]).slice(5))}</span></div>`;
       }
       function revenueChart(hist) {
         if (!hist || !hist.length) return '<p class="empty">無資料</p>';
@@ -713,8 +713,100 @@
           <ul class="news">${items}</ul></div></section>`;
       }
 
+      const STANCE_TXT = { bull: "偏多", bear: "偏空", neutral: "中性" };
+      const boxStyle = (t) => `border-color:${t === "bull" ? "#fecaca" : t === "bear" ? "#a7f3d0" : "#fde68a"};background:${t === "bull" ? "#fef7f7" : t === "bear" ? "#f3fbf7" : "#fffbeb"}`;
+
+      function marketCard(mk) {
+        if (!mk || (!mk.tx && !mk.txo)) return "";
+        const tx = mk.tx || {}, o = mk.txo || {}, ti = mk.tx_inst || {}, oi = mk.txo_inst || {};
+        const f = (ti.rows || []).find((r) => r.who === "外資") || {};
+        const cls = mk.overall === "偏多" ? "bull" : mk.overall === "偏空" ? "bear" : "";
+        const instRows = (ti.rows || []).map((r) => `<tr><td><b>${esc(r.who)}</b></td><td class="${tone(r.net)}">${num(r.net)}</td>
+          <td class="${tone(r.chg_1d)}">${num(r.chg_1d)}</td><td class="${tone(r.chg_5d)}">${num(r.chg_5d)}</td></tr>`).join("");
+        const secs = (mk.read || []).map((s) => `<div class="sec"><span class="area">${esc(s.area)}</span>
+          <span class="tone ${s.tone}">${TONE_LABEL[s.tone]}</span><span>${esc(s.text)}</span></div>`).join("");
+        return `<section class="card"><div class="card-body">
+          <div class="card-head"><h3>📊 台指期權未平倉動態</h3><span class="meta">${esc(tx.date || o.date || "")}｜期交所盤後</span></div>
+          <div class="verdict"><div class="verdict-badge ${cls}">${esc(mk.overall || "中性")}<small>大盤期權籌碼</small></div>
+            <div class="kv" style="flex:1">
+              <div><span>台指期近月結算</span><b>${plain(tx.settle, 0)} <small class="${tone(tx.settle_chg)}">${num(tx.settle_chg, 0)}</small></b></div>
+              <div><span>台指期總未平倉</span><b>${plain(tx.oi)} 口 <small class="${tone(tx.oi_chg_1d)}">${num(tx.oi_chg_1d)}</small></b></div>
+              <div><span>外資台指期淨部位</span><b class="${tone(f.net)}">${num(f.net)} 口</b></div>
+              <div><span>TXO P/C 未平倉比</span><b>${plain(o.pc_ratio, 2)} <small>前日 ${plain(o.pc_ratio_prev, 2)}</small></b></div>
+              <div><span>買權最大 OI（壓力）</span><b>${plain(o.call_max_strike)}</b></div>
+              <div><span>賣權最大 OI（支撐）</span><b>${plain(o.put_max_strike)}</b></div>
+              <div><span>外資買權淨 OI</span><b class="${tone(oi["外資_call_net"])}">${num(oi["外資_call_net"])}</b></div>
+              <div><span>外資賣權淨 OI</span><b class="${tone(-(oi["外資_put_net"] || 0))}">${num(oi["外資_put_net"])}</b></div>
+            </div></div>
+          <div class="sections" style="margin-top:12px">${secs}</div>
+          <div class="grid2" style="margin-top:14px">
+            <div><h4 style="margin:0 0 6px;font-size:.9rem">三大法人台指期淨未平倉（口）</h4>
+              <div class="table-scroll"><table class="cmp"><thead><tr><th>法人</th><th>淨部位</th><th>較昨日</th><th>近 5 日</th></tr></thead><tbody>${instRows}</tbody></table></div></div>
+            <div><h4 style="margin:0 0 6px;font-size:.9rem">外資台指期淨部位（近 40 日）</h4>${lineChart(ti.foreign_history, "v", "#2563eb", "#dbeafe")}</div>
+          </div>
+          <p class="hint" style="margin:12px 0 0">淨部位＝多單未平倉 − 空單未平倉（大台 TX）。P/C 比以 Put ÷ Call 未平倉計算；壓力／支撐取最近月合約未平倉最大的履約價。
+            期權籌碼反映的是部位與避險需求，不等於方向預測。</p>
+        </div></section>`;
+      }
+
+      function turnoverFutoptCard(tv, fo) {
+        tv = tv || {}; fo = fo || {};
+        if (!tv.rate_pct && !fo.futures && !fo.options) return "";
+        let html = "";
+        if (tv.rate_pct != null) {
+          html += `<h4 style="margin:0 0 6px;font-size:.95rem">換手率（週轉率）</h4>
+            <div class="kv">
+              <div><span>今日換手</span><b>${plain(tv.rate_pct, 3, "%")}</b></div>
+              <div><span>5 日均</span><b>${plain(tv.ma5_pct, 3, "%")}</b></div>
+              <div><span>20 日均</span><b>${plain(tv.ma20_pct, 3, "%")}</b></div>
+              <div><span>今日／20 日均</span><b>${plain(tv.rel_20d, 2, " 倍")}</b></div>
+              <div><span>一年百分位</span><b>${plain(tv.percentile_1y)}</b></div>
+              <div><span>近 20 日累計換手</span><b>${plain(tv.cum_20d_pct, 2, "%")}</b></div>
+              <div><span>外資持股比</span><b>${plain(tv.foreign_ratio_pct, 2, "%")}</b></div>
+              <div><span>發行股數</span><b>${plain(tv.shares_issued / 1e4, 0)} 萬股</b></div>
+            </div>
+            <div class="session" style="margin-top:10px;${boxStyle(tv.stance)}"><h4>🔄 ${esc(tv.label)} <span class="tone ${tv.stance}">${STANCE_TXT[tv.stance]}</span>
+              <span class="meta" style="font-weight:400">｜${esc(tv.volume_state)}</span></h4><p style="margin:4px 0 0">${esc(tv.read)}</p></div>
+            ${lineChart(tv.history, "v", "#7c3aed", "#ede9fe", "t", "%")}`;
+        }
+        const fu = fo.futures;
+        if (fu && fu.oi != null) {
+          html += `<h4 style="margin:18px 0 6px;font-size:.95rem">個股期貨未平倉（${esc(fo.futures_code)}）</h4>
+            <div class="kv">
+              <div><span>總未平倉</span><b>${plain(fu.oi)} 口</b></div>
+              <div><span>較昨日</span><b class="${tone(fu.oi_chg_1d)}">${num(fu.oi_chg_1d)}（${num(fu.oi_chg_1d_pct, 1, "%")}）</b></div>
+              <div><span>近 5 日</span><b class="${tone(fu.oi_chg_5d)}">${num(fu.oi_chg_5d)}</b></div>
+              <div><span>近 20 日</span><b class="${tone(fu.oi_chg_20d)}">${num(fu.oi_chg_20d)}</b></div>
+              <div><span>近月 ${esc(fu.near_contract || "")} 結算</span><b>${plain(fu.near_settle, 2)}</b></div>
+              <div><span>期現貨價差</span><b class="${tone(fu.basis)}">${num(fu.basis, 2)}（${num(fu.basis_pct, 2, "%")}）</b></div>
+            </div>
+            <div class="session" style="margin-top:10px;${boxStyle(fu.stance)}"><h4>📈 ${esc(fu.label)} <span class="tone ${fu.stance}">${STANCE_TXT[fu.stance]}</span></h4>
+              <p style="margin:4px 0 0">${esc(fu.read)}</p></div>
+            ${lineChart(fu.history, "v", "#ea580c", "#ffedd5")}`;
+        }
+        const op = fo.options;
+        if (op && op.call_oi != null) {
+          html += `<h4 style="margin:18px 0 6px;font-size:.95rem">個股選擇權未平倉（${esc(fo.options_code)}）</h4>
+            <div class="kv">
+              <div><span>買權 OI</span><b>${plain(op.call_oi)} 口</b></div>
+              <div><span>賣權 OI</span><b>${plain(op.put_oi)} 口</b></div>
+              <div><span>P/C 未平倉比</span><b>${plain(op.pc_ratio, 2)} <small>前日 ${plain(op.pc_ratio_prev, 2)}</small></b></div>
+              <div><span>壓力／支撐</span><b>${plain(op.call_max_strike)}／${plain(op.put_max_strike)}</b></div>
+            </div>
+            <div class="session" style="margin-top:10px;${boxStyle(op.stance)}"><h4>🎯 ${esc(op.label)} <span class="tone ${op.stance}">${STANCE_TXT[op.stance]}</span></h4>
+              <p style="margin:4px 0 0">${esc(op.read)}</p></div>`;
+        }
+        if (!fu && !op) html += `<p class="hint" style="margin:14px 0 0">此檔沒有個股期貨／選擇權，未平倉動態請參考上方台指期權。</p>`;
+        else if (!op) html += `<p class="hint" style="margin:14px 0 0">此檔沒有個股選擇權。</p>`;
+        return `<section class="card"><div class="card-body">
+          <div class="card-head"><h3>換手率與期權未平倉</h3><span class="meta">${esc(tv.date || (fu || {}).date || "")}</span></div>
+          ${html}
+          <p class="hint" style="margin:12px 0 0">換手率＝成交股數 ÷ 發行股數，以自身一年分布判斷高低（大型股天生換手低）。期貨四象限：價漲／跌 × 未平倉增／減。</p>
+        </div></section>`;
+      }
+
       function renderStock(sid, d) {
-        return `${heroCard(sid, d)}${quoteCard(d.quote)}${analysisCard(d.analysis)}${compareCard(d.compare)}${klineCard(sid)}${intradayCard(sid, d.intraday)}
+        return `${heroCard(sid, d)}${quoteCard(d.quote)}${analysisCard(d.analysis)}${compareCard(d.compare)}${turnoverFutoptCard(d.turnover, d.futopt)}${klineCard(sid)}${intradayCard(sid, d.intraday)}
           <div class="grid2">${indicatorCard(d.indicators)}${chipsCard(d.chips)}</div>
           <div class="grid2">${flowsCard(sid, d.flows)}${instCard(d.institutional)}</div>
           <div class="grid2">${marginCard(d.margin)}${shortCard(d)}</div>
@@ -823,7 +915,7 @@
         const entries = Object.entries(report.stocks);
         $("page-meta").textContent = `追蹤 ${entries.length} 檔 · 更新 ${report.updatedAt || report.generated_at_tw || "—"}` +
           (report.errors && report.errors.length ? ` · ⚠️ ${report.errors.length} 個資料來源抓取失敗` : "");
-        $("stocks").innerHTML = entries.map(([sid, d]) => renderStock(sid, d)).join("");
+        $("stocks").innerHTML = marketCard(report.market) + entries.map(([sid, d]) => renderStock(sid, d)).join("");
         entries.forEach(([sid, d]) => afterRender(sid, d));
       }
       main();
