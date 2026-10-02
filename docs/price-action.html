@@ -236,7 +236,9 @@ function select(i,tr){
 }
 
 function showDecision(i){
-  const L=DATA.ladders&&DATA.ladders[i]; if(!L) return;
+  const L=DATA.ladders&&DATA.ladders[i];
+  if(!L){ document.getElementById("flow").innerHTML='<li class="st-info"><span class="dot"></span><span class="q">尚無資料</span><span class="a">這檔的決策流程還沒產生，下次「Price Action Demo Data」執行後就會出現。</span></li>';
+    document.getElementById("badge").textContent="—"; document.getElementById("why").textContent=""; document.getElementById("checks").innerHTML=""; return; }
   document.getElementById("flowdate").textContent=`｜${B[i].t}${i===B.length-1?"（最新）":""}`;
   document.getElementById("flow").innerHTML=DATA.ladder_q.map((q,k)=>`<li class="st-${L.st[k][1]}"><span class="dot"></span><span class="q">${q}</span><span class="a">${L.st[k][0]}</span></li>`).join("");
   const a=L.d.action, b=document.getElementById("badge");
