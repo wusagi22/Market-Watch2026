@@ -54,16 +54,20 @@ dt{font-family:var(--mono)} dd{margin:0;color:var(--muted)}
 .topnav a:hover{color:var(--fg)}
 .topnav .links{display:flex;flex-wrap:wrap;gap:6px}
 code{font-family:var(--mono);font-size:.9em}
+.pick select{font:inherit;font-size:1rem;font-weight:700;background:var(--bg);color:var(--fg);border:1px solid var(--accent);border-radius:6px;padding:4px 8px;cursor:pointer;max-width:100%}
+.pick select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#title{font-size:.95rem;font-weight:400;color:var(--muted)}
 </style>
 </head>
 <body>
 <nav class="topnav"><strong>Market Watch 2026 · 價格行為</strong>
-  <div class="links"><a href="/taiwan.html">← 台股監控</a><a href="/">ETF 觀察名單</a><a href="/reports/pa-demo-2330.json" target="_blank" rel="noopener noreferrer">原始 JSON</a></div>
+  <div class="links"><a href="/taiwan.html">← 台股監控</a><a href="/">ETF 觀察名單</a><a id="rawjson" href="/reports/pa-demo-index.json" target="_blank" rel="noopener noreferrer">原始 JSON</a></div>
 </nav>
 
 <div class="wrap">
   <div class="bar">
-    <h1>台積電 2330</h1><span class="chip">1 天</span><span class="chip">價格行為 · price_action.py</span>
+    <label class="pick"><span class="sr">股票</span><select id="pick" aria-label="選擇股票"><option>載入中…</option></select></label><h1 id="title">—</h1><span class="chip">1 天</span><span class="chip">價格行為 · price_action.py</span>
     <div class="toggles">
       <label><input type="checkbox" id="t-sig" checked>進場訊號</label>
       <label><input type="checkbox" id="t-pat" checked>型態</label>
@@ -117,7 +121,7 @@ let LW = window.LightweightCharts, chart, candle, vol, mk, priceLines=[];
 function legend(i){
   const b=B[i], p=B[i-1], ch=p?b.c-p.c:0, cls=ch>0?"up":ch<0?"dn":"mu";
   document.getElementById("lg1").innerHTML =
-    `<span><b>台積電 1天</b></span><span class="${cls}">開=${f(b.o)} 高=${f(b.h)} 低=${f(b.l)} 收=${f(b.c)} ${ch>=0?"+":""}${f(ch)} (${p?(ch/p.c*100).toFixed(2):"0.00"}%)</span>
+    `<span><b>${DATA.name||DATA.ticker} 1天</b></span><span class="${cls}">開=${f(b.o)} 高=${f(b.h)} 低=${f(b.l)} 收=${f(b.c)} ${ch>=0?"+":""}${f(ch)} (${p?(ch/p.c*100).toFixed(2):"0.00"}%)</span>
      <span style="flex-basis:100%"></span><span class="mu">MA 5 10 30</span><span style="color:var(--ma5)">${f(b.ma5,4)}</span><span style="color:var(--ma10)">${f(b.ma10,4)}</span><span style="color:var(--ma30)">${f(b.ma30,4)}</span>
      <span style="flex-basis:100%"></span><span class="pa">PA：${REG[b.reg]}｜${BAR[b.bar]}${b.H?`｜H${b.H}`:""}${b.L?`｜L${b.L}`:""}｜EMA20 ${f(b.ema)}</span>`;
   document.getElementById("lg2").innerHTML = `<span class="mu">成交量</span><span class="${cls}">${b.v.toLocaleString()} 張</span>`;
@@ -141,6 +145,7 @@ function regBand(){
 let band;
 function build(){
   const el=document.getElementById("chart");
+  if (chart){ chart.remove(); chart=null; priceLines=[]; }
   if (!LW || !LW.createSeriesMarkers){ el.innerHTML='<p class="note" style="padding:16px">圖表程式庫沒有載入，請重新整理。</p>'; return; }
   chart = LW.createChart(el,{autoSize:true,
     layout:{background:{color:C("--pane")},textColor:C("--muted"),fontFamily:C("--mono"),panes:{separatorColor:C("--line")}},
@@ -211,10 +216,30 @@ function now(){
 }
 
 function start(){ build(); legend(B.length-1); rows(); now(); }
-fetch("/reports/pa-demo-2330.json",{cache:"no-store"}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); })
-  .then(d=>{ DATA=d; B=d.bars; byT=Object.fromEntries(B.map((b,i)=>[b.t,i]));
-    document.getElementById("datanote").textContent=`資料：Yahoo Finance ${d.ticker} 日 K（未還原），${B[0].t} 至 ${B[B.length-1].t} 共 ${B.length} 根。`; start(); })
-  .catch(e=>{ document.getElementById("detail").textContent=`讀不到 /reports/pa-demo-2330.json（${e.message}）。請到 GitHub Actions 執行「Price Action Demo Data」。`; });
+const REGS={bull_spike:"多方急漲",bull_channel:"多方通道",bear_spike:"空方急跌",bear_channel:"空方通道",range:"盤整"};
+function load(id){
+  document.getElementById("detail").textContent="載入中…";
+  fetch(`/reports/pa-demo-${id}.json`,{cache:"no-store"}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); })
+    .then(d=>{ DATA=d; B=d.bars; byT=Object.fromEntries(B.map((b,i)=>[b.t,i]));
+      document.getElementById("title").textContent=`${d.ticker}｜${B[B.length-1].t} 收 ${B[B.length-1].c}`;
+      document.getElementById("rawjson").href=`/reports/pa-demo-${id}.json`;
+      document.title=`${d.name||id} 價格行為 · Market Watch 2026`;
+      document.getElementById("datanote").textContent=`資料：Yahoo Finance ${d.ticker} 日 K（未還原），${B[0].t} 至 ${B[B.length-1].t} 共 ${B.length} 根。`;
+      document.getElementById("detail").textContent="移動游標看每根 K 棒的價格行為判讀；點下方表格的訊號，圖上會畫出進場、停損與 2R 目標。";
+      start(); })
+    .catch(e=>{ document.getElementById("detail").textContent=`讀不到 ${id} 的資料（${e.message}）。到 GitHub Actions 執行「Price Action Demo Data」可產生。`; });
+}
+const want=()=>decodeURIComponent(location.hash.slice(1));
+fetch("/reports/pa-demo-index.json",{cache:"no-store"}).then(r=>r.ok?r.json():{stocks:[{id:"2330",name:"台積電"}]})
+  .catch(()=>({stocks:[{id:"2330",name:"台積電"}]}))
+  .then(ix=>{
+    const sel=document.getElementById("pick"), list=ix.stocks;
+    sel.innerHTML=list.map(x=>`<option value="${x.id}">${x.id} ${x.name}${x.regime?`｜${REGS[x.regime]||x.regime}`:""}</option>`).join("");
+    const first=list.some(x=>x.id===want())?want():(list.find(x=>x.id==="2330")||list[0]).id;
+    sel.value=first; load(first);
+    sel.addEventListener("change",()=>{ history.replaceState(null,"","#"+sel.value); load(sel.value); });
+    addEventListener("hashchange",()=>{ if(list.some(x=>x.id===want())&&want()!==sel.value){ sel.value=want(); load(want()); } });
+  });
 ["t-sig","t-pat","t-sw"].forEach(id=>document.getElementById(id).addEventListener("change",()=>mk&&markers()));
 document.getElementById("t-reg").addEventListener("change",()=>band&&regBand());
 </script>

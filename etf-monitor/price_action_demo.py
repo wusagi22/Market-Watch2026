@@ -1,7 +1,8 @@
 # ============================================================
 # price_action_demo.py — 產生價格行為 demo 用的 JSON（K 線＋MA5/10/30＋KD(9,1,3)＋價格行為判讀）
 #
-# 用法（需網路）：python price_action_demo.py --ticker 2330.TW --start 2025-01-01 --show-from 2025-05-01
+# 用法（需網路）：python price_action_demo.py                    # 整份台股觀察名單（tw-semis.json）
+#                 python price_action_demo.py --ticker NVDA --name NVIDIA   # 單一代號，也會加進選單
 # 價格用未還原（auto_adjust=False），與券商看盤軟體一致；成交量換算成張（÷1000）。
 # KD(9,1,3)：K＝9 日 RSV（平滑 1＝不平滑），D＝K 的 3 日平均——與常見台灣看盤軟體設定一致。
 # ============================================================
@@ -73,18 +74,60 @@ def build(df: pd.DataFrame, show_from: str, cost_pct: float) -> dict:
                      "avg_r": round(sum(closed) / len(closed), 3) if closed else None, "cost_pct": cost_pct}}
 
 
+def _write(ticker: str, name: str, df: pd.DataFrame, show_from: str, cost: float) -> dict:
+    out = {"ticker": ticker, "name": name, **build(df, show_from, cost)}
+    sid = ticker.split(".")[0]
+    (OUT / f"pa-demo-{sid}.json").write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
+    last, snap = out["bars"][-1], out["snapshot"]
+    return {"id": sid, "name": name, "ticker": ticker, "date": last["t"], "close": last["c"],
+            "regime": snap["regime"], "signals": len(out["signals"]), "pending": len(snap["pending_patterns"])}
+
+
+def _update_index(entries: list[dict]) -> None:
+    p = OUT / "pa-demo-index.json"
+    try:
+        old = {e["id"]: e for e in json.loads(p.read_text(encoding="utf-8"))["stocks"]}
+    except (OSError, ValueError, KeyError):
+        old = {}
+    old.update({e["id"]: e for e in entries})
+    p.write_text(json.dumps({"updated": pd.Timestamp.now(tz="Asia/Taipei").isoformat(timespec="minutes"),
+                             "stocks": list(old.values())}, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def watchlist_ids() -> list[tuple[str, str]]:
+    """台股觀察名單：沿用 tw-semis.json（名單來自 Neon tw_watchlist）。"""
+    d = json.loads((OUT / "tw-semis.json").read_text(encoding="utf-8"))
+    return [(sid, v.get("name") or sid) for sid, v in d["stocks"].items()]
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--ticker", default="2330.TW")
+    ap.add_argument("--ticker", help="單一 Yahoo 代號（例如 2330.TW、NVDA）；省略則跑整份台股觀察名單")
+    ap.add_argument("--name", default="")
     ap.add_argument("--start", default="2025-01-01")
     ap.add_argument("--show-from", default="2025-05-01")
     ap.add_argument("--cost", type=float, default=0.585)
     a = ap.parse_args()
-    out = {"ticker": a.ticker, **build(download(a.ticker, a.start), a.show_from, a.cost)}
     OUT.mkdir(parents=True, exist_ok=True)
-    p = OUT / f"pa-demo-{a.ticker.split('.')[0]}.json"
-    p.write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
-    print(f"寫入 {p}：{len(out['bars'])} 根、{len(out['signals'])} 筆訊號、最新 {out['bars'][-1]}")
+    entries, errors = [], []
+    jobs = [(a.ticker, a.name or a.ticker)] if a.ticker else watchlist_ids()
+    for sym, name in jobs:
+        cands = [sym] if "." in sym or not sym[:1].isdigit() else [f"{sym}.TW", f"{sym}.TWO"]   # 上市找不到再試上櫃
+        for t in cands:
+            try:
+                e = _write(t, name, download(t, a.start), a.show_from, a.cost)
+                entries.append(e)
+                print(f"{t} {name}：{e['date']} 收 {e['close']}，{e['regime']}，{e['signals']} 筆訊號")
+                break
+            except Exception as ex:  # noqa: BLE001
+                last_err = f"{t}: {ex!r}"
+        else:
+            errors.append(last_err)
+            print("失敗", last_err)
+    if entries:
+        _update_index(entries)
+    if errors and not entries:
+        raise SystemExit("全部失敗：" + "; ".join(errors))
 
 
 if __name__ == "__main__":
