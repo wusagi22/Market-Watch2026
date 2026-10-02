@@ -1,9 +1,12 @@
 name: Price Action Demo Data
 
 # 產生 docs/reports/pa-demo-<代號>.json 與 pa-demo-index.json（網站「價格行為」頁的資料與選單）。
-# 每晚 TW Semis Monitor 跑完（觀察名單與日 K 都更新後）自動跑一次整份台股觀察名單；
+# 每晚 TW Semis Monitor 跑完（觀察名單與日 K 都更新後）自動跑一次整份台股觀察名單，清晨美股收盤後再跑一次（更新 ADR）；
 # 手動執行可留空跑整份名單，或填一個代號（例如 2317.TW、NVDA）加進選單。
 on:
+  # 美股收盤後（新加坡／台北 06:15，週二至週六）再跑一次，帶入 ADR（TSM 等）的最新收盤
+  schedule:
+    - cron: "15 22 * * 1-5"
   workflow_run:
     workflows: ["TW Semis Monitor"]
     types: [completed]
