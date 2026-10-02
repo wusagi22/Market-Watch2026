@@ -208,6 +208,43 @@ def test_chip_pulse_four_states_and_zero_cases():
     assert "由買轉賣超" in p["key"] and "具備高軋空潛能" in p["watch"] and "大幅接盤" in p["state"]
 
 
+def test_turnover_read_states():
+    base = [100.0] * 249
+    vol = [1_000_000] * 249
+    # 放量上漲在高檔：今日量 2.5 倍、股價創一年新高
+    df = frame(base + [104.0], vol=vol + [2_500_000])
+    r = ta.turnover_read(df, 100_000_000)
+    assert r["rate_pct"] == 2.5 and r["volume_state"] == "爆量" and r["label"] == "高檔放量換手"
+    assert r["percentile_1y"] == 100 and "一年" in r["read"]
+    # 量縮下跌
+    r = ta.turnover_read(frame(base + [99.0], vol=vol + [400_000]), 100_000_000)
+    assert r["label"] == "量縮整理"
+    assert ta.turnover_read(frame(base), None) == {}
+
+
+def test_futopt_codes_and_quadrants():
+    info = [{"code": "CDF", "type": "TaiwanFuturesDaily", "name": "台積電期貨"},
+            {"code": "QAF", "type": "TaiwanFuturesDaily", "name": "小型台積電期貨"},
+            {"code": "CDO", "type": "TaiwanOptionDaily", "name": "台積電選擇權"},
+            {"code": "NYF", "type": "TaiwanFuturesDaily", "name": "元大台灣50ETF期貨"},
+            {"code": "NYO", "type": "TaiwanOptionDaily", "name": "元大台灣50ETF選擇權"},
+            {"code": "FRF", "type": "TaiwanFuturesDaily", "name": "台達電期貨"}]
+    assert ta.futopt_codes(info, "台積電") == ("CDF", "CDO")
+    assert ta.futopt_codes(info, "元大台灣50") == ("NYF", "NYO")
+    assert ta.futopt_codes(info, "台達電") == ("FRF", None)
+    assert ta.futopt_codes(info, "奇鋐") == (None, None)
+    assert ta._oi_quadrant(True, 3)[0] == "價漲＋未平倉增：新多進場"
+    assert ta._oi_quadrant(True, -3)[0] == "價漲＋未平倉減：空單回補"
+    assert ta._oi_quadrant(False, 3)[1] == "bear"
+    assert ta._oi_quadrant(False, 0.5)[0] == "期貨未平倉持平" or "持平" in ta._oi_quadrant(False, 0.5)[0]
+
+
+def test_stock_options_illiquid():
+    rows = [{"date": "2026-10-01", "contract_date": "202610", "strike_price": 100, "call_put": cp,
+             "open_interest": 50, "trading_session": "position"} for cp in ("call", "put")]
+    assert ta.stock_options(rows)["label"] == "流動性低"
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):
