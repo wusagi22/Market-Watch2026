@@ -191,6 +191,9 @@
       .quote span { color: var(--muted); }
       .quote b { font-weight: 600; }
       .qsep { grid-column: 1 / -1; height: 10px; border: 0 !important; }
+      .qfund { margin-top: 10px; }
+      .qfund > summary { cursor: pointer; color: var(--muted); font-size: .85rem; padding: 6px 0; user-select: none; }
+      .qfund > summary:hover { color: var(--ink); }
       @media (max-width: 640px) { .quote { grid-template-columns: repeat(2, 1fr); gap: 0 18px; } }
       .rangebar { margin-top: 22px; padding-bottom: 14px; }
       .rangebar .ends { display: flex; justify-content: space-between; font-size: .8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -456,11 +459,13 @@
           cell("漲停", plain(q.limit_up, 2), "up"), cell("52W 高", plain(q.high_52w, 2), "up"), cell("漲跌", `${num(q.change, 2)}（${num(q.change_pct, 2, "%")}）`, c),
           cell("跌停", plain(q.limit_down, 2), "down"), cell("52W 低", plain(q.low_52w, 2), "down"), cell("季均量", `${plain(q.vol_avg_60d_lots)} 張`),
           ...(q.outer_volume != null ? [cell("外盤量", plain(q.outer_volume), "up"), cell("內盤量", plain(q.inner_volume), "down"), cell("外盤比", plain(q.outer_ratio_pct, 1, "%"), q.outer_ratio_pct >= 50 ? "up" : "down")] : []),
-          '<div class="qsep"></div>',
+        ].join("");
+        const fundCells = [
           cell("近四季 EPS", plain(q.eps_ttm, 2)), cell("當季 EPS", plain(q.eps_quarter, 2)), cell("毛利率", plain(q.gross_margin_pct, 2, "%")),
           cell("每股淨值", plain(q.bvps, 2)), cell("本淨比", plain(q.pbr, 2)), cell("營益率", plain(q.operating_margin_pct, 2, "%")),
           cell("年股利", plain(q.annual_dividend, 2)), cell("殖利率", plain(q.dividend_yield, 2, "%")), cell("淨利率", plain(q.net_margin_pct, 2, "%")),
         ].join("");
+        const fund = `<details class="qfund"><summary>基本面（EPS／毛利率／股利…）</summary><div class="quote">${fundCells}</div></details>`;
         const volPct = q.vol_vs_60d_pct;
         const volBar = typeof volPct === "number" ? `<div class="rangebar"><div class="ends"><span>當日量<br><b style="color:var(--ink)">${plain(q.volume_lots)}</b></span>
             <span style="text-align:right">季均量<br><b style="color:var(--ink)">${plain(q.vol_avg_60d_lots)}</b></span></div>
@@ -470,6 +475,7 @@
         return `<section class="card"><div class="card-body">
           <div class="card-head"><h3>詳細報價</h3><span class="meta">${esc(q.date)}${q.eps_quarter_date ? `｜財報 ${esc(q.eps_quarter_date)}` : ""}</span></div>
           <div class="quote">${cells}</div>
+          ${fund}
           ${orderflowBox(q.orderflow)}
           ${volBar}${rangeBar(q.low, q.high, q.close, q.open, "日低", "日高", color)}${rangeBar(q.low_52w, q.high_52w, q.close, null, "52 週低", "52 週高", color)}
           <p class="hint" style="margin:14px 0 0">${q.outer_volume != null ? "內外盤量來自富果 Fugle。" : "內外盤量尚無資料（需設定 FUGLE_API_KEY）。"}主力券商需要分點資料，免費來源沒有提供。</p>
