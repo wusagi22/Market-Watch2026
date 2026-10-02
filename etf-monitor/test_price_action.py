@@ -136,3 +136,22 @@ def test_no_edge_on_random_walk():
         r = pd.concat(parts)
         tstat = r.mean() / (r.std() / np.sqrt(len(r)))
         assert len(r) > 300 and tstat < 2, (cc, len(r), r.mean(), tstat)
+
+
+def test_decision_ladder_has_no_lookahead():
+    """決策流程在第 i 根的判讀，必須和只拿到第 i 根為止的資料時完全一樣。"""
+    import pa_decision as pdl
+    df = random_walk(n=260, seed=11)
+    full = pa.analyze(df)
+    for i in (80, 150, 220, 259):
+        part = pa.analyze(df.iloc[:i + 1])
+        assert pdl.ladder(full, i) == pdl.ladder(part, i)
+
+
+def test_decision_ladder_shape():
+    import pa_decision as pdl
+    L = pdl.ladder(pa.analyze(random_walk(seed=5)))
+    assert [s["q"] for s in L["steps"]] == ["市場狀態", "趨勢 or 區間？", "第幾次測試？", "有沒有突破？", "突破後有沒有回測？",
+                                            "回測守住還是失敗？", "形成什麼架構？", "Entry / Stop / Target"]
+    assert L["decision"]["action"] in {"LONG", "SHORT", "WAIT", "PREP_LONG", "PREP_SHORT"}
+    assert (L["plan"] is None) == (L["decision"]["action"] == "WAIT")

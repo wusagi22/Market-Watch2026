@@ -15,6 +15,7 @@ from pathlib import Path
 
 import pandas as pd
 
+import pa_decision as pdl
 import price_action as pa
 
 OUT = Path(__file__).resolve().parent.parent / "docs" / "reports"
@@ -68,7 +69,14 @@ def build(df: pd.DataFrame, show_from: str, cost_pct: float) -> dict:
                      "reg": s.regime, "r": None if rr is None else round(rr, 2),
                      "exit": None if held is None else ds(min(s.bar_index + held, n - 1))})
     closed = [s["r"] for s in sigs if s["r"] is not None]
-    return {"bars": bars, "swings": swings, "patterns": pats, "signals": sigs,
+    # 每根 K 棒當時的決策流程（游標移到哪根就看哪根的判讀）；欄位縮短以控制檔案大小
+    ladders = []
+    for i in range(first, n):
+        L = pdl.ladder(res, i)
+        ladders.append({"st": [[x["a"], x["s"]] for x in L["steps"]], "d": L["decision"], "p": L["plan"],
+                        "c": [[x["n"], x["ok"]] for x in L["checks"]], "sc": L["score"], "rw": L["rows"]})
+    return {"bars": bars, "swings": swings, "patterns": pats, "signals": sigs, "ladders": ladders,
+            "ladder_q": [x["q"] for x in pdl.ladder(res, n - 1)["steps"]], "playbook": pdl.PLAYBOOK,
             "snapshot": json.loads(json.dumps(pa.snapshot(res), default=str)),
             "eval": {"trades": len(closed), "win_rate": round(sum(x > 0 for x in closed) / len(closed), 3) if closed else None,
                      "avg_r": round(sum(closed) / len(closed), 3) if closed else None, "cost_pct": cost_pct}}
