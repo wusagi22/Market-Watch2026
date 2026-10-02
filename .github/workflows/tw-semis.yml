@@ -50,6 +50,51 @@ jobs:
       - name: Install dependencies
         run: pip install requests "pandas>=2.0" numpy yfinance "psycopg[binary]>=3.1"
 
+      - name: Probe derivatives (temporary)
+        env:
+          FINMIND_TOKEN: ${{ secrets.FINMIND_TOKEN }}
+        run: |
+          python - <<'PY'
+          import requests, os, json, collections
+          T=os.environ.get("FINMIND_TOKEN")
+          def note(t,m): print(f"::notice title={t}::{m}"[:3900])
+          def get(ds, did=None, start="2026-09-24", end=None):
+              p={"dataset":ds,"start_date":start}
+              if did: p["data_id"]=did
+              if end: p["end_date"]=end
+              try:
+                  r=requests.get("https://api.finmindtrade.com/api/v4/data",params=p,headers={"Authorization":f"Bearer {T}"},timeout=60)
+                  b=r.json(); d=b.get("data") or []
+                  return d, f"HTTP {r.status_code} st={b.get('status')} msg={str(b.get('msg'))[:80]} n={len(d)}"
+              except Exception as e: return [], f"FAIL {e}"[:200]
+          d,s=get("TaiwanFutOptDailyInfo")
+          hits=[x for x in d if any(k in str(x) for k in ("台積","鴻海","台達","川湖","奇鋐","信驊","嘉澤","世芯","0050","元大台灣50","華城","臺灣50"))]
+          note("info", s+" sample="+json.dumps(d[:3],ensure_ascii=False)+" hits="+json.dumps(hits[:30],ensure_ascii=False))
+          d,s=get("TaiwanFuturesDaily","TX","2026-09-29")
+          note("TX", s+" "+json.dumps(d[:4],ensure_ascii=False))
+          for fid in ("CDF","DHF","NYF"):
+              d,s=get("TaiwanFuturesDaily",fid,"2026-09-29")
+              note("fut "+fid, s+" "+json.dumps(d[:3],ensure_ascii=False))
+          d,s=get("TaiwanOptionDaily","TXO","2026-10-01")
+          c=collections.Counter((x.get("call_put"),x.get("trading_session")) for x in d)
+          note("TXO", s+" keys="+str(list(d[0].keys()) if d else None)+" cnt="+str(dict(c))+" "+json.dumps(d[:2],ensure_ascii=False))
+          d,s=get("TaiwanOptionDaily","CDO","2026-10-01")
+          note("CDO", s+" "+json.dumps(d[:2],ensure_ascii=False))
+          d,s=get("TaiwanFuturesInstitutionalInvestors","TX","2026-09-29")
+          note("instTX", s+" "+json.dumps(d[:6],ensure_ascii=False))
+          d,s=get("TaiwanFuturesInstitutionalInvestors","MTX","2026-10-01")
+          note("instMTX", s+" "+json.dumps(d[:3],ensure_ascii=False))
+          d,s=get("TaiwanFuturesInstitutionalInvestors","CDF","2026-10-01")
+          note("instCDF", s+" "+json.dumps(d[:3],ensure_ascii=False))
+          d,s=get("TaiwanOptionInstitutionalInvestors","TXO","2026-10-01")
+          note("instTXO", s+" "+json.dumps(d[:6],ensure_ascii=False))
+          d,s=get("TaiwanStockShareholding","2330","2026-09-29")
+          note("shareholding2330", s+" "+json.dumps(d[:2],ensure_ascii=False))
+          d,s=get("TaiwanStockShareholding","0050","2026-09-29")
+          note("shareholding0050", s+" "+json.dumps(d[:1],ensure_ascii=False))
+          PY
+          exit 1
+
       - name: Offline tests
         working-directory: etf-monitor
         run: |
