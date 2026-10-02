@@ -70,6 +70,43 @@ def fake_fetch(dataset, sid, start, token, end=None):
                 rows.append({"date": f"{nm[0]}-{nm[1]:02d}-01", "stock_id": sid, "revenue": rev,
                              "revenue_year": y, "revenue_month": m})
         return rows
+    bd = [x.date().isoformat() for x in pd.bdate_range("2026-08-20", "2026-09-30")]
+    if dataset == "TaiwanStockShareholding":
+        return [{"date": "2026-09-30", "stock_id": sid, "NumberOfSharesIssued": 25_932_370_067,
+                 "ForeignInvestmentSharesRatio": 69.19}]
+    if dataset == "TaiwanFutOptDailyInfo":
+        return [{"code": "CDF", "type": "TaiwanFuturesDaily", "name": "台積電期貨"},
+                {"code": "CDO", "type": "TaiwanOptionDaily", "name": "台積電選擇權"},
+                {"code": "ADA", "type": "TaiwanOptionDaily", "name": "台積電1000股選擇權"},
+                {"code": "QAF", "type": "TaiwanFuturesDaily", "name": "小型台積電期貨"}]
+    if dataset == "TaiwanFuturesDaily":
+        rows = []
+        for i, d in enumerate(bd):
+            for cd, k in (("202610", 1.0), ("202611", 0.1)):
+                rows.append({"date": d, "futures_id": sid, "contract_date": cd, "settlement_price": 600 + i,
+                             "close": 600 + i, "volume": 1000, "open_interest": int((20000 + 300 * i) * k), "trading_session": "position"})
+                rows.append({"date": d, "futures_id": sid, "contract_date": cd, "settlement_price": 0,
+                             "close": 600 + i, "volume": 50, "open_interest": 0, "trading_session": "after_market"})
+            rows.append({"date": d, "futures_id": sid, "contract_date": "202610/202611", "settlement_price": 0,
+                         "close": 1, "volume": 5, "open_interest": 999, "trading_session": "position"})
+        return rows
+    if dataset == "TaiwanFuturesInstitutionalInvestors":
+        return [{"date": d, "futures_id": sid, "institutional_investors": who,
+                 "long_open_interest_balance_volume": lo + i * 100, "short_open_interest_balance_volume": sh}
+                for i, d in enumerate(bd) for who, lo, sh in (("外資", 10000, 80000), ("投信", 70000, 3000), ("自營商", 3000, 4000))]
+    if dataset == "TaiwanOptionDaily":
+        days_ = [end] if end else bd[-10:]
+        rows = []
+        for d in days_:
+            for k in (550, 600, 650):
+                for cp, oi in (("call", 1000 if k == 650 else 300), ("put", 1500 if k == 550 else 200)):
+                    rows.append({"date": d, "option_id": sid, "contract_date": "202610", "strike_price": k,
+                                 "call_put": cp, "open_interest": oi, "volume": 10, "settlement_price": 5, "trading_session": "position"})
+        return rows
+    if dataset == "TaiwanOptionInstitutionalInvestors":
+        return [{"date": "2026-09-30", "option_id": sid, "call_put": cp, "institutional_investors": who,
+                 "long_open_interest_balance_volume": lo, "short_open_interest_balance_volume": sh}
+                for who in ("外資", "自營商") for cp, lo, sh in (("買權", 12000, 10000), ("賣權", 6000, 7000))]
     raise ValueError(dataset)
 
 
@@ -132,15 +169,30 @@ def test_run():
     assert inst["label"] == "外資" and inst["dod"] == inst["today"] - inst["yesterday"]
     assert {r["label"] for r in s["compare"]["margin"]["rows"]} == {"融資餘額", "融券餘額", "券資比(%)"}
     assert s["analysis"]["overall"] in ("偏多", "中性", "偏空")
+    tv = s["turnover"]
+    assert tv["shares_issued"] == 25_932_370_067 and tv["foreign_ratio_pct"] == 69.19
+    assert abs(tv["rate_pct"] - (30_000_000 + 1000 * (len(pd.bdate_range("2023-08-01", "2026-09-30")) - 1)) / 25_932_370_067 * 100) < 0.001
+    fo = s["futopt"]
+    assert fo["futures_code"] == "CDF" and fo["options_code"] == "CDO"
+    fu = fo["futures"]
+    assert fu["oi"] == 20000 + 300 * 29 + int((20000 + 300 * 29) * 0.1)   # 價差組合與盤後不計入
+    assert fu["near_contract"] == "202610" and fu["label"] == "價跌＋未平倉增：新空進場"   # 模擬現貨當日收跌
+    assert fu["basis"] == round(629 - fu["spot"], 2) and "正價差" in fu["read"]
+    op = fo["options"]
+    assert op["call_max_strike"] == 650 and op["put_max_strike"] == 550 and op["pc_ratio"] == round(1900 / 1600, 2)
+    mk = r["market"]
+    assert mk["tx"]["oi"] == fu["oi"] and mk["txo"]["pc_ratio"] == round(1900 / 1600, 2)
+    assert mk["tx_inst"]["rows"][0] == {"who": "外資", "net": 10000 + 2900 - 80000, "chg_1d": 100, "chg_5d": 500}
+    assert any(x["area"] == "外資選擇權" and "偏多佈局" in x["text"] for x in mk["read"])
     json.dumps(r, ensure_ascii=False)
     print(t.to_markdown(r))
 
 
 def test_dataset_failure_is_isolated():
-    def flaky(dataset, *a):
+    def flaky(dataset, *a, **k):
         if dataset == "TaiwanStockMarginPurchaseShortSale":
             raise RuntimeError("boom")
-        return fake_fetch(dataset, *a)
+        return fake_fetch(dataset, *a, **k)
     r = t.run(["2330"], None, today=date(2026, 9, 30), fetcher=flaky, yahoo=fake_yahoo, intraday_fetch=fake_intraday, **CNYES)
     assert r["stocks"]["2330"]["margin"] == {}
     assert r["stocks"]["2330"]["revenue"]
