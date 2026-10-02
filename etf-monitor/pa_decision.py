@@ -175,6 +175,7 @@ def ladder(res: dict, i: int | None = None) -> dict:
     # 8. 決策 + Entry / Stop / Target
     def plan(side, entry, stop):
         risk = (entry - stop) * side
+        entry, stop, risk = float(entry), float(stop), float(risk)
         return {"entry": round(entry, 2), "stop": round(stop, 2), "target": round(entry + side * p["rr"] * risk, 2),
                 "risk_atr": round(risk / atr, 2), "rr": f"1 : {p['rr']:g}"}
 
@@ -227,6 +228,8 @@ def ladder(res: dict, i: int | None = None) -> dict:
             {"n": "訊號棒收在有利的一端", "ok": (float(r["close_pos"]) if side == 1 else 1 - float(r["close_pos"])) >= 0.5},
             {"n": "停損 ≤ 2.5 ATR", "ok": None if not the_plan else the_plan["risk_atr"] <= p["max_risk_atr"]},
         ]
+    for x in checks:                     # numpy.bool_ → bool，才能寫成 JSON
+        x["ok"] = None if x["ok"] is None else bool(x["ok"])
     met = [x for x in checks if x["ok"] is not None]
     fails = [x["n"].split("：")[0].split("（")[0] for x in met if not x["ok"]]
     if decision["action"].startswith("PREP") and len(fails) >= 2:     # 條件不足就不掛單：寧可錯過，不要勉強
