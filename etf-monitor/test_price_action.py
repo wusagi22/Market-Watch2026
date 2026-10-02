@@ -115,3 +115,24 @@ def test_evaluate_same_bar_stop_is_loss():
         f.iloc[t, f.columns.get_loc("high")] = sig["stop"].iat[0] + 1
     ev = pa.evaluate({**res, "features": f, "signals": sig})
     assert ev["trades"] == 1 and ev["avg_r"] == -1.0
+
+
+def test_no_edge_on_random_walk():
+    """沒有漂移的隨機漫步不可能有優勢：若某個濾網在這裡顯著賺錢，代表它偷看了未來。"""
+    rs = {False: [], True: []}
+    for seed in range(5):
+        rng = np.random.default_rng(seed)
+        n = 2500
+        c = 100 * np.exp(np.cumsum(rng.normal(0, 0.015, n)))
+        o = np.r_[c[0], c[:-1]] * (1 + rng.normal(0, 0.003, n))
+        df = pd.DataFrame({"open": o, "high": np.maximum(o, c) * (1 + np.abs(rng.normal(0, 0.006, n))),
+                           "low": np.minimum(o, c) * (1 - np.abs(rng.normal(0, 0.006, n))), "close": c},
+                          index=pd.bdate_range("2010-01-01", periods=n))
+        res = pa.analyze(df)
+        for cc in (False, True):
+            ev = pa.evaluate(res, close_confirm=cc, return_trades=True)
+            rs[cc].append(ev["trade_list"]["r"])
+    for cc, parts in rs.items():
+        r = pd.concat(parts)
+        tstat = r.mean() / (r.std() / np.sqrt(len(r)))
+        assert len(r) > 300 and tstat < 2, (cc, len(r), r.mean(), tstat)
