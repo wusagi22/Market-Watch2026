@@ -1,6 +1,6 @@
 {
-  "generated_at_tw": "2026-10-02T09:38:34+08:00",
-  "updatedAt": "2026-10-02 09:38 (台北)",
+  "generated_at_tw": "2026-10-02T10:20:33+08:00",
+  "updatedAt": "2026-10-02 10:20 (台北)",
   "source": "FinMind（含期交所期權）, Yahoo Finance",
   "stocks": {
     "2330": {
@@ -3412,8 +3412,8 @@
         "symbol": "TSM",
         "date": "2026-10-02",
         "adr_close": 459.2,
-        "fx": 31.903,
-        "premium_pct": 16.73,
+        "fx": 31.904,
+        "premium_pct": 16.74,
         "premium_avg_120d": 13.79,
         "history": [
           {
@@ -3654,7 +3654,7 @@
           },
           {
             "t": "2026-10-02",
-            "p": 16.73
+            "p": 16.74
           }
         ]
       },
@@ -4161,6 +4161,153 @@
           "read": "P/C 未平倉比 0.5（前日 0.75）。買權最大未平倉在 2700（壓力）、賣權最大未平倉在 2450（支撐）。"
         }
       },
+      "structure": {
+        "close": 2510.0,
+        "support": {
+          "name": "20 日前高",
+          "price": 2510.0
+        },
+        "resistance": {
+          "name": "上方套牢區",
+          "price": 2513.81
+        },
+        "dist_support_pct": 0.0,
+        "levels": [
+          {
+            "name": "上方套牢區",
+            "price": 2513.81
+          },
+          {
+            "name": "20 日前高",
+            "price": 2510.0
+          },
+          {
+            "name": "60 日前高",
+            "price": 2510.0
+          },
+          {
+            "name": "月線 MA20",
+            "price": 2442.5
+          },
+          {
+            "name": "季線 MA60",
+            "price": 2403.42
+          },
+          {
+            "name": "成本密集區（HVN）",
+            "price": 2400.81
+          },
+          {
+            "name": "20 日前低",
+            "price": 2375.0
+          },
+          {
+            "name": "成交密集下緣",
+            "price": 2231.31
+          },
+          {
+            "name": "60 日前低",
+            "price": 2180.0
+          }
+        ],
+        "turnover_rel": 0.93,
+        "test": {
+          "state": "支撐附近換手正常",
+          "tone": "neutral",
+          "text": "距20 日前高 2,510.00 僅 0.0%，換手 0.9 倍在 1.5 倍規則內。",
+          "rule_ok": true,
+          "rule": "回測支撐時換手 ≤ 20 日均 1.5 倍；> 2 倍須等後續一個交易日確認"
+        },
+        "oi_map": {
+          "date": "2026-10-01",
+          "month": "202610",
+          "total_oi": 470,
+          "spot": 2510.0,
+          "next_expiry": "2026-10-07",
+          "days_to_expiry": 6,
+          "illiquid": true,
+          "put_band": [
+            {
+              "strike": 2450.0,
+              "oi": 51,
+              "chg": 0,
+              "chg_pct": 0.0,
+              "dist_pct": -2.39,
+              "trend": "持平",
+              "far": false
+            },
+            {
+              "strike": 2400.0,
+              "oi": 29,
+              "chg": 3,
+              "chg_pct": 11.5,
+              "dist_pct": -4.38,
+              "trend": "增加中",
+              "far": false
+            },
+            {
+              "strike": 2500.0,
+              "oi": 27,
+              "chg": 1,
+              "chg_pct": 3.8,
+              "dist_pct": -0.4,
+              "trend": "增加中",
+              "far": false
+            }
+          ],
+          "call_band": [
+            {
+              "strike": 2700.0,
+              "oi": 124,
+              "chg": 81,
+              "chg_pct": 188.4,
+              "dist_pct": 7.57,
+              "trend": "增加中",
+              "far": false
+            },
+            {
+              "strike": 2650.0,
+              "oi": 82,
+              "chg": 45,
+              "chg_pct": 121.6,
+              "dist_pct": 5.58,
+              "trend": "增加中",
+              "far": false
+            },
+            {
+              "strike": 2550.0,
+              "oi": 25,
+              "chg": 0,
+              "chg_pct": 0.0,
+              "dist_pct": 1.59,
+              "trend": "持平",
+              "far": false
+            }
+          ]
+        },
+        "confluence": [],
+        "matrix": [
+          {
+            "cond": "支撐附近換手不失控、價格守住（無期權佐證）",
+            "judge": "偏正面",
+            "action": "等 K 棒收回與回測不破後再進場",
+            "tone": "bull"
+          },
+          {
+            "cond": "上方 Call OI 密集在 2550（+1.6%）",
+            "judge": "上方空間有限",
+            "action": "降低倉位或等突破壓力",
+            "tone": "neutral"
+          },
+          {
+            "cond": "Put OI 支撐帶與現貨支撐不重合",
+            "judge": "訊號分歧",
+            "action": "以現貨結構優先，降低信心",
+            "tone": "neutral"
+          }
+        ],
+        "note": "換手與期權 OI 是背景風險與位置驗證，不是進場訊號；進場仍看 K 棒收回、回測不破、VWAP 與主動買盤。"
+      },
       "compare": {
         "institutional": {
           "date": "2026-10-01",
@@ -4444,19 +4591,19 @@
           {
             "anchor": "60 日低點",
             "since": "2026-07-29",
-            "vwap": 2399.26,
-            "close_vs_pct": 4.62
+            "vwap": 2399.59,
+            "close_vs_pct": 4.6
           },
           {
             "anchor": "60 日高點",
             "since": "2026-10-02",
-            "vwap": 2503.98,
-            "close_vs_pct": 0.24
+            "vwap": 2501.36,
+            "close_vs_pct": 0.35
           },
           {
             "anchor": "60 日起點",
             "since": "2026-07-09",
-            "vwap": 2386.75,
+            "vwap": 2386.94,
             "close_vs_pct": 5.16
           }
         ],
@@ -8744,6 +8891,75 @@
         "options_code": null,
         "futures": {}
       },
+      "structure": {
+        "close": 94.0,
+        "support": {
+          "name": "20 日前高",
+          "price": 93.9
+        },
+        "resistance": {
+          "name": "上方套牢區",
+          "price": 110.62
+        },
+        "dist_support_pct": 0.11,
+        "levels": [
+          {
+            "name": "60 日前高",
+            "price": 112.5
+          },
+          {
+            "name": "上方套牢區",
+            "price": 110.62
+          },
+          {
+            "name": "20 日前高",
+            "price": 93.9
+          },
+          {
+            "name": "成本密集區（HVN）",
+            "price": 87.69
+          },
+          {
+            "name": "季線 MA60",
+            "price": 86.74
+          },
+          {
+            "name": "月線 MA20",
+            "price": 85.25
+          },
+          {
+            "name": "成交密集下緣",
+            "price": 84.42
+          },
+          {
+            "name": "20 日前低",
+            "price": 81.5
+          },
+          {
+            "name": "60 日前低",
+            "price": 70.5
+          }
+        ],
+        "turnover_rel": 4.15,
+        "test": {
+          "state": "爆量後收回支撐",
+          "tone": "neutral",
+          "text": "盤中跌破季線 MA60 86.74 後收回，換手為 20 日均 4.2 倍：可能是洗盤或承接，需等後續不破今日低點 85.80。",
+          "rule_ok": false,
+          "rule": "回測支撐時換手 ≤ 20 日均 1.5 倍；> 2 倍須等後續一個交易日確認"
+        },
+        "oi_map": {},
+        "confluence": [],
+        "matrix": [
+          {
+            "cond": "盤中跌破後爆量收回",
+            "judge": "可能破底翻",
+            "action": "右側確認（不破 85.80）後小倉",
+            "tone": "neutral"
+          }
+        ],
+        "note": "換手與期權 OI 是背景風險與位置驗證，不是進場訊號；進場仍看 K 棒收回、回測不破、VWAP 與主動買盤。"
+      },
       "compare": {
         "institutional": {
           "date": "2026-10-01",
@@ -9013,20 +9229,20 @@
           {
             "anchor": "60 日低點",
             "since": "2026-07-30",
-            "vwap": 84.87,
-            "close_vs_pct": 10.76
+            "vwap": 85.0,
+            "close_vs_pct": 10.59
           },
           {
             "anchor": "60 日高點",
             "since": "2026-07-09",
-            "vwap": 84.42,
-            "close_vs_pct": 11.34
+            "vwap": 84.53,
+            "close_vs_pct": 11.21
           },
           {
             "anchor": "60 日起點",
             "since": "2026-07-09",
-            "vwap": 84.42,
-            "close_vs_pct": 11.34
+            "vwap": 84.53,
+            "close_vs_pct": 11.21
           }
         ],
         "avwap_above": 3,
@@ -13017,8 +13233,8 @@
         "turnover_100m": 40.33,
         "avg_price": 11889.39,
         "amplitude_pct": 4.23,
-        "limit_up": 13015.0,
-        "limit_down": 10655.0,
+        "limit_up": 13260,
+        "limit_down": 10850,
         "high_52w": 15085.0,
         "low_52w": 2875.0,
         "vol_avg_60d_lots": 567,
@@ -13483,6 +13699,75 @@
           ]
         }
       },
+      "structure": {
+        "close": 11835.0,
+        "support": {
+          "name": "20 日前低",
+          "price": 11665.0
+        },
+        "resistance": {
+          "name": "月線 MA20",
+          "price": 12571.75
+        },
+        "dist_support_pct": 1.46,
+        "levels": [
+          {
+            "name": "60 日前高",
+            "price": 15085.0
+          },
+          {
+            "name": "20 日前高",
+            "price": 14740.0
+          },
+          {
+            "name": "上方套牢區",
+            "price": 14050.75
+          },
+          {
+            "name": "月線 MA20",
+            "price": 12571.75
+          },
+          {
+            "name": "20 日前低",
+            "price": 11665.0
+          },
+          {
+            "name": "季線 MA60",
+            "price": 11238.58
+          },
+          {
+            "name": "60 日前低",
+            "price": 6840.0
+          },
+          {
+            "name": "成本密集區（HVN）",
+            "price": 4003.75
+          },
+          {
+            "name": "成交密集下緣",
+            "price": 3412.75
+          }
+        ],
+        "turnover_rel": 0.75,
+        "test": {
+          "state": "接近支撐、量縮",
+          "tone": "neutral",
+          "text": "距20 日前低 11,665.00 僅 1.5%，換手僅 20 日均 0.8 倍：賣壓可能衰竭，但也可能缺乏承接。",
+          "rule_ok": true,
+          "rule": "回測支撐時換手 ≤ 20 日均 1.5 倍；> 2 倍須等後續一個交易日確認"
+        },
+        "oi_map": {},
+        "confluence": [],
+        "matrix": [
+          {
+            "cond": "支撐附近換手不失控、價格守住（無期權佐證）",
+            "judge": "偏正面",
+            "action": "等 K 棒收回與回測不破後再進場",
+            "tone": "bull"
+          }
+        ],
+        "note": "換手與期權 OI 是背景風險與位置驗證，不是進場訊號；進場仍看 K 棒收回、回測不破、VWAP 與主動買盤。"
+      },
       "compare": {
         "institutional": {
           "date": "2026-10-01",
@@ -13714,20 +13999,20 @@
           {
             "anchor": "60 日低點",
             "since": "2026-07-29",
-            "vwap": 12353.95,
-            "close_vs_pct": -4.2
+            "vwap": 12359.75,
+            "close_vs_pct": -4.25
           },
           {
             "anchor": "60 日高點",
             "since": "2026-08-18",
-            "vwap": 13339.68,
-            "close_vs_pct": -11.28
+            "vwap": 13328.27,
+            "close_vs_pct": -11.2
           },
           {
             "anchor": "60 日起點",
             "since": "2026-07-09",
-            "vwap": 11124.87,
-            "close_vs_pct": 6.38
+            "vwap": 11131.35,
+            "close_vs_pct": 6.32
           }
         ],
         "avwap_above": 1,
@@ -18144,6 +18429,75 @@
           ]
         }
       },
+      "structure": {
+        "close": 1905.0,
+        "support": {
+          "name": "成本密集區（HVN）",
+          "price": 1787.5
+        },
+        "resistance": {
+          "name": "上方套牢區",
+          "price": 1932.5
+        },
+        "dist_support_pct": 6.57,
+        "levels": [
+          {
+            "name": "60 日前高",
+            "price": 2135.0
+          },
+          {
+            "name": "20 日前高",
+            "price": 1965.0
+          },
+          {
+            "name": "上方套牢區",
+            "price": 1932.5
+          },
+          {
+            "name": "成本密集區（HVN）",
+            "price": 1787.5
+          },
+          {
+            "name": "月線 MA20",
+            "price": 1784.75
+          },
+          {
+            "name": "季線 MA60",
+            "price": 1775.67
+          },
+          {
+            "name": "成交密集下緣",
+            "price": 1642.5
+          },
+          {
+            "name": "20 日前低",
+            "price": 1560.0
+          },
+          {
+            "name": "60 日前低",
+            "price": 1425.0
+          }
+        ],
+        "turnover_rel": 0.51,
+        "test": {
+          "state": "未在支撐附近",
+          "tone": "neutral",
+          "text": "距最近支撐成本密集區（HVN） 1,787.50 還有 6.6%；距壓力上方套牢區 1,932.50 1.4%。",
+          "rule_ok": true,
+          "rule": "回測支撐時換手 ≤ 20 日均 1.5 倍；> 2 倍須等後續一個交易日確認"
+        },
+        "oi_map": {},
+        "confluence": [],
+        "matrix": [
+          {
+            "cond": "沒有符合的組合",
+            "judge": "無明確訊號",
+            "action": "以現貨結構與盤中確認為主",
+            "tone": "neutral"
+          }
+        ],
+        "note": "換手與期權 OI 是背景風險與位置驗證，不是進場訊號；進場仍看 K 棒收回、回測不破、VWAP 與主動買盤。"
+      },
       "compare": {
         "institutional": {
           "date": "2026-10-01",
@@ -18307,13 +18661,6 @@
           "summary": "",
           "link": "https://news.cnyes.com/news/id/6617763",
           "source": "鉅亨網"
-        },
-        {
-          "date": "09-29 14:41",
-          "title": "〈台股盤後〉節後補跌392點  油價、美債殖利率雙擊痛失4萬8及5日線",
-          "summary": "台股29日連假後補跌，終場跌392.64點或0.82%，收47,631.96點，失守4萬8千點與5日線，成交量7,850.39億元。 台積電收平盤2,475元；聯發科重跌7.1%，台達電跌3.93%，電子權值股承壓。 油價上揚帶動塑化股走強",
-          "link": "https://news.cnyes.com/news/id/6617697",
-          "source": "鉅亨網"
         }
       ],
       "news": [
@@ -18427,20 +18774,20 @@
           {
             "anchor": "60 日低點",
             "since": "2026-07-29",
-            "vwap": 1747.54,
-            "close_vs_pct": 9.01
+            "vwap": 1748.08,
+            "close_vs_pct": 8.98
           },
           {
             "anchor": "60 日高點",
             "since": "2026-08-17",
-            "vwap": 1785.3,
-            "close_vs_pct": 6.7
+            "vwap": 1785.74,
+            "close_vs_pct": 6.68
           },
           {
             "anchor": "60 日起點",
             "since": "2026-07-09",
-            "vwap": 1751.81,
-            "close_vs_pct": 8.74
+            "vwap": 1752.23,
+            "close_vs_pct": 8.72
           }
         ],
         "avwap_above": 3,
@@ -22723,6 +23070,75 @@
         "futures_code": null,
         "options_code": null
       },
+      "structure": {
+        "close": 62.3,
+        "support": {
+          "name": "月線 MA20",
+          "price": 62.12
+        },
+        "resistance": {
+          "name": "季線 MA60",
+          "price": 64.38
+        },
+        "dist_support_pct": 0.29,
+        "levels": [
+          {
+            "name": "上方套牢區",
+            "price": 89.13
+          },
+          {
+            "name": "60 日前高",
+            "price": 75.3
+          },
+          {
+            "name": "20 日前高",
+            "price": 66.8
+          },
+          {
+            "name": "季線 MA60",
+            "price": 64.38
+          },
+          {
+            "name": "月線 MA20",
+            "price": 62.12
+          },
+          {
+            "name": "成本密集區（HVN）",
+            "price": 62.06
+          },
+          {
+            "name": "成交密集下緣",
+            "price": 62.06
+          },
+          {
+            "name": "20 日前低",
+            "price": 60.7
+          },
+          {
+            "name": "60 日前低",
+            "price": 59.8
+          }
+        ],
+        "turnover_rel": 1.06,
+        "test": {
+          "state": "回測支撐守住",
+          "tone": "bull",
+          "text": "盤中回測月線 MA20 62.12 後收回，換手 1.1 倍未失控，支撐初步有效。",
+          "rule_ok": true,
+          "rule": "回測支撐時換手 ≤ 20 日均 1.5 倍；> 2 倍須等後續一個交易日確認"
+        },
+        "oi_map": {},
+        "confluence": [],
+        "matrix": [
+          {
+            "cond": "支撐附近換手不失控、價格守住（無期權佐證）",
+            "judge": "偏正面",
+            "action": "等 K 棒收回與回測不破後再進場",
+            "tone": "bull"
+          }
+        ],
+        "note": "換手與期權 OI 是背景風險與位置驗證，不是進場訊號；進場仍看 K 棒收回、回測不破、VWAP 與主動買盤。"
+      },
       "compare": {
         "institutional": {
           "date": "2026-10-01",
@@ -22942,13 +23358,13 @@
             "anchor": "60 日高點",
             "since": "2026-07-09",
             "vwap": 64.69,
-            "close_vs_pct": -3.7
+            "close_vs_pct": -3.69
           },
           {
             "anchor": "60 日起點",
             "since": "2026-07-09",
-            "vwap": 64.77,
-            "close_vs_pct": -3.81
+            "vwap": 64.76,
+            "close_vs_pct": -3.8
           }
         ],
         "avwap_above": 0,
@@ -27204,6 +27620,75 @@
           ]
         }
       },
+      "structure": {
+        "close": 3510.0,
+        "support": {
+          "name": "月線 MA20",
+          "price": 3374.25
+        },
+        "resistance": {
+          "name": "上方套牢區",
+          "price": 3540.56
+        },
+        "dist_support_pct": 4.02,
+        "levels": [
+          {
+            "name": "20 日前高",
+            "price": 3600.0
+          },
+          {
+            "name": "60 日前高",
+            "price": 3600.0
+          },
+          {
+            "name": "上方套牢區",
+            "price": 3540.56
+          },
+          {
+            "name": "月線 MA20",
+            "price": 3374.25
+          },
+          {
+            "name": "20 日前低",
+            "price": 3100.0
+          },
+          {
+            "name": "季線 MA60",
+            "price": 2905.83
+          },
+          {
+            "name": "成本密集區（HVN）",
+            "price": 2431.06
+          },
+          {
+            "name": "成交密集下緣",
+            "price": 2272.56
+          },
+          {
+            "name": "60 日前低",
+            "price": 2015.0
+          }
+        ],
+        "turnover_rel": 1.09,
+        "test": {
+          "state": "回測支撐守住",
+          "tone": "bull",
+          "text": "盤中回測月線 MA20 3,374.25 後收回，換手 1.1 倍未失控，支撐初步有效。",
+          "rule_ok": true,
+          "rule": "回測支撐時換手 ≤ 20 日均 1.5 倍；> 2 倍須等後續一個交易日確認"
+        },
+        "oi_map": {},
+        "confluence": [],
+        "matrix": [
+          {
+            "cond": "支撐附近換手不失控、價格守住（無期權佐證）",
+            "judge": "偏正面",
+            "action": "等 K 棒收回與回測不破後再進場",
+            "tone": "bull"
+          }
+        ],
+        "note": "換手與期權 OI 是背景風險與位置驗證，不是進場訊號；進場仍看 K 棒收回、回測不破、VWAP 與主動買盤。"
+      },
       "compare": {
         "institutional": {
           "date": "2026-10-01",
@@ -27480,20 +27965,20 @@
           {
             "anchor": "60 日低點",
             "since": "2026-07-14",
-            "vwap": 2903.97,
-            "close_vs_pct": 20.87
+            "vwap": 2905.92,
+            "close_vs_pct": 20.79
           },
           {
             "anchor": "60 日高點",
             "since": "2026-09-24",
-            "vwap": 3441.85,
-            "close_vs_pct": 1.98
+            "vwap": 3442.92,
+            "close_vs_pct": 1.95
           },
           {
             "anchor": "60 日起點",
             "since": "2026-07-09",
-            "vwap": 2880.22,
-            "close_vs_pct": 21.87
+            "vwap": 2882.06,
+            "close_vs_pct": 21.79
           }
         ],
         "avwap_above": 3,
@@ -31957,6 +32442,75 @@
           ]
         }
       },
+      "structure": {
+        "close": 2555.0,
+        "support": {
+          "name": "月線 MA20",
+          "price": 2158.5
+        },
+        "resistance": {
+          "name": "20 日前高",
+          "price": 2685.0
+        },
+        "dist_support_pct": 18.37,
+        "levels": [
+          {
+            "name": "上方套牢區",
+            "price": 2728.44
+          },
+          {
+            "name": "20 日前高",
+            "price": 2685.0
+          },
+          {
+            "name": "60 日前高",
+            "price": 2685.0
+          },
+          {
+            "name": "月線 MA20",
+            "price": 2158.5
+          },
+          {
+            "name": "季線 MA60",
+            "price": 2122.92
+          },
+          {
+            "name": "成本密集區（HVN）",
+            "price": 2099.06
+          },
+          {
+            "name": "成交密集下緣",
+            "price": 1933.44
+          },
+          {
+            "name": "20 日前低",
+            "price": 1810.0
+          },
+          {
+            "name": "60 日前低",
+            "price": 1685.0
+          }
+        ],
+        "turnover_rel": 0.9,
+        "test": {
+          "state": "未在支撐附近",
+          "tone": "neutral",
+          "text": "距最近支撐月線 MA20 2,158.50 還有 18.4%；距壓力20 日前高 2,685.00 5.1%。",
+          "rule_ok": true,
+          "rule": "回測支撐時換手 ≤ 20 日均 1.5 倍；> 2 倍須等後續一個交易日確認"
+        },
+        "oi_map": {},
+        "confluence": [],
+        "matrix": [
+          {
+            "cond": "沒有符合的組合",
+            "judge": "無明確訊號",
+            "action": "以現貨結構與盤中確認為主",
+            "tone": "neutral"
+          }
+        ],
+        "note": "換手與期權 OI 是背景風險與位置驗證，不是進場訊號；進場仍看 K 棒收回、回測不破、VWAP 與主動買盤。"
+      },
       "compare": {
         "institutional": {
           "date": "2026-10-01",
@@ -32226,20 +32780,20 @@
           {
             "anchor": "60 日低點",
             "since": "2026-07-20",
-            "vwap": 2190.87,
-            "close_vs_pct": 16.62
+            "vwap": 2191.31,
+            "close_vs_pct": 16.6
           },
           {
             "anchor": "60 日高點",
             "since": "2026-09-30",
-            "vwap": 2599.13,
-            "close_vs_pct": -1.7
+            "vwap": 2600.82,
+            "close_vs_pct": -1.76
           },
           {
             "anchor": "60 日起點",
             "since": "2026-07-09",
-            "vwap": 2164.05,
-            "close_vs_pct": 18.07
+            "vwap": 2164.46,
+            "close_vs_pct": 18.04
           }
         ],
         "avwap_above": 2,
@@ -36704,6 +37258,75 @@
           ]
         }
       },
+      "structure": {
+        "close": 2080.0,
+        "support": {
+          "name": "季線 MA60",
+          "price": 2076.17
+        },
+        "resistance": {
+          "name": "上方套牢區",
+          "price": 2089.44
+        },
+        "dist_support_pct": 0.18,
+        "levels": [
+          {
+            "name": "20 日前高",
+            "price": 2540.0
+          },
+          {
+            "name": "60 日前高",
+            "price": 2540.0
+          },
+          {
+            "name": "月線 MA20",
+            "price": 2185.5
+          },
+          {
+            "name": "上方套牢區",
+            "price": 2089.44
+          },
+          {
+            "name": "季線 MA60",
+            "price": 2076.17
+          },
+          {
+            "name": "成本密集區（HVN）",
+            "price": 2009.56
+          },
+          {
+            "name": "20 日前低",
+            "price": 1955.0
+          },
+          {
+            "name": "成交密集下緣",
+            "price": 1849.81
+          },
+          {
+            "name": "60 日前低",
+            "price": 1730.0
+          }
+        ],
+        "turnover_rel": 1.1,
+        "test": {
+          "state": "跌破支撐",
+          "tone": "bear",
+          "text": "收盤 2,080.00 跌破上方套牢區 2,089.44；換手未失控，觀察能否迅速站回。",
+          "rule_ok": true,
+          "rule": "回測支撐時換手 ≤ 20 日均 1.5 倍；> 2 倍須等後續一個交易日確認"
+        },
+        "oi_map": {},
+        "confluence": [],
+        "matrix": [
+          {
+            "cond": "沒有符合的組合",
+            "judge": "無明確訊號",
+            "action": "以現貨結構與盤中確認為主",
+            "tone": "neutral"
+          }
+        ],
+        "note": "換手與期權 OI 是背景風險與位置驗證，不是進場訊號；進場仍看 K 棒收回、回測不破、VWAP 與主動買盤。"
+      },
       "compare": {
         "institutional": {
           "date": "2026-10-01",
@@ -36973,20 +37596,20 @@
           {
             "anchor": "60 日低點",
             "since": "2026-07-14",
-            "vwap": 2093.53,
-            "close_vs_pct": -0.65
+            "vwap": 2094.42,
+            "close_vs_pct": -0.69
           },
           {
             "anchor": "60 日高點",
             "since": "2026-09-22",
-            "vwap": 2233.18,
-            "close_vs_pct": -6.86
+            "vwap": 2230.94,
+            "close_vs_pct": -6.77
           },
           {
             "anchor": "60 日起點",
             "since": "2026-07-09",
-            "vwap": 2082.54,
-            "close_vs_pct": -0.12
+            "vwap": 2083.44,
+            "close_vs_pct": -0.17
           }
         ],
         "avwap_above": 0,
@@ -41357,6 +41980,162 @@
           "read": "P/C 未平倉比 1.24（前日 1.08）。買權最大未平倉在 120（壓力）、賣權最大未平倉在 92.5（支撐）。"
         }
       },
+      "structure": {
+        "close": 112.9,
+        "support": {
+          "name": "月線 MA20",
+          "price": 109.46
+        },
+        "resistance": {
+          "name": "上方套牢區",
+          "price": 113.33
+        },
+        "dist_support_pct": 3.14,
+        "levels": [
+          {
+            "name": "20 日前高",
+            "price": 113.75
+          },
+          {
+            "name": "60 日前高",
+            "price": 113.75
+          },
+          {
+            "name": "上方套牢區",
+            "price": 113.33
+          },
+          {
+            "name": "月線 MA20",
+            "price": 109.46
+          },
+          {
+            "name": "成本密集區（HVN）",
+            "price": 106.57
+          },
+          {
+            "name": "20 日前低",
+            "price": 105.85
+          },
+          {
+            "name": "季線 MA60",
+            "price": 105.58
+          },
+          {
+            "name": "成交密集下緣",
+            "price": 93.05
+          },
+          {
+            "name": "60 日前低",
+            "price": 91.8
+          }
+        ],
+        "turnover_rel": 0.76,
+        "test": {
+          "state": "未在支撐附近",
+          "tone": "neutral",
+          "text": "距最近支撐月線 MA20 109.46 還有 3.1%；距壓力上方套牢區 113.33 0.4%。",
+          "rule_ok": true,
+          "rule": "回測支撐時換手 ≤ 20 日均 1.5 倍；> 2 倍須等後續一個交易日確認"
+        },
+        "oi_map": {
+          "date": "2026-10-01",
+          "month": "202610",
+          "total_oi": 511,
+          "spot": 112.9,
+          "next_expiry": "2026-10-21",
+          "days_to_expiry": 20,
+          "illiquid": false,
+          "put_band": [
+            {
+              "strike": 92.5,
+              "oi": 105,
+              "chg": 0,
+              "chg_pct": 0.0,
+              "dist_pct": -18.07,
+              "trend": "持平",
+              "far": true
+            },
+            {
+              "strike": 100.0,
+              "oi": 53,
+              "chg": 0,
+              "chg_pct": 0.0,
+              "dist_pct": -11.43,
+              "trend": "持平",
+              "far": true
+            },
+            {
+              "strike": 105.0,
+              "oi": 42,
+              "chg": 0,
+              "chg_pct": 0.0,
+              "dist_pct": -7.0,
+              "trend": "持平",
+              "far": false
+            }
+          ],
+          "call_band": [
+            {
+              "strike": 120.0,
+              "oi": 122,
+              "chg": 0,
+              "chg_pct": 0.0,
+              "dist_pct": 6.29,
+              "trend": "持平",
+              "far": false
+            },
+            {
+              "strike": 115.0,
+              "oi": 86,
+              "chg": 0,
+              "chg_pct": 0.0,
+              "dist_pct": 1.86,
+              "trend": "持平",
+              "far": false
+            },
+            {
+              "strike": 125.0,
+              "oi": 3,
+              "chg": 0,
+              "chg_pct": 0.0,
+              "dist_pct": 10.72,
+              "trend": "持平",
+              "far": true
+            }
+          ]
+        },
+        "confluence": [
+          {
+            "role": "支撐",
+            "strike": 105.0,
+            "levels": [
+              "20 日前低",
+              "季線 MA60",
+              "成本密集區（HVN）"
+            ],
+            "text": "Put OI 105 與20 日前低、季線 MA60、成本密集區（HVN）重合（支撐共振）"
+          },
+          {
+            "role": "壓力",
+            "strike": 115.0,
+            "levels": [
+              "20 日前高",
+              "60 日前高",
+              "上方套牢區"
+            ],
+            "text": "Call OI 115 與20 日前高、60 日前高、上方套牢區重合（壓力共振）"
+          }
+        ],
+        "matrix": [
+          {
+            "cond": "上方 Call OI 密集在 115（+1.9%）",
+            "judge": "上方空間有限",
+            "action": "降低倉位或等突破壓力",
+            "tone": "neutral"
+          }
+        ],
+        "note": "換手與期權 OI 是背景風險與位置驗證，不是進場訊號；進場仍看 K 棒收回、回測不破、VWAP 與主動買盤。"
+      },
       "compare": {
         "institutional": {
           "date": "2026-10-01",
@@ -41618,8 +42397,8 @@
           {
             "anchor": "60 日低點",
             "since": "2026-07-29",
-            "vwap": 105.11,
-            "close_vs_pct": 7.41
+            "vwap": 105.14,
+            "close_vs_pct": 7.38
           },
           {
             "anchor": "60 日高點",
@@ -41630,8 +42409,8 @@
           {
             "anchor": "60 日起點",
             "since": "2026-07-09",
-            "vwap": 103.02,
-            "close_vs_pct": 9.59
+            "vwap": 103.04,
+            "close_vs_pct": 9.57
           }
         ],
         "avwap_above": 3,
@@ -42591,7 +43370,162 @@
         "text": "外資買權淨空 1,020 口、賣權淨多 994 口：賣 Call、買 Put，偏空佈局。"
       }
     ],
-    "overall": "中性"
+    "overall": "中性",
+    "structure": {
+      "close": 48698.0,
+      "support": {
+        "name": "月線 MA20",
+        "price": 47109.2
+      },
+      "resistance": {
+        "name": "20 日前高",
+        "price": 48946.0
+      },
+      "dist_support_pct": 3.37,
+      "levels": [
+        {
+          "name": "20 日前高",
+          "price": 48946.0
+        },
+        {
+          "name": "60 日前高",
+          "price": 48946.0
+        },
+        {
+          "name": "月線 MA20",
+          "price": 47109.2
+        },
+        {
+          "name": "季線 MA60",
+          "price": 45466.02
+        },
+        {
+          "name": "20 日前低",
+          "price": 45302.0
+        },
+        {
+          "name": "60 日前低",
+          "price": 39442.0
+        }
+      ],
+      "turnover_rel": 0.71,
+      "test": {
+        "state": "未在支撐附近",
+        "tone": "neutral",
+        "text": "距最近支撐月線 MA20 47,109.20 還有 3.4%；距壓力20 日前高 48,946.00 0.5%。",
+        "rule_ok": true,
+        "rule": "回測支撐時換手 ≤ 20 日均 1.5 倍；> 2 倍須等後續一個交易日確認"
+      },
+      "oi_map": {
+        "date": "2026-10-01",
+        "month": "202610",
+        "total_oi": 125370,
+        "spot": 48698.0,
+        "next_expiry": "2026-10-02",
+        "days_to_expiry": 1,
+        "illiquid": false,
+        "put_band": [
+          {
+            "strike": 48000.0,
+            "oi": 2970,
+            "chg": 2025,
+            "chg_pct": 214.3,
+            "dist_pct": -1.43,
+            "trend": "增加中",
+            "far": false
+          },
+          {
+            "strike": 47000.0,
+            "oi": 2421,
+            "chg": 1051,
+            "chg_pct": 76.7,
+            "dist_pct": -3.49,
+            "trend": "增加中",
+            "far": false
+          },
+          {
+            "strike": 47500.0,
+            "oi": 2410,
+            "chg": 1398,
+            "chg_pct": 138.1,
+            "dist_pct": -2.46,
+            "trend": "增加中",
+            "far": false
+          }
+        ],
+        "call_band": [
+          {
+            "strike": 49000.0,
+            "oi": 3430,
+            "chg": 1204,
+            "chg_pct": 54.1,
+            "dist_pct": 0.62,
+            "trend": "增加中",
+            "far": false
+          },
+          {
+            "strike": 50000.0,
+            "oi": 3027,
+            "chg": 1172,
+            "chg_pct": 63.2,
+            "dist_pct": 2.67,
+            "trend": "增加中",
+            "far": false
+          },
+          {
+            "strike": 52000.0,
+            "oi": 2825,
+            "chg": 236,
+            "chg_pct": 9.1,
+            "dist_pct": 6.78,
+            "trend": "增加中",
+            "far": true
+          }
+        ]
+      },
+      "confluence": [
+        {
+          "role": "支撐",
+          "strike": 47000.0,
+          "levels": [
+            "月線 MA20"
+          ],
+          "text": "Put OI 47000 與月線 MA20重合（支撐共振）"
+        },
+        {
+          "role": "支撐",
+          "strike": 47500.0,
+          "levels": [
+            "月線 MA20"
+          ],
+          "text": "Put OI 47500 與月線 MA20重合（支撐共振）"
+        },
+        {
+          "role": "壓力",
+          "strike": 49000.0,
+          "levels": [
+            "20 日前高",
+            "60 日前高"
+          ],
+          "text": "Call OI 49000 與20 日前高、60 日前高重合（壓力共振）"
+        }
+      ],
+      "matrix": [
+        {
+          "cond": "上方 Call OI 密集在 49000（+0.6%）",
+          "judge": "上方空間有限",
+          "action": "降低倉位或等突破壓力",
+          "tone": "neutral"
+        },
+        {
+          "cond": "距 2026-10-02 結算僅 1 天",
+          "judge": "結算風險",
+          "action": "OI 履約價可能磁吸／釘住或快速移動，不當固定支撐",
+          "tone": "neutral"
+        }
+      ],
+      "note": "以台指期主力合約代替加權指數。換手與期權 OI 是背景風險與位置驗證，不是進場訊號；進場仍看 K 棒收回、回測不破、VWAP 與主動買盤。"
+    }
   },
   "errors": []
 }
