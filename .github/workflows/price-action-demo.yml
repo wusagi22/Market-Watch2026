@@ -1,28 +1,36 @@
 name: Price Action Demo Data
 
-# 產生 docs/reports/pa-demo-<代號>.json（價格行為 demo 頁的資料）。手動執行可指定代號與起始日。
+# 產生 docs/reports/pa-demo-<代號>.json 與 pa-demo-index.json（網站「價格行為」頁的資料與選單）。
+# 每晚 TW Semis Monitor 跑完（觀察名單與日 K 都更新後）自動跑一次整份台股觀察名單；
+# 手動執行可留空跑整份名單，或填一個代號（例如 2317.TW、NVDA）加進選單。
 on:
+  workflow_run:
+    workflows: ["TW Semis Monitor"]
+    types: [completed]
   workflow_dispatch:
     inputs:
       ticker:
-        description: Yahoo 代號（例如 2330.TW）
-        default: 2330.TW
-      show_from:
-        description: 顯示起始日
-        default: "2025-05-01"
-  push:
-    branches: [claude/price-action]
-    paths:
-      - etf-monitor/price_action_demo.py
-      - .github/workflows/price-action-demo.yml
+        description: 單一 Yahoo 代號（留空＝整份台股觀察名單）
+        required: false
+        default: ""
+      name:
+        description: 顯示名稱（選填）
+        required: false
+        default: ""
+
+concurrency:
+  group: price-action-demo
+  cancel-in-progress: false
 
 permissions:
   contents: write
+  actions: write   # 觸發 Cloudflare Pages 部署
 
 jobs:
   build:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     env:
       GIT_AUTHOR_NAME: github-actions[bot]
       GIT_AUTHOR_EMAIL: github-actions[bot]@users.noreply.github.com
@@ -31,23 +39,38 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.ref_name }}
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install "pandas>=2.0" numpy yfinance
       - name: Build demo data
         working-directory: etf-monitor
-        run: python price_action_demo.py --ticker "${{ inputs.ticker || '2330.TW' }}" --show-from "${{ inputs.show_from || '2025-05-01' }}"
+        env:
+          TICKER: ${{ inputs.ticker }}
+          NAME: ${{ inputs.name }}
+        run: |
+          if [ -n "$TICKER" ]; then python price_action_demo.py --ticker "$TICKER" --name "$NAME"
+          else python price_action_demo.py; fi
       - name: Commit
+        id: commit
         run: |
           set -e
           git add docs/reports/pa-demo-*.json
           if git diff --cached --quiet; then echo "沒有變更"; exit 0; fi
           git commit -m "chore: price action demo data $(date -u +%Y-%m-%d)"
-          for attempt in 1 2 3; do
-            git fetch origin "$GITHUB_REF_NAME"
-            git rebase "origin/$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && exit 0
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            if git rebase -X theirs origin/main && git push origin HEAD:main; then
+              echo "pushed=true" >> "$GITHUB_OUTPUT"; exit 0
+            fi
+            git rebase --abort || true
             sleep 5
           done
           exit 1
+      # GITHUB_TOKEN 推的 commit 不會觸發部署 workflow，所以手動 dispatch
+      - name: Trigger Cloudflare Pages deploy
+        if: ${{ steps.commit.outputs.pushed == 'true' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run deploy-cloudflare-pages.yml --repo "${{ github.repository }}" --ref main
