@@ -47,8 +47,30 @@ tr:focus-visible,label:focus-within{outline:2px solid var(--accent);outline-offs
 .row{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--line)}
 .tag{font-size:.8rem;padding:1px 7px;border-radius:4px;font-weight:500}
 .tag.l{background:#4a1f22;color:var(--up)} .tag.s{background:#173a25;color:var(--down)}
-dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:10px 0 0;font-size:.82rem}
-dt{font-family:var(--mono)} dd{margin:0;color:var(--muted)}
+.dec{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px}
+@media (max-width:860px){.dec{grid-template-columns:1fr}}
+h2 .mu{font-weight:400;font-size:.82rem;margin-left:6px}
+.flow{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.flow li{display:grid;grid-template-columns:22px minmax(0,8.5em) minmax(0,1fr);gap:4px 10px;align-items:start;padding:7px 0;position:relative}
+.flow li+li::before{content:"↓";position:absolute;left:5px;top:-9px;font-size:.7rem;color:var(--muted)}
+.flow .dot{width:12px;height:12px;border-radius:50%;margin-top:5px;border:2px solid var(--muted)}
+.flow .q{color:var(--muted);font-size:.84rem}
+.flow .a{font-size:.88rem;min-width:0}
+.st-ok .dot{background:var(--accent);border-color:var(--accent)} .st-warn .dot{background:var(--ma30);border-color:var(--ma30)}
+.st-bad .dot{background:var(--k);border-color:var(--k)} .st-info .dot{border-color:var(--muted)} .st-na{opacity:.45}
+.st-bad .a{color:var(--k)}
+.badge{display:block;text-align:center;font-size:1.5rem;font-weight:700;letter-spacing:.06em;padding:8px;border-radius:6px;margin:4px 0 8px}
+.b-long{background:#4a1f22;color:var(--up);border:1px solid var(--up)} .b-short{background:#173a25;color:var(--down);border:1px solid var(--down)}
+.b-wait{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.why{font-size:.88rem;margin:0 0 10px}
+.planbox{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;font-family:var(--mono);font-variant-numeric:tabular-nums;padding:8px 12px;border:1px solid var(--line);border-radius:6px;margin-bottom:10px}
+.planbox span:nth-child(odd){color:var(--muted);font-family:var(--sans)}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:3px;font-size:.86rem}
+.checks li::before{display:inline-block;width:1.4em;font-weight:700}
+.checks .y::before{content:"✓";color:var(--accent)} .checks .n::before{content:"✗";color:var(--k)} .checks .z{color:var(--muted)} .checks .z::before{content:"·"}
+.score{float:right;font-family:var(--mono);color:var(--fg)}
+.pb td:last-child{font-family:var(--sans);text-align:left} .pb td:first-child{font-family:var(--sans)}
+.pb tr.hit{background:var(--hl)} .pb tr.hit td:last-child{color:var(--ma30);font-weight:500}
 .topnav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-block:10px;padding-inline:16px;border-bottom:1px solid var(--line);background:var(--pane)}
 .topnav a{color:var(--muted);text-decoration:none;font-size:.85rem;padding:4px 10px;border:1px solid var(--line);border-radius:5px}
 .topnav a:hover{color:var(--fg)}
@@ -84,6 +106,20 @@ code{font-family:var(--mono);font-size:.9em}
   </div>
   <p class="detail" id="detail">移動游標看每根 K 棒的價格行為判讀；點下方表格的訊號，圖上會畫出進場、停損與 2R 目標。</p>
 
+  <div class="dec">
+    <section class="panel">
+      <h2>決策流程<span class="mu" id="flowdate"></span></h2>
+      <ol class="flow" id="flow"></ol>
+    </section>
+    <section class="panel">
+      <h2>判讀結果<span class="score" id="score"></span></h2>
+      <span class="badge b-wait" id="badge">—</span>
+      <p class="why" id="why"></p>
+      <div class="planbox" id="planbox" hidden></div>
+      <ul class="checks" id="checks"></ul>
+    </section>
+  </div>
+
   <div class="grid2">
     <section class="panel">
       <h2>進場訊號（通過右側確認）</h2>
@@ -94,15 +130,9 @@ code{font-family:var(--mono);font-size:.9em}
       <p class="note" id="evalnote"></p>
     </section>
     <section class="panel">
-      <h2>目前脈絡與待確認型態</h2>
-      <div id="now"></div>
-      <dl>
-        <dt>H1 / H2</dt><dd>多頭回檔中第 1／2 次越過前一根高點（L1/L2 為空頭對稱）</dd>
-        <dt>DB / DT</dt><dd>雙重底／雙重頂</dd>
-        <dt>Wedge</dt><dd>楔形三推</dd>
-        <dt>BO-PB</dt><dd>突破後第一次回測</dd>
-        <dt>MTR</dt><dd>主要趨勢反轉：破趨勢線後回測不破</dd>
-      </dl>
+      <h2>看到的價格行為 → 優先想到</h2>
+      <div class="tbl"><table class="pb"><thead><tr><th>看到的價格行為</th><th></th><th>優先想到</th></tr></thead><tbody id="pb"></tbody></table></div>
+      <p class="note">型態只是「價格正在做什麼」的名稱；交易決策來自位置＋趨勢＋第幾次測試＋突破後的反應。標黃的列是游標所在那根 K 棒符合的情況。</p>
       <p class="note"><span id="datanote"></span>由 <code>price_action_demo.py</code> 產生，每次執行「Price Action Demo Data」workflow 更新。均線 5/10/30 與 KD(9,1,3) 已和看盤截圖逐值核對；成交量含盤後零股，略高於券商。VWAP 需分時資料，未畫出。回測中這套規則扣成本後沒有勝過隨機進場，這頁示範判讀方式，不是買賣建議。</p>
     </section>
   </div>
@@ -176,7 +206,7 @@ function build(){
   const place=()=>{ const ps=chart.panes(); let y=0; const h=ps.map(p=>p.getHeight());
     document.getElementById("lg2").style.top=(h[0]+6)+"px"; document.getElementById("lg3").style.top=(h[0]+h[1]+6)+"px"; };
   place(); new ResizeObserver(()=>requestAnimationFrame(place)).observe(el);
-  chart.subscribeCrosshairMove(p=>{ const i=p&&p.time?byT[typeof p.time==="string"?p.time:`${p.time.year}-${String(p.time.month).padStart(2,"0")}-${String(p.time.day).padStart(2,"0")}`]:undefined; legend(i??B.length-1); });
+  chart.subscribeCrosshairMove(p=>{ const i=p&&p.time?byT[typeof p.time==="string"?p.time:`${p.time.year}-${String(p.time.month).padStart(2,"0")}-${String(p.time.day).padStart(2,"0")}`]:undefined; legend(i??B.length-1); showDecision(i??B.length-1); });
 }
 
 function rows(){
@@ -200,22 +230,36 @@ function select(i,tr){
       .map(([t,p,c,st])=>candle.createPriceLine({price:p,color:c,lineWidth:1,lineStyle:st,axisLabelVisible:true,title:t}));
     const x=byT[s.t]; chart.timeScale().setVisibleLogicalRange({from:Math.max(0,x-40),to:Math.min(B.length+4,x+35)});
   }
+  showDecision(byT[s.t]);
   const risk=Math.abs(s.entry-s.stop);
   document.getElementById("detail").innerHTML=`<b>${s.t} ${s.all} ${s.side==="long"?"做多":"做空"}</b>：訊號棒在「${REG[s.reg]}」脈絡，${s.side==="long"?"隔天越過訊號棒高點":"隔天跌破訊號棒低點"}觸發；進場 ${f(s.entry,0)}、停損 ${f(s.stop,0)}（風險 ${f(risk,0)} 點）、2R 目標 ${f(s.tgt,0)}。${s.cc?"觸價那根收盤也站穩，確認較強。":"觸價那根收盤沒站穩，確認較弱。"}${s.r==null?"交易尚未結束。":` 結果 ${s.r>0?"+":""}${s.r.toFixed(2)}R，${s.exit} 出場。`}`;
 }
 
-function now(){
-  const s=DATA.snapshot, b=B[B.length-1];
-  let h=`<div class="row"><span>${s.date}</span><span class="pa">${REG[s.regime]}</span><span class="mu">趨勢 ${{1:"多",[-1]:"空",0:"無"}[s.trend]}｜${BAR[s.bar]}｜收盤在 EMA20 ${b.c>=s.ema?"之上":"之下"}（${f(s.ema,0)}）｜ATR ${f(s.atr,0)}</span></div>`;
-  h += s.pending_patterns.length ? s.pending_patterns.map(p=>{
-    const counter=(p.side<0&&s.trend>0)||(p.side>0&&s.trend<0);
-    return `<div class="row"><span class="tag ${p.side>0?"l":"s"}">${p.pattern} ${p.side>0?"偏多":"偏空"}</span><span class="mu" style="font-family:var(--mono)">停損 ${f(p.stop,0)}${p.neckline?` · 頸線 ${f(p.neckline,0)}`:""}${p.target?` · 目標 ${f(p.target,0)}`:""}</span>
-      <span class="mu">${p.since} 成立、剩 ${p.bars_left} 根有效。${counter&&p.pattern!=="MTR"?"與目前多方趨勢相反，預設不進場；要等趨勢轉弱或改成 MTR 才會觸發。":"出現合格訊號棒並被觸價就會進場。"}</span></div>`}).join("")
-    : `<div class="row mu">目前沒有等待中的型態。</div>`;
-  document.getElementById("now").innerHTML=h;
+function showDecision(i){
+  const L=DATA.ladders&&DATA.ladders[i]; if(!L) return;
+  document.getElementById("flowdate").textContent=`｜${B[i].t}${i===B.length-1?"（最新）":""}`;
+  document.getElementById("flow").innerHTML=DATA.ladder_q.map((q,k)=>`<li class="st-${L.st[k][1]}"><span class="dot"></span><span class="q">${q}</span><span class="a">${L.st[k][0]}</span></li>`).join("");
+  const a=L.d.action, b=document.getElementById("badge");
+  b.textContent={LONG:"LONG",SHORT:"SHORT",PREP_LONG:"準備做多",PREP_SHORT:"準備做空",WAIT:"WAIT 觀望"}[a];
+  b.className="badge "+(a.includes("LONG")?"b-long":a.includes("SHORT")?"b-short":"b-wait");
+  document.getElementById("why").textContent=`${L.d.label}：${L.d.why}`;
+  const pb=document.getElementById("planbox");
+  if (L.p){ pb.hidden=false; pb.innerHTML=`<span>Entry</span><span>${f(L.p.entry)}</span><span>Stop</span><span>${f(L.p.stop)}</span><span>Target</span><span>${f(L.p.target)}</span><span>R:R</span><span>${L.p.rr}（風險 ${L.p.risk_atr} ATR）</span>`; }
+  else pb.hidden=true;
+  document.getElementById("checks").innerHTML=L.c.map(([n,ok])=>`<li class="${ok===true?"y":ok===false?"n":"z"}">${n}${ok===null?"（不適用）":""}</li>`).join("") || '<li class="z">沒有方向，不列條件</li>';
+  document.getElementById("score").textContent=L.sc==="—"?"":`條件 ${L.sc}`;
+  document.querySelectorAll("#pb tr").forEach(tr=>tr.classList.toggle("hit",L.rw.includes(tr.dataset.k)));
 }
-
-function start(){ build(); legend(B.length-1); rows(); now(); }
+function playbook(){
+  document.getElementById("pb").innerHTML=(DATA.playbook||[]).map(([k,a,b])=>`<tr data-k="${k}"><td>${a}</td><td class="mu">→</td><td>${b}</td></tr>`).join("");
+}
+function planLines(i){
+  const L=DATA.ladders&&DATA.ladders[i]; if(!candle) return;
+  priceLines.forEach(l=>candle.removePriceLine(l)); priceLines=[];
+  if (L&&L.p) priceLines=[["計畫進場",L.p.entry,C("--accent"),0],["停損",L.p.stop,C("--muted"),2],["目標",L.p.target,C("--ma30"),2]]
+    .map(([t,p,c,st])=>candle.createPriceLine({price:p,color:c,lineWidth:1,lineStyle:st,axisLabelVisible:true,title:t}));
+}
+function start(){ build(); legend(B.length-1); rows(); playbook(); showDecision(B.length-1); planLines(B.length-1); }
 const REGS={bull_spike:"多方急漲",bull_channel:"多方通道",bear_spike:"空方急跌",bear_channel:"空方通道",range:"盤整"};
 function load(id){
   document.getElementById("detail").textContent="載入中…";
