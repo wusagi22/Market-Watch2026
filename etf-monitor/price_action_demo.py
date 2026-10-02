@@ -46,6 +46,55 @@ def download(ticker: str, start: str) -> pd.DataFrame:
     return df
 
 
+# 有 ADR 的台股：代號 → (ADR 代號, 1 ADR 代表幾股普通股)；與 tw_semis.py 的 ADR 對照一致
+ADR = {"2330": ("TSM", 5), "2303": ("UMC", 5), "3711": ("ASX", 2), "2412": ("CHT", 10)}
+
+
+def _closed_us_bars(df: pd.DataFrame) -> pd.DataFrame:
+    """美股盤中跑的話，最後一根是還沒收盤的半根 → 丟掉，只留已收盤的日 K。"""
+    now = pd.Timestamp.now(tz="America/New_York")
+    if len(df) and df.index[-1].date() == now.date() and (now.hour, now.minute) < (16, 10):
+        df = df.iloc[:-1]
+    return df
+
+
+def adr_block(sid: str, tw: pd.DataFrame, show_from: str, adr_df: pd.DataFrame | None = None,
+              fx_df: pd.DataFrame | None = None) -> dict | None:
+    """ADR 收盤、換算台幣每股價格、對台股收盤的溢價、隔天台股開盤參考。
+    換算價 = ADR × USD/TWD ÷ 每 ADR 股數。溢價以「同一個日曆日」的台股收盤比較（ADR 晚於台股收盤，代表當晚美股的看法）。"""
+    if sid not in ADR:
+        return None
+    sym, ratio = ADR[sid]
+    if adr_df is None:
+        adr_df = _closed_us_bars(download(sym, str(tw.index[0].date())))
+    if fx_df is None:
+        fx_df = download("TWD=X", str(tw.index[0].date()))
+    a = adr_df["close"].rename("adr")
+    fx = fx_df["close"].rename("fx").reindex(a.index.union(fx_df.index)).ffill().reindex(a.index)
+    eq = (a * fx / ratio).rename("eq")
+    j = pd.concat([a, fx, eq, tw["close"].rename("tw")], axis=1)
+    j["tw"] = j["tw"].ffill()
+    j = j.dropna(subset=["adr", "fx", "tw"])
+    j["prem"] = (j["eq"] / j["tw"] - 1) * 100
+    if j.empty:
+        return None
+    last, prev = j.iloc[-1], j.iloc[-2] if len(j) > 1 else j.iloc[-1]
+    eq_chg = (last["eq"] / prev["eq"] - 1) * 100
+    tw_last_date, tw_last = tw.index[-1], float(tw["close"].iloc[-1])
+    overnight = j.index[-1] >= tw_last_date           # ADR 的最新收盤是否在台股最後一根之後（＝隔天開盤參考）
+    series = [{"t": str(d.date()), "eq": round(float(r["eq"]), 2), "adr": round(float(r["adr"]), 2), "p": round(float(r["prem"]), 2)}
+              for d, r in j.iterrows() if d >= pd.Timestamp(show_from) and d in tw.index]
+    return {"symbol": sym, "ratio": ratio, "us_date": str(j.index[-1].date()), "close": round(float(last["adr"]), 2),
+            "chg_pct": round(float((last["adr"] / prev["adr"] - 1) * 100), 2), "fx": round(float(last["fx"]), 3),
+            "eq": round(float(last["eq"]), 2), "eq_chg_pct": round(float(eq_chg), 2),
+            "tw_date": str(tw_last_date.date()), "tw_close": tw_last,
+            "premium_pct": round(float((last["eq"] / tw_last - 1) * 100), 2),
+            "premium_avg_120d": round(float(j["prem"].tail(120).mean()), 2),
+            "overnight": bool(overnight),
+            "open_ref": round(tw_last * (1 + eq_chg / 100), 2) if overnight else None,
+            "series": series}
+
+
 def build(df: pd.DataFrame, show_from: str, cost_pct: float) -> dict:
     c = df["close"]
     lo, hi = df["low"].rolling(9).min(), df["high"].rolling(9).max()
@@ -104,6 +153,13 @@ def build(df: pd.DataFrame, show_from: str, cost_pct: float) -> dict:
 def _write(ticker: str, name: str, df: pd.DataFrame, show_from: str, cost: float) -> dict:
     out = {"ticker": ticker, "name": name, **build(df, show_from, cost)}
     sid = ticker.split(".")[0]
+    try:
+        adr = adr_block(sid, df, show_from) if ticker.endswith((".TW", ".TWO")) else None
+    except Exception as e:  # noqa: BLE001  ADR 失敗不影響主資料
+        print(f"  {sid} ADR 失敗：{e!r}")
+        adr = None
+    if adr:
+        out["adr"] = adr
     (OUT / f"pa-demo-{sid}.json").write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
     last, snap = out["bars"][-1], out["snapshot"]
     return {"id": sid, "name": name, "ticker": ticker, "date": last["t"], "close": last["c"],
