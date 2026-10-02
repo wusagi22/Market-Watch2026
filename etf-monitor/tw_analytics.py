@@ -1255,7 +1255,13 @@ def futopt_codes(info_rows: list[dict], name: str) -> tuple[str | None, str | No
                        and len(str(r["name"])) - len(name) - len(suffix) <= 3)   # 例：元大台灣50 → 元大台灣50ETF期貨
         return loose[0] if loose else None
 
-    return pick("TaiwanFuturesDaily", "期貨", "F"), pick("TaiwanOptionDaily", "選擇權", "O")
+    fut = pick("TaiwanFuturesDaily", "期貨", "F")
+    opts = [r["code"] for r in info_rows if r.get("type") == "TaiwanOptionDaily" and len(str(r.get("code", ""))) == 3
+            and str(r["code"]).endswith("O") and str(r.get("name", "")).startswith(name) and str(r["name"]).endswith("選擇權")
+            and "1000股" not in str(r["name"])]
+    if fut and f"{fut[:2]}O" in opts:     # 同一標的的期貨與選擇權代號前兩碼相同（CDF / CDO）
+        return fut, f"{fut[:2]}O"
+    return fut, pick("TaiwanOptionDaily", "選擇權", "O")
 
 
 def _pos_rows(rows: list[dict]) -> pd.DataFrame:
@@ -1322,11 +1328,18 @@ def stock_futures(rows: list[dict], spot: pd.Series | None = None) -> dict:
             if pi > 0:
                 price_up = sp >= float(s.iloc[pi - 1])
     label, stance, read = _oi_quadrant(price_up, oi_pct, "期貨未平倉")
+    if oi < 1000 or (out["oi_chg_1d"] is not None and abs(out["oi_chg_1d"]) < 50):
+        if oi < 1000:
+            label, stance = "未平倉量小", "neutral"
+            read = f"個股期貨總未平倉僅 {oi:,} 口（較昨日 {out['oi_chg_1d'] or 0:+,} 口），部位太小，增減不具方向意義。"
+        elif label not in ("期貨未平倉持平",):
+            label, stance = "期貨未平倉持平", "neutral"
+            read = f"期貨未平倉僅變動 {out['oi_chg_1d']:+,} 口（{oi_pct:+.1f}%），多空沒有明顯加減碼。"
     if out.get("basis_pct") is not None:
         b = out["basis_pct"]
         read += (f"近月{'正' if b >= 0 else '逆'}價差 {b:+.2f}%，" +
-                 ("期貨溢價，市場預期偏多（除息前後正常會縮小）。" if b > 0.3 else
-                  "期貨折價，偏空或反映除息預期。" if b < -0.3 else "期現貨價差不大。"))
+                 ("期貨溢價，市場情緒偏多。" if b > 0.3 else
+                  "期貨折價，偏空或反映即將除息。" if b < -0.3 else "期現貨價差不大。"))
     hist = [{"t": t, "v": int(v)} for t, v in daily["oi"].tail(40).items()]
     out.update({"label": label, "stance": stance, "read": read, "history": hist})
     return out
@@ -1443,9 +1456,9 @@ def market_futopt(tx_rows: list[dict], inst_rows: list[dict], txo_today: list[di
         if not prev.empty:
             pc_c = prev[prev["call_put"] == "call"]["open_interest"].sum()
             pc_prev = round(float(prev[prev["call_put"] == "put"]["open_interest"].sum() / pc_c), 2) if pc_c else None
-        monthly = sorted(x for x in o["contract_date"].astype(str).unique() if len(x) == 6)
-        near = monthly[0] if monthly else None
-        peaks = _strike_peaks(o[o["contract_date"].astype(str) == near]) if near else {}
+        months = sorted({x[:6] for x in o["contract_date"].astype(str).unique()})
+        near = months[0] if months else None
+        peaks = _strike_peaks(o[o["contract_date"].astype(str).str.startswith(near)]) if near else {}   # 當月月選＋週選合計
         pc = round(p / c, 2) if c else None
         out["txo"] = {"date": last, "call_oi": c, "put_oi": p, "pc_ratio": pc, "pc_ratio_prev": pc_prev,
                       "near_contract": near, **peaks}
@@ -1454,7 +1467,7 @@ def market_futopt(tx_rows: list[dict], inst_rows: list[dict], txo_today: list[di
             txt = f"TXO P/C 未平倉比 {pc}" + (f"（前日 {pc_prev}，{'上升' if pc > pc_prev else '下降' if pc < pc_prev else '持平'}）" if pc_prev else "")
             txt += "；台灣慣例以賣方角度解讀：比值高＝賣 Put 撐盤多、偏多，比值低＝賣 Call 壓盤多、偏空。"
             if peaks.get("call_max_strike") and peaks.get("put_max_strike"):
-                txt += f"{near} 月合約買權最大未平倉 {peaks['call_max_strike']:g}（壓力）、賣權最大未平倉 {peaks['put_max_strike']:g}（支撐）。"
+                txt += f"{near} 到期（月選＋週選合計）買權最大未平倉 {peaks['call_max_strike']:g}（壓力）、賣權最大未平倉 {peaks['put_max_strike']:g}（支撐）。"
             reads.append({"area": "選擇權", "tone": st, "text": txt})
     oi = pd.DataFrame(txo_inst)
     if not oi.empty:
