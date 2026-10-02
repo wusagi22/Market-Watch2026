@@ -40,7 +40,9 @@ def download(ticker: str, start: str) -> pd.DataFrame:
         raise RuntimeError(f"{ticker} 沒有資料（{err!r}）")
     df = raw[["Open", "High", "Low", "Close", "Volume"]].rename(columns=str.lower)
     df.index = pd.DatetimeIndex(df.index).tz_localize(None).normalize()
-    df = df[df["volume"] > 0].dropna()
+    if not ticker.endswith("=X"):          # 匯率沒有成交量，不能用量濾掉非交易日
+        df = df[df["volume"] > 0]
+    df = df.dropna(subset=["open", "high", "low", "close"])
     if ticker.endswith((".TW", ".TWO")):
         df["volume"] = (df["volume"] / 1000).round()
     return df
@@ -77,6 +79,7 @@ def adr_block(sid: str, tw: pd.DataFrame, show_from: str, adr_df: pd.DataFrame |
     j = j.dropna(subset=["adr", "fx", "tw"])
     j["prem"] = (j["eq"] / j["tw"] - 1) * 100
     if j.empty:
+        print(f"  {sid} ADR：{sym} 或匯率沒有可對齊的資料（ADR {len(adr_df)} 根、匯率 {len(fx_df)} 根）")
         return None
     last, prev = j.iloc[-1], j.iloc[-2] if len(j) > 1 else j.iloc[-1]
     eq_chg = (last["eq"] / prev["eq"] - 1) * 100
