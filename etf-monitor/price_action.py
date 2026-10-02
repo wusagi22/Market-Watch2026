@@ -150,22 +150,30 @@ def analyze(df: pd.DataFrame, params: dict | None = None) -> dict:
                 if (neck is not None and l2["i"] - l1["i"] >= 5 and abs(l2["price"] - l1["price"]) <= p["tol_atr"] * a
                         and neck - max(l1["price"], l2["price"]) >= a):
                     low = min(l1["price"], l2["price"])
-                    arm("DB", 1, t, low, neck + (neck - low), neckline=neck)
+                    nk = max(mid, key=lambda x: x["price"])
+                    arm("DB", 1, t, low, neck + (neck - low), neckline=neck,
+                        geo={"pts": [[l1["i"], l1["price"]], [l2["i"], l2["price"]]],
+                             "lines": [[l1["i"], low, l2["i"], low], [nk["i"], neck, t, neck]]})
                 # MTR 底：先有空頭趨勢 → 反彈突破前一個下降高點並站上 EMA（趨勢線被破）→ 回測不破太多（更高低點或小幅更低）
                 prior = [x for x in highs if x["i"] < l1["i"]]
                 if neck is not None and prior and (trend[max(0, l1["i"] - 5):l1["i"] + 1] == -1).any():
                     lh = prior[-1]["price"]
                     broke = any(c[j] > lh and c[j] > d["ema"].iat[j] for j in range(l1["i"] + 1, l2["i"]))
                     if broke and l1["price"] - 0.5 * a <= l2["price"] < neck:
-                        arm("MTR", 1, t, l2["price"], neck, trend_low=l1["price"], broken_high=lh)
+                        arm("MTR", 1, t, l2["price"], neck, trend_low=l1["price"], broken_high=lh,
+                            geo={"pts": [[l1["i"], l1["price"]], [l2["i"], l2["price"]]],
+                                 "lines": [[prior[-1]["i"], lh, l2["i"], lh]]})
             if s["kind"] == "L" and len(lows) >= 3:
                 p1, p2, p3 = lows[-3:]
-                mids = [x["price"] for x in highs if p1["i"] < x["i"] < p3["i"]]
+                mo = [x for x in highs if p1["i"] < x["i"] < p3["i"]]
+                mids = [x["price"] for x in mo]
                 # 楔形底：三推創低、跨度有限、中間高點也在下降、且是在空頭脈絡中
                 if (p1["price"] > p2["price"] > p3["price"] and p3["i"] - p1["i"] <= p["wedge_span"]
                         and len(mids) >= 2 and mids[0] > mids[-1] and (trend[p1["i"]:p3["i"] + 1] == -1).any()):
                     top = max(mids)
-                    arm("Wedge", 1, t, p3["price"], top, decel=bool(p2["price"] - p3["price"] < p1["price"] - p2["price"]))
+                    arm("Wedge", 1, t, p3["price"], top, decel=bool(p2["price"] - p3["price"] < p1["price"] - p2["price"]),
+                        geo={"pts": [[x["i"], x["price"]] for x in (p1, p2, p3)],
+                             "lines": [[p1["i"], p1["price"], p3["i"], p3["price"]], [mo[0]["i"], mo[0]["price"], mo[-1]["i"], mo[-1]["price"]]]})
             if s["kind"] == "H" and len(highs) >= 2:
                 h1, h2 = highs[-2], highs[-1]
                 mid = [x for x in lows if h1["i"] < x["i"] < h2["i"]]
@@ -173,19 +181,26 @@ def analyze(df: pd.DataFrame, params: dict | None = None) -> dict:
                 if (neck is not None and h2["i"] - h1["i"] >= 5 and abs(h2["price"] - h1["price"]) <= p["tol_atr"] * a
                         and min(h1["price"], h2["price"]) - neck >= a):
                     hi = max(h1["price"], h2["price"])
-                    arm("DT", -1, t, hi, neck - (hi - neck), neckline=neck)
+                    nk = min(mid, key=lambda x: x["price"])
+                    arm("DT", -1, t, hi, neck - (hi - neck), neckline=neck,
+                        geo={"pts": [[h1["i"], h1["price"]], [h2["i"], h2["price"]]],
+                             "lines": [[h1["i"], hi, h2["i"], hi], [nk["i"], neck, t, neck]]})
                 prior = [x for x in lows if x["i"] < h1["i"]]
                 if neck is not None and prior and (trend[max(0, h1["i"] - 5):h1["i"] + 1] == 1).any():
                     hl = prior[-1]["price"]
                     broke = any(c[j] < hl and c[j] < d["ema"].iat[j] for j in range(h1["i"] + 1, h2["i"]))
                     if broke and neck < h2["price"] <= h1["price"] + 0.5 * a:
-                        arm("MTR", -1, t, h2["price"], neck, trend_high=h1["price"], broken_low=hl)
+                        arm("MTR", -1, t, h2["price"], neck, trend_high=h1["price"], broken_low=hl,
+                            geo={"pts": [[h1["i"], h1["price"]], [h2["i"], h2["price"]]], "lines": [[prior[-1]["i"], hl, h2["i"], hl]]})
             if s["kind"] == "H" and len(highs) >= 3:
                 p1, p2, p3 = highs[-3:]
-                mids = [x["price"] for x in lows if p1["i"] < x["i"] < p3["i"]]
+                mo = [x for x in lows if p1["i"] < x["i"] < p3["i"]]
+                mids = [x["price"] for x in mo]
                 if (p1["price"] < p2["price"] < p3["price"] and p3["i"] - p1["i"] <= p["wedge_span"]
                         and len(mids) >= 2 and mids[0] < mids[-1] and (trend[p1["i"]:p3["i"] + 1] == 1).any()):
-                    arm("Wedge", -1, t, p3["price"], min(mids), decel=bool(p3["price"] - p2["price"] < p2["price"] - p1["price"]))
+                    arm("Wedge", -1, t, p3["price"], min(mids), decel=bool(p3["price"] - p2["price"] < p2["price"] - p1["price"]),
+                        geo={"pts": [[x["i"], x["price"]] for x in (p1, p2, p3)],
+                             "lines": [[p1["i"], p1["price"], p3["i"], p3["price"]], [mo[0]["i"], mo[0]["price"], mo[-1]["i"], mo[-1]["price"]]]})
 
         # --- 2. 突破：強勢趨勢棒收盤站上前 N 根最高 → 下一根起等回測
         lb = p["bo_lookback"]
@@ -193,9 +208,13 @@ def analyze(df: pd.DataFrame, params: dict | None = None) -> dict:
             prev_hi, prev_lo = h[t - lb:t].max(), l[t - lb:t].min()
             bo_live = {x["side"] for x in armed if x["pattern"] == "BO-PB"}   # 急漲中連續突破只算第一次
             if c[t] > prev_hi and d["bar"].iat[t] == "bull_strong" and 1 not in bo_live:
-                arm("BO-PB", 1, t, l[t], level=float(prev_hi), pb_low=float(l[t]))
+                ih = t - lb + int(np.argmax(h[t - lb:t]))
+                arm("BO-PB", 1, t, l[t], level=float(prev_hi), pb_low=float(l[t]),
+                    geo={"pts": [[t, float(h[t])]], "lines": [[ih, float(prev_hi), t, float(prev_hi)]]})
             if c[t] < prev_lo and d["bar"].iat[t] == "bear_strong" and -1 not in bo_live:
-                arm("BO-PB", -1, t, h[t], level=float(prev_lo), pb_high=float(h[t]))
+                il = t - lb + int(np.argmin(l[t - lb:t]))
+                arm("BO-PB", -1, t, h[t], level=float(prev_lo), pb_high=float(h[t]),
+                    geo={"pts": [[t, float(l[t])]], "lines": [[il, float(prev_lo), t, float(prev_lo)]]})
 
         # --- 3. 回檔計數 H/L（Brooks：回檔中某根高點越過前一根高點 = H1，第二次 = H2）
         if t > 0:
