@@ -22,11 +22,22 @@ OUT = Path(__file__).resolve().parent.parent / "docs" / "reports"
 
 
 def download(ticker: str, start: str) -> pd.DataFrame:
+    """Yahoo 連續抓多檔容易被限流 → 每檔最多試 4 次，間隔遞增。"""
+    import time
+
     import yfinance as yf
 
-    raw = yf.Ticker(ticker).history(start=start, auto_adjust=False)
+    raw, err = pd.DataFrame(), None
+    for attempt in range(4):
+        try:
+            raw = yf.Ticker(ticker).history(start=start, auto_adjust=False)
+            if not raw.empty:
+                break
+        except Exception as e:  # noqa: BLE001
+            err = e
+        time.sleep(5 * (attempt + 1))
     if raw.empty:
-        raise RuntimeError(f"{ticker} 沒有資料")
+        raise RuntimeError(f"{ticker} 沒有資料（{err!r}）")
     df = raw[["Open", "High", "Low", "Close", "Volume"]].rename(columns=str.lower)
     df.index = pd.DatetimeIndex(df.index).tz_localize(None).normalize()
     df = df[df["volume"] > 0].dropna()
@@ -119,7 +130,9 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     entries, errors = [], []
     jobs = [(a.ticker, a.name or a.ticker)] if a.ticker else watchlist_ids()
-    for sym, name in jobs:
+    for k, (sym, name) in enumerate(jobs):
+        if k:
+            __import__("time").sleep(2)       # 檔與檔之間稍等，避免 Yahoo 限流
         cands = [sym] if "." in sym or not sym[:1].isdigit() else [f"{sym}.TW", f"{sym}.TWO"]   # 上市找不到再試上櫃
         for t in cands:
             try:
@@ -134,6 +147,8 @@ def main() -> None:
             print("失敗", last_err)
     if entries:
         _update_index(entries)
+    if errors:
+        print("::warning::部分代號失敗（沿用舊資料）：" + "; ".join(errors))
     if errors and not entries:
         raise SystemExit("全部失敗：" + "; ".join(errors))
 
