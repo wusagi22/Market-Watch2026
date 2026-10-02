@@ -42,19 +42,45 @@ N_RANDOM = 20
 
 
 def download(tickers: list[str]) -> dict[str, pd.DataFrame]:
+    """分批下載＋重試；整批失敗時逐檔用 Ticker.history 補。"""
+    import time
+
     import yfinance as yf
 
-    raw = yf.download(tickers, start=START, auto_adjust=True, group_by="ticker", threads=True, progress=False)
-    out = {}
-    for t in tickers:
+    def clean(df: pd.DataFrame) -> pd.DataFrame | None:
+        if df is None or df.empty:
+            return None
+        df = df[["Open", "High", "Low", "Close"]].dropna().rename(columns=str.lower)
+        df.index = pd.DatetimeIndex(df.index).tz_localize(None)
+        df = df[(df["high"] >= df["low"]) & (df["close"] > 0)]
+        return df if len(df) > 500 else None
+
+    out: dict[str, pd.DataFrame] = {}
+    for attempt in range(3):
+        todo = [t for t in tickers if t not in out]
+        if not todo:
+            break
         try:
-            df = raw[t] if isinstance(raw.columns, pd.MultiIndex) else raw
-            df = df[["Open", "High", "Low", "Close"]].dropna().rename(columns=str.lower)
-            df = df[(df["high"] >= df["low"]) & (df["close"] > 0)]
-            if len(df) > 500:
+            raw = yf.download(todo, start=START, auto_adjust=True, group_by="ticker", threads=False, progress=False)
+            for t in todo:
+                try:
+                    df = clean(raw[t] if isinstance(raw.columns, pd.MultiIndex) else raw)
+                    if df is not None:
+                        out[t] = df
+                except KeyError:
+                    pass
+        except Exception as e:  # noqa: BLE001
+            print(f"  批次下載失敗（第 {attempt + 1} 次）：{e!r}")
+        time.sleep(3 * (attempt + 1))
+    for t in [t for t in tickers if t not in out]:
+        try:
+            df = clean(yf.Ticker(t).history(start=START, auto_adjust=True))
+            if df is not None:
                 out[t] = df
-        except KeyError:
-            pass
+        except Exception as e:  # noqa: BLE001
+            print(f"  {t} 下載失敗：{e!r}")
+        time.sleep(1)
+    print(f"  {len(out)}/{len(tickers)}：缺 {[t for t in tickers if t not in out]}")
     return out
 
 
@@ -103,6 +129,8 @@ def run() -> dict:
         for t, df in download(tickers).items():
             data[t] = (mkt, cost, df)
     print(f"下載完成：{len(data)} 檔")
+    if len(data) < 10:
+        raise RuntimeError(f"只下載到 {len(data)} 檔：{list(data)}")
     rng = np.random.default_rng(20261002)
     report: dict = {"generated": datetime.date.today().isoformat(), "start": START, "tickers": len(data),
                     "costs_pct": {k: v[1] for k, v in UNIVERSE.items()}, "frames": {}}
@@ -179,7 +207,14 @@ def write_md(rep: dict) -> None:
 
 
 def main() -> None:
-    rep = run()
+    import traceback
+
+    try:
+        rep = run()
+    except Exception:
+        # Actions 日誌在某些環境讀不到 → 把錯誤寫進報告一起 commit，方便除錯
+        OUT_MD.write_text("# 價格行為回測失敗\n\n```\n" + traceback.format_exc() + "```\n", encoding="utf-8")
+        raise
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
     OUT_JSON.write_text(json.dumps(rep, ensure_ascii=False, indent=2), encoding="utf-8")
     write_md(rep)

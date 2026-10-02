@@ -44,13 +44,16 @@ jobs:
         run: python -m pytest -q test_price_action.py
 
       - name: Run backtest
+        id: bt
         working-directory: etf-monitor
         run: python -m backtest.price_action_bt
 
       - name: Commit results
+        if: always() && steps.bt.outcome != 'skipped'
         run: |
           set -e
-          git add etf-monitor/PRICE_ACTION_BT.md docs/reports/price-action-backtest.json
+          git add etf-monitor/PRICE_ACTION_BT.md
+          [ -f docs/reports/price-action-backtest.json ] && git add docs/reports/price-action-backtest.json
           if git diff --cached --quiet; then echo "沒有變更"; exit 0; fi
           git commit -m "chore: price action backtest $(date -u +%Y-%m-%d)"
           for attempt in 1 2 3; do
