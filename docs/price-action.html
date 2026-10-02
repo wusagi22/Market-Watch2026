@@ -12,7 +12,7 @@
   --up:#ff4d4f; --down:#20c463; --ma5:#eef2f6; --ma10:#d946ef; --ma30:#e5c93a; --ema:#7c8ea3;
   --k:#ff3d6e; --d:#f5d33b; --accent:#5aa2ff; --hl:#2c2a1a;
   --c-h:#ff9a3c; --c-l:#3b8bff; --c-dbdt:#a66bff; --c-wedge:#f2559f; --c-bopb:#2bd46b; --c-mtr:#22d3ee;
-  --c-entry:#5aa2ff; --c-sl:#ff4d4f; --c-tp:#2bd46b;
+  --c-adr:#a3e635; --c-entry:#5aa2ff; --c-sl:#ff4d4f; --c-tp:#2bd46b;
   --sans:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
   color-scheme:dark;
@@ -40,6 +40,14 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-
 .up{color:var(--up)} .dn{color:var(--down)} .mu{color:var(--muted)} .pa{color:var(--accent)}
 .hint{font-size:.82rem;color:var(--muted);margin:0}
 code{font-family:var(--mono);font-size:.9em}
+
+/* ADR */
+.adr{display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+@media (max-width:900px){.adr{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.adr>div{background:var(--pane);padding:9px 12px;min-width:0}
+.adr .hd{display:flex;flex-direction:column;justify-content:center;border-left:3px solid var(--c-adr)}
+.adr .hd b{color:var(--c-adr)} .adr .k{font-size:.74rem;color:var(--muted);letter-spacing:.04em}
+.adr .v{font-family:var(--mono);font-size:1.1rem;font-variant-numeric:tabular-nums} .adr .s{font-size:.78rem;color:var(--muted)}
 
 /* 型態說明卡 */
 .cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden}
@@ -108,6 +116,8 @@ tbody tr{cursor:pointer} tbody tr:hover{background:var(--bg)} tbody tr.sel{backg
     <div class="chips" id="chips" aria-label="顯示的標註"></div>
   </div>
 
+  <section class="adr" id="adr" hidden aria-label="ADR"></section>
+
   <div class="chartbox">
     <div class="lg" id="lg1" style="top:6px"></div>
     <div class="lg" id="lg2"></div>
@@ -154,10 +164,10 @@ const f = (v,d=2) => v==null?"—":Number(v).toLocaleString("en-US",{minimumFrac
 const TYPES = [
   {k:"h", name:"H1 / H2", c:"--c-h"}, {k:"l", name:"L1 / L2", c:"--c-l"}, {k:"dbdt", name:"DB / DT", c:"--c-dbdt"},
   {k:"wedge", name:"Wedge", c:"--c-wedge"}, {k:"bopb", name:"BO-PB", c:"--c-bopb"}, {k:"mtr", name:"MTR", c:"--c-mtr"},
-  {k:"sw", name:"擺盪點", c:"--muted", off:true}, {k:"reg", name:"脈絡色帶", c:"--ema"}, {k:"plan", name:"Entry/SL/TP", c:"--c-entry"}];
+  {k:"adr", name:"ADR 換算價", c:"--c-adr", off:true, adrOnly:true}, {k:"sw", name:"擺盪點", c:"--muted", off:true}, {k:"reg", name:"脈絡色帶", c:"--ema"}, {k:"plan", name:"Entry/SL/TP", c:"--c-entry"}];
 const TYPE_OF = {DB:"dbdt", DT:"dbdt", Wedge:"wedge", "BO-PB":"bopb", MTR:"mtr", H1:"h", H2:"h", L1:"l", L2:"l"};
 const on = Object.fromEntries(TYPES.map(t=>[t.k,!t.off]));
-let DATA, B=[], byT={}, LW=window.LightweightCharts, chart, candle, band, mk, segs=[], priceLines=[], pinned=null;
+let ADRS={}, adrLine=null, DATA, B=[], byT={}, LW=window.LightweightCharts, chart, candle, band, mk, segs=[], priceLines=[], pinned=null;
 
 /* ---------- 型態說明卡（小示意圖） ---------- */
 const CARDS = [
@@ -186,7 +196,7 @@ function cards(){
 /* ---------- 標註按鈕 ---------- */
 function chips(){
   const el=document.getElementById("chips");
-  el.innerHTML=TYPES.map(t=>`<button type="button" data-k="${t.k}" aria-pressed="${on[t.k]}"><i style="background:${C(t.c)}"></i>${t.name}</button>`).join("");
+  el.innerHTML=TYPES.map(t=>`<button type="button" data-k="${t.k}" aria-pressed="${on[t.k]}"${t.adrOnly?" hidden":""}><i style="background:${C(t.c)}"></i>${t.name}</button>`).join("");
   el.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{ on[b.dataset.k]=!on[b.dataset.k]; b.setAttribute("aria-pressed",on[b.dataset.k]); annotate(); }));
 }
 
@@ -196,6 +206,7 @@ function legend(i){
   document.getElementById("lg1").innerHTML =
     `<span><b>${DATA.name||DATA.ticker} 1天</b></span><span class="${cls}">開=${f(b.o)} 高=${f(b.h)} 低=${f(b.l)} 收=${f(b.c)} ${ch>=0?"+":""}${f(ch)} (${p?(ch/p.c*100).toFixed(2):"0.00"}%)</span>
      <span style="flex-basis:100%"></span><span class="mu">MA 5 10 30</span><span style="color:var(--ma5)">${f(b.ma5)}</span><span style="color:var(--ma10)">${f(b.ma10)}</span><span style="color:var(--ma30)">${f(b.ma30)}</span><span style="color:var(--ema)">EMA20 ${f(b.ema)}</span>
+     ${ADRS[b.t]?`<span style="flex-basis:100%"></span><span style="color:var(--c-adr)">${DATA.adr.symbol} ${f(ADRS[b.t].adr)} USD → 換算 ${f(ADRS[b.t].eq)}（溢價 ${ADRS[b.t].p>=0?"+":""}${f(ADRS[b.t].p)}%）</span>`:""}
      <span style="flex-basis:100%"></span><span class="pa">${b.t}｜${REG[b.reg]}｜${BAR[b.bar]}${b.H?`｜H${b.H}`:""}${b.L?`｜L${b.L}`:""}</span>`;
   document.getElementById("lg2").innerHTML = `<span class="mu">成交量</span><span class="${cls}">${b.v.toLocaleString()} 張</span>`;
   document.getElementById("lg3").innerHTML = `<span class="mu">KD 9 1 3</span><span style="color:var(--k)">${f(b.k)}</span><span style="color:var(--d)">${f(b.d)}</span>`;
@@ -203,7 +214,7 @@ function legend(i){
 
 function build(){
   const el=document.getElementById("chart");
-  if (chart){ chart.remove(); chart=null; segs=[]; priceLines=[]; }
+  if (chart){ chart.remove(); chart=null; segs=[]; priceLines=[]; adrLine=null; }
   if (!LW || !LW.createSeriesMarkers){ el.innerHTML='<p class="note" style="padding:16px">圖表程式庫沒有載入，請重新整理。</p>'; return; }
   chart = LW.createChart(el,{autoSize:true,
     layout:{background:{color:C("--pane")},textColor:C("--muted"),fontFamily:C("--mono"),panes:{separatorColor:C("--line")}},
@@ -270,6 +281,11 @@ function annotate(){
   m.sort((a,b)=>a.time<b.time?-1:a.time>b.time?1:0);
   mk.setMarkers(m);
   band.setData(on.reg?B.map(b=>({time:b.t,value:1,color:b.reg.startsWith("bull")?"rgba(255,77,79,.45)":b.reg.startsWith("bear")?"rgba(32,196,99,.45)":"rgba(147,161,176,.25)"})):[]);
+  if (adrLine){ chart.removeSeries(adrLine); adrLine=null; }
+  if (on.adr && DATA.adr){
+    adrLine=chart.addSeries(LW.LineSeries,{color:C("--c-adr"),lineWidth:2,priceLineVisible:false,lastValueVisible:true,title:`${DATA.adr.symbol} 換算`,crosshairMarkerVisible:false});
+    adrLine.setData(DATA.adr.series.filter(x=>byT[x.t]!=null).map(x=>({time:x.t,value:x.eq})));
+  }
   planLines(pinned??B.length-1);
 }
 
@@ -345,7 +361,22 @@ function rows(){
   document.getElementById("evalnote").textContent=e&&e.trades?`已結束 ${e.trades} 筆：勝率 ${Math.round(e.win_rate*100)}%、平均 ${e.avg_r>0?"+":""}${e.avg_r}R（已扣來回成本 ${e.cost_pct}%）。`:"";
 }
 
-function start(){ pinned=null; build(); legend(B.length-1); rows(); playbook(); summary(B.length-1); }
+function adrPanel(){
+  const el=document.getElementById("adr"), a=DATA.adr, chip=document.querySelector('#chips button[data-k="adr"]');
+  ADRS = a ? Object.fromEntries(a.series.map(x=>[x.t,x])) : {};
+  if (chip) chip.hidden=!a;
+  if (!a){ el.hidden=true; return; }
+  const sg=v=>`${v>=0?"+":""}${f(v)}%`, cls=v=>v>0?"up":v<0?"dn":"mu", rel=a.premium_pct-a.premium_avg_120d;
+  el.hidden=false;
+  el.innerHTML=`<div class="hd"><b>${DATA.name||""} ADR（${a.symbol}）</b><span class="s">1 ADR = ${a.ratio} 股</span></div>
+    <div><div class="k">${a.symbol} 收盤（美股 ${a.us_date}）</div><div class="v">${f(a.close)} <small class="${cls(a.chg_pct)}">${sg(a.chg_pct)}</small></div><div class="s">USD</div></div>
+    <div><div class="k">換算台股每股</div><div class="v">${f(a.eq)}</div><div class="s">× 匯率 ${f(a.fx,3)} ÷ ${a.ratio}</div></div>
+    <div><div class="k">對台股收盤溢價（${a.tw_date} 收 ${f(a.tw_close)}）</div><div class="v ${cls(a.premium_pct)}">${sg(a.premium_pct)}</div><div class="s">120 日平均 ${sg(a.premium_avg_120d)}｜${rel>=0?"高於":"低於"}平均 ${f(Math.abs(rel))} 個百分點</div></div>
+    <div><div class="k">台股開盤參考</div>${a.overnight?`<div class="v">${f(a.open_ref)} <small class="${cls(a.eq_chg_pct)}">${sg(a.eq_chg_pct)}</small></div><div class="s">台股收盤 × ADR 換算漲跌（含匯率）；僅供參考</div>`
+      :`<div class="v mu">—</div><div class="s">${a.symbol} 還沒有台股 ${a.tw_date} 收盤之後的新收盤</div>`}</div>`;
+}
+
+function start(){ pinned=null; adrPanel(); build(); legend(B.length-1); rows(); playbook(); summary(B.length-1); }
 
 function load(id){
   fetch(`/reports/pa-demo-${id}.json`,{cache:"no-store"}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); })
