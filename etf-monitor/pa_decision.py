@@ -100,6 +100,8 @@ def ladder(res: dict, i: int | None = None) -> dict:
             a, s_ = f"{'創新高' if trend == 1 else '創新低'}中，還不是回檔", "info"
         elif cnt == 0:
             a, s_ = f"回檔中，尚未出現 {tag}1（等第一次{'突破前一根高點' if trend == 1 else '跌破前一根低點'}）", "warn"
+        elif cnt >= 3:
+            a, s_ = f"回檔中已嘗試 {cnt} 次仍沒恢復趨勢：回檔變成區間，H/L 計數失效", "bad"
         else:
             a, s_ = f"回檔中第 {cnt} 次嘗試（{tag}{cnt}）", "ok" if cnt == 2 else "warn"
             rows.append("h2" if cnt == 2 else "h1")
@@ -195,7 +197,9 @@ def ladder(res: dict, i: int | None = None) -> dict:
             decision["why"] = "最近的突破立刻被穿回（假突破），先不要跟同方向"
         elif side == 0:
             decision["why"] = "區間中段，位置不好；等價格靠近上下緣再看"
-        elif not cands and not (trend and in_pb and cnt >= 1) and not edge_test:
+        elif trend and in_pb and cnt >= 3 and not cands:
+            decision["why"] = f"回檔已嘗試 {cnt} 次，趨勢可能轉弱成區間；等新的架構"
+        elif not cands and not (trend and in_pb and cnt == 1) and not edge_test:
             decision["why"] = ("方向有了，但還沒有成形的架構；等回檔出現 H2/L2 或回測" if trend else
                                f"靠近區間{'下緣' if side == 1 else '上緣'}，但只測了 {test_n} 次；等第二次測試")
         else:
