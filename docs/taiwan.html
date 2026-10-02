@@ -226,6 +226,17 @@
       }
       .to-top.show { opacity: 1; pointer-events: auto; transform: none; }
       .to-top:hover { border-color: var(--accent); color: var(--accent); }
+      .ladder { display: grid; gap: 2px; font-size: .8rem; font-variant-numeric: tabular-nums; margin: 6px 0 10px; }
+      .ladder div { display: grid; grid-template-columns: 84px 1fr 64px; gap: 8px; padding: 4px 8px; border-radius: 6px; background: #f8fafc; }
+      .ladder .spot { background: #0f172a; color: #fff; font-weight: 700; }
+      .ladder .put { background: var(--down-soft); }
+      .ladder .call { background: var(--up-soft); }
+      .ladder .far { opacity: .45; }
+      .ladder .conf { outline: 2px solid var(--accent); }
+      .ladder b { text-align: right; }
+      .ladder i { font-style: normal; text-align: right; color: var(--muted); }
+      .ladder .spot i { color: #cbd5e1; }
+      .matrix td { text-align: left !important; white-space: normal !important; }
     </style>
   </head>
   <body>
@@ -744,12 +755,41 @@
               <div class="table-scroll"><table class="cmp"><thead><tr><th>法人</th><th>淨部位</th><th>較昨日</th><th>近 5 日</th></tr></thead><tbody>${instRows}</tbody></table></div></div>
             <div><h4 style="margin:0 0 6px;font-size:.9rem">外資台指期淨部位（近 40 日）</h4>${lineChart(ti.foreign_history, "v", "#2563eb", "#dbeafe")}</div>
           </div>
+          ${structureBox(mk.structure, "大盤支撐／壓力地圖與決策矩陣")}
           <p class="hint" style="margin:12px 0 0">淨部位＝多單未平倉 − 空單未平倉（大台 TX）。P/C 比以 Put ÷ Call 未平倉計算；壓力／支撐取當月到期（月選＋週選）未平倉最大的履約價。
             期權籌碼反映的是部位與避險需求，不等於方向預測。</p>
         </div></section>`;
       }
 
-      function turnoverFutoptCard(tv, fo) {
+      function structureBox(st, title) {
+        if (!st || !st.test) return "";
+        const om = st.oi_map || {};
+        const confK = new Set((st.confluence || []).map((c) => c.strike));
+        const items = (st.levels || []).map((l) => ({ p: l.price, name: l.name, cls: "" }));
+        (om.put_band || []).forEach((b) => items.push({ p: b.strike, name: `Put OI ${plain(b.oi)}（${b.trend}${b.chg != null ? ` ${num(b.chg)}` : ""}）`, cls: `put${b.far ? " far" : ""}${confK.has(b.strike) ? " conf" : ""}` }));
+        (om.call_band || []).forEach((b) => items.push({ p: b.strike, name: `Call OI ${plain(b.oi)}（${b.trend}${b.chg != null ? ` ${num(b.chg)}` : ""}）`, cls: `call${b.far ? " far" : ""}${confK.has(b.strike) ? " conf" : ""}` }));
+        items.push({ p: st.close, name: "現價", cls: "spot" });
+        items.sort((a, b) => b.p - a.p);
+        const ladder = items.map((x) => `<div class="${x.cls}"><b>${plain(x.p, x.p >= 1000 ? 0 : 2)}</b><span>${esc(x.name)}</span>
+          <i>${x.cls === "spot" ? "" : num((x.p / st.close - 1) * 100, 1, "%")}</i></div>`).join("");
+        const t = st.test;
+        const rule = t.rule_ok == null ? "" : t.rule_ok ? "✅ 符合換手規則" : "⚠️ 不符換手規則";
+        const mx = (st.matrix || []).map((r) => `<tr><td>${esc(r.cond)}</td><td><span class="tone ${r.tone}">${esc(r.judge)}</span></td><td>${esc(r.action)}</td></tr>`).join("");
+        const exp = om.next_expiry ? `下次結算 ${esc(om.next_expiry)}（${om.days_to_expiry} 天）｜${esc(om.month)} 到期 OI ${plain(om.total_oi)} 口${om.illiquid ? "（流動性低，不納入共振）" : ""}` : "無期權資料，僅以現貨結構判斷";
+        return `<div class="session" style="margin-top:16px;border-color:#cbd5e1;background:#fff">
+          <h4>🗺️ ${esc(title || "支撐／壓力地圖與決策矩陣")} <span class="meta" style="font-weight:400">｜背景風險與位置驗證，非進場訊號</span></h4>
+          <p class="hint" style="margin:6px 0 4px"><b>① 結構定位</b>　${exp}。橘框＝期權 OI 與現貨結構重合（共振）；淡色＝距離過遠。</p>
+          <div class="ladder">${ladder}</div>
+          ${(st.confluence || []).length ? `<p style="margin:0 0 8px;font-size:.82rem">🎯 ${st.confluence.map((c) => esc(c.text)).join("；")}</p>` : ""}
+          <p class="hint" style="margin:8px 0 4px"><b>② 抵達驗證</b>　${esc(t.rule)}</p>
+          <p style="margin:0 0 8px;font-size:.85rem"><span class="tone ${t.tone}">${esc(t.state)}</span> ${esc(t.text)} <span class="meta">${rule}</span></p>
+          <p class="hint" style="margin:8px 0 4px"><b>決策矩陣</b></p>
+          <div class="table-scroll"><table class="cmp matrix"><thead><tr><th>條件</th><th>判斷</th><th>行動</th></tr></thead><tbody>${mx}</tbody></table></div>
+          <p class="hint" style="margin:8px 0 0">③ 盤中觸發仍以現貨為主：K 棒收回、回測不破、站回 VWAP、主動買盤、五檔不撤單。決策順序：現貨多週期結構 → 抵達反應（量價、換手）→ 期貨／期權背景 → 盤中確認 → 風險報酬與停損。${esc(st.note || "")}</p>
+        </div>`;
+      }
+
+      function turnoverFutoptCard(tv, fo, st) {
         tv = tv || {}; fo = fo || {};
         if (!tv.rate_pct && !fo.futures && !fo.options) return "";
         let html = "";
@@ -796,6 +836,7 @@
             <div class="session" style="margin-top:10px;${boxStyle(op.stance)}"><h4>🎯 ${esc(op.label)} <span class="tone ${op.stance}">${STANCE_TXT[op.stance]}</span></h4>
               <p style="margin:4px 0 0">${esc(op.read)}</p></div>`;
         }
+        html += structureBox(st);
         if (!fu && !op) html += `<p class="hint" style="margin:14px 0 0">此檔沒有個股期貨／選擇權，未平倉動態請參考上方台指期權。</p>`;
         else if (!op) html += `<p class="hint" style="margin:14px 0 0">此檔沒有個股選擇權。</p>`;
         return `<section class="card"><div class="card-body">
@@ -806,7 +847,7 @@
       }
 
       function renderStock(sid, d) {
-        return `${heroCard(sid, d)}${quoteCard(d.quote)}${analysisCard(d.analysis)}${compareCard(d.compare)}${turnoverFutoptCard(d.turnover, d.futopt)}${klineCard(sid)}${intradayCard(sid, d.intraday)}
+        return `${heroCard(sid, d)}${quoteCard(d.quote)}${analysisCard(d.analysis)}${compareCard(d.compare)}${turnoverFutoptCard(d.turnover, d.futopt, d.structure)}${klineCard(sid)}${intradayCard(sid, d.intraday)}
           <div class="grid2">${indicatorCard(d.indicators)}${chipsCard(d.chips)}</div>
           <div class="grid2">${flowsCard(sid, d.flows)}${instCard(d.institutional)}</div>
           <div class="grid2">${marginCard(d.margin)}${shortCard(d)}</div>
