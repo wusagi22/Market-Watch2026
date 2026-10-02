@@ -301,6 +301,12 @@ def test_structure_reclaim_and_confluence():
     # Put OI 支撐帶遠離任何現貨結構 → 訊號分歧
     st = ta.structure_map(_struct_df(99.5, 100.5), None, 1.0, _opts(100.5, 93, 115), None)
     assert any(r["judge"] == "訊號分歧" for r in st["matrix"])
+    # 期權流動性不足：不納入共振、上方壓力與分歧判斷
+    thin = _opts(100.5, 93, 102, put_oi=(100, 100))
+    for r in thin:
+        r["open_interest"] = min(r["open_interest"], 100)
+    st = ta.structure_map(_struct_df(99.5, 100.5), None, 1.0, thin, None)
+    assert st["oi_map"]["illiquid"] and not any(r["judge"] in ("訊號分歧", "上方空間有限") for r in st["matrix"])
 
 
 if __name__ == "__main__":

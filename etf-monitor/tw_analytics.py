@@ -1606,8 +1606,9 @@ def structure_map(df: pd.DataFrame, chips: dict | None, rel_turn: float | None, 
     up = close > prev_close
     sup_below = [x for x in levels if x["price"] <= close]
     res_above = [x for x in levels if x["price"] > close]
-    broken = [x for x in levels if close < x["price"] <= prev_close]
-    reclaimed = [x for x in levels if low < x["price"] <= close and prev_close >= x["price"]]
+    sup_kind = [x for x in levels if "前高" not in x["name"] and "套牢" not in x["name"]]   # 跌破／收回只看支撐型價位
+    broken = [x for x in sup_kind if close < x["price"] <= prev_close]
+    reclaimed = [x for x in sup_kind if low < x["price"] <= close and prev_close >= x["price"]]
     sup = max(sup_below, key=lambda x: x["price"]) if sup_below else None
     res = min(res_above, key=lambda x: x["price"]) if res_above else None
     dist_sup = round((close / sup["price"] - 1) * 100, 2) if sup else None
@@ -1659,9 +1660,9 @@ def structure_map(df: pd.DataFrame, chips: dict | None, rel_turn: float | None, 
                 if hit:
                     conf.append({"role": role, "strike": b["strike"], "levels": [x["name"] for x in hit],
                                  "text": f"{'Put' if role == '支撐' else 'Call'} OI {b['strike']:g} 與{'、'.join(x['name'] for x in hit)}重合（{role}共振）"})
-    put_near = [b for b in (om.get("put_band") or []) if not b["far"]]
-    call_near = [b for b in (om.get("call_band") or []) if not b["far"]]
     has_opt = bool(om) and not om.get("illiquid")
+    put_near = [b for b in (om.get("put_band") or []) if not b["far"]] if has_opt else []
+    call_near = [b for b in (om.get("call_band") or []) if not b["far"]] if has_opt else []
 
     # 第三層之前：決策矩陣
     fut_chg = None
