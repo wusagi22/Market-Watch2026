@@ -7,6 +7,8 @@ tw_analytics.py — 台股個股技術面 / 籌碼面 / 綜合判讀（純計算
 from __future__ import annotations
 
 import math
+import re
+from datetime import date, timedelta
 
 import numpy as np
 import pandas as pd
@@ -1494,3 +1496,208 @@ def market_futopt(tx_rows: list[dict], inst_rows: list[dict], txo_today: list[di
     sc = sum(1 if r["tone"] == "bull" else -1 if r["tone"] == "bear" else 0 for r in reads)
     out["overall"] = "偏多" if sc >= 2 else "偏空" if sc <= -2 else "中性"
     return out
+
+
+# ---------------------------------------------------------------- 結構共振：支撐／壓力地圖 × 換手 × 期權 OI
+# 定位：背景風險與位置驗證，不是進場觸發。進場仍看 K 棒收回、回測不破、VWAP、主動買盤。
+def futures_ohlc(rows: list[dict]) -> pd.DataFrame:
+    """台指期近月連續序列（日盤 position 列），用來當大盤結構的代理。"""
+    df = _pos_rows(rows)
+    if df.empty:
+        return pd.DataFrame()
+    df = df[df["contract_date"].astype(str).str.fullmatch(r"\d{6}") & (df["volume"] > 0)]
+    near = df.sort_values(["date", "volume"], ascending=[True, False]).groupby("date").first()   # 成交量最大＝主力合約
+    close = near["settlement_price"].where(near["settlement_price"] > 0, near["close"])
+    col = lambda k: pd.to_numeric(near[k], errors="coerce").where(lambda x: x > 0, close) if k in near else close  # noqa: E731
+    out = pd.DataFrame({"open": col("open"), "high": col("max"), "low": col("min"), "close": close,
+                        "volume": near["volume"]})
+    out.index = pd.to_datetime(out.index)
+    return out[out["close"] > 0]
+
+
+def structure_levels(df: pd.DataFrame, chips: dict | None = None) -> list[dict]:
+    """現貨結構價位：均線、前低／前高（不含今日）、成本密集區。"""
+    if df is None or len(df) < 21:
+        return []
+    c, prev = df["close"], df.iloc[:-1]
+    lv = [{"name": "月線 MA20", "price": float(c.tail(20).mean())},
+          {"name": "20 日前低", "price": float(prev["low"].tail(20).min())},
+          {"name": "20 日前高", "price": float(prev["high"].tail(20).max())}]
+    if len(df) >= 61:
+        lv += [{"name": "季線 MA60", "price": float(c.tail(60).mean())},
+               {"name": "60 日前低", "price": float(prev["low"].tail(60).min())},
+               {"name": "60 日前高", "price": float(prev["high"].tail(60).max())}]
+    if chips:
+        if chips.get("support"):
+            lv.append({"name": "成本密集區（HVN）", "price": float(chips["support"])})
+        if chips.get("resistance"):
+            lv.append({"name": "上方套牢區", "price": float(chips["resistance"])})
+        if chips.get("value_area"):
+            lv.append({"name": "成交密集下緣", "price": float(chips["value_area"][0])})
+    return [{**x, "price": round(x["price"], 2)} for x in lv]
+
+
+def _expiry_date(code: str) -> date | None:
+    """期交所到期日：月選＝第三個週三；Wn＝第 n 個週三；Fn＝第 n 個週五。"""
+    m = re.fullmatch(r"(\d{4})(\d{2})(?:([WF])(\d))?", str(code))
+    if not m:
+        return None
+    y, mo = int(m.group(1)), int(m.group(2))
+    kind, n = m.group(3) or "W", int(m.group(4) or 3)
+    wd = 2 if kind == "W" else 4
+    first = date(y, mo, 1)
+    d = first + timedelta(days=(wd - first.weekday()) % 7 + 7 * (n - 1))
+    return d if d.month == mo else None
+
+
+def oi_map(rows: list[dict], spot: float, wide: float, min_total: int = 500) -> dict:
+    """以最近交易日、最近到期月份（月選＋週選）的未平倉，建立 Put 支撐帶／Call 壓力帶，並與前一日比較。"""
+    df = _pos_rows(rows)
+    if df.empty or not spot:
+        return {}
+    dates = sorted(df["date"].unique())
+    last = dates[-1]
+    today = df[df["date"] == last]
+    month = min(str(x)[:6] for x in today["contract_date"].astype(str))
+    sel = lambda x: x[x["contract_date"].astype(str).str.startswith(month)]  # noqa: E731
+    cur = sel(today).groupby(["call_put", "strike_price"])["open_interest"].sum()
+    prv = sel(df[df["date"] == dates[-2]]).groupby(["call_put", "strike_price"])["open_interest"].sum() if len(dates) > 1 else None
+    total = int(cur.sum())
+    exps = sorted(e for e in (_expiry_date(c) for c in today["contract_date"].astype(str).unique()) if e and e >= date.fromisoformat(last))
+    out = {"date": last, "month": month, "total_oi": total, "spot": round(spot, 2),
+           "next_expiry": exps[0].isoformat() if exps else None,
+           "days_to_expiry": (exps[0] - date.fromisoformat(last)).days if exps else None,
+           "illiquid": total < min_total}
+
+    def band(cp: str, below: bool) -> list[dict]:
+        if cp not in cur.index.get_level_values(0):
+            return []
+        s = cur.loc[cp]
+        s = s[(s.index < spot) if below else (s.index > spot)]
+        s = s[s > 0].sort_values(ascending=False).head(3)
+        res = []
+        for k, v in s.items():
+            p = None
+            if prv is not None and (cp, k) in prv.index:
+                p = int(prv.loc[(cp, k)])
+            chg = int(v - p) if p is not None else None
+            chg_pct = round((v / p - 1) * 100, 1) if p else None
+            dist = round((k / spot - 1) * 100, 2)
+            trend = ("新增" if p in (None, 0) else "快速減少（支撐／壓力可能正在消失）" if chg_pct is not None and chg_pct <= -15
+                     else "增加中" if chg and chg > 0 else "減少" if chg and chg < 0 else "持平")
+            res.append({"strike": float(k), "oi": int(v), "chg": chg, "chg_pct": chg_pct, "dist_pct": dist,
+                        "trend": trend, "far": abs(dist) > wide})
+        return res
+
+    out["put_band"] = band("put", True)
+    out["call_band"] = band("call", False)
+    return out
+
+
+def structure_map(df: pd.DataFrame, chips: dict | None, rel_turn: float | None, opt_rows: list[dict] | None,
+                  fut: dict | None, kind: str = "stock") -> dict:
+    """支撐／壓力地圖＋決策矩陣。kind='index' 用較窄的距離門檻。"""
+    if df is None or len(df) < 21:
+        return {}
+    near_tol, conf_tol, wide = (1.5, 1.0, 6.0) if kind == "index" else (3.0, 2.0, 10.0)
+    close, prev_close = float(df["close"].iloc[-1]), float(df["close"].iloc[-2])
+    low = float(df["low"].iloc[-1])
+    levels = structure_levels(df, chips)
+    up = close > prev_close
+    sup_below = [x for x in levels if x["price"] <= close]
+    res_above = [x for x in levels if x["price"] > close]
+    broken = [x for x in levels if close < x["price"] <= prev_close]
+    reclaimed = [x for x in levels if low < x["price"] <= close and prev_close >= x["price"]]
+    sup = max(sup_below, key=lambda x: x["price"]) if sup_below else None
+    res = min(res_above, key=lambda x: x["price"]) if res_above else None
+    dist_sup = round((close / sup["price"] - 1) * 100, 2) if sup else None
+    near = dist_sup is not None and dist_sup <= near_tol
+    rel = rel_turn
+    hot, calm = (rel or 0) >= 2, rel is not None and rel <= 1.5
+
+    # 第二層：抵達驗證（換手）
+    if broken:
+        b = max(broken, key=lambda x: x["price"])
+        test = {"state": "跌破支撐" + ("且換手暴增" if hot else ""), "tone": "bear",
+                "text": f"收盤 {close:,.2f} 跌破{b['name']} {b['price']:,.2f}" +
+                        (f"，換手率為 20 日均 {rel:.1f} 倍：停損或恐慌籌碼大幅轉手，不能立即視為支撐。" if hot else
+                         "；換手未失控，觀察能否迅速站回。")}
+    elif reclaimed:
+        b = max(reclaimed, key=lambda x: x["price"])
+        test = ({"state": "爆量後收回支撐", "tone": "neutral",
+                 "text": f"盤中跌破{b['name']} {b['price']:,.2f} 後收回，換手為 20 日均 {rel:.1f} 倍：可能是洗盤或承接，需等後續不破今日低點 {low:,.2f}。"}
+                if hot else
+                {"state": "回測支撐守住", "tone": "bull",
+                 "text": f"盤中回測{b['name']} {b['price']:,.2f} 後收回" + (f"，換手 {rel:.1f} 倍未失控" if rel else "") + "，支撐初步有效。"})
+    elif near:
+        if hot:
+            test = {"state": "支撐附近換手失控", "tone": "bear",
+                    "text": f"距{sup['name']} {sup['price']:,.2f} 僅 {dist_sup:.1f}%，換手卻達 20 日均 {rel:.1f} 倍；依規則需等至少一個交易日確認支撐未失守。"}
+        elif rel is not None and rel <= 0.8:
+            test = {"state": "接近支撐、量縮", "tone": "neutral",
+                    "text": f"距{sup['name']} {sup['price']:,.2f} 僅 {dist_sup:.1f}%，換手僅 20 日均 {rel:.1f} 倍：賣壓可能衰竭，但也可能缺乏承接。"}
+        else:
+            test = {"state": "支撐附近換手正常", "tone": "neutral",
+                    "text": f"距{sup['name']} {sup['price']:,.2f} 僅 {dist_sup:.1f}%，換手 {rel:.1f} 倍在 1.5 倍規則內。" if rel else
+                            f"距{sup['name']} {sup['price']:,.2f} 僅 {dist_sup:.1f}%。"}
+    else:
+        test = {"state": "未在支撐附近", "tone": "neutral",
+                "text": (f"距最近支撐{sup['name']} {sup['price']:,.2f} 還有 {dist_sup:.1f}%" if sup else "下方無近期結構支撐") +
+                        (f"；距壓力{res['name']} {res['price']:,.2f} {(res['price'] / close - 1) * 100:.1f}%。" if res else "。")}
+    test["rule_ok"] = None if rel is None else rel <= 1.5
+    test["rule"] = "回測支撐時換手 ≤ 20 日均 1.5 倍；> 2 倍須等後續一個交易日確認"
+
+    # 第一層：期權 OI 地圖與共振
+    om = oi_map(opt_rows or [], close, wide) if opt_rows else {}
+    conf = []
+    if om and not om.get("illiquid"):
+        for band, lv_list, role in ((om["put_band"], sup_below + broken, "支撐"), (om["call_band"], res_above, "壓力")):
+            for b in band:
+                if b["far"]:
+                    continue
+                hit = [x for x in lv_list if abs(x["price"] / b["strike"] - 1) * 100 <= conf_tol]
+                if hit:
+                    conf.append({"role": role, "strike": b["strike"], "levels": [x["name"] for x in hit],
+                                 "text": f"{'Put' if role == '支撐' else 'Call'} OI {b['strike']:g} 與{'、'.join(x['name'] for x in hit)}重合（{role}共振）"})
+    put_near = [b for b in (om.get("put_band") or []) if not b["far"]]
+    call_near = [b for b in (om.get("call_band") or []) if not b["far"]]
+    has_opt = bool(om) and not om.get("illiquid")
+
+    # 第三層之前：決策矩陣
+    fut_chg = None
+    if fut and fut.get("label") not in (None, "未平倉量小", "資料不足"):
+        fut_chg = fut.get("oi_chg_1d_pct")
+    rows = []
+    held = (near or reclaimed) and not broken and not hot
+    if held and (not has_opt or any(c["role"] == "支撐" for c in conf)):
+        rows.append({"cond": "支撐附近換手不失控、價格守住" + ("、Put OI 共振" if has_opt else "（無期權佐證）"),
+                     "judge": "偏正面", "action": "等 K 棒收回與回測不破後再進場", "tone": "bull"})
+    if broken and hot:
+        put_up = any(b["trend"] in ("增加中", "新增") for b in put_near)
+        rows.append({"cond": "跌破支撐且換手暴增" + ("、Put OI 持續增加" if put_up else ""),
+                     "judge": "高風險", "action": "不接刀，等重新站回支撐", "tone": "bear"})
+    if reclaimed and hot:
+        rows.append({"cond": "盤中跌破後爆量收回", "judge": "可能破底翻", "action": f"右側確認（不破 {low:,.2f}）後小倉", "tone": "neutral"})
+    if call_near and not broken:
+        c0 = min(call_near, key=lambda b: b["dist_pct"])
+        if c0["dist_pct"] <= near_tol:
+            rows.append({"cond": f"上方 Call OI 密集在 {c0['strike']:g}（+{c0['dist_pct']:.1f}%）",
+                         "judge": "上方空間有限", "action": "降低倉位或等突破壓力", "tone": "neutral"})
+    if up and fut_chg is not None and fut_chg >= 1 and (rel or 0) >= 1.3:
+        rows.append({"cond": "價漲、期貨 OI 增、量能放大", "judge": "趨勢較有延續性", "action": "可持有，仍依停損", "tone": "bull"})
+    if up and fut_chg is not None and fut_chg <= -1 and hot:
+        rows.append({"cond": "價漲、期貨 OI 減、換手異常放大", "judge": "可能軋空或獲利了結", "action": "不追高，等回測", "tone": "neutral"})
+    if put_near and not any(c["role"] == "支撐" for c in conf):
+        rows.append({"cond": "Put OI 支撐帶與現貨支撐不重合", "judge": "訊號分歧", "action": "以現貨結構優先，降低信心", "tone": "neutral"})
+    if not rows:
+        rows.append({"cond": "沒有符合的組合", "judge": "無明確訊號", "action": "以現貨結構與盤中確認為主", "tone": "neutral"})
+    if om.get("days_to_expiry") is not None and om["days_to_expiry"] <= 2 and has_opt:
+        rows.append({"cond": f"距 {om['next_expiry']} 結算僅 {om['days_to_expiry']} 天", "judge": "結算風險",
+                     "action": "OI 履約價可能磁吸／釘住或快速移動，不當固定支撐", "tone": "neutral"})
+    return {
+        "close": close, "support": sup, "resistance": res, "dist_support_pct": dist_sup,
+        "levels": sorted(levels, key=lambda x: -x["price"]), "turnover_rel": rel,
+        "test": test, "oi_map": om, "confluence": conf, "matrix": rows,
+        "note": ("以台指期主力合約代替加權指數。" if kind == "index" else "") +
+                "換手與期權 OI 是背景風險與位置驗證，不是進場訊號；進場仍看 K 棒收回、回測不破、VWAP 與主動買盤。",
+    }
