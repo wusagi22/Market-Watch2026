@@ -1168,3 +1168,316 @@ def chip_pulse(cmp: dict, volume_lots: int | None = None) -> dict:
             "state": state, "key": key_txt, "watch": squeeze + "後續觀察重點：" + watch,
             "bullets": [f"籌碼狀態：{state}", f"關鍵解讀：{key_txt}", f"後續觀察：{squeeze}後續觀察重點：{watch}"],
             "headline": f"今日籌碼快評：【{signal}】"}
+
+
+# ---------------------------------------------------------------- 換手率
+def turnover_read(df: pd.DataFrame, shares: float | None, days: int = 250) -> dict:
+    """換手率（週轉率）＝ 成交股數 ÷ 發行股數。以自身一年分布判斷高低，避免大型股與小型股用同一把尺。"""
+    if df is None or df.empty or not shares:
+        return {}
+    d = df.tail(days + 1)
+    tr = d["volume"] / float(shares) * 100
+    today = float(tr.iloc[-1])
+    ma = lambda n: float(tr.tail(n).mean())  # noqa: E731
+    ma5, ma20, ma60 = ma(5), ma(20), ma(60)
+    pctile = float((tr.tail(days) <= today).mean() * 100)
+    rel = today / ma20 if ma20 else None
+    close = d["close"]
+    chg = float(close.iloc[-1] / close.iloc[-2] - 1) * 100 if len(close) > 1 else 0.0
+    hi, lo = float(close.tail(days).max()), float(close.tail(days).min())
+    pos = (float(close.iloc[-1]) - lo) / (hi - lo) if hi > lo else 0.5
+    if rel is None:
+        vol = "量平"
+    elif rel >= 2:
+        vol = "爆量"
+    elif rel >= 1.3:
+        vol = "放量"
+    elif rel <= 0.6:
+        vol = "量縮"
+    else:
+        vol = "量平"
+    up = chg > 0.3
+    down = chg < -0.3
+    fp = lambda v: f"{v:.2f}%" if v >= 1 else f"{v:.3f}%"  # noqa: E731
+    rx = f"今日換手 {fp(today)}，為 20 日均（{fp(ma20)}）的 {rel:.1f} 倍" if rel else f"今日換手 {fp(today)}"
+    if vol in ("爆量", "放量") and up and pos >= 0.8:
+        label, stance, read = "高檔放量換手", "neutral", (
+            f"{rx}，股價位於一年區間 {pos * 100:.0f}% 高位。追價買盤與獲利了結同時湧現，"
+            "籌碼由舊手換到新手；若隔日無法守住今日低點，需提防主力趁量出貨。")
+    elif vol in ("爆量", "放量") and up:
+        label, stance, read = "放量上漲、換手積極", "bull", (
+            f"{rx}，收紅且換手放大，代表買盤主動承接賣壓；量能若能維持，漲勢較健康。")
+    elif vol in ("爆量", "放量") and down and pos <= 0.2:
+        label, stance, read = "低檔爆量換手", "neutral", (
+            f"{rx}，股價在一年區間低檔 {pos * 100:.0f}%。可能是停損殺出，也可能是低接換手；"
+            "觀察後續是否量縮止跌、不再破今日低點。")
+    elif vol in ("爆量", "放量") and down:
+        label, stance, read = "放量下跌、籌碼鬆動", "bear", (
+            f"{rx}，收黑且換手放大，代表賣壓湧出、籌碼由穩定持有者流出。")
+    elif vol == "量縮" and up:
+        label, stance, read = "量縮上漲（惜售）", "neutral", (
+            f"{rx}，上漲但換手偏低：持股者惜售、籌碼穩定，但追價意願也不強。")
+    elif vol == "量縮" and down:
+        label, stance, read = "量縮整理", "neutral", (
+            f"{rx}，下跌但換手偏低：賣壓不大，屬量縮整理。")
+    else:
+        label, stance, read = "換手正常", "neutral", f"{rx}，換手率在正常範圍。"
+    if pctile >= 90:
+        read += f"換手率處一年 {pctile:.0f} 百分位的高檔，市場關注度明顯升高。"
+    elif pctile <= 10:
+        read += f"換手率處一年 {pctile:.0f} 百分位的低檔，交投冷清。"
+    hist = [{"t": t.strftime("%Y-%m-%d"), "v": round(float(v), 3)} for t, v in tr.tail(60).items()]
+    return {
+        "date": d.index[-1].strftime("%Y-%m-%d"),
+        "rate_pct": round(today, 3), "ma5_pct": round(ma5, 3), "ma20_pct": round(ma20, 3), "ma60_pct": round(ma60, 3),
+        "rel_20d": round(rel, 2) if rel else None, "percentile_1y": round(pctile, 0),
+        "cum_20d_pct": round(float(tr.tail(20).sum()), 2),
+        "price_chg_pct": round(chg, 2), "range_pos_pct": round(pos * 100, 0),
+        "volume_state": vol, "label": label, "stance": stance, "read": read,
+        "shares_issued": int(shares), "history": hist,
+    }
+
+
+# ---------------------------------------------------------------- 期貨 / 選擇權未平倉
+def futopt_codes(info_rows: list[dict], name: str) -> tuple[str | None, str | None]:
+    """用 TaiwanFutOptDailyInfo 的中文名稱對應個股期貨／選擇權代號（例：台積電 → CDF / CDO）。"""
+    if not name:
+        return None, None
+
+    def pick(kind: str, suffix: str, tail: str) -> str | None:
+        rows = [r for r in info_rows if r.get("type") == kind and len(str(r.get("code", ""))) == 3
+                and str(r["code"]).endswith(tail) and str(r.get("name", "")).endswith(suffix)
+                and "小型" not in str(r.get("name")) and "1000股" not in str(r.get("name"))]
+        exact = [r["code"] for r in rows if r["name"] == f"{name}{suffix}"]
+        if exact:
+            return exact[0]
+        loose = sorted(r["code"] for r in rows if str(r["name"]).startswith(name)
+                       and len(str(r["name"])) - len(name) - len(suffix) <= 3)   # 例：元大台灣50 → 元大台灣50ETF期貨
+        return loose[0] if loose else None
+
+    return pick("TaiwanFuturesDaily", "期貨", "F"), pick("TaiwanOptionDaily", "選擇權", "O")
+
+
+def _pos_rows(rows: list[dict]) -> pd.DataFrame:
+    df = pd.DataFrame(rows)
+    if df.empty:
+        return df
+    if "trading_session" in df:
+        df = df[df["trading_session"] == "position"].copy()
+    df = df[df["contract_date"].astype(str).str.fullmatch(r"\d{6}(W\d|F\d)?")]   # 去掉價差組合
+    for c in ("open_interest", "volume", "settlement_price", "close"):
+        if c in df:
+            df[c] = pd.to_numeric(df[c], errors="coerce").fillna(0)
+    return df
+
+
+def _oi_quadrant(price_up: bool | None, oi_pct: float | None, what: str = "未平倉") -> tuple[str, str, str]:
+    """價格 × 未平倉 四象限"""
+    if oi_pct is None or price_up is None:
+        return "資料不足", "neutral", ""
+    if abs(oi_pct) < 1:
+        return f"{what}持平", "neutral", f"{what}變化 {oi_pct:+.1f}%，多空沒有明顯加減碼。"
+    if price_up and oi_pct > 0:
+        return "價漲＋未平倉增：新多進場", "bull", f"上漲同時{what}增加 {oi_pct:+.1f}%，代表有新資金建立多單，漲勢有籌碼支撐。"
+    if price_up:
+        return "價漲＋未平倉減：空單回補", "neutral", f"上漲但{what}減少 {oi_pct:+.1f}%，漲勢主要來自空方回補，後續追價力道待確認。"
+    if oi_pct > 0:
+        return "價跌＋未平倉增：新空進場", "bear", f"下跌同時{what}增加 {oi_pct:+.1f}%，代表新空單（或避險空單）進場，壓力較大。"
+    return "價跌＋未平倉減：多單了結", "neutral", f"下跌但{what}減少 {oi_pct:+.1f}%，屬多單獲利了結／停損，賣壓隨部位減少而趨緩。"
+
+
+def stock_futures(rows: list[dict], spot: pd.Series | None = None) -> dict:
+    df = _pos_rows(rows)
+    if df.empty:
+        return {}
+    daily = df.groupby("date").agg(oi=("open_interest", "sum"), volume=("volume", "sum")).sort_index()
+    daily = daily[daily["oi"] > 0]
+    if daily.empty:
+        return {}
+    last = daily.index[-1]
+    near_rows = df[(df["date"] == last) & df["contract_date"].astype(str).str.fullmatch(r"\d{6}")].sort_values("contract_date")
+    near = near_rows.iloc[0] if not near_rows.empty else None
+    oi = int(daily["oi"].iloc[-1])
+    prev = int(daily["oi"].iloc[-2]) if len(daily) > 1 else None
+    chg = lambda n: int(oi - daily["oi"].iloc[-1 - n]) if len(daily) > n else None  # noqa: E731
+    oi_pct = round((oi / prev - 1) * 100, 2) if prev else None
+    out = {"date": last, "oi": oi, "oi_chg_1d": chg(1), "oi_chg_5d": chg(5), "oi_chg_20d": chg(20),
+           "oi_chg_1d_pct": oi_pct, "volume": int(daily["volume"].iloc[-1]),
+           "oi_ma20": int(daily["oi"].tail(20).mean())}
+    price_up = None
+    if near is not None:
+        out["near_contract"] = str(near["contract_date"])
+        out["near_settle"] = float(near["settlement_price"])
+        out["near_oi"] = int(near["open_interest"])
+    if spot is not None and len(spot):
+        s = spot.copy()
+        s.index = pd.to_datetime(s.index).strftime("%Y-%m-%d")
+        if last in s.index:
+            sp = float(s.loc[last])
+            out["spot"] = sp
+            if out.get("near_settle"):
+                out["basis"] = round(out["near_settle"] - sp, 2)
+                out["basis_pct"] = round((out["near_settle"] / sp - 1) * 100, 2)
+            pi = list(s.index).index(last)
+            if pi > 0:
+                price_up = sp >= float(s.iloc[pi - 1])
+    label, stance, read = _oi_quadrant(price_up, oi_pct, "期貨未平倉")
+    if out.get("basis_pct") is not None:
+        b = out["basis_pct"]
+        read += (f"近月{'正' if b >= 0 else '逆'}價差 {b:+.2f}%，" +
+                 ("期貨溢價，市場預期偏多（除息前後正常會縮小）。" if b > 0.3 else
+                  "期貨折價，偏空或反映除息預期。" if b < -0.3 else "期現貨價差不大。"))
+    hist = [{"t": t, "v": int(v)} for t, v in daily["oi"].tail(40).items()]
+    out.update({"label": label, "stance": stance, "read": read, "history": hist})
+    return out
+
+
+def _strike_peaks(df: pd.DataFrame) -> dict:
+    by = df.groupby(["call_put", "strike_price"])["open_interest"].sum()
+    out = {}
+    for cp in ("call", "put"):
+        if cp in by.index.get_level_values(0):
+            s = by.loc[cp]
+            s = s[s > 0]
+            if len(s):
+                out[f"{cp}_max_strike"] = float(s.idxmax())
+                out[f"{cp}_max_oi"] = int(s.max())
+    return out
+
+
+def stock_options(rows: list[dict]) -> dict:
+    df = _pos_rows(rows)
+    if df.empty:
+        return {}
+    by = df.groupby(["date", "call_put"])["open_interest"].sum().unstack(fill_value=0).sort_index()
+    by = by[(by.get("call", 0) + by.get("put", 0)) > 0]
+    if by.empty:
+        return {}
+    last = by.index[-1]
+    c, p = int(by["call"].iloc[-1]) if "call" in by else 0, int(by["put"].iloc[-1]) if "put" in by else 0
+    pc = round(p / c, 2) if c else None
+    pc_prev = None
+    if len(by) > 1 and by["call"].iloc[-2]:
+        pc_prev = round(float(by["put"].iloc[-2] / by["call"].iloc[-2]), 2)
+    out = {"date": last, "call_oi": c, "put_oi": p, "pc_ratio": pc, "pc_ratio_prev": pc_prev, **_strike_peaks(df[df["date"] == last])}
+    total = c + p
+    if total < 500:
+        out.update({"label": "流動性低", "stance": "neutral",
+                    "read": f"個股選擇權未平倉合計僅 {total:,} 口，成交稀少，參考性有限。"})
+        return out
+    if pc is None:
+        lab, st = "資料不足", "neutral"
+    elif pc >= 1.2:
+        lab, st = "Put 未平倉偏多（賣方撐盤）", "bull"
+    elif pc <= 0.7:
+        lab, st = "Call 未平倉偏多（賣方壓盤）", "bear"
+    else:
+        lab, st = "P/C 中性", "neutral"
+    rd = f"P/C 未平倉比 {pc}" + (f"（前日 {pc_prev}）" if pc_prev is not None else "") + "。"
+    if out.get("call_max_strike") and out.get("put_max_strike"):
+        rd += f"買權最大未平倉在 {out['call_max_strike']:g}（壓力）、賣權最大未平倉在 {out['put_max_strike']:g}（支撐）。"
+    out.update({"label": lab, "stance": st, "read": rd})
+    return out
+
+
+def market_futopt(tx_rows: list[dict], inst_rows: list[dict], txo_today: list[dict], txo_prev: list[dict],
+                  txo_inst: list[dict]) -> dict:
+    """大盤：台指期未平倉、三大法人台指期淨部位、TXO P/C 與最大未平倉履約價、外資選擇權部位。"""
+    out: dict = {}
+    reads: list[dict] = []
+    fut = _pos_rows(tx_rows)
+    if not fut.empty:
+        daily = fut.groupby("date")["open_interest"].sum().sort_index()
+        daily = daily[daily > 0]
+        near = fut[fut["contract_date"].astype(str).str.fullmatch(r"\d{6}")].sort_values(["date", "contract_date"]).groupby("date").first()
+        settle = near["settlement_price"]
+        if len(daily):
+            last = daily.index[-1]
+            oi, prev = int(daily.iloc[-1]), (int(daily.iloc[-2]) if len(daily) > 1 else None)
+            px_up = bool(settle.loc[last] >= settle.iloc[-2]) if len(settle) > 1 and last in settle.index else None
+            oi_pct = round((oi / prev - 1) * 100, 2) if prev else None
+            lab, st, rd = _oi_quadrant(px_up, oi_pct, "台指期未平倉")
+            out["tx"] = {"date": last, "oi": oi, "oi_chg_1d": oi - prev if prev else None, "oi_chg_1d_pct": oi_pct,
+                         "settle": float(settle.loc[last]) if last in settle.index else None,
+                         "settle_chg": float(settle.iloc[-1] - settle.iloc[-2]) if len(settle) > 1 else None,
+                         "label": lab, "stance": st,
+                         "history": [{"t": t, "v": int(v)} for t, v in daily.tail(40).items()]}
+            reads.append({"area": "台指期", "tone": st, "text": f"{lab}。{rd}"})
+    inst = pd.DataFrame(inst_rows)
+    if not inst.empty:
+        inst["net"] = pd.to_numeric(inst["long_open_interest_balance_volume"]) - pd.to_numeric(inst["short_open_interest_balance_volume"])
+        piv = inst.pivot_table(index="date", columns="institutional_investors", values="net", aggfunc="sum").sort_index()
+        rows = []
+        for who in ("外資", "投信", "自營商"):
+            if who in piv:
+                s = piv[who].dropna()
+                rows.append({"who": who, "net": int(s.iloc[-1]),
+                             "chg_1d": int(s.iloc[-1] - s.iloc[-2]) if len(s) > 1 else None,
+                             "chg_5d": int(s.iloc[-1] - s.iloc[-6]) if len(s) > 5 else None})
+        out["tx_inst"] = {"date": piv.index[-1], "rows": rows,
+                          "foreign_history": [{"t": t, "v": int(v)} for t, v in piv.get("外資", pd.Series(dtype=float)).dropna().tail(40).items()]}
+        f = next((r for r in rows if r["who"] == "外資"), None)
+        if f:
+            side = "淨多單" if f["net"] > 0 else "淨空單"
+            txt = f"外資台指期{side} {abs(f['net']):,} 口"
+            st = "neutral"
+            if f["chg_1d"]:
+                more_long = f["chg_1d"] > 0
+                verb = ("空單回補" if f["net"] < 0 else "多單加碼") if more_long else ("空單加碼" if f["net"] < 0 else "多單減碼")
+                txt += f"，較前日 {f['chg_1d']:+,} 口（{verb}）"
+                st = "bull" if more_long else "bear"
+            if f.get("chg_5d") is not None:
+                txt += f"；近 5 日 {f['chg_5d']:+,} 口"
+            t_ = next((r for r in rows if r["who"] == "投信"), None)
+            txt += "。外資空單常含現貨避險，看「增減方向」比看絕對值重要"
+            if t_ and abs(t_["net"]) > 10000:
+                txt += f"；投信{'淨多' if t_['net'] > 0 else '淨空'} {abs(t_['net']):,} 口多為 ETF 避險／曝險部位"
+            reads.append({"area": "法人期貨", "tone": st, "text": txt + "。"})
+    opt = _pos_rows(txo_today)
+    if not opt.empty:
+        last = opt["date"].max()
+        o = opt[opt["date"] == last]
+        c, p = int(o[o["call_put"] == "call"]["open_interest"].sum()), int(o[o["call_put"] == "put"]["open_interest"].sum())
+        prev = _pos_rows(txo_prev)
+        pc_prev = None
+        if not prev.empty:
+            pc_c = prev[prev["call_put"] == "call"]["open_interest"].sum()
+            pc_prev = round(float(prev[prev["call_put"] == "put"]["open_interest"].sum() / pc_c), 2) if pc_c else None
+        monthly = sorted(x for x in o["contract_date"].astype(str).unique() if len(x) == 6)
+        near = monthly[0] if monthly else None
+        peaks = _strike_peaks(o[o["contract_date"].astype(str) == near]) if near else {}
+        pc = round(p / c, 2) if c else None
+        out["txo"] = {"date": last, "call_oi": c, "put_oi": p, "pc_ratio": pc, "pc_ratio_prev": pc_prev,
+                      "near_contract": near, **peaks}
+        if pc is not None:
+            st = "bull" if pc >= 1.2 else "bear" if pc <= 0.8 else "neutral"
+            txt = f"TXO P/C 未平倉比 {pc}" + (f"（前日 {pc_prev}，{'上升' if pc > pc_prev else '下降' if pc < pc_prev else '持平'}）" if pc_prev else "")
+            txt += "；台灣慣例以賣方角度解讀：比值高＝賣 Put 撐盤多、偏多，比值低＝賣 Call 壓盤多、偏空。"
+            if peaks.get("call_max_strike") and peaks.get("put_max_strike"):
+                txt += f"{near} 月合約買權最大未平倉 {peaks['call_max_strike']:g}（壓力）、賣權最大未平倉 {peaks['put_max_strike']:g}（支撐）。"
+            reads.append({"area": "選擇權", "tone": st, "text": txt})
+    oi = pd.DataFrame(txo_inst)
+    if not oi.empty:
+        oi = oi[oi["date"] == oi["date"].max()]
+        res = {}
+        for who in ("外資", "自營商"):
+            r = oi[oi["institutional_investors"] == who]
+            for cp, key in (("買權", "call"), ("賣權", "put")):
+                x = r[r["call_put"] == cp]
+                if len(x):
+                    res[f"{who}_{key}_net"] = int(x["long_open_interest_balance_volume"].sum() - x["short_open_interest_balance_volume"].sum())
+        out["txo_inst"] = {"date": oi["date"].max(), **res}
+        fc, fp = res.get("外資_call_net"), res.get("外資_put_net")
+        if fc is not None and fp is not None:
+            if fc > 0 and fp < 0:
+                st, v = "bull", "買 Call、賣 Put，偏多佈局"
+            elif fc < 0 and fp > 0:
+                st, v = "bear", "賣 Call、買 Put，偏空佈局"
+            else:
+                st, v = "neutral", "Call／Put 同向，屬價差或波動率交易，方向性不明"
+            reads.append({"area": "外資選擇權", "tone": st,
+                          "text": f"外資買權淨{'多' if fc >= 0 else '空'} {abs(fc):,} 口、賣權淨{'多' if fp >= 0 else '空'} {abs(fp):,} 口：{v}。"})
+    out["read"] = reads
+    sc = sum(1 if r["tone"] == "bull" else -1 if r["tone"] == "bear" else 0 for r in reads)
+    out["overall"] = "偏多" if sc >= 2 else "偏空" if sc <= -2 else "中性"
+    return out
