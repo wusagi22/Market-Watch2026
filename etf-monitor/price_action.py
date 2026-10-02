@@ -279,7 +279,7 @@ def analyze(df: pd.DataFrame, params: dict | None = None) -> dict:
             entry = max(o[t], h[sb]) if side == 1 else min(o[t], l[sb])   # 跳空越過觸價點 → 以開盤價成交
             stop = main["stop"]
             risk = (entry - stop) * side
-            if risk <= 0 or risk > p["max_risk_atr"] * atr[t]:
+            if risk < 0.1 * atr[t] or risk > p["max_risk_atr"] * atr[t]:   # 停損太近（幾乎零幅度訊號棒）或太遠都不做
                 continue
             strict = bool(c[t] > h[sb]) if side == 1 else bool(c[t] < l[sb])   # 觸價棒收盤也站穩 = 追價確認
             signals.append({
@@ -322,6 +322,8 @@ def evaluate(res: dict, min_quality: int = 0, close_confirm: bool = False, cost_
                 continue
             tg = e + side * p["rr"] * (e - st) * side
         risk = (e - st) * side
+        if risk <= 0:
+            continue
         exit_j = t
         if not close_confirm and ((l[t] <= st) if side == 1 else (h[t] >= st)):
             r = -1.0
