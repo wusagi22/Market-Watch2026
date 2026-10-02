@@ -55,6 +55,9 @@ def features(df: pd.DataFrame, p: dict = PARAMS) -> pd.DataFrame:
     tr = pd.concat([rng, (h - c.shift()).abs(), (l - c.shift()).abs()], axis=1).max(axis=1)
     d["atr"] = tr.ewm(alpha=1 / p["atr"], adjust=False).mean()
     d["ema"] = c.ewm(span=p["ema"], adjust=False).mean()
+    d["ema50"] = c.ewm(span=50, adjust=False).mean()
+    hi20, lo20 = h.rolling(20, min_periods=5).max(), l.rolling(20, min_periods=5).min()
+    d["pos20"] = ((c - lo20) / (hi20 - lo20).where(hi20 > lo20)).fillna(0.5)   # 近 20 根區間內的位置：0＝底、1＝頂
     d["rel_rng"] = rng / rng.rolling(20, min_periods=5).mean().shift()   # 相對近期均幅（不含當根）
     d["ema_slope"] = (d["ema"] - d["ema"].shift(5)) / (5 * d["atr"])     # 每根 EMA 移動幾個 ATR
     d["above"] = (c > d["ema"]).astype(float).rolling(20, min_periods=10).mean()
@@ -100,7 +103,8 @@ def analyze(df: pd.DataFrame, params: dict | None = None) -> dict:
     d = features(df, p)
     n = len(d)
     if n < 30:
-        return {"features": d, "signals": pd.DataFrame(), "patterns": [], "armed": [], "swings": [], "params": p}
+        return {"features": d, "signals": pd.DataFrame(), "patterns": [], "armed": [], "armed_by_bar": [[] for _ in range(n)],
+                "swings": [], "params": p}
     o, h, l, c = (d[x].to_numpy() for x in ("open", "high", "low", "close"))
     atr, trend, regime = d["atr"].to_numpy(), d["trend"].to_numpy(), d["regime"].to_numpy()
     idx = d.index
@@ -115,6 +119,7 @@ def analyze(df: pd.DataFrame, params: dict | None = None) -> dict:
     patterns: list[dict] = []       # 所有偵測到的型態（含未觸發）
     signals: list[dict] = []
     H = np.zeros(n, int)
+    armed_by_bar: list[list[dict]] = [[] for _ in range(n)]   # 每根收完時仍在等待確認的型態（決策流程用）
     L = np.zeros(n, int)
     hc = lc = 0
     in_pb_up = in_pb_dn = False
@@ -236,6 +241,7 @@ def analyze(df: pd.DataFrame, params: dict | None = None) -> dict:
             keep.append(s)
         armed = keep
 
+        armed_by_bar[t] = [dict(s) for s in armed]
         # --- 5. 右側確認進場：訊號棒 = t-1，觸價棒 = t
         if t < 1:
             continue
@@ -297,7 +303,8 @@ def analyze(df: pd.DataFrame, params: dict | None = None) -> dict:
 
     d["H"], d["L"] = H, L
     sig = pd.DataFrame(signals)
-    return {"features": d, "signals": sig, "patterns": patterns, "armed": armed, "swings": sw, "params": p}
+    return {"features": d, "signals": sig, "patterns": patterns, "armed": armed, "armed_by_bar": armed_by_bar,
+            "swings": sw, "params": p}
 
 
 # ------------------------------------------------------------------ 評估（R 倍數）
