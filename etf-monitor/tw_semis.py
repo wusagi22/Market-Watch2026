@@ -528,7 +528,8 @@ def run(stock_ids: list[str], token: str | None, today: date | None = None, fetc
                 get(fut_code, "TaiwanFuturesDaily", ago(60)), px["close"] if not px.empty else None), {})
         opt_rows = get(opt_code, "TaiwanOptionDaily", ago(14)) if opt_code else []
         if opt_code:
-            d["futopt"]["options"] = safe(f"{sid}/options", lambda: ta.stock_options(opt_rows), {})
+            d["futopt"]["options"] = safe(f"{sid}/options", lambda: ta.stock_options(
+                opt_rows, float(px["close"].iloc[-1]) if not px.empty else None), {})
         d["structure"] = safe(f"{sid}/structure", lambda: ta.structure_map(
             px, d["chips"], (d["turnover"] or {}).get("rel_20d"), opt_rows, d["futopt"].get("futures"), "stock"), {}) if not px.empty else {}
         d["compare"] = safe(f"{sid}/compare", lambda: ta.comparisons(inst_by_day(inst_rows), margin_rows), {})
