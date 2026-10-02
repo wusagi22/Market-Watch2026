@@ -63,8 +63,16 @@ def build(df: pd.DataFrame, show_from: str, cost_pct: float) -> dict:
              "k": r(K.iat[i]), "d": r(D.iat[i]), "ema": r(row.ema), "reg": row.regime, "tr": int(row.trend),
              "bar": row.bar, "H": int(row.H), "L": int(row.L)} for i, row in enumerate(f.itertuples()) if i >= first]
     swings = [{"k": s["kind"], "t": ds(s["i"]), "p": s["price"]} for s in res["swings"] if s["i"] >= first]
+    def geo(p):          # 圖上要畫的點與虛線（日期化）；突破回測的水平線往後延伸幾根方便看回測
+        g = p.get("geo") or {}
+        lines = []
+        for i1, p1, i2, p2 in g.get("lines", []):
+            if p["pattern"] == "BO-PB":
+                i1, i2 = max(i1, i2 - 8), min(n - 1, i2 + 6)
+            lines.append([ds(max(i1, first)), round(float(p1), 2), ds(i2), round(float(p2), 2)])
+        return {"pts": [[ds(i), round(float(v), 2)] for i, v in g.get("pts", []) if i >= first], "lines": lines}
     pats = [{"pattern": p["pattern"], "side": p["side"], "t": ds(p["armed_at"]), "stop": round(p["stop"], 2),
-             "target": None if p["target"] is None else round(p["target"], 2)}
+             "target": None if p["target"] is None else round(p["target"], 2), **geo(p)}
             for p in res["patterns"] if p["armed_at"] >= first]
     ev = pa.evaluate(res, cost_pct=cost_pct, return_trades=True)
     tl = ev.get("trade_list")
