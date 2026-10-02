@@ -257,6 +257,52 @@ def test_stock_options_illiquid():
     assert ta.stock_options(rows)["label"] == "流動性低"
 
 
+def _struct_df(last_low, last_close, n=80):
+    c = [100.0] * (n - 1) + [last_close]
+    df = frame(c)
+    df.iloc[:-1, df.columns.get_loc("low")] = 99.0
+    df.iloc[-1, df.columns.get_loc("low")] = last_low
+    df.iloc[-1, df.columns.get_loc("high")] = max(last_close, 100.0)
+    return df
+
+
+def _opts(spot, put_k, call_k, put_oi=(3000, 2000), d=("2026-09-30", "2026-10-01")):
+    rows = []
+    for day, oi in zip(d, put_oi):
+        rows += [{"date": day, "contract_date": "202610", "strike_price": put_k, "call_put": "put", "open_interest": oi, "trading_session": "position"},
+                 {"date": day, "contract_date": "202610W2", "strike_price": call_k, "call_put": "call", "open_interest": 2500, "trading_session": "position"}]
+    return rows
+
+
+def test_expiry_dates():
+    from datetime import date
+    assert ta._expiry_date("202610") == date(2026, 10, 21)
+    assert ta._expiry_date("202610W1") == date(2026, 10, 7)
+    assert ta._expiry_date("202610F1") == date(2026, 10, 2)
+
+
+def test_structure_broken_support_high_turnover():
+    st = ta.structure_map(_struct_df(95, 96), None, 2.6, _opts(96, 95, 110, put_oi=(2000, 3000)), None)
+    assert st["test"]["state"] == "跌破支撐且換手暴增" and st["test"]["rule_ok"] is False
+    m = {r["judge"]: r for r in st["matrix"]}
+    assert "高風險" in m and "Put OI 持續增加" in m["高風險"]["cond"]
+
+
+def test_structure_reclaim_and_confluence():
+    # 盤中跌破 99 前低後收回、爆量 → 可能破底翻
+    st = ta.structure_map(_struct_df(97, 100.5), None, 2.4, None, None)
+    assert st["test"]["state"] == "爆量後收回支撐"
+    assert any(r["judge"] == "可能破底翻" for r in st["matrix"])
+    # 量縮守住、Put OI 在 99 與前低重合 → 偏正面；Call OI 很近 → 上方空間有限
+    st = ta.structure_map(_struct_df(98.8, 100.5), None, 0.9, _opts(100.5, 99, 102), None)
+    judges = [r["judge"] for r in st["matrix"]]
+    assert "偏正面" in judges and "上方空間有限" in judges, judges
+    assert any(c["role"] == "支撐" for c in st["confluence"])
+    # Put OI 支撐帶遠離任何現貨結構 → 訊號分歧
+    st = ta.structure_map(_struct_df(99.5, 100.5), None, 1.0, _opts(100.5, 93, 115), None)
+    assert any(r["judge"] == "訊號分歧" for r in st["matrix"])
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

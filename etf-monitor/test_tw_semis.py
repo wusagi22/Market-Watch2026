@@ -84,7 +84,7 @@ def fake_fetch(dataset, sid, start, token, end=None):
         for i, d in enumerate(bd):
             for cd, k in (("202610", 1.0), ("202611", 0.1)):
                 rows.append({"date": d, "futures_id": sid, "contract_date": cd, "settlement_price": 600 + i,
-                             "close": 600 + i, "volume": 1000, "open_interest": int((20000 + 300 * i) * k), "trading_session": "position"})
+                             "close": 600 + i, "open": 599 + i, "max": 602 + i, "min": 597 + i, "volume": 1000, "open_interest": int((20000 + 300 * i) * k), "trading_session": "position"})
                 rows.append({"date": d, "futures_id": sid, "contract_date": cd, "settlement_price": 0,
                              "close": 600 + i, "volume": 50, "open_interest": 0, "trading_session": "after_market"})
             rows.append({"date": d, "futures_id": sid, "contract_date": "202610/202611", "settlement_price": 0,
@@ -184,6 +184,10 @@ def test_run():
     assert mk["tx"]["oi"] == fu["oi"] and mk["txo"]["pc_ratio"] == round(1900 / 1600, 2)
     assert mk["tx_inst"]["rows"][0] == {"who": "外資", "net": 10000 + 2900 - 80000, "chg_1d": 100, "chg_5d": 500}
     assert any(x["area"] == "外資選擇權" and "偏多佈局" in x["text"] for x in mk["read"])
+    st = s["structure"]
+    assert st["test"]["state"] and st["matrix"] and st["oi_map"]["next_expiry"] == "2026-10-21"
+    ms = mk["structure"]
+    assert ms["levels"] and ms["matrix"] and ms["oi_map"]["month"] == "202610"
     json.dumps(r, ensure_ascii=False)
     print(t.to_markdown(r))
 

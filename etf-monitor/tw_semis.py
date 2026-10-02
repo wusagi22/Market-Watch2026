@@ -452,7 +452,7 @@ def run(stock_ids: list[str], token: str | None, today: date | None = None, fetc
     # 大盤期權（一次）：台指期未平倉、法人台指期部位、TXO 未平倉
     futopt_info = get("", "TaiwanFutOptDailyInfo", ago(10))
     market = {}
-    tx_rows = get("TX", "TaiwanFuturesDaily", ago(60))
+    tx_rows = get("TX", "TaiwanFuturesDaily", ago(100))   # 100 天：季線與 60 日前低
     tx_dates = sorted({r["date"] for r in tx_rows if r.get("trading_session") == "position" and r.get("open_interest")})
     if tx_dates:
         def txo_day(day):
@@ -461,10 +461,17 @@ def run(stock_ids: list[str], token: str | None, today: date | None = None, fetc
             except Exception as e:  # noqa: BLE001
                 errors.append(f"TXO/{day}: {e}")
                 return []
+        txo_rows = txo_day(tx_dates[-1]) + (txo_day(tx_dates[-2]) if len(tx_dates) > 1 else [])
         market = safe("market/futopt", lambda: ta.market_futopt(
             tx_rows, get("TX", "TaiwanFuturesInstitutionalInvestors", ago(60)),
-            txo_day(tx_dates[-1]), txo_day(tx_dates[-2]) if len(tx_dates) > 1 else [],
+            [r for r in txo_rows if r["date"] == tx_dates[-1]], [r for r in txo_rows if r["date"] != tx_dates[-1]],
             get("TXO", "TaiwanOptionInstitutionalInvestors", ago(10))), {})
+        if market:
+            def _mk_structure():
+                tdf = ta.futures_ohlc(tx_rows)
+                rel = float(tdf["volume"].iloc[-1] / tdf["volume"].tail(20).mean()) if len(tdf) >= 20 else None
+                return ta.structure_map(tdf, None, round(rel, 2) if rel else None, txo_rows, market.get("tx"), "index")
+            market["structure"] = safe("market/structure", _mk_structure, {})
 
     for sid in stock_ids:
         d = {"name": (names or {}).get(sid) or NAMES.get(sid, sid)}
@@ -519,9 +526,11 @@ def run(stock_ids: list[str], token: str | None, today: date | None = None, fetc
         if fut_code:
             d["futopt"]["futures"] = safe(f"{sid}/futures", lambda: ta.stock_futures(
                 get(fut_code, "TaiwanFuturesDaily", ago(60)), px["close"] if not px.empty else None), {})
+        opt_rows = get(opt_code, "TaiwanOptionDaily", ago(14)) if opt_code else []
         if opt_code:
-            d["futopt"]["options"] = safe(f"{sid}/options", lambda: ta.stock_options(
-                get(opt_code, "TaiwanOptionDaily", ago(14))), {})
+            d["futopt"]["options"] = safe(f"{sid}/options", lambda: ta.stock_options(opt_rows), {})
+        d["structure"] = safe(f"{sid}/structure", lambda: ta.structure_map(
+            px, d["chips"], (d["turnover"] or {}).get("rel_20d"), opt_rows, d["futopt"].get("futures"), "stock"), {}) if not px.empty else {}
         d["compare"] = safe(f"{sid}/compare", lambda: ta.comparisons(inst_by_day(inst_rows), margin_rows), {})
         if d["compare"]:
             d["compare"]["pulse"] = safe(f"{sid}/pulse", lambda: ta.chip_pulse(d["compare"], (d.get("quote") or {}).get("volume_lots")), {})
