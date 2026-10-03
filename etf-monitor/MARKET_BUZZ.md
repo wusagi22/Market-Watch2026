@@ -1,5 +1,5 @@
 # 📰 每日市場討論表
-更新時間：2026-10-03 00:47:59 ｜ 共抓取 69 條標題（已去重）
+更新時間：2026-10-03 04:52:44 ｜ 共抓取 68 條標題（已去重）
 
 ---
 
@@ -19,7 +19,7 @@
 > **💡 指標定義說明：**
 > * **熱度 (🔥)**：根據當日新聞出現頻率加權計算 (🔥 ≥15%, 🔥🔥 ≥40%, 🔥🔥🔥 ≥70%)。
 > * **則數**：該主題相關的新聞報導總篇數（同一則新聞跨來源已去重）。
-> * **市場情緒**：FinBERT（本地金融模型）（69 則） ＋ FinGPT（FINGPT_MODE=openrouter）；平均得分 >0.05 為偏多，< -0.05 為偏空。
+> * **市場情緒**：FinBERT（本地金融模型）（68 則） ＋ FinGPT（FINGPT_MODE=openrouter）；平均得分 >0.05 為偏多，< -0.05 為偏空。
 > * **評分標記**：🧬 RavenPack ｜ 🧠 FinBERT ｜ 無標記為 VADER。前兩者為金融專用模型，可信度高於通用 NLP。
 
 
@@ -33,19 +33,19 @@
 
 ## 今日市場主軸
 1. 市場情緒偏向恐懼，Fear & Greed 指數為 31。
-2. 美國經濟數據疲弱，導致市場對未來利率政策的擔憂加劇。
-3. AI 和科技股表現相對強勁，特別是與新型芯片相關的公司。
+2. 美國利率政策及全球糧食危機引發市場擔憂。
+3. AI科技股表現相對強勁，成為少數亮點。
 
 ## 風險
-- **經濟放緩**：美國經濟數據不佳，可能影響企業獲利及市場信心。
-- **地緣政治不穩**：中美貿易關係緊張，可能對市場造成進一步壓力。
+- 全球糧食危機可能加劇，影響消費者信心及市場穩定性。
+- 美國利率上升可能壓制企業獲利，特別是傳產股。
 
 ## 機會
-- **AI 技術增長**：AI 相關股票持續受到市場青睞，投資者可關注相關企業的發展。
-- **能源價格波動**：能源市場的不確定性可能為某些行業帶來短期機會。
+- AI及科技股持續吸引投資者，特別是與新技術相關的公司。
+- 地緣政治因素可能促進某些行業的增長，特別是中美貿易動向。
 
 ## 行動建議
-對於 VOO 和大盤投資人，建議密切關注經濟數據及地緣政治動態，以調整投資策略。
+對於 VOO／大盤投資人，建議密切關注科技股的動態，並評估市場情緒變化。
 
 
 ---
@@ -72,8 +72,8 @@
 | 4 | **BA** | 2 |
 | 5 | **MU** | 1 |
 | 6 | **NVDA** | 1 |
-| 7 | **CRM** | 1 |
-| 8 | **MSFT** | 1 |
+| 7 | **MSFT** | 1 |
+| 8 | **CRM** | 1 |
 | 9 | **NKE** | 1 |
 | 10 | **TSLA** | 1 |
 
@@ -176,7 +176,7 @@
 - ➖ [I’m 71 and still working. I earn $108,000 a year. Am I doing the right thing? / 我71歲仍在工作。我每年賺108,000美元。我做的是對的事嗎？](https://www.marketwatch.com/story/im-71-and-still-working-i-earn-108-000-a-year-am-i-doing-the-right-thing-aaedcaa4?mod=mw_rss_topstories)
 - ➖ [Does AI have a soul? Pope Leo and Anthropic clash. / AI有靈魂嗎？教皇利奧與Anthropic發生衝突。](https://www.marketwatch.com/story/does-ai-have-a-soul-pope-leo-and-anthropic-clash-0c1669fb?mod=mw_rss_topstories)
 - ➖ [My wife never went back to work after raising our kids. Do I have to share my retirement savings 50/50? / 我的妻子在撫養孩子後再也沒有回去工作。我必須按照 50/50 的比例分享我的退休儲蓄嗎？](https://www.marketwatch.com/story/my-wife-never-went-back-to-work-after-raising-our-kids-do-i-have-to-share-my-retirement-savings-50-50-f0727f82?mod=mw_rss_topstories)
-- ➖ [Saving your retirement could come down to this simple writing exercise / 儲蓄退休金可能取決於這個簡單的寫作練習](https://www.marketwatch.com/story/saving-your-retirement-could-come-down-to-this-simple-writing-exercise-c25734a9?mod=mw_rss_topstories)
+- 📉 [‘I don’t want to die on the sales floor’: I’m 67 and earn $19.50 an hour at a big-box store. When can I finally retire? / 「我不想死在銷售樓層」：我今年 67 歲，在一家大型商店每小時賺 19.50 美元。我什麼時候才能最終退休？](https://www.marketwatch.com/story/i-dont-want-to-die-on-the-sales-floor-im-67-and-earn-19-50-an-hour-at-a-big-box-store-when-can-i-finally-retire-369abcf9?mod=mw_rss_topstories)
 - 📉 [Why Western Digital and Seagate are seeing big stock drops today / 為什麼西部數據和希捷今天的股價大幅下跌](https://www.marketwatch.com/story/why-western-digital-and-seagate-are-seeing-big-stock-drops-today-6b16d95e?mod=mw_rss_topstories)
 - 📉 [Falling wages, soaring energy prices and inflation: It’s beginning to look a lot like the 1970s / 工資下降、能源價格飆升和通脹：這開始看起來像1970年代](https://www.marketwatch.com/story/falling-wages-soaring-energy-prices-and-inflation-its-beginning-to-look-a-lot-like-the-1970s-d645cbca?mod=mw_rss_topstories)
 - 📉 [Why mixing politics with your stock portfolio might be costing you money / 為什麼將政治與股票投資組合混合可能會讓你損失金錢](https://www.marketwatch.com/story/why-mixing-politics-with-your-stock-portfolio-might-be-costing-you-money-5b4aabfb?mod=mw_rss_topstories)
@@ -226,59 +226,58 @@
 - 📉 [Gold futures turn lower as weak U.S. payrolls fail to sustain gains / 黃金期貨下跌，因疲弱的美國就業數據未能維持漲幅](https://seekingalpha.com/news/4649985-gold-futures-turn-lower-as-weak-us-payrolls-fail-to-sustain-gains?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
 - 📉 [Western Digital retreats 10% amid storage selloff / 西部數據在儲存品拋售中下跌10%](https://seekingalpha.com/news/4649991-western-digital-retreats-10-amid-storage-selloff?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
 
-### GDELT (2 則)
+### GDELT (1 則)
 - 📉 [Asian equities mostly lower amid bond volatility , oil pressures ( EWJ : NYSEARCA ) / 由於債券波動和油價壓力，亞洲股市大多下跌 (EWJ: NYSEARCA)](https://seekingalpha.com/news/4649715-asian-equities-mostly-lower-amid-bond-volatility-oil-pressures)
-- 📉 [El Nino dries Kalimantan rivers , hits coal shipments in Indonesia / 厄爾尼諾使加里曼丹河流乾涸，影響印尼的煤炭運輸](https://asia.nikkei.com/business/markets/commodities/el-nino-dries-kalimantan-rivers-hits-coal-shipments-in-indonesia)
 
 ---
 *由 ETF 風險監測系統自動彙整，僅供參考。先看來源，再看結論。*
 
 ---
 
-## 🇹🇼 台股市場討論（118 則，情緒引擎：LLM）
+## 🇹🇼 台股市場討論（107 則，情緒引擎：中文詞典）
 
 | 主題 | 則數 | 情緒 |
 |------|:----:|:----:|
-| 📊 大盤 / 指數 | 39 | 😊 偏多 |
-| 🤖 半導體 / AI | 38 | 😊 偏多 |
-| 🏦 營收 / 財報 | 20 | 😊 偏多 |
-| 📈 利率 / 匯率 | 15 | 😊 偏多 |
-| 💰 法人 / 資金 | 12 | 😊 偏多 |
-| 🌍 地緣 / 政策 | 9 | 😊 偏多 |
-| ⚡ 能源 / 原物料 | 5 | 😊 偏多 |
-| 🏠 房地產 / 金融 | 3 | 😊 偏多 |
-| 🚢 航運 / 傳產 | 1 | 😟 偏空 |
+| 📊 大盤 / 指數 | 41 | 😊 偏多 |
+| 🤖 半導體 / AI | 39 | 😊 偏多 |
+| 🏦 營收 / 財報 | 16 | 😊 偏多 |
+| 📈 利率 / 匯率 | 14 | 😊 偏多 |
+| 💰 法人 / 資金 | 11 | 😊 偏多 |
+| 🌍 地緣 / 政策 | 5 | 😊 偏多 |
+| ⚡ 能源 / 原物料 | 2 | 😟 偏空 |
+| 🏠 房地產 / 金融 | 2 | 😟 偏空 |
+| 🚢 航運 / 傳產 | 1 | 😐 中性 |
 
-最常被提到：台積電(2330) 19、聯發科(2454) 4、鴻海(2317) 3、友達(2409) 2、高力(8996) 1、大量(3167) 1、浩鼎(4174) 1、宏捷科(8086) 1
+最常被提到：台積電(2330) 20、鴻海(2317) 2、聯發科(2454) 2、友達(2409) 2、精確(3162) 1、金像電(2368) 1、晟銘電(3013) 1、晶技(3042) 1
 
 ## 今日台股主軸
-1. 台股指數持續上漲，夜盤一度突破49,000點，市場情緒樂觀。
-2. 半導體及AI相關股票表現強勁，台積電及聯發科受到關注。
-3. 營收報告顯示多家公司業績亮眼，晶豪科及友通年增率顯著。
+1. 台股本週上漲451點，上市公司總市值創新高，顯示市場情緒回暖。
+2. 聯發科天璣9500獲三星平板採用，推動AI及高階市場發展。
+3. 外資連續三日買超，顯示資金流入持續。
 
 ## 風險
-市場對於未來利率及經濟政策的不確定性仍需關注，可能影響資金流向。
+- 東芝擬翻倍HDD產能，導致相關供應鏈股價大幅下跌，需留意市場反應。
 
 ## 機會
-隨著AI及半導體需求持續增長，相關企業的成長潛力值得關注。
+- 半導體及AI相關股票表現強勁，特別是聯發科及晶技，未來成長潛力可期。
 
 ## 觀察重點
-持續關注台積電法說會及其對市場情緒的影響。
+- 觀察外資動向及美股表現，將影響台股短期走勢。
 
 ### 情緒最強的標題
 
-- +1.00 [營收速報  - 晶豪科(3006)9月營收74.61億元年增率高達470.23％](https://news.cnyes.com/news/id/6620520)（鉅亨網・台股）
-- +1.00 [快訊／下週台股要衝了？台指期飆破700點　輝達、納指刷歷史新高](https://tw.news.yahoo.com/%E5%BF%AB%E8%A8%8A-%E4%B8%8B%E9%80%B1%E5%8F%B0%E8%82%A1%E8%A6%81%E8%A1%9D%E4%BA%86-%E5%8F%B0%E6%8C%87%E6%9C%9F%E9%A3%86%E7%A0%B4700%E9%BB%9E-%E8%BC%9D%E9%81%94-%E7%B4%8D%E6%8C%87%E5%88%B7%E6%AD%B7%E5%8F%B2%E6%96%B0%E9%AB%98-164000734.html)（Yahoo奇摩股市）
-- +1.00 [財報倒數計時！外媒爆台積電將迎「驚人飆幅」旺到2027](https://tw.stock.yahoo.com/news/%E8%B2%A1%E5%A0%B1%E5%80%92%E6%95%B8%E8%A8%88%E6%99%82-%E5%A4%96%E5%AA%92%E7%88%86%E5%8F%B0%E7%A9%8D%E9%9B%BB%E5%B0%87%E8%BF%8E-%E9%A9%9A%E4%BA%BA%E9%A3%86%E5%B9%85-%E6%97%BA%E5%88%B02027-095811408.html)（Yahoo奇摩股市）
-- +0.90 [AI一路旺到2028？大摩給出關鍵答案](https://news.cnyes.com/news/id/6620527)（鉅亨網・台股）
-- +0.90 [台股10月迎轉折巨浪！專家點名「9檔低基期黑馬」 底部起攻爆發時機](https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A110%E6%9C%88%E8%BF%8E%E8%BD%89%E6%8A%98%E5%B7%A8%E6%B5%AA-%E5%B0%88%E5%AE%B6%E9%BB%9E%E5%90%8D-9%E6%AA%94%E4%BD%8E%E5%9F%BA%E6%9C%9F%E9%BB%91%E9%A6%AC-%E5%BA%95%E9%83%A8%E8%B5%B7%E6%94%BB%E7%88%86%E7%99%BC%E6%99%82%E6%A9%9F-210530980.html)（Yahoo奇摩股市）
-- +0.80 [台積電加碼美國德州？經部表態協助全球布局 但核心技術「根留台灣」](https://news.cnyes.com/news/id/6620604)（鉅亨網・台股）
-- +0.80 [艾笛森Q3營收7.8億元創近5年新高 車用、照明產品放量Q4持續看旺](https://news.cnyes.com/news/id/6620521)（鉅亨網・台股）
-- +0.80 [台股啟動光輝十月行情 台指期夜盤一度突破49,000關卡](https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E5%95%9F%E5%8B%95%E5%85%89%E8%BC%9D%E5%8D%81%E6%9C%88%E8%A1%8C%E6%83%85-%E5%8F%B0%E6%8C%87%E6%9C%9F%E5%A4%9C%E7%9B%A4-%E5%BA%A6%E7%AA%81%E7%A0%B449-000%E9%97%9C%E5%8D%A1-221914597.html)（Yahoo奇摩股市）
-- +0.80 [台積電ADR2日上漲13.58美元漲幅2.96%折台股3009.72元](https://tw.stock.yahoo.com/news/%E5%8F%B0%E7%A9%8D%E9%9B%BBadr2%E6%97%A5%E4%B8%8A%E6%BC%B213-58%E7%BE%8E%E5%85%83%E6%BC%B2%E5%B9%852-96-%E6%8A%98%E5%8F%B0%E8%82%A13009-72%E5%85%83-213602656.html)（Yahoo奇摩股市）
-- +0.80 [下週台股繼續上攻？台指期夜盤「一度站上49K大關」](https://tw.stock.yahoo.com/news/%E4%B8%8B%E9%80%B1%E5%8F%B0%E8%82%A1%E7%B9%BC%E7%BA%8C%E4%B8%8A%E6%94%BB-%E5%8F%B0%E6%8C%87%E6%9C%9F%E5%A4%9C%E7%9B%A4-%E5%BA%A6%E7%AB%99%E4%B8%8A49k%E5%A4%A7%E9%97%9C-122532886.html)（Yahoo奇摩股市）
-- +0.80 [川普稱台積電將在美投資5,000億美元 經濟部：尊重企業爭取國際商機](https://tw.stock.yahoo.com/news/%E5%B7%9D%E6%99%AE%E7%A8%B1%E5%8F%B0%E7%A9%8D%E9%9B%BB%E5%B0%87%E5%9C%A8%E7%BE%8E%E6%8A%95%E8%B3%875-000%E5%84%84%E7%BE%8E%E5%85%83-%E7%B6%93%E6%BF%9F%E9%83%A8-%E5%B0%8A%E9%87%8D%E4%BC%81%E6%A5%AD%E7%88%AD%E5%8F%96%E5%9C%8B%E9%9A%9B%E5%95%86%E6%A9%9F-100702458.html)（Yahoo奇摩股市）
-- +0.80 [權值熄火台股續創高靠誰扛？臻鼎-KY漲停、ABF揪矽晶圓暴走狂歡｜Yahoo財經掃描](https://tw.stock.yahoo.com/news/%E6%AC%8A%E5%80%BC%E7%86%84%E7%81%AB%E5%8F%B0%E8%82%A1%E7%BA%8C%E5%89%B5%E9%AB%98%E9%9D%A0%E8%AA%B0%E6%89%9B%EF%BC%9F%E8%87%BB%E9%BC%8E-ky%E6%BC%B2%E5%81%9C%E3%80%81abf%E6%8F%AA%E7%9F%BD%E6%99%B6%E5%9C%93%E6%9A%B4%E8%B5%B0%E7%8B%82%E6%AD%A1%EF%BD%9Cyahoo%E8%B2%A1%E7%B6%93%E6%8E%83%E6%8F%8F-085945117.html)（Yahoo奇摩股市）
-- +0.70 [宏捷科9月營收年月雙增 法人估2027年H1獲利有望轉佳](https://news.cnyes.com/news/id/6620612)（鉅亨網・台股）
-- +0.70 [營收速報  - 友通(2397)9月營收12.95億元年增率高達34.25％](https://news.cnyes.com/news/id/6620575)（鉅亨網・台股）
-- +0.70 [信邦9月、Q3營收同創新高 三大前瞻領域策略布局全面成形](https://news.cnyes.com/news/id/6620471)（鉅亨網・台股）
+- +1.00 [聯發科天璣9500獲三星平板採用　攻裝置端AI與高階市場](https://tw.stock.yahoo.com/news/%E8%81%AF%E7%99%BC%E7%A7%91%E5%A4%A9%E7%92%A39500%E7%8D%B2%E4%B8%89%E6%98%9F%E5%B9%B3%E6%9D%BF%E6%8E%A1%E7%94%A8-%E6%94%BB%E8%A3%9D%E7%BD%AE%E7%AB%AFai%E8%88%87%E9%AB%98%E9%9A%8E%E5%B8%82%E5%A0%B4-103716839.html)（Yahoo奇摩股市）
+- +0.99 [宏捷科9月營收年月雙增 法人估2027年H1獲利有望轉佳](https://news.cnyes.com/news/id/6620612)（鉅亨網・台股）
+- -0.96 [東芝擬HDD產能翻倍 希捷、威騰雙雙暴跌逾10%](https://news.cnyes.com/news/id/6620811)（鉅亨網・頭條）
+- +0.95 [騰輝電子8月獲利大增逾5倍 EPS達2元](https://news.cnyes.com/news/id/6620534)（鉅亨網・台股）
+- +0.95 [外資連3買加碼26.22億元 大舉掃貨主動式ETF 仁寶、緯創、鴻海慘遭拋售](https://news.cnyes.com/news/id/6620533)（鉅亨網・台股）
+- +0.95 [馬斯克帝國本周全線狂飆 長期伴侶卻突宣布「被分手」](https://news.cnyes.com/news/id/6620911)（鉅亨網・頭條）
+- +0.95 [非農數據爆冷！　美股收紅、台積電ADR勁揚2.96%](https://tw.news.yahoo.com/%E9%9D%9E%E8%BE%B2%E6%95%B8%E6%93%9A%E7%88%86%E5%86%B7-%E7%BE%8E%E8%82%A1%E6%94%B6%E7%B4%85-%E5%8F%B0%E7%A9%8D%E9%9B%BBadr%E5%8B%81%E6%8F%9A2-96-005016471.html)（Yahoo奇摩股市）
+- +0.95 [台股本週上漲451點　上市公司總市值158.56兆創新高](https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E6%9C%AC%E9%80%B1%E4%B8%8A%E6%BC%B2451%E9%BB%9E-%E4%B8%8A%E5%B8%82%E5%85%AC%E5%8F%B8%E7%B8%BD%E5%B8%82%E5%80%BC158-56%E5%85%86%E5%89%B5%E6%96%B0%E9%AB%98-105452395.html)（Yahoo奇摩股市）
+- +0.92 [台股噴回4萬8！它績效狂飆近5成　竟連正2都輸它](https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E5%99%B4%E5%9B%9E4%E8%90%AC8-%E5%AE%83%E7%B8%BE%E6%95%88%E7%8B%82%E9%A3%86%E8%BF%915%E6%88%90-%E7%AB%9F%E9%80%A3%E6%AD%A32%E9%83%BD%E8%BC%B8%E5%AE%83-173800514.html)（Yahoo奇摩股市）
+- +0.92 [快訊／下週台股要衝了？台指期飆破700點　輝達、納指刷歷史新高](https://tw.news.yahoo.com/%E5%BF%AB%E8%A8%8A-%E4%B8%8B%E9%80%B1%E5%8F%B0%E8%82%A1%E8%A6%81%E8%A1%9D%E4%BA%86-%E5%8F%B0%E6%8C%87%E6%9C%9F%E9%A3%86%E7%A0%B4700%E9%BB%9E-%E8%BC%9D%E9%81%94-%E7%B4%8D%E6%8C%87%E5%88%B7%E6%AD%B7%E5%8F%B2%E6%96%B0%E9%AB%98-164000734.html)（Yahoo奇摩股市）
+- +0.90 [台股狂噴前兆？輝達股價一度創新高　台指期夜盤飆677點](https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E7%8B%82%E5%99%B4%E5%89%8D%E5%85%86-%E8%BC%9D%E9%81%94%E8%82%A1%E5%83%B9-%E5%BA%A6%E5%89%B5%E6%96%B0%E9%AB%98-%E5%8F%B0%E6%8C%87%E6%9C%9F%E5%A4%9C%E7%9B%A4%E9%A3%86677%E9%BB%9E-043200670.html)（Yahoo奇摩股市）
+- +0.90 [川習會後台美互動再升溫！林佳龍4日將赴鳳凰城　參加辦事處揭牌、訪台積電](https://tw.news.yahoo.com/%E5%B7%9D%E7%BF%92%E6%9C%83%E5%BE%8C%E5%8F%B0%E7%BE%8E%E4%BA%92%E5%8B%95%E5%86%8D%E5%8D%87%E6%BA%AB-%E6%9E%97%E4%BD%B3%E9%BE%8D4%E6%97%A5%E5%B0%87%E8%B5%B4%E9%B3%B3%E5%87%B0%E5%9F%8E-%E5%8F%83%E5%8A%A0%E8%BE%A6%E4%BA%8B%E8%99%95%E6%8F%AD%E7%89%8C-%E8%A8%AA%E5%8F%B0%E7%A9%8D%E9%9B%BB-020948977.html)（Yahoo奇摩股市）
+- +0.89 [〈熱門股〉精確周漲逾2成 挑戰歷史前高價位](https://news.cnyes.com/news/id/6620739)（鉅亨網・台股）
+- +0.89 [〈熱門股〉立碁布局1.6T光模組有成Q4看旺 周漲12.3%創波段新高](https://news.cnyes.com/news/id/6620766)（鉅亨網・台股）
+- +0.89 [信邦9月、Q3營收同創新高 三大前瞻領域策略布局全面成形](https://news.cnyes.com/news/id/6620471)（鉅亨網・台股）
