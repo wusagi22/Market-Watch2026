@@ -1,5 +1,5 @@
 # 📰 每日市場討論表
-更新時間：2026-10-04 03:40:11 ｜ 共抓取 67 條標題（已去重）
+更新時間：2026-10-04 05:25:14 ｜ 共抓取 67 條標題（已去重）
 
 ---
 
@@ -31,21 +31,21 @@
 
 # 今日市場簡報
 
-## 市場主軸
+## 今日市場主軸
 1. 市場情緒偏向恐懼，Fear & Greed指數為31。
-2. 利率上升及美國援助削減對全球糧食危機的影響引發擔憂。
-3. AI科技領域仍顯示增長潛力，香港籌資創下新高。
+2. 利率上升及美國援助削減引發全球糧食危機擔憂。
+3. AI科技領域持續吸引資金，香港籌資創下新高。
 
 ## 風險
-- **經濟風險**：全球糧食危機可能加劇，影響消費者信心及市場穩定性。
-- **地緣政治風險**：俄羅斯市場持續低迷，可能影響全球投資情緒。
+- **利率風險**：美國聯邦儲備局的利率政策可能進一步壓制市場情緒，影響企業獲利。
+- **地緣政治風險**：俄羅斯市場表現疲弱，可能影響全球投資者信心。
 
 ## 機會
-- **科技機會**：AI技術持續推動市場創新，相關企業如AMD和NVIDIA可能受益。
-- **財報機會**：部分企業如Westinghouse Air Brake簽訂重大合約，顯示出潛在增長。
+- **AI科技增長**：AI相關企業如AMD和NVIDIA持續受益於市場需求，可能帶來投資機會。
+- **企業財報**：部分企業如Westinghouse Air Brake簽署大額合約，顯示出潛在的增長潛力。
 
 ## 行動建議
-對於VOO及大盤投資人，建議密切關注科技股的動態，特別是AI領域的發展。
+對於VOO及大盤投資人，建議密切關注利率變化及AI科技領域的發展，以調整投資策略。
 
 
 ---
@@ -71,8 +71,8 @@
 | 3 | **GS** | 2 |
 | 4 | **MU** | 1 |
 | 5 | **NVDA** | 1 |
-| 6 | **MSFT** | 1 |
-| 7 | **CRM** | 1 |
+| 6 | **CRM** | 1 |
+| 7 | **MSFT** | 1 |
 | 8 | **NKE** | 1 |
 | 9 | **ARM** | 1 |
 | 10 | **ABBV** | 1 |
@@ -86,19 +86,19 @@
 - 📈 **[MarketWatch 🧠]** [Switching jobs to get higher pay works best in these industries / 在這些行業中，換工作以獲得更高的工資最有效](https://www.marketwatch.com/story/the-best-industry-to-change-jobs-to-get-paid-more-money-and-the-worst-ae33a3a7?mod=mw_rss_topstories)
 - 📈 **[CNBC Markets 🧠]** [Fed’s preferred gauge showed core inflation at 3.0% in August, much lighter than expected / 美聯儲偏好的指標顯示8月核心通脹為3.0%，遠低於預期](https://www.cnbc.com/2026/09/30/feds-preferred-gauge-showed-core-inflation-at-3point0percent-in-august-much-lighter-than-expected.html)
 - 📈 **[CNBC Markets 🧠]** [Here's what happens to the economy when Treasury yields soar like they are now / 當國債收益率像現在這樣飆升時，經濟會發生什麼](https://www.cnbc.com/2026/09/23/what-happens-to-the-economy-when-treasury-yields-soar.html)
+- ➖ **[MarketWatch 🧠]** [These bond strategies can help you get a safe 5% return on your cash / 這些債券策略可以幫助您獲得 5% 的安全現金回報](https://www.marketwatch.com/story/these-bond-strategies-can-help-you-get-a-safe-5-return-on-your-cash-5fa45ccd?mod=mw_rss_topstories)
 - ➖ **[CNBC Markets 🧠]** [The Fed's main inflation measure will be released Wednesday. Here's what to expect / 聯準會的主要通脹指標將於週三公布。以下是預期內容](https://www.cnbc.com/2026/09/29/the-feds-main-inflation-measure-will-be-released-wednesday-heres-what-to-expect.html)
 - 📉 **[CNBC Markets 🧠]** [Surging Treasury yields pose a brand new problem for Kevin Warsh and the Fed / 激增的國債收益率為 Kevin Warsh 和美聯儲帶來全新問題](https://www.cnbc.com/2026/09/24/surging-treasury-yields-are-posing-a-brand-new-problem-for-kevin-warsh-and-the-fed.html)
 - 📉 **[MarketWatch 🧠]** [Falling wages, soaring energy prices and inflation: It’s beginning to look a lot like the 1970s / 工資下降、能源價格飆升和通脹：這開始看起來像1970年代](https://www.marketwatch.com/story/falling-wages-soaring-energy-prices-and-inflation-its-beginning-to-look-a-lot-like-the-1970s-d645cbca?mod=mw_rss_topstories)
-- 📉 **[MarketWatch 🧠]** [These bond strategies can help you get a safe 5% return on your cash / 這些債券策略可以幫助您獲得 5% 的安全現金回報](https://www.marketwatch.com/story/these-bond-strategies-can-help-you-get-a-safe-5-return-on-your-cash-5fa45ccd?mod=mw_rss_topstories)
 - 📉 **[CNBC Markets 🧠]** [France's fresh budget battle threatens to topple another government / 法國的新預算戰鬥威脅要推翻另一個政府](https://www.cnbc.com/2026/09/24/france-budget-debt-deficit-government.html)
 - 📉 **[CNBC Markets 🧠]** [Why Japan’s markets flipped the usual script after central bank rate hike / 為什麼日本市場在央行加息後翻轉了通常的劇本](https://www.cnbc.com/2026/09/18/japan-rate-hike-stocks-rise-bond-yields-yen-fall.html)
 - 📉 **[CNBC Markets 🧠]** [World heads into food crises 'blind' as U.S. aid cuts squeeze UN food agency, experts warn / 專家警告：隨著美國援助削減，聯合國糧食機構面臨食物危機，世界正「盲目」進入危機。](https://www.cnbc.com/2026/09/24/hormuz-blacksea-ukraine-iran-food-security-united-nations-.html)
 
 ### 📊 股市整體 😟 偏空 (9 則)
 - 📈 **[CNBC Markets 🧠]** [Switzerland is keeping rates at 0% — for now / 瑞士目前將利率保持在 0%](https://www.cnbc.com/2026/09/24/swiss-national-bank-interest-rates-inflation.html)
-- 📈 **[MarketWatch 🧠]** [A tough job market is pushing more young Americans to make a big bet: on themselves / 艱難的就業市場正促使更多的美國年輕人做出大賭注：押注於自己](https://www.marketwatch.com/story/a-tough-job-market-is-pushing-more-young-americans-to-make-a-big-bet-on-themselves-1aaddeca?mod=mw_rss_topstories)
 - 📈 **[CNBC Markets 🧠]** [Fed’s preferred gauge showed core inflation at 3.0% in August, much lighter than expected / 美聯儲偏好的指標顯示8月核心通脹為3.0%，遠低於預期](https://www.cnbc.com/2026/09/30/feds-preferred-gauge-showed-core-inflation-at-3point0percent-in-august-much-lighter-than-expected.html)
 - 📈 **[Seeking Alpha 🧠]** [Energy sector outperforms S&P 500 in Q3 as oil prices rise / 隨著油價上漲，能源部門第三季表現優於標準普爾 500 指數](https://seekingalpha.com/news/4649212-energy-sector-outperforms-sp-500-in-q3-as-oil-prices-rise?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
+- ➖ **[MarketWatch 🧠]** [A tough job market is pushing more young Americans to make a big bet: on themselves / 艱難的就業市場正促使更多的美國年輕人做出大賭注：押注於自己](https://www.marketwatch.com/story/a-tough-job-market-is-pushing-more-young-americans-to-make-a-big-bet-on-themselves-1aaddeca?mod=mw_rss_topstories)
 - 📉 **[CNBC Markets 🧠]** [Surging Treasury yields pose a brand new problem for Kevin Warsh and the Fed / 激增的國債收益率為 Kevin Warsh 和美聯儲帶來全新問題](https://www.cnbc.com/2026/09/24/surging-treasury-yields-are-posing-a-brand-new-problem-for-kevin-warsh-and-the-fed.html)
 - 📉 **[CNBC Markets 🧠]** [Men are losing ground in the labor market. Here's why / 男性在勞動市場上失去優勢。原因如下](https://www.cnbc.com/2026/10/02/men-labor-market-jobs-report.html)
 - 📉 **[CNBC Markets 🧠]** [Labor market faltered in September as jobs increased by just 29,000, unemployment rate rose to 4.2% / 9月份勞動市場疲軟，就業僅增加29,000，失業率上升至4.2%](https://www.cnbc.com/2026/10/02/jobs-report-september-2026.html)
@@ -166,16 +166,16 @@
 - 📉 [Nike (NKE): Wall Street Tests Whether the Turnaround Can Outrun Weak Demand Ahead of Q1 Results / Nike (NKE)：華爾街測試這次轉型是否能在第一季業績前跑贏疲弱需求](https://finance.yahoo.com/markets/stocks/articles/nike-nke-wall-street-tests-040747520.html)
 
 ### MarketWatch (10 則)
-- 📈 [A tough job market is pushing more young Americans to make a big bet: on themselves / 艱難的就業市場正促使更多的美國年輕人做出大賭注：押注於自己](https://www.marketwatch.com/story/a-tough-job-market-is-pushing-more-young-americans-to-make-a-big-bet-on-themselves-1aaddeca?mod=mw_rss_topstories)
 - 📈 [Switching jobs to get higher pay works best in these industries / 在這些行業中，換工作以獲得更高的工資最有效](https://www.marketwatch.com/story/the-best-industry-to-change-jobs-to-get-paid-more-money-and-the-worst-ae33a3a7?mod=mw_rss_topstories)
 - ➖ [My wife never went back to work after raising our kids. Do I have to share my retirement savings 50/50? / 我的妻子在撫養孩子後再也沒有回去工作。我必須按照 50/50 的比例分享我的退休儲蓄嗎？](https://www.marketwatch.com/story/my-wife-never-went-back-to-work-after-raising-our-kids-do-i-have-to-share-my-retirement-savings-50-50-f0727f82?mod=mw_rss_topstories)
+- ➖ [These bond strategies can help you get a safe 5% return on your cash / 這些債券策略可以幫助您獲得 5% 的安全現金回報](https://www.marketwatch.com/story/these-bond-strategies-can-help-you-get-a-safe-5-return-on-your-cash-5fa45ccd?mod=mw_rss_topstories)
 - ➖ [‘I want to make her proud’: My mother, a divorcée, died and I’m her executor. Do I need to file for probate? / “我想讓她感到驕傲”：我的母親，一位離婚婦女，去世了，我是她的執行人。我需要申請遺囑認證嗎？](https://www.marketwatch.com/story/i-want-to-make-her-proud-my-mother-a-divorcee-died-and-im-her-executor-do-i-need-to-file-for-probate-a39b1123?mod=mw_rss_topstories)
+- ➖ [A tough job market is pushing more young Americans to make a big bet: on themselves / 艱難的就業市場正促使更多的美國年輕人做出大賭注：押注於自己](https://www.marketwatch.com/story/a-tough-job-market-is-pushing-more-young-americans-to-make-a-big-bet-on-themselves-1aaddeca?mod=mw_rss_topstories)
 - ➖ [‘I have $400,000 in equity’: I’m 80. Should I sell my house because of dangerous stairs — or spend thousands renovating? / 「我有 40 萬美元的淨資產」：我已經 80 歲了。我應該因為樓梯危險而賣掉我的房子，還是花數千美元進行翻修？](https://www.marketwatch.com/story/i-have-a-low-interest-rate-im-80-years-old-should-i-move-out-of-my-house-because-of-dangerous-stairs-389c3c7b?mod=mw_rss_topstories)
 - ➖ [The No. 1 mistake beginners make with travel cards, according to The Points Guy / 據 The Points Guy 稱，初學者在使用旅行卡時犯的第一大錯誤](https://www.marketwatch.com/story/the-no-1-mistake-beginners-make-with-travel-cards-according-to-the-points-guy-3502e859?mod=mw_rss_topstories)
 - 📉 [The government can take 15% of Social Security benefits to repay student loans. These proposals seek to stop it. / 政府可以拿出15%的社會安全福利來償還學生貸款。這些提議旨在阻止這種情況發生。](https://www.marketwatch.com/story/the-government-can-take-15-of-social-security-benefits-to-repay-student-loans-these-proposals-seek-to-stop-it-102622fa?mod=mw_rss_topstories)
 - 📉 [Falling wages, soaring energy prices and inflation: It’s beginning to look a lot like the 1970s / 工資下降、能源價格飆升和通脹：這開始看起來像1970年代](https://www.marketwatch.com/story/falling-wages-soaring-energy-prices-and-inflation-its-beginning-to-look-a-lot-like-the-1970s-d645cbca?mod=mw_rss_topstories)
 - 📉 [‘I don’t want to die on the sales floor’: I’m 67 and earn $19.50 an hour at a big-box store. When can I finally retire? / 「我不想死在銷售樓層」：我今年 67 歲，在一家大型商店每小時賺 19.50 美元。我什麼時候才能最終退休？](https://www.marketwatch.com/story/i-dont-want-to-die-on-the-sales-floor-im-67-and-earn-19-50-an-hour-at-a-big-box-store-when-can-i-finally-retire-369abcf9?mod=mw_rss_topstories)
-- 📉 [These bond strategies can help you get a safe 5% return on your cash / 這些債券策略可以幫助您獲得 5% 的安全現金回報](https://www.marketwatch.com/story/these-bond-strategies-can-help-you-get-a-safe-5-return-on-your-cash-5fa45ccd?mod=mw_rss_topstories)
 
 ### CNBC Markets (20 則)
 - 📈 [China saw 'surprise' jump in U.S. orders ahead of Trump-Xi summit, private survey shows / 中國在特朗普-習近平峰會前看到美國訂單的「驚喜」增長，私人調查顯示。](https://www.cnbc.com/2026/09/25/china-exports-surplus-trade-tariffs-.html)
@@ -202,11 +202,11 @@
 ### Investing.com (10 則)
 - 📈 [U.S. to reportedly lend Vistra $4.2 billion to expand nuclear power output / 據報道美國將向瑞致達提供42億美元貸款以擴大核電產量](https://www.investing.com/news/stock-market-news/us-to-reportedly-lend-vistra-42-billion-to-expand-nuclear-power-output-4930854)
 - 📈 [AI deal boom drives Hong Kong fundraising to record summer - Bloomberg / 人工智慧交易熱潮推動香港夏季融資創紀錄 - 彭博社](https://www.investing.com/news/stock-market-news/ai-deal-boom-drives-hong-kong-fundraising-to-record-summer--bloomberg-4930898)
-- 📈 [Renault to invest over €10 billion in France for EVs / 雷諾將在法國投資超過100億歐元用於電動車](https://www.investing.com/news/stock-market-news/renault-to-invest-over-10-billion-in-france-for-evs-93CH-4930845)
 - 📈 [Exclusive-Key ShinyHunters hacker detained in Jordan, is cooperating, sources say / 消息人士稱，在約旦被拘留的 ShinyHunters 獨家密鑰黑客正在配合](https://www.investing.com/news/stock-market-news/exclusivekey-shinyhunters-hacker-detained-in-jordan-is-cooperating-sources-say-4930864)
 - 📈 [Turkey extends lower margin trading requirement to Oct. 30 / 土耳其將較低保證金交易要求延長至 10 月 30 日](https://www.investing.com/news/stock-market-news/turkey-extends-lower-margin-trading-requirement-to-oct-30-93CH-4930868)
 - ➖ [How Muse Stacks up Vs. OpenAI Dots / Muse 與 Muse 的比較OpenAI 點](https://www.investing.com/news/stock-market-news/how-muse-stacks-up-vs-openai-dots-4930890)
 - 📉 [How AI investment has unusually large multiplier effects / 人工智慧投資如何產生異常巨大的乘數效應](https://www.investing.com/news/stock-market-news/how-ai-investment-has-unusually-large-multiplier-effects-4930881)
+- 📉 [Citi explains why home improvement stocks are lagging in 2026 / 花旗解釋為何 2026 年家居裝修股表現落後](https://www.investing.com/news/stock-market-news/citi-explains-why-home-improvement-stocks-are-lagging-in-2026-4930904)
 - 📉 [Nestle India product sample declared unsafe by food regulator / 食品監管機構宣布雀巢印度產品樣品不安全](https://www.investing.com/news/stock-market-news/nestle-india-product-sample-declared-unsafe-by-food-regulator-93CH-4930889)
 - 📉 [U.S. midterms: Breaking down expected impact on equities / 美國中期選舉：細分對股市的預期影響](https://www.investing.com/news/stock-market-news/us-midterms-breaking-down-expected-impact-on-equities-4930882)
 - 📉 [Russia stocks lower at close of trade; MOEX Russia Index unchanged / 俄羅斯股市在交易結束時下跌；MOEX 俄羅斯指數持平](https://www.investing.com/news/stock-market-news/russia-stocks-lower-at-close-of-trade-moex-russia-index-unchanged-4930887)
@@ -225,49 +225,48 @@
 
 ---
 
-## 🇹🇼 台股市場討論（93 則，情緒引擎：中文詞典）
+## 🇹🇼 台股市場討論（95 則，情緒引擎：LLM）
 
 | 主題 | 則數 | 情緒 |
 |------|:----:|:----:|
-| 🤖 半導體 / AI | 47 | 😊 偏多 |
-| 📊 大盤 / 指數 | 32 | 😊 偏多 |
+| 🤖 半導體 / AI | 48 | 😊 偏多 |
+| 📊 大盤 / 指數 | 33 | 😊 偏多 |
 | 💰 法人 / 資金 | 12 | 😊 偏多 |
-| 🏦 營收 / 財報 | 9 | 😊 偏多 |
-| 📈 利率 / 匯率 | 6 | 😟 偏空 |
-| 🌍 地緣 / 政策 | 6 | 😟 偏空 |
-| ⚡ 能源 / 原物料 | 1 | 😐 中性 |
-| 🏠 房地產 / 金融 | 1 | 😊 偏多 |
+| 🏦 營收 / 財報 | 11 | 😊 偏多 |
+| 📈 利率 / 匯率 | 8 | 😊 偏多 |
+| 🌍 地緣 / 政策 | 7 | 😊 偏多 |
+| ⚡ 能源 / 原物料 | 1 | 😟 偏空 |
 
-最常被提到：台積電(2330) 31、精測(6510) 1、國泰網路資安(00875) 1、永豐臺灣加權(006204) 1、(00409) 1、富邦台50(006208) 1、中信台日韓PCB(009828) 1、元大MSCI台灣(006203) 1
+最常被提到：台積電(2330) 32、大立光(3008) 2、南亞科(2408) 2、精測(6510) 1、(00409) 1、國泰網路資安(00875) 1、富邦摩台(0057) 1、富邦台50(006208) 1
 
 ## 今日台股主軸
-1. 台股本週漲幅達451點，市值增加1.48兆元，顯示市場強勁。
-2. 台積電與Terafab合作建設新晶圓廠，進一步強化半導體產業布局。
-3. 多檔ETF創新高，顯示資金流入持續，市場情緒偏向樂觀。
+1. 被動元件族群表現強勁，華新科連續漲停，創近2個半月高點。
+2. 精測及晶技等公司營收表現亮眼，推動相關股價上漲。
+3. 台積電與馬斯克合作建廠消息引發市場關注，可能帶動台股向上。
 
 ## 風險
-- 國際市場波動及地緣政治緊張可能影響投資情緒，需持續關注相關變數。
+- 國際市場不穩定因素仍存在，特別是美國升息政策及地緣政治緊張局勢。
 
 ## 機會
-- 半導體及AI相關股票表現強勁，未來仍有成長潛力，值得關注。
+- 半導體及AI相關產業持續受到市場青睞，可能帶來投資機會。
 
 ## 觀察重點
-- 下周市場能否持續突破歷史高點，需關注台積電及相關科技股的表現。
+- 下周需關注國際市場變數及台股是否能持續創高。
 
 ### 情緒最強的標題
 
-- +1.00 [台股週漲451點　上市股票市值增1.48兆元](https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E9%80%B1%E6%BC%B2451%E9%BB%9E-%E4%B8%8A%E5%B8%82%E8%82%A1%E7%A5%A8%E5%B8%82%E5%80%BC%E5%A2%9E1-48%E5%85%86%E5%85%83-060600762.html)（Yahoo奇摩股市）
-- +1.00 [4大利多來了！專家斷言台股「這天前」噴上5萬　週一1檔必漲](https://tw.news.yahoo.com/4%E5%A4%A7%E5%88%A9%E5%A4%9A%E4%BE%86%E4%BA%86-%E5%B0%88%E5%AE%B6%E6%96%B7%E8%A8%80%E5%8F%B0%E8%82%A1-%E9%80%99%E5%A4%A9%E5%89%8D-%E5%99%B4%E4%B8%8A5%E8%90%AC-%E9%80%B1-101200194.html)（Yahoo奇摩股市）
-- +0.96 [大盤登頂誰最賺？18檔ETF同創新高 主動式、市值型、海外科技全上榜](https://news.cnyes.com/news/id/6621048)（鉅亨網・台股）
-- +0.90 [台指期夜盤飆破4萬9！ 專家估：台股10月中可站上5萬](https://tw.news.yahoo.com/%E5%8F%B0%E6%8C%87%E6%9C%9F%E5%A4%9C%E7%9B%A4%E9%A3%86%E7%A0%B44%E8%90%AC9-%E5%B0%88%E5%AE%B6%E4%BC%B0-%E5%8F%B0%E8%82%A110%E6%9C%88%E4%B8%AD%E5%8F%AF%E7%AB%99%E4%B8%8A5%E8%90%AC-044746947.html)（Yahoo奇摩股市）
-- +0.89 [精測9月、Q3營收雙創新高 前三季已超越去年全年](https://news.cnyes.com/news/id/6620936)（鉅亨網・台股）
-- +0.89 [〈熱門股〉精確周漲逾2成 挑戰歷史前高價位](https://news.cnyes.com/news/id/6620739)（鉅亨網・台股）
-- +0.89 [〈熱門股〉立碁布局1.6T光模組有成Q4看旺 周漲12.3%創波段新高](https://news.cnyes.com/news/id/6620766)（鉅亨網・台股）
-- +0.89 [上市櫃全年獲利衝7.8兆 五大投顧董總喊台股飆53K](https://tw.news.yahoo.com/%E4%B8%8A%E5%B8%82%E6%AB%83%E5%85%A8%E5%B9%B4%E7%8D%B2%E5%88%A9%E8%A1%9D7-8%E5%85%86-%E4%BA%94%E5%A4%A7%E6%8A%95%E9%A1%A7%E8%91%A3%E7%B8%BD%E5%96%8A%E5%8F%B0%E8%82%A1%E9%A3%8653k-222024146.html)（Yahoo奇摩股市）
-- +0.83 [〈熱門股〉晶技車載及AI應用挑成長大樑 單周股價滾量大漲13.55%](https://news.cnyes.com/news/id/6620688)（鉅亨網・台股）
-- +0.80 [震撼彈！台積電傳攜手馬斯克Terafab 德州蓋新晶圓廠](https://tw.stock.yahoo.com/news/%E9%9C%87%E6%92%BC%E5%BD%88-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E5%82%B3%E6%94%9C%E6%89%8B%E9%A6%AC%E6%96%AF%E5%85%8Bterafab-%E5%BE%B7%E5%B7%9E%E8%93%8B%E6%96%B0%E6%99%B6%E5%9C%93%E5%BB%A0-081542080.html)（Yahoo奇摩股市）
-- +0.80 [台股狂噴前兆？輝達股價一度創新高　台指期夜盤飆677點](https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E7%8B%82%E5%99%B4%E5%89%8D%E5%85%86-%E8%BC%9D%E9%81%94%E8%82%A1%E5%83%B9-%E5%BA%A6%E5%89%B5%E6%96%B0%E9%AB%98-%E5%8F%B0%E6%8C%87%E6%9C%9F%E5%A4%9C%E7%9B%A4%E9%A3%86677%E9%BB%9E-043200670.html)（Yahoo奇摩股市）
-- +0.80 [台股夜盤狂噴677點！下周直攻5萬 「矽光子」為何有望續飆？](https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E5%A4%9C%E7%9B%A4%E7%8B%82%E5%99%B4677%E9%BB%9E-%E4%B8%8B%E5%91%A8%E6%94%BB5%E8%90%AC%E5%8F%AA%E5%B7%AE-%E6%AD%A5-%E7%9F%BD%E5%85%89%E5%AD%90-%E5%8F%88%E6%9A%B4%E8%B5%B0%E6%88%90%E6%9C%80%E5%BC%B7%E7%81%AB%E7%A8%AE-020125539.html)（Yahoo奇摩股市）
-- +0.76 [台股無懼國際市場紛擾逆風創高 下周關注這些「變數」](https://news.cnyes.com/news/id/6618447)（鉅亨網・台股）
-- +0.76 [〈熱門股〉晶心科明年營運看旺 創一年半新高](https://news.cnyes.com/news/id/6620931)（鉅亨網・台股）
-- +0.76 [台股光輝10月行情！　本周「兩利多」有望直攻5萬點](https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E5%85%89%E8%BC%9D10%E6%9C%88%E8%A1%8C%E6%83%85-%E6%9C%AC%E5%91%A8-%E5%85%A9%E5%88%A9%E5%A4%9A-%E6%9C%89%E6%9C%9B%E7%9B%B4%E6%94%BB5%E8%90%AC%E9%BB%9E-021535751.html)（Yahoo奇摩股市）
+- +0.90 [〈熱門股〉被動元件族群10月開門紅 華新科連二根漲停創近2個半月高](https://news.cnyes.com/news/id/6620965)（鉅亨網・台股）
+- +0.90 [安成生技新藥AC-203迎來收割期！Q4關鍵解盲在即  點燃國際授權熱潮](https://news.cnyes.com/news/id/6620516)（鉅亨網・台股）
+- +0.80 [精測9月、Q3營收雙創新高 前三季已超越去年全年](https://news.cnyes.com/news/id/6620936)（鉅亨網・台股）
+- +0.80 [〈熱門股〉精確周漲逾2成 挑戰歷史前高價位](https://news.cnyes.com/news/id/6620739)（鉅亨網・台股）
+- +0.80 [〈熱門股〉晶技車載及AI應用挑成長大樑 單周股價滾量大漲13.55%](https://news.cnyes.com/news/id/6620688)（鉅亨網・台股）
+- +0.80 [老謝點名「台積電可能奮起」！ 謝金河：帶動台股向5萬點目標前進](https://tw.news.yahoo.com/%E8%80%81%E8%AC%9D%E9%BB%9E%E5%90%8D-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E5%8F%AF%E8%83%BD%E5%A5%AE%E8%B5%B7-%E8%AC%9D%E9%87%91%E6%B2%B3-%E5%B8%B6%E5%8B%95%E5%8F%B0%E8%82%A1%E5%90%915%E8%90%AC%E9%BB%9E%E7%9B%AE%E6%A8%99%E5%89%8D%E9%80%B2-035740987.html)（Yahoo奇摩股市）
+- +0.70 [大盤登頂誰最賺？18檔ETF同創新高 主動式、市值型、海外科技全上榜](https://news.cnyes.com/news/id/6621048)（鉅亨網・台股）
+- +0.70 [〈熱門股〉晶心科明年營運看旺 創一年半新高](https://news.cnyes.com/news/id/6620931)（鉅亨網・台股）
+- +0.70 [〈熱門股〉晟銘電機櫃出貨逐季增Q4展望正面 周漲近1成收復季線關](https://news.cnyes.com/news/id/6620576)（鉅亨網・台股）
+- +0.70 [聯準會升息陰霾擋不住牛市狂飆？謝金河點名3檔領軍：台股向5萬點挺進](https://tw.news.yahoo.com/%E8%81%AF%E6%BA%96%E6%9C%83%E5%8D%87%E6%81%AF%E9%99%B0%E9%9C%BE%E6%93%8B%E4%B8%8D%E4%BD%8F%E7%89%9B%E5%B8%82%E7%8B%82%E9%A3%86-%E8%AC%9D%E9%87%91%E6%B2%B3%E9%BB%9E%E5%90%8D3%E6%AA%94%E9%A0%98%E8%BB%8D-%E5%8F%B0%E8%82%A1%E5%90%915%E8%90%AC%E9%BB%9E%E6%8C%BA%E9%80%B2-041752868.html)（Yahoo奇摩股市）
+- +0.70 [合作台積電「德州建晶圓廠」？馬斯克證實：有在談、可能有進展](https://tw.news.yahoo.com/%E5%90%88%E4%BD%9C%E5%8F%B0%E7%A9%8D%E9%9B%BB-%E5%BE%B7%E5%B7%9E%E5%BB%BA%E6%99%B6%E5%9C%93%E5%BB%A0-%E9%A6%AC%E6%96%AF%E5%85%8B%E8%AD%89%E5%AF%A6-%E6%9C%89%E5%9C%A8%E8%AB%87-%E5%8F%AF%E8%83%BD%E6%9C%89%E9%80%B2%E5%B1%95-032305776.html)（Yahoo奇摩股市）
+- +0.70 [台積電聯手馬斯克德州建晶圓廠　 陸行之爆料Dojo 項目又點起來了](https://tw.news.yahoo.com/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E8%81%AF%E6%89%8B%E9%A6%AC%E6%96%AF%E5%85%8B%E5%BE%B7%E5%B7%9E%E5%BB%BA%E6%99%B6%E5%9C%93%E5%BB%A0-%E9%99%B8%E8%A1%8C%E4%B9%8B%E7%88%86%E6%96%99dojo-%E9%A0%85%E7%9B%AE%E5%8F%88%E9%BB%9E%E8%B5%B7%E4%BE%86%E4%BA%86-025409719.html)（Yahoo奇摩股市）
+- +0.70 [傳台積電擬合資Terafab 德州建廠](https://tw.news.yahoo.com/%E5%82%B3%E5%8F%B0%E7%A9%8D%E9%9B%BB%E6%93%AC%E5%90%88%E8%B3%87terafab-%E5%BE%B7%E5%B7%9E%E5%BB%BA%E5%BB%A0-201000548.html)（Yahoo奇摩股市）
+- +0.60 [台股無懼國際市場紛擾逆風創高 下周關注這些「變數」](https://news.cnyes.com/news/id/6618447)（鉅亨網・台股）
+- +0.60 [AI也能「治水」！園管局智慧管網節電近3成 台水攜手國環院守護全民飲水](https://news.cnyes.com/news/id/6620774)（鉅亨網・台股）
