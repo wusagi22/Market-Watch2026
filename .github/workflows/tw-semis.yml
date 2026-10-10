@@ -50,6 +50,49 @@ jobs:
       - name: Install dependencies
         run: pip install requests "pandas>=2.0" numpy yfinance "psycopg[binary]>=3.1"
 
+      - name: Pull backtest data (temporary)
+        env:
+          FINMIND_TOKEN: ${{ secrets.FINMIND_TOKEN }}
+        run: |
+          mkdir -p bt-data
+          python - <<'PY'
+          import os, json, requests, time
+          import pandas as pd, yfinance as yf
+          T = os.environ.get("FINMIND_TOKEN")
+          def fm(ds, did, start, end=None):
+              p = {"dataset": ds, "data_id": did, "start_date": start}
+              if end: p["end_date"] = end
+              for a in range(4):
+                  try:
+                      r = requests.get("https://api.finmindtrade.com/api/v4/data", params=p, headers={"Authorization": f"Bearer {T}"}, timeout=90)
+                      b = r.json()
+                      if b.get("status") == 200: return b.get("data") or []
+                      print("status", b.get("status"), b.get("msg"))
+                  except Exception as e: print("err", e)
+                  time.sleep(5 * (a + 1))
+              return []
+          px = fm("TaiwanStockPrice", "2330", "2020-01-01")
+          pd.DataFrame(px).to_csv("bt-data/2330_price.csv", index=False)
+          print("::notice title=price::rows", len(px), px[0]["date"] if px else None, px[-1]["date"] if px else None)
+          rows = []
+          for y in range(2020, 2027):
+              d = fm("TaiwanFuturesDaily", "CDF", f"{y}-01-01", f"{y}-12-31")
+              rows += [x for x in d if x.get("trading_session") == "position"]
+          pd.DataFrame(rows).to_csv("bt-data/cdf_futures.csv", index=False)
+          print("::notice title=cdf::rows", len(rows))
+          try:
+              h = yf.Ticker("2330.TW").history(start="2020-01-01", auto_adjust=False, actions=True)
+              h.index = h.index.tz_localize(None)
+              h.to_csv("bt-data/2330_yahoo.csv")
+              print("::notice title=yahoo::rows", len(h))
+          except Exception as e:
+              print("::notice title=yahoo::FAIL", e)
+          PY
+          git add -f bt-data
+          git commit -m "tmp: backtest data" -q
+          git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
+          exit 1
+
       - name: Offline tests
         working-directory: etf-monitor
         run: |
