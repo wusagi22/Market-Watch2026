@@ -531,7 +531,11 @@ def run(stock_ids: list[str], token: str | None, today: date | None = None, fetc
             d["futopt"]["options"] = safe(f"{sid}/options", lambda: ta.stock_options(
                 opt_rows, float(px["close"].iloc[-1]) if not px.empty else None), {})
         d["structure"] = safe(f"{sid}/structure", lambda: ta.structure_map(
-            px, d["chips"], (d["turnover"] or {}).get("rel_20d"), opt_rows, d["futopt"].get("futures"), "stock"), {}) if not px.empty else {}
+            px, d["chips"], (d["turnover"] or {}).get("rel_20d"), opt_rows, d["futopt"].get("futures"), "stock",
+            validated=(sid == "2330")), {}) if not px.empty else {}
+        if d["futopt"].get("futures"):
+            d["futopt"]["futures"]["build_signal"] = ta.oi_build_signal(
+                d["futopt"]["futures"], (d["turnover"] or {}).get("rel_20d"), validated=(sid == "2330"))
         d["compare"] = safe(f"{sid}/compare", lambda: ta.comparisons(inst_by_day(inst_rows), margin_rows), {})
         if d["compare"]:
             d["compare"]["pulse"] = safe(f"{sid}/pulse", lambda: ta.chip_pulse(d["compare"], (d.get("quote") or {}).get("volume_lots")), {})
