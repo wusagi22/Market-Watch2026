@@ -27,6 +27,7 @@ import time
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
+import pandas as pd
 import requests
 
 import tw_analytics as ta
@@ -307,7 +308,7 @@ def to_markdown(report: dict) -> str:
 
 
 # ---------------------------------------------------------------- main
-def fetch_yahoo_close(symbol: str, period: str = "1y"):
+def fetch_yahoo_close(symbol: str, period: str = "2y"):
     """ADR / 匯率收盤序列；yfinance 沒裝或失敗就回 None，不影響其他資料。"""
     try:
         import yfinance as yf
@@ -452,6 +453,7 @@ def run(stock_ids: list[str], token: str | None, today: date | None = None, fetc
     # 大盤期權（一次）：台指期未平倉、法人台指期部位、TXO 未平倉
     futopt_info = get("", "TaiwanFutOptDailyInfo", ago(10))
     market = {}
+    tx_inst_rows = []
     tx_rows = get("TX", "TaiwanFuturesDaily", ago(100))   # 100 天：季線與 60 日前低
     tx_dates = sorted({r["date"] for r in tx_rows if r.get("trading_session") == "position" and r.get("open_interest")})
     if tx_dates:
@@ -462,8 +464,9 @@ def run(stock_ids: list[str], token: str | None, today: date | None = None, fetc
                 errors.append(f"TXO/{day}: {e}")
                 return []
         txo_rows = txo_day(tx_dates[-1]) + (txo_day(tx_dates[-2]) if len(tx_dates) > 1 else [])
+        tx_inst_rows = get("TX", "TaiwanFuturesInstitutionalInvestors", ago(400))   # 400 天：長波段外資部位訊號
         market = safe("market/futopt", lambda: ta.market_futopt(
-            tx_rows, get("TX", "TaiwanFuturesInstitutionalInvestors", ago(60)),
+            tx_rows, tx_inst_rows,
             [r for r in txo_rows if r["date"] == tx_dates[-1]], [r for r in txo_rows if r["date"] != tx_dates[-1]],
             get("TXO", "TaiwanOptionInstitutionalInvestors", ago(10))), {})
         if market:
@@ -498,10 +501,14 @@ def run(stock_ids: list[str], token: str | None, today: date | None = None, fetc
         d["short"] = safe(f"{sid}/short", lambda: ta.short_data(short_rows), {})
         d["valuation"] = safe(f"{sid}/valuation", lambda: ta.valuation(per_rows), {})
         d["adr"] = {}
+        adr_s = fx_s = None
+        adr_ratio = 5
         if sid in ADR and not px.empty:
-            sym, ratio = ADR[sid]
-            d["adr"] = safe(f"{sid}/adr", lambda: {"symbol": sym, **ta.adr_premium(
-                px["close"], yahoo(sym), yahoo("TWD=X"), ratio)}, {})
+            sym, adr_ratio = ADR[sid]
+            adr_s = safe(f"{sid}/adr_px", lambda: yahoo(sym), None)
+            fx_s = safe(f"{sid}/fx", lambda: yahoo("TWD=X"), None)
+            if adr_s is not None and fx_s is not None:
+                d["adr"] = safe(f"{sid}/adr", lambda: {"symbol": sym, **ta.adr_premium(px["close"], adr_s, fx_s, adr_ratio)}, {})
         d["profile"] = safe(f"{sid}/profile", lambda: cnyes_profile(sid), {})
         cq = safe(f"{sid}/cnyes_quote", lambda: cnyes_quote(sid), {})
         d["quote"] = safe(f"{sid}/quote", lambda: ta.quote_detail(price_rows, px, fin_rows, bs_rows, d["valuation"], cq), {}) if not px.empty else {}
@@ -523,9 +530,10 @@ def run(stock_ids: list[str], token: str | None, today: date | None = None, fetc
             d["turnover"]["foreign_ratio_pct"] = float(sh_rows[-1]["ForeignInvestmentSharesRatio"])
         fut_code, opt_code = ta.futopt_codes(futopt_info, d["name"])
         d["futopt"] = {"futures_code": fut_code, "options_code": opt_code}
+        fut_rows = get(fut_code, "TaiwanFuturesDaily", ago(400)) if fut_code else []   # 400 天：長波段重播
         if fut_code:
             d["futopt"]["futures"] = safe(f"{sid}/futures", lambda: ta.stock_futures(
-                get(fut_code, "TaiwanFuturesDaily", ago(60)), px["close"] if not px.empty else None), {})
+                fut_rows, px["close"] if not px.empty else None), {})
         opt_rows = get(opt_code, "TaiwanOptionDaily", ago(14)) if opt_code else []
         if opt_code:
             d["futopt"]["options"] = safe(f"{sid}/options", lambda: ta.stock_options(
@@ -538,6 +546,22 @@ def run(stock_ids: list[str], token: str | None, today: date | None = None, fetc
                 d["futopt"]["futures"], (d["turnover"] or {}).get("rel_20d"), validated=(sid == "2330"))
         d["macd_rsi"] = safe(f"{sid}/macd_rsi", lambda: ta.macd_rsi_combo(
             px, (d["futopt"].get("futures") or {}).get("oi_chg_5d_pct")), {}) if not px.empty else {}
+        def _ls():
+            cdf = None
+            if fut_rows:
+                fd = pd.DataFrame(fut_rows)
+                fd = fd[(fd.get("trading_session") == "position") & fd["contract_date"].astype(str).str.fullmatch(r"\d{6}")]
+                if not fd.empty:
+                    cdf = fd.groupby("date")["open_interest"].sum()
+                    cdf = cdf[cdf > 0]
+            fnet = None
+            if tx_inst_rows:
+                ti = pd.DataFrame(tx_inst_rows)
+                ti = ti[ti["institutional_investors"] == "外資"]
+                if not ti.empty:
+                    fnet = (ti.set_index("date")["long_open_interest_balance_volume"] - ti.set_index("date")["short_open_interest_balance_volume"]).sort_index()
+            return ta.long_swing(px, adr_s, fx_s, adr_ratio, cdf, fnet, validated=(sid == "2330"))
+        d["long_swing"] = safe(f"{sid}/long_swing", _ls, {}) if not px.empty else {}
         d["compare"] = safe(f"{sid}/compare", lambda: ta.comparisons(inst_by_day(inst_rows), margin_rows), {})
         if d["compare"]:
             d["compare"]["pulse"] = safe(f"{sid}/pulse", lambda: ta.chip_pulse(d["compare"], (d.get("quote") or {}).get("volume_lots")), {})
