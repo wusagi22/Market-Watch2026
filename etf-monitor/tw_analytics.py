@@ -1311,7 +1311,8 @@ def stock_futures(rows: list[dict], spot: pd.Series | None = None) -> dict:
     oi_pct = round((oi / prev - 1) * 100, 2) if prev else None
     out = {"date": last, "oi": oi, "oi_chg_1d": chg(1), "oi_chg_5d": chg(5), "oi_chg_20d": chg(20),
            "oi_chg_1d_pct": oi_pct, "volume": int(daily["volume"].iloc[-1]),
-           "oi_ma20": int(daily["oi"].tail(20).mean())}
+           "oi_ma20": int(daily["oi"].tail(20).mean()),
+           "oi_chg_5d_pct": round((oi / float(daily["oi"].iloc[-6]) - 1) * 100, 2) if len(daily) > 5 and daily["oi"].iloc[-6] else None}
     price_up = None
     if near is not None:
         out["near_contract"] = str(near["contract_date"])
@@ -1633,8 +1634,32 @@ def oi_map(rows: list[dict], spot: float, wide: float, min_total: int = 500) -> 
     return out
 
 
+# 回測（2330，2021/10–2026/10）：個股期貨未平倉 5 日變化 × 換手（當日量 ÷ 20 日均量）
+OI_BUILD_BIG = 5.0       # 5 日增加 > 5%：正常換手時 10 日超額 +2.3%（t 2.6，6 年中 5 年為正）
+OI_BUILD_SMALL = 2.2     # 小增 2.2–5% 卻放量：10 日超額 −2.0%（5 年全負）
+
+
+def oi_build_signal(fut: dict | None, rel: float | None, validated: bool = False) -> dict | None:
+    """個股期貨未平倉 5 日累積 × 換手的確認訊號；未平倉太少（< 1,000 口）不判讀。"""
+    if not fut or rel is None or (fut.get("oi") or 0) < 1000:
+        return None
+    pct = fut.get("oi_chg_5d_pct")
+    if pct is None:
+        return None
+    note = "" if validated else "（回測只驗證過台積電，其他個股僅供參考）"
+    if pct > OI_BUILD_BIG and 0.8 < rel < 1.3:
+        return {"label": "期貨部位穩定累積", "tone": "bull",
+                "text": f"個股期貨未平倉 5 日增加 {pct:+.1f}%，現貨換手 {rel:.1f} 倍屬正常：部位在正常成交下累積，"
+                        f"回測後 10 日平均超額 +2.3%。{note}"}
+    if OI_BUILD_SMALL < pct <= OI_BUILD_BIG and rel >= 1.3:
+        return {"label": "期貨小增＋現貨放量", "tone": "bear",
+                "text": f"個股期貨未平倉 5 日只增加 {pct:+.1f}%，現貨卻放量 {rel:.1f} 倍：追價多於建倉，"
+                        f"回測後 10 日平均超額 −2.0%。{note}"}
+    return None
+
+
 def structure_map(df: pd.DataFrame, chips: dict | None, rel_turn: float | None, opt_rows: list[dict] | None,
-                  fut: dict | None, kind: str = "stock") -> dict:
+                  fut: dict | None, kind: str = "stock", validated: bool = False) -> dict:
     """支撐／壓力地圖＋決策矩陣。kind='index' 用較窄的距離門檻。"""
     if df is None or len(df) < 21:
         return {}
@@ -1723,6 +1748,12 @@ def structure_map(df: pd.DataFrame, chips: dict | None, rel_turn: float | None, 
         if c0["dist_pct"] <= near_tol:
             rows.append({"cond": f"上方 Call OI 密集在 {c0['strike']:g}（+{c0['dist_pct']:.1f}%）",
                          "judge": "上方空間有限", "action": "降低倉位或等突破壓力", "tone": "neutral"})
+    ob = oi_build_signal(fut, rel, validated)
+    if ob:
+        rows.append({"cond": ob["label"] + f"（未平倉 5 日 {fut['oi_chg_5d_pct']:+.1f}%、換手 {rel:.1f} 倍）",
+                     "judge": "偏多（回測驗證）" if ob["tone"] == "bull" else "警訊（回測驗證）",
+                     "action": "可續抱或回測時加碼，仍依停損" if ob["tone"] == "bull" else "不追價，等量縮或期貨部位跟上",
+                     "tone": ob["tone"]})
     if up and fut_chg is not None and fut_chg >= 1 and (rel or 0) >= 1.3:
         rows.append({"cond": "價漲、期貨 OI 增、量能放大", "judge": "趨勢較有延續性", "action": "可持有，仍依停損", "tone": "bull"})
     if up and fut_chg is not None and fut_chg <= -1 and hot:

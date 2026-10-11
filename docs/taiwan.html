@@ -839,13 +839,15 @@
             <div class="kv">
               <div><span>總未平倉</span><b>${plain(fu.oi)} 口</b></div>
               <div><span>較昨日</span><b class="${tone(fu.oi_chg_1d)}">${num(fu.oi_chg_1d)}（${num(fu.oi_chg_1d_pct, 1, "%")}）</b></div>
-              <div><span>近 5 日</span><b class="${tone(fu.oi_chg_5d)}">${num(fu.oi_chg_5d)}</b></div>
+              <div><span>近 5 日</span><b class="${tone(fu.oi_chg_5d)}">${num(fu.oi_chg_5d)}（${num(fu.oi_chg_5d_pct, 1, "%")}）</b></div>
               <div><span>近 20 日</span><b class="${tone(fu.oi_chg_20d)}">${num(fu.oi_chg_20d)}</b></div>
               <div><span>近月 ${esc(fu.near_contract || "")} 結算</span><b>${plain(fu.near_settle, 2)}</b></div>
               <div><span>期現貨價差</span><b class="${tone(fu.basis)}">${num(fu.basis, 2)}（${num(fu.basis_pct, 2, "%")}）</b></div>
             </div>
             <div class="session" style="margin-top:10px;${boxStyle(fu.stance)}"><h4>📈 ${esc(fu.label)} <span class="tone ${fu.stance}">${STANCE_TXT[fu.stance]}</span></h4>
               <p style="margin:4px 0 0">${esc(fu.read)}</p></div>
+            ${fu.build_signal ? `<div class="session" style="margin-top:10px;${boxStyle(fu.build_signal.tone)}"><h4>🧪 ${esc(fu.build_signal.label)} <span class="tone ${fu.build_signal.tone}">${STANCE_TXT[fu.build_signal.tone]}</span></h4>
+              <p style="margin:4px 0 0">${esc(fu.build_signal.text)}</p></div>` : ""}
             ${lineChart(fu.history, "v", "#ea580c", "#ffedd5")}`;
         }
         const op = fo.options;
@@ -867,7 +869,7 @@
         return `<section class="card"><div class="card-body">
           <div class="card-head"><h3>換手率與期權未平倉</h3><span class="meta">${esc(tv.date || (fu || {}).date || "")}</span></div>
           ${html}
-          <p class="hint" style="margin:12px 0 0">換手率＝成交股數 ÷ 發行股數，以自身一年分布判斷高低（大型股天生換手低）。期貨四象限：價漲／跌 × 未平倉增／減；總未平倉低於 1,000 口或日變化不到 50 口不判方向。個股期貨價差會反映預期股利，除息前常見逆價差。</p>
+          <p class="hint" style="margin:12px 0 0">換手率＝成交股數 ÷ 發行股數，以自身一年分布判斷高低（大型股天生換手低）。期貨四象限：價漲／跌 × 未平倉增／減；總未平倉低於 1,000 口或日變化不到 50 口不判方向。回測驗證過的組合：未平倉 5 日增加 &gt; 5% 且換手 0.8–1.3 倍＝偏多；5 日只增加 2.2–5% 卻放量 ≥ 1.3 倍＝警訊。個股期貨價差會反映預期股利，除息前常見逆價差。</p>
         </div></section>`;
       }
 
