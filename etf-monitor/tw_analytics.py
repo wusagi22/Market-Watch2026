@@ -1910,8 +1910,8 @@ def _asof_before(series: pd.Series, idx: pd.DatetimeIndex) -> pd.Series:
     """對每個台股日期取「嚴格早於該日」的最近一筆（ADR 用前一個美股收盤）。"""
     s = series.dropna().sort_index()
     s.index = pd.to_datetime(s.index).tz_localize(None) if getattr(s.index, "tz", None) else pd.to_datetime(s.index)
-    left = pd.DataFrame({"d": idx}).sort_values("d")
-    right = pd.DataFrame({"d": s.index, "v": s.values}).sort_values("d")
+    left = pd.DataFrame({"d": pd.DatetimeIndex(idx).astype("datetime64[ns]")}).sort_values("d")
+    right = pd.DataFrame({"d": pd.DatetimeIndex(s.index).astype("datetime64[ns]"), "v": s.values.astype(float)}).sort_values("d")
     m = pd.merge_asof(left, right, on="d", allow_exact_matches=False)
     return pd.Series(m["v"].values, index=idx)
 
