@@ -1772,3 +1772,131 @@ def structure_map(df: pd.DataFrame, chips: dict | None, rel_turn: float | None, 
         "note": ("以台指期主力合約代替加權指數。" if kind == "index" else "") +
                 "換手與期權 OI 是背景風險與位置驗證，不是進場訊號；進場仍看 K 棒收回、回測不破、VWAP 與主動買盤。",
     }
+
+
+# ---------------------------------------------------------------- MACD × RSI 組合場景（國金期貨四種場景）
+def _rsi_parts(close: pd.Series, n: int) -> tuple[float, float]:
+    d = close.diff()
+    up = d.clip(lower=0).ewm(alpha=1 / n, adjust=False).mean()
+    dn = (-d.clip(upper=0)).ewm(alpha=1 / n, adjust=False).mean()
+    return float(up.iloc[-1]), float(dn.iloc[-1])
+
+
+def rsi_target_price(close: pd.Series, n: int, target: float) -> float | None:
+    """明天收盤價要到多少，RSI(n) 才會剛好等於 target（Wilder 平滑反推）。"""
+    if len(close) < n + 2 or not 0 < target < 100:
+        return None
+    up, dn = _rsi_parts(close, n)
+    a, prev = 1 / n, float(close.iloc[-1])
+    rs = target / (100 - target)
+    d_up = (rs * (1 - a) * dn - (1 - a) * up) / a            # 上漲 d 時的解
+    if d_up > 0:
+        return round(prev + d_up, 2)
+    d_dn = ((1 - a) * up / rs - (1 - a) * dn) / a             # 下跌 |d| 時的解
+    if d_dn > 0:
+        return round(prev - d_dn, 2)
+    return round(prev, 2)
+
+
+def macd_cross_price(close: pd.Series) -> dict:
+    """明天收盤價到多少時 DIF = DEA（MACD 交叉）、DIF = 0（零軸）。EMA 更新對明日收盤是線性的。"""
+    if len(close) < 40:
+        return {}
+    a12, a26, a9 = 2 / 13, 2 / 27, 2 / 10
+    e12, e26 = float(ema(close, 12).iloc[-1]), float(ema(close, 26).iloc[-1])
+    dif_s = ema(close, 12) - ema(close, 26)
+    dea = float(ema(dif_s, 9).iloc[-1])
+    k = a12 - a26                                             # DIF' = k·c + b
+    b = (1 - a12) * e12 - (1 - a26) * e26
+    out = {}
+    if k:
+        out["cross"] = round((dea - b) / k, 2)                # DIF' = DEA' ⇔ DIF' = DEA
+        out["zero"] = round(-b / k, 2)
+    return out
+
+
+STOP_PCT = 0.07   # 回測：5%–10% 停損都比不設停損好，7% 夏普最高
+
+
+def macd_rsi_combo(df: pd.DataFrame, oi_chg_5d_pct: float | None = None) -> dict:
+    """MACD 管大方向、RSI 管時機。RSI(6) 判斷超買超賣，RSI(12) 判斷 50 多空分水嶺。"""
+    if df is None or len(df) < 60:
+        return {}
+    c, v = df["close"], df["volume"]
+    dif = ema(c, 12) - ema(c, 26)
+    dea = ema(dif, 9)
+    hist = (dif - dea) * 2
+    r6, r12 = rsi(c, 6), rsi(c, 12)
+    above = dif > dea
+    gc_bars = [i for i in range(1, 6) if not above.iloc[-i - 1] and above.iloc[-i]]       # 近 5 根內金叉
+    dc_bars = [i for i in range(1, 6) if above.iloc[-i - 1] and not above.iloc[-i]]
+    r_up = [i for i in range(1, 6) if r12.iloc[-i - 1] <= 50 < r12.iloc[-i]]
+    r_dn = [i for i in range(1, 6) if r12.iloc[-i - 1] >= 50 > r12.iloc[-i]]
+    div = _swing_divergence(c, dif)
+    vol_shrink = float(v.iloc[-1]) < float(v.tail(20).mean())
+    crosses20 = int((above.astype(int).diff().abs().tail(20) > 0).sum())
+    d_, e_, h_, r6_, r12_ = float(dif.iloc[-1]), float(dea.iloc[-1]), float(hist.iloc[-1]), float(r6.iloc[-1]), float(r12.iloc[-1])
+    signals = []
+    # 場景一：順勢回調
+    if d_ > 0 and e_ > 0 and r6_ < 30:
+        signals.append({"scenario": "順勢入場", "tone": "bull", "label": "多頭趨勢中的回調買點",
+                        "text": f"MACD 的 DIF、DEA 都在零軸上方，RSI(6) {r6_:.0f} 跌破 30：上漲趨勢中的超賣多半是回調而非反轉"
+                                + (f"；期貨未平倉 5 日 {oi_chg_5d_pct:+.1f}%，資金回流。" if oi_chg_5d_pct and oi_chg_5d_pct > 0 else "。")})
+    pull = [i for i in range(1, 11) if dif.iloc[-i] > 0 and dea.iloc[-i] > 0 and r6.iloc[-i] < 30]
+    if gc_bars and gc_bars[0] == 1 and pull and d_ > 0:
+        signals.append({"scenario": "順勢入場", "tone": "bull", "label": "回調後金叉確認",
+                        "text": f"{pull[-1]} 根前在零軸上方出現 RSI(6) 超賣回調，今天 MACD 金叉：回調結束的確認訊號。"})
+    # 場景二：背離反轉
+    if div == "底背離" and r6_ < 30:
+        signals.append({"scenario": "背離反轉", "tone": "bull", "label": "底背離＋超賣" + ("＋量縮" if vol_shrink else ""),
+                        "text": f"股價創低但 DIF 沒有創低，RSI(6) {r6_:.0f}" + ("，成交量萎縮" if vol_shrink else "") + "：底部反轉機率增加的預警。"})
+    if div == "頂背離" and r6_ > 80:
+        signals.append({"scenario": "背離反轉", "tone": "bear", "label": "頂背離＋強超買",
+                        "text": f"股價創高但 DIF 沒有創高，RSI(6) {r6_:.0f} 超過 80：頂部反轉機率增加的預警。"})
+    # 場景三：金叉／死叉共振（5 根 K 棒內先後出現，且目前仍維持）
+    if gc_bars and r_up and d_ > e_ and r12_ > 50:
+        signals.append({"scenario": "共振", "tone": "bull", "label": "多頭共振",
+                        "text": f"MACD 金叉（{gc_bars[0]} 根前）與 RSI(12) 上穿 50（{r_up[0]} 根前）在 5 根 K 棒內先後出現。"})
+    if dc_bars and r_dn and d_ < e_ and r12_ < 50:
+        signals.append({"scenario": "共振", "tone": "bear", "label": "空頭共振",
+                        "text": f"MACD 死叉（{dc_bars[0]} 根前）與 RSI(12) 下穿 50（{r_dn[0]} 根前）在 5 根 K 棒內先後出現。"})
+    # 場景四：趨勢強度
+    h_prev = float(hist.iloc[-2])
+    r12_3 = float(r12.iloc[-4])
+    if 40 <= r12_ <= 60 and crosses20 >= 3:
+        regime, rtone, rtext = "震盪", "neutral", f"RSI(12) {r12_:.0f} 在 40–60 徘徊，近 20 日 MACD 交叉 {crosses20} 次：趨勢訊號容易失效，減少交易。"
+    elif r12_ > 50 and h_ > 0 and h_ >= h_prev:
+        regime, rtone, rtext = "強勢多頭加速", "bull", f"RSI(12) {r12_:.0f} 在 50 以上，MACD 紅柱放大：上漲動能增強。"
+    elif r12_ > 50 and (h_ < h_prev or r12_ < r12_3):
+        regime, rtone, rtext = "動能減速", "neutral", f"RSI(12) {r12_:.0f} 仍在 50 以上但{'回落' if r12_ < r12_3 else '持平'}，MACD {'紅柱縮短' if h_ > 0 else '已翻綠柱'}：趨勢還在但後勁不足。"
+    elif r12_ < 50 and h_ < 0 and h_ <= h_prev:
+        regime, rtone, rtext = "空頭加速", "bear", f"RSI(12) {r12_:.0f} 在 50 以下，MACD 綠柱放大：下跌動能增強。"
+    else:
+        regime, rtone, rtext = "空頭減速", "neutral", f"RSI(12) {r12_:.0f} 在 50 以下，MACD 綠柱縮短：跌勢放緩，等待確認。"
+    # 明日觸發價
+    mc = macd_cross_price(c)
+    trig = {"rsi6_30": rsi_target_price(c, 6, 30), "rsi6_70": rsi_target_price(c, 6, 70), "rsi6_80": rsi_target_price(c, 6, 80),
+            "rsi12_50": rsi_target_price(c, 12, 50), "macd_cross": mc.get("cross"), "dif_zero": mc.get("zero")}
+    # 回測驗證過的進出場計畫（2330，2020/10–2026/10）：多頭時掛 RSI(6)=30 的價格限價買，跌 7% 停損，MACD 死叉出場
+    last = float(c.iloc[-1])
+    plan = None
+    if d_ > 0 and e_ > 0 and r6_ >= 30 and trig["rsi6_30"]:
+        buy = trig["rsi6_30"]
+        plan = {"state": "多頭等回調", "buy_limit": buy, "buy_gap_pct": round((buy / last - 1) * 100, 2), "stop": round(buy * (1 - STOP_PCT), 2),
+                "exit_cross": trig["macd_cross"] if d_ > e_ else None,
+                "text": f"DIF、DEA 都在零軸上方：可掛 {buy:,.2f}（RSI(6)=30，距收盤 {(buy / last - 1) * 100:+.1f}%）限價買，"
+                        f"停損 {buy * (1 - STOP_PCT):,.2f}（−7%），MACD 死叉出場。"}
+    elif d_ > 0 and e_ > 0:
+        plan = {"state": "多頭回調中", "buy_limit": last, "stop": round(last * (1 - STOP_PCT), 2),
+                "exit_cross": trig["macd_cross"] if d_ > e_ else None,
+                "text": f"RSI(6) 已在 30 以下，回調買點成立；以收盤 {last:,.2f} 計，停損 {last * (1 - STOP_PCT):,.2f}（−7%），MACD 死叉出場。"}
+    else:
+        plan = {"state": "不在多頭", "text": "DIF 或 DEA 在零軸下方，順勢回調策略不進場；"
+                + (f"DIF 要回到零軸以上，明日收盤約需 ≥ {trig['dif_zero']:,.2f}。" if trig.get("dif_zero") and trig["dif_zero"] > last else "等 MACD 回到零軸上方。")}
+    return {
+        "date": df.index[-1].strftime("%Y-%m-%d"), "close": float(c.iloc[-1]), "plan": plan,
+        "dif": round(d_, 2), "dea": round(e_, 2), "hist": round(h_, 2), "rsi6": round(r6_, 1), "rsi12": round(r12_, 1),
+        "macd_state": ("零軸上金叉" if d_ > e_ and d_ > 0 else "零軸下金叉" if d_ > e_ else "零軸上死叉" if d_ > 0 else "零軸下死叉"),
+        "divergence": div, "crosses_20d": crosses20, "volume_shrink": vol_shrink,
+        "regime": regime, "regime_tone": rtone, "regime_text": rtext, "signals": signals, "triggers": trig,
+    }
