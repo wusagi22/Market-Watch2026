@@ -1,6 +1,6 @@
 {
-  "generated_at_tw": "2026-10-10T03:36:20+08:00",
-  "updatedAt": "2026-10-10 03:36 (台北)",
+  "generated_at_tw": "2026-10-11T09:23:49+08:00",
+  "updatedAt": "2026-10-11 09:23 (台北)",
   "source": "FinMind（含期交所期權）, Yahoo Finance",
   "stocks": {
     "2330": {
@@ -2243,11 +2243,11 @@
         "monthly": [
           {
             "t": "2023-09-30",
-            "o": 543.0,
+            "o": 549.0,
             "h": 558.0,
             "l": 516.0,
             "c": 523.0,
-            "v": 461117
+            "v": 445922
           },
           {
             "t": "2023-10-31",
@@ -3402,16 +3402,12 @@
       },
       "adr": {
         "symbol": "TSM",
-        "date": "2026-10-09",
-        "adr_close": 451.63,
-        "fx": 31.918,
-        "premium_pct": 13.06,
-        "premium_avg_120d": 13.86,
+        "date": "2026-10-10",
+        "adr_close": 453.31,
+        "fx": 31.916,
+        "premium_pct": 13.47,
+        "premium_avg_120d": 13.87,
         "history": [
-          {
-            "t": "2026-07-20",
-            "p": 12.06
-          },
           {
             "t": "2026-07-21",
             "p": 13.73
@@ -3646,7 +3642,11 @@
           },
           {
             "t": "2026-10-09",
-            "p": 13.06
+            "p": 13.51
+          },
+          {
+            "t": "2026-10-10",
+            "p": 13.47
           }
         ]
       },
@@ -4120,6 +4120,7 @@
           "oi_chg_1d_pct": 0.72,
           "volume": 7521,
           "oi_ma20": 32869,
+          "oi_chg_5d_pct": 10.22,
           "near_contract": "202610",
           "near_settle": 2565.0,
           "near_oi": 25464,
@@ -4290,7 +4291,12 @@
               "t": "2026-10-08",
               "v": 36469
             }
-          ]
+          ],
+          "build_signal": {
+            "label": "期貨部位穩定累積",
+            "tone": "bull",
+            "text": "個股期貨未平倉 5 日增加 +10.2%，現貨換手 1.1 倍屬正常：部位在正常成交下累積，回測後 10 日平均超額 +2.3%。"
+          }
         },
         "options": {
           "date": "2026-10-08",
@@ -4618,6 +4624,12 @@
             "judge": "偏正面",
             "action": "等 K 棒收回與回測不破後再進場",
             "tone": "bull"
+          },
+          {
+            "cond": "期貨部位穩定累積（未平倉 5 日 +10.2%、換手 1.1 倍）",
+            "judge": "偏多（回測驗證）",
+            "action": "可續抱或回測時加碼，仍依停損",
+            "tone": "bull"
           }
         ],
         "note": "換手與期權 OI 是背景風險與位置驗證，不是進場訊號；進場仍看 K 棒收回、回測不破、VWAP 與主動買盤。"
@@ -4773,110 +4785,75 @@
       },
       "cnyes_news": [
         {
+          "date": "10-10 12:00",
+          "title": "台積領先優勢還能守幾年？傳輝達2028下半年評估採英特爾Foveros封裝",
+          "summary": "Jeff Pu指輝達或於後年下半年採英特爾Foveros封裝，但目前屬市場推測。 《DigiTimes》稱輝達Feynman GPU主體仍交台積電，I/O或非核心裸片可評估英特爾18A、14A，再由英特爾封裝。 若導入英特爾封裝，輝達可分散",
+          "link": "https://news.cnyes.com/news/id/6625253",
+          "source": "鉅亨網"
+        },
+        {
+          "date": "10-10 11:00",
+          "title": "ASML、蔡司：下一代晶片製造技術約10年內問世",
+          "summary": "ASML與蔡司論文稱，後繼技術Hyper NA約10年內可就緒，能製作更微小電路。 論文指Hyper NA可做到5奈米特徵，且多數可重用現有技術，蔡司反射鏡已達標。 ASML光源可原樣沿用；英特爾已用High NA，三星、SK海力士擬202",
+          "link": "https://news.cnyes.com/news/id/6627176",
+          "source": "鉅亨網"
+        },
+        {
           "date": "10-09 10:37",
           "title": "<mark>台積電</mark>Q3營收1.49兆元創單季高、大立光攻CPO、9月進出口連35紅 本周大事回顧",
           "summary": "",
           "link": "https://news.cnyes.com/news/id/6626125",
           "source": "鉅亨網"
-        },
-        {
-          "date": "10-09 06:01",
-          "title": "〈美股盤後〉OpenAI營收遭爆不如預期 AI概念股嚇趴 費半、<mark>台積電</mark>ADR重挫逾3%",
-          "summary": "OpenAI揭露9月底年化營收約500億美元，低於先前傳聞，市場重估AI需求與基建支出回報。 AI概念股承壓，輝達跌2.94%、甲骨文近6%、費半重挫3.39%，台積電ADR也跌3.01%。 油價飆升推升能源股，西德州原油收91.49美元；",
-          "link": "https://news.cnyes.com/news/id/6626512",
-          "source": "鉅亨網"
-        },
-        {
-          "date": "10-08 22:00",
-          "title": "最強曝光機已有接班人？艾司摩爾攜蔡司揭Hyper NA藍圖 估十年後就緒",
-          "summary": "ASML與蔡司論文稱，接替High NA EUV的Hyper NA約10年後可就緒，可印製更小晶片電路。 論文指Hyper NA可印製最小5奈米特徵，現有光源可沿用，蔡司鏡面精度已足夠支援。 英特爾已用High NA量產，三星與SK海力士擬",
-          "link": "https://news.cnyes.com/news/id/6625991",
-          "source": "鉅亨網"
-        },
-        {
-          "date": "10-08 21:39",
-          "title": "〈美股早盤〉通膨陰影又來了！主要指數開低 晶片股也吃悶棍",
-          "summary": "油價飆近5%、布蘭特104美元，中東衝突升級憂慮再推通膨與升息壓力 美股開低，標普500連2黑；道瓊跌184點、那指跌0.45%，費半跌1.88% 台積電ADR跌0.83%；三星獲利未達高標、Wolfspeed獲15億美元貸款，AI與晶片股",
-          "link": "https://news.cnyes.com/news/id/6625804",
-          "source": "鉅亨網"
-        },
-        {
-          "date": "10-08 21:00",
-          "title": "<mark>台積電</mark>CoWoS找來新幫手！格芯簽20億美元協議 在美擴產關鍵元件",
-          "summary": "格芯宣布與台積電達20億美元、初期5年製造協議，擴充紐約州馬爾他廠產能。 格芯將為台積電CoWoS先進封裝供應矽中介層，支援AI與高效能運算需求。 新增產能預計2028年上半年放量，格芯稱可望成美國首個先進封裝矽中介層供應來源。",
-          "link": "https://news.cnyes.com/news/id/6625992",
-          "source": "鉅亨網"
-        },
-        {
-          "date": "10-08 18:55",
-          "title": "馬斯克喊轉移先進製程2奈米技術恐外流？龔明鑫揭10年台廠赴美關鍵戰略",
-          "summary": "龔明鑫指離岸風電3-3期招商僅2家投標，案子仍在審查，待結果出爐再說明。 他稱台廠赴美已非Cost Down思維，將貼近全球最大市場，打造AI供應鏈生態系。 台積電技術傳聞不評論，強調核心技術握緊；中火二期環評遭撤銷，經部將配合上訴。",
-          "link": "https://news.cnyes.com/news/id/6623703",
-          "source": "鉅亨網"
-        },
-        {
-          "date": "10-08 18:42",
-          "title": "<mark>台積電</mark>9月營收5118.57億元年增54.65% 1—9月達38987.27億元",
-          "summary": "",
-          "link": "https://news.cnyes.com/news/id/6625275",
-          "source": "鉅亨網"
-        },
-        {
-          "date": "10-08 18:37",
-          "title": "【量大強漲股整理】台股5萬點最後上車機會!下一波買誰?石英元件＋CPO＋被動元件「3大主流」黑馬股一次公開！",
-          "summary": "台股收49313.44點、跌492.93點，外資賣超758.52億，三大法人合計賣超898.95億。 台積電9月營收5118.57億創次高，10/15法說會將聚焦AI需求、2027展望與資本支出。 被動元件、石英元件、CPO族群逆勢強，光頡",
-          "link": "https://news.cnyes.com/news/id/6625244",
-          "source": "鉅亨網"
         }
       ],
       "news": [
         {
-          "date": "2026-10-09 12:15",
-          "title": "2330 台積電 - 最強不是台積電「AI供應鏈才是主角」 他點名5檔ETF：擊敗大盤- 股市爆料同學會 - CMoney",
+          "date": "2026-10-10 21:35",
+          "title": "2330 台積電 - 無人機掛國旗何欣純、江啟臣均喊發展無人載具- 股市爆料同學會 - CMoney",
           "source": "CMoney",
-          "link": "https://www.cmoney.tw/forum/article/185357925"
+          "link": "https://www.cmoney.tw/forum/article/185369242"
         },
         {
-          "date": "2026-10-09 10:51",
-          "title": "2330 台積電 - 10/9 我們來看昨晚美股三大重災區版塊🥹 - 股市爆料同學會 - CMoney",
-          "source": "CMoney",
-          "link": "https://www.cmoney.tw/forum/article/185357343"
-        },
-        {
-          "date": "2026-10-09 07:21",
-          "title": "《大行》摩通：台積電(TSM.US)第三季銷售額超指引上限 高市場預期2%至3% - Yahoo 財經",
-          "source": "Yahoo 財經",
-          "link": "https://hk.finance.yahoo.com/news/%E5%A4%A7%E8%A1%8C-%E6%91%A9%E9%80%9A-%E5%8F%B0%E7%A9%8D%E9%9B%BB-tsm-us-072145093.html"
-        },
-        {
-          "date": "2026-10-09 05:42",
-          "title": "台積電砸639億擴充CoWoS產能！「美晶圓代工廠」接5年大單 2028年產量再提升 - Yahoo股市",
+          "date": "2026-10-10 12:15",
+          "title": "Q3營收1.49兆！台積電法說前要押嗎？專家潑冷水「短線不一定漲」揭獲利時機 - Yahoo股市",
           "source": "Yahoo股市",
-          "link": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E7%A0%B8639%E5%84%84%E6%93%B4%E5%85%85cowos%E7%94%A2%E8%83%BD-%E7%BE%8E%E6%99%B6%E5%9C%93%E4%BB%A3%E5%B7%A5%E5%BB%A0-%E6%8E%A55%E5%B9%B4%E5%A4%A7%E5%96%AE-2028%E5%B9%B4%E7%94%A2%E9%87%8F%E5%86%8D%E6%8F%90%E5%8D%87-054200160.html"
+          "link": "https://tw.stock.yahoo.com/news/q3%E7%87%9F%E6%94%B61-49%E5%85%86-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E6%B3%95%E8%AA%AA%E5%89%8D%E8%A6%81%E6%8A%BC%E5%97%8E-%E5%B0%88%E5%AE%B6%E6%BD%91%E5%86%B7%E6%B0%B4-%E7%9F%AD%E7%B7%9A%E4%B8%8D-121500180.html"
         },
         {
-          "date": "2026-10-08 22:08",
-          "title": "2330 台積電 - 台積電法說會10／15登場！馬斯克Terafab合作有譜？5大焦點一次看- 股市爆料同學會 - CMoney",
-          "source": "CMoney",
-          "link": "https://www.cmoney.tw/forum/article/185358336"
+          "date": "2026-10-10 10:45",
+          "title": "怕台積電買在高點？大咖法人再升目標價200元 「3大利多」穩占霸主地位 - Yahoo股市",
+          "source": "Yahoo股市",
+          "link": "https://tw.stock.yahoo.com/news/%E6%80%95%E5%8F%B0%E7%A9%8D%E9%9B%BB%E8%B2%B7%E5%9C%A8%E9%AB%98%E9%BB%9E-%E5%A4%A7%E5%92%96%E6%B3%95%E4%BA%BA%E5%86%8D%E5%8D%87%E7%9B%AE%E6%A8%99%E5%83%B9200%E5%85%83-3%E5%A4%A7%E5%88%A9%E5%A4%9A-%E7%A9%A9%E5%8D%A0%E9%9C%B8%E4%B8%BB%E5%9C%B0%E4%BD%8D-104500383.html"
         },
         {
-          "date": "2026-10-08 19:57",
-          "title": "5萬點免驚！杜金龍揭「選後到元宵」操作攻略：卡位台積電與補漲個股 - 三立新聞",
-          "source": "三立新聞",
-          "link": "https://www.setn.com/news/1919676"
+          "date": "2026-10-10 10:45",
+          "title": "怕台積電買在高點？大咖法人再升目標價200元 「3大利多」穩占霸主地位 - FTNN",
+          "source": "FTNN",
+          "link": "https://www.ftnn.com.tw/news/586130"
         },
         {
-          "date": "2026-10-08 19:56",
-          "title": "2330 台積電 - 台股外資連三賣套現千億…熱錢節前出走大盤本周攻50K功敗垂成 - 股市爆料同學會 - CMoney",
-          "source": "CMoney",
-          "link": "https://www.cmoney.tw/forum/article/185350698"
+          "date": "2026-10-10 08:13",
+          "title": "台股下周迎接重頭戲！台積電法說將登場 國銀估毛利率達這數字、資本支出拉高 - UDN",
+          "source": "UDN",
+          "link": "https://udn.com/news/story/7251/9806584"
         },
         {
-          "date": "2026-10-08 19:10",
-          "title": "2330 台積電 - 台積Q3營收1.4兆創新高受惠輝達新平台、蘋果新機挹注- 股市爆料同學會 - CMoney",
-          "source": "CMoney",
-          "link": "https://www.cmoney.tw/forum/article/185350458"
+          "date": "2026-10-10 06:51",
+          "title": "台積電營收／月減0.6%、年增54.6%，前九月營收3.90兆、年增41.1%，第三季營收突破1.49兆元超越財測高標｜股市話題 - 永豐金證券",
+          "source": "永豐金證券",
+          "link": "https://www.sinotrade.com.tw/richclub/hotstock/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E7%87%9F%E6%94%B6-%E6%9C%88%E6%B8%9B0-6--%E5%B9%B4%E5%A2%9E54-6--%E5%89%8D%E4%B9%9D%E6%9C%88%E7%87%9F%E6%94%B63-90%E5%85%86-%E5%B9%B4%E5%A2%9E41-1--%E7%AC%AC%E4%B8%89%E5%AD%A3%E7%87%9F%E6%94%B6%E7%AA%81%E7%A0%B41-49%E5%85%86%E5%85%83%E8%B6%85%E8%B6%8A%E8%B2%A1%E6%B8%AC%E9%AB%98%E6%A8%99-%E8%82%A1%E5%B8%82%E8%A9%B1%E9%A1%8C-6ac74879d110eb0086a13586"
+        },
+        {
+          "date": "2026-10-10 04:49",
+          "title": "三大法人買賣超 – 外資買超(2408)南亞科、(6515)穎崴，投信買超(3661)世芯-KY、(2330)台積電，法人合計賣超898.95億元 - 永豐金證券",
+          "source": "永豐金證券",
+          "link": "https://www.sinotrade.com.tw/richclub/MarketTrends/%E4%B8%89%E5%A4%A7%E6%B3%95%E4%BA%BA%E8%B2%B7%E8%B3%A3%E8%B6%85-%E2%80%93-%E5%A4%96%E8%B3%87%E8%B2%B7%E8%B6%85-2408-%E5%8D%97%E4%BA%9E%E7%A7%91--6515-%E7%A9%8E%E5%B4%B4-%E6%8A%95%E4%BF%A1%E8%B2%B7%E8%B6%85-3661-%E4%B8%96%E8%8A%AF-KY--2330-%E5%8F%B0%E7%A9%8D%E9%9B%BB-%E6%B3%95%E4%BA%BA%E5%90%88%E8%A8%88%E8%B3%A3%E8%B6%85898-95%E5%84%84%E5%85%83--1008--6ac75262862c4100f61adfbd"
+        },
+        {
+          "date": "2026-10-10 02:53",
+          "title": "台積電法說會10/15登場！A14量產、馬斯克合作有答案？市場最關注明年「這件事」 - Yahoo股市",
+          "source": "Yahoo股市",
+          "link": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E6%B3%95%E8%AA%AA%E6%9C%8310-15%E7%99%BB%E5%A0%B4-a14%E9%87%8F%E7%94%A2-%E9%A6%AC%E6%96%AF%E5%85%8B%E5%90%88%E4%BD%9C%E6%9C%89%E7%AD%94%E6%A1%88-%E5%B8%82%E5%A0%B4%E6%9C%80%E9%97%9C%E6%B3%A8%E6%98%8E%E5%B9%B4-025200752.html"
         }
       ],
       "intraday": {
@@ -5512,7 +5489,7 @@
           {
             "area": "ADR",
             "tone": "neutral",
-            "text": "TSM ADR 溢價 +13.1%（120 日平均 +13.9%）"
+            "text": "TSM ADR 溢價 +13.5%（120 日平均 +13.9%）"
           },
           {
             "area": "盤中",
@@ -7773,11 +7750,11 @@
         "monthly": [
           {
             "t": "2023-09-30",
-            "o": 44.5,
+            "o": 42.25,
             "h": 46.45,
             "l": 39.55,
             "c": 44.25,
-            "v": 175807
+            "v": 167620
           },
           {
             "t": "2023-10-31",
@@ -9844,13 +9821,6 @@
           "summary": "",
           "link": "https://news.cnyes.com/news/id/6622571",
           "source": "鉅亨網"
-        },
-        {
-          "date": "10-03 10:35",
-          "title": "〈熱門股〉晟銘電機櫃出貨逐季增Q4展望正面 周漲近1成收復季線關",
-          "summary": "",
-          "link": "https://news.cnyes.com/news/id/6620576",
-          "source": "鉅亨網"
         }
       ],
       "news": [
@@ -9859,24 +9829,6 @@
           "title": "晟銘電(3013) 個股概覽 | 個股 - 股市 - CMoney",
           "source": "CMoney",
           "link": "https://www.cmoney.tw/finance/3013/f00025"
-        },
-        {
-          "date": "2026-10-08 07:40",
-          "title": "3013 晟銘電 - 晟銘電 115年9月營收11.01億、年增7.57% - 股市爆料同學會 - CMoney",
-          "source": "CMoney",
-          "link": "https://www.cmoney.tw/forum/article/185287210"
-        },
-        {
-          "date": "2026-10-08 07:13",
-          "title": "《業績-電週邊》晟銘電9月營收為11.01億元，年增7.57% - 富聯網",
-          "source": "富聯網",
-          "link": "https://ww2.money-link.com.tw/realtimenews/NewsContent.aspx?SN=6324674001&PU=1002"
-        },
-        {
-          "date": "2026-10-08 06:46",
-          "title": "3013 晟銘電- 今日籌碼- 股市爆料同學會 - CMoney",
-          "source": "CMoney",
-          "link": "https://www.cmoney.tw/forum/article/185279033"
         }
       ],
       "intraday": {
@@ -12767,11 +12719,11 @@
         "monthly": [
           {
             "t": "2023-09-30",
-            "o": 915.0,
-            "h": 927.0,
+            "o": 881.0,
+            "h": 915.0,
             "l": 772.0,
             "c": 828.0,
-            "v": 24206
+            "v": 22902
           },
           {
             "t": "2023-10-31",
@@ -14704,6 +14656,7 @@
           "oi_chg_1d_pct": 19.57,
           "volume": 165,
           "oi_ma20": 94,
+          "oi_chg_5d_pct": 32.53,
           "near_contract": "202610",
           "near_settle": 10735.0,
           "near_oi": 82,
@@ -14874,7 +14827,8 @@
               "t": "2026-10-08",
               "v": 110
             }
-          ]
+          ],
+          "build_signal": null
         }
       },
       "structure": {
@@ -15190,6 +15144,18 @@
       ],
       "news": [
         {
+          "date": "2026-10-10 06:55",
+          "title": "從零股榜看人氣》小股東「越跌越忙」？川湖連2根跌停反衝第5！國巨從第3掉到第8 - 旺得富理財網",
+          "source": "旺得富理財網",
+          "link": "https://wantrich.chinatimes.com/news/20261010900078-420101"
+        },
+        {
+          "date": "2026-10-10 06:55",
+          "title": "從零股榜看人氣》小股東「越跌越忙」？川湖連2根跌停反衝第5！國巨從第3掉到第8 - 上市櫃 - 旺得富理財網",
+          "source": "旺得富理財網",
+          "link": "https://wantrich.chinatimes.com/news/20261010900078-420101"
+        },
+        {
           "date": "2026-10-09 11:50",
           "title": "川湖9月營收跌破眼鏡！月減30.9%終止連6月創高 法人「1原因」潑冷水：恐下修預估 - Yahoo股市",
           "source": "Yahoo股市",
@@ -15202,6 +15168,12 @@
           "link": "https://wantrich.chinatimes.com/news/20261009900102-420101"
         },
         {
+          "date": "2026-10-09 09:00",
+          "title": "股王股后五萬關前先腿軟？高價 AI 千金川湖、穎崴雙殺跌停 信驊失守1.8萬關 - 經濟日報",
+          "source": "經濟日報",
+          "link": "https://money.udn.com/money/story/5710/9799880"
+        },
+        {
           "date": "2026-10-09 06:38",
           "title": "萬金股后變苦主！川湖連2跌停一張蒸發248萬 信驊上演跌停大逃殺 - 聚財網",
           "source": "聚財網",
@@ -15212,30 +15184,6 @@
           "title": "2059 川湖- 相信川湖能止跌回升- 股市爆料同學會 - CMoney",
           "source": "CMoney",
           "link": "https://www.cmoney.tw/forum/article/185354056"
-        },
-        {
-          "date": "2026-10-08 18:15",
-          "title": "川湖營收降溫 陸行之曝AI風向變化 - Yahoo新聞",
-          "source": "Yahoo新聞",
-          "link": "https://tw.news.yahoo.com/%E5%B7%9D%E6%B9%96%E7%87%9F%E6%94%B6%E9%99%8D%E6%BA%AB-%E9%99%B8%E8%A1%8C%E4%B9%8B%E6%9B%9Dai%E9%A2%A8%E5%90%91%E8%AE%8A%E5%8C%96-181500839.html"
-        },
-        {
-          "date": "2026-10-08 18:11",
-          "title": "川湖營收降溫 陸行之曝AI風向變化 - 三立新聞",
-          "source": "三立新聞",
-          "link": "https://inews.setn.com/news/1919451"
-        },
-        {
-          "date": "2026-10-08 18:10",
-          "title": "川湖營收降溫　陸行之曝AI風向變化 - 鏡週刊Mirror Media",
-          "source": "鏡週刊Mirror Media",
-          "link": "https://www.mirrormedia.mg/external/setn_1919451"
-        },
-        {
-          "date": "2026-10-08 17:27",
-          "title": "股后最慘一周！台股衝5萬 10檔反被血洗 川湖為何也撐不住？ - UDN",
-          "source": "UDN",
-          "link": "https://udn.com/news/amp/story/7251/9804227"
         }
       ],
       "intraday": {
@@ -18111,11 +18059,11 @@
         "monthly": [
           {
             "t": "2023-09-30",
-            "o": 349.0,
+            "o": 347.5,
             "h": 351.0,
             "l": 320.0,
             "c": 324.5,
-            "v": 114497
+            "v": 110803
           },
           {
             "t": "2023-10-31",
@@ -19757,6 +19705,7 @@
           "oi_chg_1d_pct": -0.47,
           "volume": 1206,
           "oi_ma20": 5609,
+          "oi_chg_5d_pct": 0.55,
           "near_contract": "202610",
           "near_settle": 1978.0,
           "near_oi": 3673,
@@ -19927,7 +19876,8 @@
               "t": "2026-10-08",
               "v": 5881
             }
-          ]
+          ],
+          "build_signal": null
         }
       },
       "structure": {
@@ -20180,52 +20130,52 @@
       ],
       "news": [
         {
-          "date": "2026-10-09 06:03",
-          "title": "谷歌鎖下20年核電長約，台達電與光寶科接單能見度能拉長嗎？-黃勢週期經濟學 - CMoney投資網誌",
+          "date": "2026-10-10 20:10",
+          "title": "台達電 投信連日加碼 - 中時新聞網",
+          "source": "中時新聞網",
+          "link": "https://www.chinatimes.com/newspapers/20261011000238-260206"
+        },
+        {
+          "date": "2026-10-10 13:37",
+          "title": "鴻海、台達電、廣達陷侵權風波！AI伺服器供電爆專利爭議 美啟動337調查 | 蕭宥宸 | 新聞 - Storm.mg",
+          "source": "Storm.mg",
+          "link": "https://www.storm.mg/article/11171338"
+        },
+        {
+          "date": "2026-10-10 13:37",
+          "title": "鴻海、台達電、廣達陷侵權風波！AI伺服器供電爆專利爭議 美啟動337調查 | 蕭宥宸 | 新聞 - 風傳媒",
+          "source": "風傳媒",
+          "link": "https://www.storm.mg/article/11171338"
+        },
+        {
+          "date": "2026-10-10 09:50",
+          "title": "美國啟動337調查！台達電、廣達、鴻海入列 - 聚財網",
+          "source": "聚財網",
+          "link": "https://news.wearn.com/c2122563.html"
+        },
+        {
+          "date": "2026-10-10 09:43",
+          "title": "美國啟動337調查！台達電、廣達、鴻海入列 - 自由財經",
+          "source": "自由財經",
+          "link": "https://ec.ltn.com.tw/article/breakingnews/5602019"
+        },
+        {
+          "date": "2026-10-10 02:00",
+          "title": "美發動337調查波及台灣科技廠 廣達、鴻海、台達電等列為被訴方 - 經濟日報",
+          "source": "經濟日報",
+          "link": "https://money.udn.com/money/story/5612/9806926"
+        },
+        {
+          "date": "2026-10-09 19:20",
+          "title": "AI伺服器供應鏈掀擴產潮！資料中心面臨電力挑戰，台達電重金佈局突圍-財經焦點情報站 - CMoney投資網誌",
           "source": "CMoney投資網誌",
-          "link": "https://cmnews.com.tw/article/marketwatcher-190ef2c3-c3a7-11f1-a121-8fd3d82a92b5"
+          "link": "https://cmnews.com.tw/article/forumnews-7969c709-c416-11f1-9a9d-1cb56ca87359"
         },
         {
-          "date": "2026-10-08 22:54",
-          "title": "2308 台達電- 這四檔股票你們可能都有， - 股市爆料同學會 - CMoney",
-          "source": "CMoney",
-          "link": "https://www.cmoney.tw/forum/article/185358765"
-        },
-        {
-          "date": "2026-10-08 09:10",
-          "title": "《證交所》今日單一證券鉅額成交股票：台積電、台達電、國巨* - 富聯網",
-          "source": "富聯網",
-          "link": "https://ww2.money-link.com.tw/realtimenews/NewsContent.aspx?SN=6325383001&PU=1002"
-        },
-        {
-          "date": "2026-10-08 05:02",
-          "title": "【台塑集團回來了2】台灣不能沒有它！台塑六寶市值直逼聯發科 超越台達電鴻海 - Yahoo股市",
-          "source": "Yahoo股市",
-          "link": "https://tw.stock.yahoo.com/news/%E3%80%90%E5%8F%B0%E5%A1%91%E9%9B%86%E5%9C%98%E5%9B%9E%E4%BE%86%E4%BA%862%E3%80%91%E5%8F%B0%E7%81%A3%E4%B8%8D%E8%83%BD%E6%B2%92%E6%9C%89%E5%AE%83%EF%BC%81%E5%8F%B0%E5%A1%91%E5%85%AD%E5%AF%B6%E5%B8%82%E5%80%BC%E7%9B%B4%E9%80%BC%E8%81%AF%E7%99%BC%E7%A7%91-%E8%B6%85%E8%B6%8A%E5%8F%B0%E9%81%94%E9%9B%BB%E9%B4%BB%E6%B5%B7-070148149.html"
-        },
-        {
-          "date": "2026-10-08 05:02",
-          "title": "【台塑集團回來了2】台灣不能沒有它！台塑六寶市值直逼聯發科 超越台達電鴻海 - Yahoo",
-          "source": "Yahoo",
-          "link": "https://tw.stock.yahoo.com/news/%E3%80%90%E5%8F%B0%E5%A1%91%E9%9B%86%E5%9C%98%E5%9B%9E%E4%BE%86%E4%BA%862%E3%80%91%E5%8F%B0%E7%81%A3%E4%B8%8D%E8%83%BD%E6%B2%92%E6%9C%89%E5%AE%83%EF%BC%81%E5%8F%B0%E5%A1%91%E5%85%AD%E5%AF%B6%E5%B8%82%E5%80%BC%E7%9B%B4%E9%80%BC%E8%81%AF%E7%99%BC%E7%A7%91-%E8%B6%85%E8%B6%8A%E5%8F%B0%E9%81%94%E9%9B%BB%E9%B4%BB%E6%B5%B7-070148149.html"
-        },
-        {
-          "date": "2026-10-08 03:06",
-          "title": "台達電：台達電子(東莞)114/10/16~115/10/7取得供營業使用設備，計約5.92億人民幣 - 台視全球資訊網",
-          "source": "台視全球資訊網",
-          "link": "https://www.ttv.com.tw/finance/view/1020260809025DA9A3D0394943C09146BED41F7A791291A5/587"
-        },
-        {
-          "date": "2026-10-08 01:10",
-          "title": "1表看避風港》投信作帳20檔績優股台塑化、台達電、中信金、世界、創見、力成…抱股過雙十名單曝光：「這2支」連敲11天不放手- 上市櫃 - 旺得富理財網",
-          "source": "旺得富理財網",
-          "link": "https://wantrich.chinatimes.com/news/20261008900119-420101"
-        },
-        {
-          "date": "2026-10-08 01:09",
-          "title": "1表看避風港》投信作帳20檔績優股 台塑化、台達電、中信金、世界、創見、力成…抱股過雙十名單曝光：「這2支」連敲11天不放手 - 旺得富理財網",
-          "source": "旺得富理財網",
-          "link": "https://wantrich.chinatimes.com/news/20261008900119-420101"
+          "date": "2026-10-09 18:43",
+          "title": "美國啟動337調查！台達電、廣達、鴻海入列 - 自由時報",
+          "source": "自由時報",
+          "link": "https://stock.ltn.com.tw/article/azdqbxz0lumh"
         }
       ],
       "intraday": {
@@ -23116,11 +23066,11 @@
         "monthly": [
           {
             "t": "2023-09-30",
-            "o": 38.0,
+            "o": 36.75,
             "h": 39.0,
             "l": 29.6,
             "c": 38.3,
-            "v": 63829
+            "v": 62682
           },
           {
             "t": "2023-10-31",
@@ -27829,11 +27779,11 @@
         "monthly": [
           {
             "t": "2023-09-30",
-            "o": 337.5,
+            "o": 332.0,
             "h": 349.5,
             "l": 270.0,
             "c": 341.0,
-            "v": 248554
+            "v": 240818
           },
           {
             "t": "2023-10-31",
@@ -29553,6 +29503,7 @@
           "oi_chg_1d_pct": 1.16,
           "volume": 270,
           "oi_ma20": 1213,
+          "oi_chg_5d_pct": 0.77,
           "near_contract": "202610",
           "near_settle": 3460.0,
           "near_oi": 979,
@@ -29723,7 +29674,8 @@
               "t": "2026-10-08",
               "v": 1308
             }
-          ]
+          ],
+          "build_signal": null
         }
       },
       "structure": {
@@ -29980,36 +29932,6 @@
           "title": "水冷零件單價拚翻倍、明年產能估增100%！「奇鋐小金雞」EPS上看124.48元 目標價衝3字頭 - FTNN",
           "source": "FTNN",
           "link": "https://www.ftnn.com.tw/news/585812"
-        },
-        {
-          "date": "2026-10-08 07:33",
-          "title": "奇鋐、富世達員工遭搜索：9月營收成長，後續看什麼？ - 口袋證券",
-          "source": "口袋證券",
-          "link": "https://www.pocket.tw/school/report/newflash/8093/"
-        },
-        {
-          "date": "2026-10-08 03:51",
-          "title": "【10/08 產業即時新聞】電子中游-NB與手機零組件族群拉回修正，散熱指標奇鋐走弱拖累盤面 - CMoney",
-          "source": "CMoney",
-          "link": "https://www.cmoney.tw/forum/article/185253914"
-        },
-        {
-          "date": "2026-10-08 02:40",
-          "title": "3017 奇鋐 - 奇鋐（10/7）發生並公告 事實發生日：2026/10/7 ... - 股市爆料同學會 - CMoney",
-          "source": "CMoney",
-          "link": "https://www.cmoney.tw/forum/article/185241132"
-        },
-        {
-          "date": "2026-10-08 02:15",
-          "title": "利空亂流突襲！奇鋐、富世達重訊證實遭搜索 公司急喊營運正常「股價仍雙雙開低」 - FTNN",
-          "source": "FTNN",
-          "link": "https://www.ftnn.com.tw/news/585543"
-        },
-        {
-          "date": "2026-10-08 01:33",
-          "title": "奇鋐、富世達雙遭搜索！公司喊營運不影響　股價遇亂流後小拉回 - ETtoday財經雲",
-          "source": "ETtoday財經雲",
-          "link": "https://finance.ettoday.net/news/3251101"
         }
       ],
       "intraday": {
@@ -32902,11 +32824,11 @@
         "monthly": [
           {
             "t": "2023-09-30",
-            "o": 251.0,
+            "o": 251.5,
             "h": 276.0,
             "l": 246.5,
             "c": 270.0,
-            "v": 24080
+            "v": 22848
           },
           {
             "t": "2023-10-31",
@@ -34622,6 +34544,7 @@
           "oi_chg_1d_pct": 0.87,
           "volume": 107,
           "oi_ma20": 563,
+          "oi_chg_5d_pct": 0.22,
           "near_contract": "202610",
           "near_settle": 2377.0,
           "near_oi": 363,
@@ -34792,7 +34715,8 @@
               "t": "2026-10-08",
               "v": 465
             }
-          ]
+          ],
+          "build_signal": null
         }
       },
       "structure": {
@@ -35028,42 +34952,6 @@
           "title": "3665 貿聯-KY - 貿聯Q3估賺逾兩股本法人看好刷新紀錄- 股市爆料同學會 - CMoney",
           "source": "CMoney",
           "link": "https://www.cmoney.tw/forum/article/185359928"
-        },
-        {
-          "date": "2026-10-08 23:20",
-          "title": "搶攻1.6T光通訊、液冷商機！貿聯-KY擴大AI資料中心布局投信卻連賣4日、再倒貨逾千張提款26.4億元 - Yahoo股市",
-          "source": "Yahoo股市",
-          "link": "https://tw.stock.yahoo.com/news/%E6%90%B6%E6%94%BB1-6t%E5%85%89%E9%80%9A%E8%A8%8A-%E6%B6%B2%E5%86%B7%E5%95%86%E6%A9%9F-%E8%B2%BF%E8%81%AF-ky%E6%93%B4%E5%A4%A7ai%E8%B3%87%E6%96%99%E4%B8%AD%E5%BF%83%E5%B8%83%E5%B1%80-232000920.html"
-        },
-        {
-          "date": "2026-10-08 23:20",
-          "title": "搶攻1.6T光通訊、液冷商機！貿聯-KY擴大AI資料中心布局投信卻連賣4日、再倒貨逾千張提款26.4億元 - FTNN",
-          "source": "FTNN",
-          "link": "https://www.ftnn.com.tw/news/585786"
-        },
-        {
-          "date": "2026-10-08 08:26",
-          "title": "3665 貿聯-KY - 王八投信- 股市爆料同學會 - CMoney",
-          "source": "CMoney",
-          "link": "https://www.cmoney.tw/forum/article/185294136"
-        },
-        {
-          "date": "2026-10-08 06:07",
-          "title": "《其他電》貿聯-KY展示AI互連方案 搶攻資料中心需求 - 富聯網",
-          "source": "富聯網",
-          "link": "https://ww2.money-link.com.tw/realtimenews/NewsContent.aspx?SN=6324318001&PU=1002"
-        },
-        {
-          "date": "2026-10-08 04:16",
-          "title": "貿聯-KY併資料通訊，光銅並進卡位AI互連 - 台視全球資訊網",
-          "source": "台視全球資訊網",
-          "link": "https://www.ttv.com.tw/finance/view/102026081030640F766CFA964EF69BA3B6E6FBF70AABA981/587"
-        },
-        {
-          "date": "2026-10-08 02:57",
-          "title": "3665 貿聯-KY - 這兩支好像很爛- 股市爆料同學會 - CMoney",
-          "source": "CMoney",
-          "link": "https://www.cmoney.tw/forum/article/185244140"
         }
       ],
       "intraday": {
@@ -37955,11 +37843,11 @@
         "monthly": [
           {
             "t": "2023-09-30",
-            "o": 280.0,
+            "o": 272.0,
             "h": 281.0,
             "l": 253.0,
             "c": 276.0,
-            "v": 36419
+            "v": 34232
           },
           {
             "t": "2023-10-31",
@@ -39643,6 +39531,7 @@
           "oi_chg_1d_pct": -3.35,
           "volume": 51,
           "oi_ma20": 256,
+          "oi_chg_5d_pct": -16.3,
           "near_contract": "202610",
           "near_settle": 2338.0,
           "near_oi": 164,
@@ -39813,7 +39702,8 @@
               "t": "2026-10-08",
               "v": 231
             }
-          ]
+          ],
+          "build_signal": null
         }
       },
       "structure": {
@@ -40059,10 +39949,16 @@
       ],
       "news": [
         {
-          "date": "2026-10-08 18:37",
-          "title": "10月20日股東臨時會前，致茂(2360)股價走勢受哪些因素... - 股市爆料同學會 - CMoney",
+          "date": "2026-10-10 04:10",
+          "title": "討論牆 | 盤中速報 - 致茂(2360)大漲7.18%，報2315元 - LINE TODAY",
+          "source": "LINE TODAY",
+          "link": "https://today.line.me/tw/v3/posts/list/article/aGKR3Xn"
+        },
+        {
+          "date": "2026-10-10 00:06",
+          "title": "致茂(2360)9月營收68.6億、年增206.47%，你現... - 股市爆料同學會 - CMoney",
           "source": "CMoney",
-          "link": "https://www.cmoney.tw/forum/readmo/adaf65e7-5e42-4bd6-af5e-10cb941da3a5"
+          "link": "https://www.cmoney.tw/forum/readmo/b7bf8597-bcac-41d2-8895-e7f33f1e911c"
         }
       ],
       "intraday": {
@@ -42880,11 +42776,11 @@
         "monthly": [
           {
             "t": "2023-09-30",
-            "o": 125.5,
+            "o": 125.9,
             "h": 127.35,
             "l": 121.55,
             "c": 122.65,
-            "v": 141183
+            "v": 137885
           },
           {
             "t": "2023-10-31",
@@ -44522,6 +44418,7 @@
           "oi_chg_1d_pct": -1.25,
           "volume": 4309,
           "oi_ma20": 28240,
+          "oi_chg_5d_pct": 1.8,
           "near_contract": "202610",
           "near_settle": 114.95,
           "near_oi": 24406,
@@ -44692,7 +44589,8 @@
               "t": "2026-10-08",
               "v": 29854
             }
-          ]
+          ],
+          "build_signal": null
         },
         "options": {
           "date": "2026-10-08",
@@ -45169,52 +45067,52 @@
       "cnyes_news": [],
       "news": [
         {
+          "date": "2026-10-10 12:45",
+          "title": "0050長抱到退休才賺得多？怕存300萬拿100萬破壞複利 網友掀論戰 - FTNN",
+          "source": "FTNN",
+          "link": "https://www.ftnn.com.tw/news/586142"
+        },
+        {
+          "date": "2026-10-10 07:11",
+          "title": "台灣ETF持有率衝上53%，退休配置該先看0050還是主動型ETF？-詠晴K線解密 - CMoney投資網誌",
+          "source": "CMoney投資網誌",
+          "link": "https://cmnews.com.tw/article/huangyongqing-d59dec91-c479-11f1-a741-874bc7ec8788"
+        },
+        {
+          "date": "2026-10-10 04:40",
+          "title": "【零股排行榜】盤中零股成交量TOP 20｜0050 元大台灣50、2327 國巨*、2303 聯電、2454 聯發科、1303 南亞 (1007) - 永豐金證券",
+          "source": "永豐金證券",
+          "link": "https://www.sinotrade.com.tw/richclub/MarketTrends/-%E9%9B%B6%E8%82%A1%E6%8E%92%E8%A1%8C%E6%A6%9C-%E7%9B%A4%E4%B8%AD%E9%9B%B6%E8%82%A1%E6%88%90%E4%BA%A4%E9%87%8FTOP-20-0050-%E5%85%83%E5%A4%A7%E5%8F%B0%E7%81%A350-2327-%E5%9C%8B%E5%B7%A8--2303-%E8%81%AF%E9%9B%BB-2454-%E8%81%AF%E7%99%BC%E7%A7%91-1303-%E5%8D%97%E4%BA%9E--1007--6ac5e130b2fadc00a0d42dad"
+        },
+        {
+          "date": "2026-10-10 03:46",
+          "title": "台股5萬點還敢買0050？全職交易人分享「一線投資法」：第4季分3次上車- 基金 - 旺得富理財網",
+          "source": "旺得富理財網",
+          "link": "https://wantrich.chinatimes.com/news/20261010900060-420401"
+        },
+        {
+          "date": "2026-10-10 02:59",
+          "title": "0050 元大台灣50 - 定期定額：建立一套能長期執行的投資制度- 股市爆料同學會 - CMoney",
+          "source": "CMoney",
+          "link": "https://www.cmoney.tw/forum/article/185368822"
+        },
+        {
+          "date": "2026-10-09 16:14",
+          "title": "一周熱門零股／0050、高息ETF 交投重心 - UDN",
+          "source": "UDN",
+          "link": "https://udn.com/news/story/7251/9805453"
+        },
+        {
           "date": "2026-10-09 15:14",
           "title": "一周熱門零股／0050、高息ETF 交投重心 - 經濟日報",
           "source": "經濟日報",
           "link": "https://money.udn.com/money/story/5607/9805453"
         },
         {
-          "date": "2026-10-09 06:08",
-          "title": "華航抱牢不賣、持股慘綠！他嘆2年沒賺問「還有救嗎？」 網：不如買0050 - FTNN",
-          "source": "FTNN",
-          "link": "https://www.ftnn.com.tw/news/585888"
-        },
-        {
-          "date": "2026-10-09 04:22",
-          "title": "定期定額0050！他考慮拿獲利投「這2檔ETF」 網建議：一樣的東西不用重複買 - FTNN",
-          "source": "FTNN",
-          "link": "https://www.ftnn.com.tw/news/585864"
-        },
-        {
-          "date": "2026-10-09 01:54",
-          "title": "定期定額0050 他拿獲利想卡位「這檔ETF」！內行人真實利弊：邏輯不對 - 娛樂星聞",
-          "source": "娛樂星聞",
-          "link": "https://star.setn.com/news/1919758"
-        },
-        {
-          "date": "2026-10-09 01:54",
-          "title": "定期定額0050 他拿獲利想卡位「這檔ETF」！內行人真實利弊：邏輯不對 - 三立新聞",
-          "source": "三立新聞",
-          "link": "https://inews.setn.com/news/1919758"
-        },
-        {
-          "date": "2026-10-09 01:51",
-          "title": "定期定額0050　他拿獲利想卡位「這檔ETF」！內行人真實利弊：邏輯不對 - 三立新聞",
-          "source": "三立新聞",
-          "link": "https://www.setn.com/news/1919758"
-        },
-        {
-          "date": "2026-10-08 23:50",
-          "title": "【零股排行榜】盤中零股成交量TOP 20｜2303 聯電、0050 元大台灣50、2409 友達、0056 元大高股息、2454 聯發科 (1006) - 永豐金證券",
-          "source": "永豐金證券",
-          "link": "https://www.sinotrade.com.tw/richclub/MarketTrends/-%E9%9B%B6%E8%82%A1%E6%8E%92%E8%A1%8C%E6%A6%9C-%E7%9B%A4%E4%B8%AD%E9%9B%B6%E8%82%A1%E6%88%90%E4%BA%A4%E9%87%8FTOP-20-2303-%E8%81%AF%E9%9B%BB-0050-%E5%85%83%E5%A4%A7%E5%8F%B0%E7%81%A350-2409-%E5%8F%8B%E9%81%94-0056-%E5%85%83%E5%A4%A7%E9%AB%98%E8%82%A1%E6%81%AF-2454-%E8%81%AF%E7%99%BC%E7%A7%91--1006--6ac48d6e45c51500c74a2165"
-        },
-        {
-          "date": "2026-10-08 23:00",
-          "title": "外資狠棄0050捲走59億！「國家隊」送溫暖搶近8千張 另加碼「這2檔槓桿型ETF」1.95萬張 - Yahoo股市",
-          "source": "Yahoo股市",
-          "link": "https://tw.stock.yahoo.com/news/%E5%A4%96%E8%B3%87%E7%8B%A0%E6%A3%840050%E6%8D%B2%E8%B5%B059%E5%84%84-%E5%9C%8B%E5%AE%B6%E9%9A%8A-%E9%80%81%E6%BA%AB%E6%9A%96%E6%90%B6%E8%BF%918%E5%8D%83%E5%BC%B5-%E5%8F%A6%E5%8A%A0%E7%A2%BC-%E9%80%992%E6%AA%94%E6%A7%93%E6%A1%BF%E5%9E%8Betf-230000152.html"
+          "date": "2026-10-09 06:49",
+          "title": "台股「是否突破5萬點」不重要？理財作家1理由勸：續買0050、0056 - UDN",
+          "source": "UDN",
+          "link": "https://udn.com/news/story/123006/9804653"
         }
       ],
       "intraday": {
