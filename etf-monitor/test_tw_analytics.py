@@ -345,6 +345,10 @@ def test_long_swing_states():
     up = frame(np.linspace(100, 300, 400), vol=np.r_[np.full(399, 1_000_000), 1_000_000])
     r = ta.long_swing(up)
     assert r["above_ma200"] and r["state"] in ("持有中", "可進場", "空手觀望")
+    # yfinance 的索引精度可能是秒，台股是微秒：不能因為 dtype 不同而失敗
+    adr = pd.Series(np.linspace(30, 90, 400), index=up.index.astype("datetime64[s]"))
+    fx = pd.Series(31.0, index=up.index.astype("datetime64[s]"))
+    assert ta.long_swing(up, adr, fx, 5)["state"]
     dn = frame(np.linspace(300, 100, 400))
     r = ta.long_swing(dn)
     assert not r["above_ma200"] and r["state"] in ("空手觀望", "持有中") and "只驗證過台積電" in r["text"]
