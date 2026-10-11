@@ -341,6 +341,15 @@ def test_macd_rsi_trigger_prices_and_plan():
     assert abs(up["plan"]["stop"] - up["plan"]["buy_limit"] * 0.93) < 0.02
 
 
+def test_long_swing_states():
+    up = frame(np.linspace(100, 300, 400), vol=np.r_[np.full(399, 1_000_000), 1_000_000])
+    r = ta.long_swing(up)
+    assert r["above_ma200"] and r["state"] in ("持有中", "可進場", "空手觀望")
+    dn = frame(np.linspace(300, 100, 400))
+    r = ta.long_swing(dn)
+    assert not r["above_ma200"] and r["state"] in ("空手觀望", "持有中") and "只驗證過台積電" in r["text"]
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):
