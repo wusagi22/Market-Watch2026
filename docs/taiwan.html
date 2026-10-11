@@ -818,14 +818,16 @@
         const tr = m.triggers || {}, c = m.close;
         const pct = (p) => (p == null ? "—" : num((p / c - 1) * 100, 1, "%"));
         const rows = [
-          ["RSI(6) = 30（超賣）", tr.rsi6_30, "多頭時的回調買點；低於此價 RSI(6) 進入超賣"],
+          ["RSI(6) = 30（超賣）", tr.rsi6_30, m.rsi6 < 30 ? "收盤高於此價 → RSI(6) 回到 30 以上" : "多頭時的回調買點；收盤低於此價 RSI(6) 進入超賣"],
           ["MACD 交叉", tr.macd_cross, m.dif > m.dea ? "收盤低於此價 → MACD 死叉（出場）" : "收盤高於此價 → MACD 金叉"],
           ["RSI(12) = 50（多空分水嶺）", tr.rsi12_50, m.rsi12 > 50 ? "收盤低於此價 → 跌回空方區域" : "收盤高於此價 → 進入多方區域"],
-          ["RSI(6) = 70（超買）", tr.rsi6_70, "高於此價進入超買"],
+          ["RSI(6) = 70（超買）", tr.rsi6_70, m.rsi6 > 70 ? "收盤低於此價 → 離開超買" : "收盤高於此價 → 進入超買"],
           ["RSI(6) = 80（強超買）", tr.rsi6_80, "台積電回測：強超買後多半續漲，不是賣點"],
           ["DIF = 0（零軸）", tr.dif_zero, m.dif > 0 ? "收盤低於此價 → DIF 跌破零軸" : "收盤高於此價 → DIF 站上零軸"],
-        ].filter((r) => r[1] != null).sort((a, b) => b[1] - a[1]);
-        const trs = rows.map(([k, p, t]) => `<tr><td><b>${esc(k)}</b></td><td>${plain(p, 2)}</td><td class="${tone(p - c)}">${pct(p)}</td><td style="text-align:left;white-space:normal">${esc(t)}</td></tr>`).join("");
+        ].filter((r) => r[1] != null);
+        const near = rows.filter((r) => Math.abs(r[1] / c - 1) <= 0.2).sort((a, b) => b[1] - a[1]);
+        const far = rows.length - near.length;
+        const trs = near.map(([k, p, t]) => `<tr><td style="text-align:left;white-space:normal"><b>${esc(k)}</b><br><span class="meta">${esc(t)}</span></td><td>${plain(p, 2)}</td><td class="${tone(p - c)}">${pct(p)}</td></tr>`).join("");
         const sigs = (m.signals || []).map((s) => `<div class="sec"><span class="area">${esc(s.scenario)}</span><span class="tone ${s.tone}">${TONE_LABEL[s.tone]}</span><span><b>${esc(s.label)}</b>：${esc(s.text)}</span></div>`).join("");
         const pl = m.plan || {};
         return `<section class="card"><div class="card-body">
@@ -843,7 +845,8 @@
             <p style="margin:4px 0 0">${esc(pl.text || "")}</p>
             <p class="hint" style="margin:6px 0 0">六年回測（台積電 2020/10–2026/10）：這個做法 23 筆、勝率 78%、每筆平均 +6.0%，比同樣持有天數隨便進場多 2.3 個百分點；年化 23%、最大回撤 −16%，持股時間約四成。台積電以外的股票沒有驗證。</p></div>
           <h4 style="margin:14px 0 6px;font-size:.92rem">明日收盤觸發價</h4>
-          <div class="table-scroll"><table class="cmp"><thead><tr><th>條件</th><th>價格</th><th>距收盤</th><th>意義</th></tr></thead><tbody>${trs}</tbody></table></div>
+          <div class="table-scroll"><table class="cmp"><thead><tr><th>條件與意義</th><th>價格</th><th>距收盤</th></tr></thead><tbody>${trs}</tbody></table></div>
+          ${far ? `<p class="hint" style="margin:6px 0 0">另有 ${far} 個觸發價距收盤超過 ±20%，一天內不太可能到，不列出。</p>` : ""}
           <p class="hint" style="margin:10px 0 0">由今天的 EMA 與 RSI 平滑值反推：明天收盤剛好到這個價格時，指標會碰到該條件。回測中「頂背離＋RSI&gt;80」之後 10 日反而平均多漲 2.6%，「底背離＋RSI&lt;30」之後平均少漲 3.3%，所以頁面不把它們當進出場訊號，只列為參考。</p>
         </div></section>`;
       }
