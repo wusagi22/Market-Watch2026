@@ -1904,6 +1904,7 @@ def macd_rsi_combo(df: pd.DataFrame, oi_chg_5d_pct: float | None = None) -> dict
 
 # ---------------------------------------------------------------- 長波段（持有半年以上）
 LS_MIN_HOLD = 126   # 約半年（交易日）
+LS_START = "2021-10-08"   # 與回測同一起點重播，路徑才會一致
 
 
 def _asof_before(series: pd.Series, idx: pd.DatetimeIndex) -> pd.Series:
@@ -1962,7 +1963,8 @@ def long_swing(px: pd.DataFrame, adr: pd.Series | None = None, fx: pd.Series | N
     any_bull = sig.any(axis=1)
     entry_ok = any_bull & (c > ma200)
     # 重播
-    start = int(ma200.first_valid_index() and idx.get_loc(ma200.first_valid_index()))
+    first = ma200.first_valid_index()
+    start = max(idx.get_loc(first), int(idx.searchsorted(pd.Timestamp(LS_START))))
     pos, trades = None, []
     for i in range(start, len(idx)):
         if pos is None:
@@ -1982,10 +1984,10 @@ def long_swing(px: pd.DataFrame, adr: pd.Series | None = None, fx: pd.Series | N
            "above_ma200": bool(last > ma200.iloc[-1]), "weekly_macd": "死叉" if bool(wdc.iloc[-1]) else "金叉",
            "weekly_cross_price": wcross, "ma200_gap_pct": round(float(last / ma200.iloc[-1] - 1) * 100, 1), "signals_today": active, "signals_last_seen": recent,
            "signals_checked": list(sig.columns), "history_from": idx[start].strftime("%Y-%m-%d"),
-           "past_trades": trades[-5:], "validated": validated}
+           "past_trades": trades[-8:], "validated": validated}
     if pos is not None:
         held = len(idx) - 1 - pos
-        earliest = idx[pos] + pd.tseries.offsets.BDay(LS_MIN_HOLD)
+        earliest = idx[-1] + pd.tseries.offsets.BDay(max(0, LS_MIN_HOLD - held))   # 約略（未扣國定假日）
         out.update({"state": "持有中", "entry_date": idx[pos].strftime("%Y-%m-%d"), "entry_price": float(c.iloc[pos]),
                     "held_days": int(held), "pnl_pct": round(float(last / float(c.iloc[pos]) - 1) * 100, 1),
                     "min_hold_until": earliest.strftime("%Y-%m-%d")})
