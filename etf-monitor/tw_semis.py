@@ -536,6 +536,8 @@ def run(stock_ids: list[str], token: str | None, today: date | None = None, fetc
         if d["futopt"].get("futures"):
             d["futopt"]["futures"]["build_signal"] = ta.oi_build_signal(
                 d["futopt"]["futures"], (d["turnover"] or {}).get("rel_20d"), validated=(sid == "2330"))
+        d["macd_rsi"] = safe(f"{sid}/macd_rsi", lambda: ta.macd_rsi_combo(
+            px, (d["futopt"].get("futures") or {}).get("oi_chg_5d_pct")), {}) if not px.empty else {}
         d["compare"] = safe(f"{sid}/compare", lambda: ta.comparisons(inst_by_day(inst_rows), margin_rows), {})
         if d["compare"]:
             d["compare"]["pulse"] = safe(f"{sid}/pulse", lambda: ta.chip_pulse(d["compare"], (d.get("quote") or {}).get("volume_lots")), {})
