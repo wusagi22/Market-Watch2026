@@ -1634,9 +1634,9 @@ def oi_map(rows: list[dict], spot: float, wide: float, min_total: int = 500) -> 
     return out
 
 
-# 回測（2330，2021/10–2026/10）：個股期貨未平倉 5 日變化 × 換手（當日量 ÷ 20 日均量）
-OI_BUILD_BIG = 5.0       # 5 日增加 > 5%：正常換手時 10 日超額 +2.3%（t 2.6，6 年中 5 年為正）
-OI_BUILD_SMALL = 2.2     # 小增 2.2–5% 卻放量：10 日超額 −2.0%（5 年全負）
+# 回測（2330，2020/10–2026/10，六年）：個股期貨未平倉 5 日變化 × 換手（當日量 ÷ 20 日均量）
+OI_BUILD_BIG = 5.0       # 5 日增加 > 5%：正常換手時 10 日超額 +2.1%（t 2.8，7 個年度中 5 個為正；新增的第一年樣本外也成立）
+OI_BUILD_SMALL = 2.2     # 小增 2.2–5% 卻放量：10 日超額 −1.7%（t −1.8，6 個年度中 5 個為負）
 
 
 def oi_build_signal(fut: dict | None, rel: float | None, validated: bool = False) -> dict | None:
@@ -1650,11 +1650,11 @@ def oi_build_signal(fut: dict | None, rel: float | None, validated: bool = False
     if pct > OI_BUILD_BIG and 0.8 < rel < 1.3:
         return {"label": "期貨部位穩定累積", "tone": "bull",
                 "text": f"個股期貨未平倉 5 日增加 {pct:+.1f}%，現貨換手 {rel:.1f} 倍屬正常：部位在正常成交下累積，"
-                        f"回測後 10 日平均超額 +2.3%。{note}"}
+                        f"六年回測後 10 日平均超額 +2.1%。{note}"}
     if OI_BUILD_SMALL < pct <= OI_BUILD_BIG and rel >= 1.3:
         return {"label": "期貨小增＋現貨放量", "tone": "bear",
                 "text": f"個股期貨未平倉 5 日只增加 {pct:+.1f}%，現貨卻放量 {rel:.1f} 倍：追價多於建倉，"
-                        f"回測後 10 日平均超額 −2.0%。{note}"}
+                        f"六年回測後 10 日平均超額 −1.7%。{note}"}
     return None
 
 
