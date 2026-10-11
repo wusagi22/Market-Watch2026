@@ -151,7 +151,7 @@ def test_run():
     assert any("動能放緩" in x for x in s["signals"])
     # 新增區塊都要有內容
     for k in ("kline", "indicators", "chips", "flows", "short", "valuation", "adr", "news", "analysis", "intraday",
-              "profile", "quote", "compare", "cnyes_news", "macd_rsi"):
+              "profile", "quote", "compare", "cnyes_news", "macd_rsi", "long_swing"):
         assert s[k], k
     assert len(s["kline"]["daily"]) == 130 and s["kline"]["monthly"]
     assert 0 <= s["chips"]["profit_ratio_pct"] <= 100

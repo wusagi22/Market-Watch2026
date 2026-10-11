@@ -1900,3 +1900,109 @@ def macd_rsi_combo(df: pd.DataFrame, oi_chg_5d_pct: float | None = None) -> dict
         "divergence": div, "crosses_20d": crosses20, "volume_shrink": vol_shrink,
         "regime": regime, "regime_tone": rtone, "regime_text": rtext, "signals": signals, "triggers": trig,
     }
+
+
+# ---------------------------------------------------------------- 長波段（持有半年以上）
+LS_MIN_HOLD = 126   # 約半年（交易日）
+
+
+def _asof_before(series: pd.Series, idx: pd.DatetimeIndex) -> pd.Series:
+    """對每個台股日期取「嚴格早於該日」的最近一筆（ADR 用前一個美股收盤）。"""
+    s = series.dropna().sort_index()
+    s.index = pd.to_datetime(s.index).tz_localize(None) if getattr(s.index, "tz", None) else pd.to_datetime(s.index)
+    left = pd.DataFrame({"d": idx}).sort_values("d")
+    right = pd.DataFrame({"d": s.index, "v": s.values}).sort_values("d")
+    m = pd.merge_asof(left, right, on="d", allow_exact_matches=False)
+    return pd.Series(m["v"].values, index=idx)
+
+
+def long_swing(px: pd.DataFrame, adr: pd.Series | None = None, fx: pd.Series | None = None, adr_ratio: int = 5,
+               cdf_oi: pd.Series | None = None, tx_fnet: pd.Series | None = None, validated: bool = False) -> dict:
+    """五個多頭訊號任一出現且收盤站上 200 日線才進場，至少持有半年，之後週線 MACD 死叉出場。
+    以手上的歷史資料重播一次規則，推算目前是持有中還是空手。"""
+    if px is None or len(px) < 220:
+        return {}
+    c, v = px["close"], px["volume"]
+    idx = px.index
+    rel = v / v.rolling(20).mean()
+    norm, hot = (rel > 0.8) & (rel < 1.3), rel >= 1.3
+    dif = ema(c, 12) - ema(c, 26)
+    dea = ema(dif, 9)
+    r6 = rsi(c, 6)
+    sig = pd.DataFrame(index=idx)
+    sig["MACD×RSI 順勢回調＋換手正常"] = (dif > 0) & (dea > 0) & (r6 < 30) & norm
+    wk = c.resample("W-FRI").last().dropna()
+    wdif = ema(wk, 12) - ema(wk, 26)
+    wdea = ema(wdif, 9)
+    wr6 = rsi(wk, 6)
+    last_day = pd.Series(idx, index=idx).groupby(idx.to_period("W-FRI")).last()
+    wmap = pd.Series(False, index=idx)
+    wdc = pd.Series(np.nan, index=idx, dtype=object)
+    for wd in wk.index:
+        p = wd.to_period("W-FRI")
+        if p in last_day.index:
+            d = last_day[p]
+            wmap[d] = bool(wdif[wd] > 0 and wdea[wd] > 0 and wr6[wd] < 40)
+            wdc[d] = bool(wdif[wd] < wdea[wd])
+    sig["週線 MACD×RSI 回調"] = wmap
+    wdc = wdc.ffill().fillna(False).astype(bool)
+    wmap = wmap.astype(bool)
+    if adr is not None and fx is not None and len(adr) > 130:
+        a, f = _asof_before(adr, idx), _asof_before(fx, idx)
+        prem = (a * f / (adr_ratio * c) - 1) * 100
+        sig["ADR 溢價偏高＋放量"] = ((prem - prem.rolling(120).mean()) > 3) & hot
+    if cdf_oi is not None and len(cdf_oi) > 6:
+        oi = cdf_oi.copy(); oi.index = pd.to_datetime(oi.index); oi = oi.reindex(idx)
+        sig["個股期貨未平倉 5 日大增＋換手正常"] = ((oi / oi.shift(5) - 1) * 100 > 5.1) & (oi >= 1000) & norm
+    if tx_fnet is not None and len(tx_fnet) > 6:
+        fn = tx_fnet.copy(); fn.index = pd.to_datetime(fn.index); fn = fn.reindex(idx)
+        sig["外資台指期 5 日大增＋換手正常"] = (fn.diff(5) > 4548) & norm
+    sig = sig.fillna(False).astype(bool)
+    ma200 = c.rolling(200).mean()
+    any_bull = sig.any(axis=1)
+    entry_ok = any_bull & (c > ma200)
+    # 重播
+    start = int(ma200.first_valid_index() and idx.get_loc(ma200.first_valid_index()))
+    pos, trades = None, []
+    for i in range(start, len(idx)):
+        if pos is None:
+            if entry_ok.iloc[i]:
+                pos = i
+        elif i - pos >= LS_MIN_HOLD and wdc.iloc[i]:
+            trades.append({"entry_date": idx[pos].strftime("%Y-%m-%d"), "entry_price": float(c.iloc[pos]),
+                           "exit_date": idx[i].strftime("%Y-%m-%d"), "exit_price": float(c.iloc[i]),
+                           "ret_pct": round(float(c.iloc[i] / c.iloc[pos] - 1) * 100, 1)})
+            pos = None
+    last = float(c.iloc[-1])
+    wk_done = wk if idx[-1].weekday() == 4 else wk.iloc[:-1]      # 週五收盤才算一週完成；否則門檻價套用在本週收盤
+    wcross = macd_cross_price(wk_done).get("cross") if len(wk_done) > 40 else None
+    active = [k for k in sig.columns if bool(sig[k].iloc[-1])]
+    recent = {k: sig.index[sig[k]][-1].strftime("%Y-%m-%d") for k in sig.columns if sig[k].any()}
+    out = {"date": idx[-1].strftime("%Y-%m-%d"), "close": last, "ma200": round(float(ma200.iloc[-1]), 2),
+           "above_ma200": bool(last > ma200.iloc[-1]), "weekly_macd": "死叉" if bool(wdc.iloc[-1]) else "金叉",
+           "weekly_cross_price": wcross, "ma200_gap_pct": round(float(last / ma200.iloc[-1] - 1) * 100, 1), "signals_today": active, "signals_last_seen": recent,
+           "signals_checked": list(sig.columns), "history_from": idx[start].strftime("%Y-%m-%d"),
+           "past_trades": trades[-5:], "validated": validated}
+    if pos is not None:
+        held = len(idx) - 1 - pos
+        earliest = idx[pos] + pd.tseries.offsets.BDay(LS_MIN_HOLD)
+        out.update({"state": "持有中", "entry_date": idx[pos].strftime("%Y-%m-%d"), "entry_price": float(c.iloc[pos]),
+                    "held_days": int(held), "pnl_pct": round(float(last / float(c.iloc[pos]) - 1) * 100, 1),
+                    "min_hold_until": earliest.strftime("%Y-%m-%d")})
+        if held < LS_MIN_HOLD:
+            out["text"] = (f"{idx[pos]:%Y-%m-%d} 以 {c.iloc[pos]:,.2f} 進場，已持有 {held} 天（{out['pnl_pct']:+.1f}%）。"
+                           f"規則要求至少抱到約 {earliest:%Y-%m-%d}，之前不因週線死叉出場。")
+        else:
+            out["text"] = (f"{idx[pos]:%Y-%m-%d} 以 {c.iloc[pos]:,.2f} 進場，已持有 {held} 天（{out['pnl_pct']:+.1f}%），已過半年。"
+                           + (f"週線收盤低於 {wcross:,.2f} 會出現週線 MACD 死叉，即出場。" if wcross else "週線 MACD 死叉即出場。"))
+    else:
+        out["state"] = "可進場" if bool(entry_ok.iloc[-1]) else "空手觀望"
+        if out["state"] == "可進場":
+            out["text"] = f"今天出現「{'、'.join(active)}」，且收盤 {last:,.2f} 在 200 日線 {ma200.iloc[-1]:,.2f} 之上：符合長波段進場條件，進場後至少持有半年。"
+        elif not out["above_ma200"]:
+            out["text"] = f"收盤 {last:,.2f} 在 200 日線 {ma200.iloc[-1]:,.2f} 之下，長波段不進場；站回 200 日線且出現任一多頭訊號再進。"
+        else:
+            out["text"] = f"收盤在 200 日線之上，但今天沒有多頭訊號；等任一訊號出現再進場。"
+    if not validated:
+        out["text"] += "（回測只驗證過台積電，其他個股僅供參考）"
+    return out

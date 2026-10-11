@@ -813,6 +813,37 @@
           <p class="hint" style="margin:6px 0 0">價格為收盤價；* 為當日無成交、改顯示結算價。小字＝成交量／未平倉（口）。${ch.spot != null ? `標的價 ${plain(ch.spot, 2)}，粗體列為價平。` : ""}</p></details>`;
       }
 
+      function longSwingCard(ls) {
+        if (!ls || !ls.state) return "";
+        const st = ls.state === "持有中" ? "bull" : ls.state === "可進場" ? "bull" : "neutral";
+        const sigs = (ls.signals_checked || []).map((k) => {
+          const on = (ls.signals_today || []).includes(k), seen = (ls.signals_last_seen || {})[k];
+          return `<tr><td style="text-align:left;white-space:normal">${esc(k)}</td><td>${on ? "✅ 今天出現" : seen ? `最近 ${esc(seen)}` : "近一年未出現"}</td></tr>`;
+        }).join("");
+        const past = (ls.past_trades || []).slice().reverse().map((t) => `<tr><td>${esc(t.entry_date)}</td><td>${plain(t.entry_price, 2)}</td><td>${esc(t.exit_date)}</td><td>${plain(t.exit_price, 2)}</td><td class="${tone(t.ret_pct)}">${num(t.ret_pct, 1, "%")}</td></tr>`).join("");
+        const held = ls.state === "持有中" ? `
+            <div><span>進場日</span><b>${esc(ls.entry_date)}</b></div>
+            <div><span>進場價</span><b>${plain(ls.entry_price, 2)}</b></div>
+            <div><span>持有天數</span><b>${plain(ls.held_days)} 天</b></div>
+            <div><span>目前損益</span><b class="${tone(ls.pnl_pct)}">${num(ls.pnl_pct, 1, "%")}</b></div>
+            <div><span>最短持有到</span><b>${esc(ls.min_hold_until)}</b></div>` : "";
+        return `<section class="card"><div class="card-body">
+          <div class="card-head"><h3>長波段（持有半年以上）</h3><span class="meta">${esc(ls.date)}</span></div>
+          <div class="session" style="${boxStyle(st)}"><h4>🧭 ${esc(ls.state)} <span class="tone ${st}">${ls.state === "空手觀望" ? "觀望" : "多方"}</span></h4>
+            <p style="margin:4px 0 0">${esc(ls.text)}</p></div>
+          <div class="kv" style="margin-top:10px">${held}
+            <div><span>200 日線</span><b>${plain(ls.ma200, 2)}（${num(ls.ma200_gap_pct, 1, "%")}）</b></div>
+            <div><span>週線 MACD</span><b>${esc(ls.weekly_macd)}</b></div>
+            <div><span>週線死叉價</span><b>${ls.weekly_cross_price != null ? plain(ls.weekly_cross_price, 2) : "—"}</b></div>
+          </div>
+          <h4 style="margin:14px 0 6px;font-size:.92rem">五個多頭訊號（任一出現＋站上 200 日線才進場）</h4>
+          <div class="table-scroll"><table class="cmp"><tbody>${sigs}</tbody></table></div>
+          ${past ? `<h4 style="margin:14px 0 6px;font-size:.92rem">依規則重播的過去交易（${esc(ls.history_from)} 起）</h4>
+          <div class="table-scroll"><table class="cmp"><thead><tr><th>進場</th><th>進場價</th><th>出場</th><th>出場價</th><th>報酬</th></tr></thead><tbody>${past}</tbody></table></div>` : ""}
+          <p class="hint" style="margin:10px 0 0">規則：任一多頭訊號出現且收盤在 200 日線之上進場，至少持有約半年（126 個交易日），之後週線 MACD 死叉出場。台積電五年回測（2021/10–2026/10）：7 筆、6 筆獲利，年化 37.1%（買進持有 37.3%），最大回撤 −29%（買進持有 −45%）。「週線死叉價」是本週收盤低於此價就會出現週線死叉；期貨與外資部位只抓得到近 400 天，ADR 只有台積電。</p>
+        </div></section>`;
+      }
+
       function macdRsiCard(m) {
         if (!m || !m.regime) return "";
         const tr = m.triggers || {}, c = m.close;
@@ -912,7 +943,7 @@
       }
 
       function renderStock(sid, d) {
-        return `${heroCard(sid, d)}${quoteCard(d.quote)}${analysisCard(d.analysis)}${compareCard(d.compare)}${turnoverFutoptCard(d.turnover, d.futopt, d.structure)}${macdRsiCard(d.macd_rsi)}${klineCard(sid)}${intradayCard(sid, d.intraday)}
+        return `${heroCard(sid, d)}${quoteCard(d.quote)}${analysisCard(d.analysis)}${compareCard(d.compare)}${turnoverFutoptCard(d.turnover, d.futopt, d.structure)}${longSwingCard(d.long_swing)}${macdRsiCard(d.macd_rsi)}${klineCard(sid)}${intradayCard(sid, d.intraday)}
           <div class="grid2">${indicatorCard(d.indicators)}${chipsCard(d.chips)}</div>
           <div class="grid2">${flowsCard(sid, d.flows)}${instCard(d.institutional)}</div>
           <div class="grid2">${marginCard(d.margin)}${shortCard(d)}</div>
