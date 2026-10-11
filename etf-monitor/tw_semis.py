@@ -308,7 +308,7 @@ def to_markdown(report: dict) -> str:
 
 
 # ---------------------------------------------------------------- main
-def fetch_yahoo_close(symbol: str, period: str = "2y"):
+def fetch_yahoo_close(symbol: str, period: str = "6y"):
     """ADR / 匯率收盤序列；yfinance 沒裝或失敗就回 None，不影響其他資料。"""
     try:
         import yfinance as yf
@@ -427,6 +427,10 @@ def fetch_news(sid: str, today: date, token: str | None, fetcher, days: int = 3)
     return sorted(out, key=lambda x: x["date"], reverse=True)[:8]
 
 
+LS_PRICE_FROM = "2020-08-01"   # 2021/10 起重播需要先有 200 日線
+LS_FUT_FROM = "2021-08-01"
+
+
 def run(stock_ids: list[str], token: str | None, today: date | None = None, fetcher=fetch,
         yahoo=fetch_yahoo_close, names: dict[str, str] | None = None,
         intraday_fetch=fetch_yahoo_intraday, cnyes_profile=fetch_cnyes_profile,
@@ -442,6 +446,26 @@ def run(stock_ids: list[str], token: str | None, today: date | None = None, fetc
         except Exception as e:  # noqa: BLE001 — 單一資料集失敗不影響其他
             errors.append(f"{sid}/{dataset}: {e}")
             return []
+
+    def get_years(sid, dataset, start, position_only=False):
+        """長期資料分年抓，避免單次回應過大"""
+        out = []
+        y0, y1 = int(start[:4]), today.year
+        for yy in range(y0, y1 + 1):
+            a = start if yy == y0 else f"{yy}-01-01"
+            try:
+                rows = fetcher(dataset, sid, a, token, end=f"{yy}-12-31")
+            except Exception as e:  # noqa: BLE001
+                errors.append(f"{sid}/{dataset}/{yy}: {e}")
+                continue
+            out += [r for r in rows if not position_only or r.get("trading_session", "position") == "position"]
+        seen, uniq = set(), []
+        for r in out:                       # 跨年重疊或重複回傳時去重
+            k = tuple(sorted((k, str(v)) for k, v in r.items()))
+            if k not in seen:
+                seen.add(k)
+                uniq.append(r)
+        return uniq
 
     def safe(label, fn, default):
         try:
@@ -464,7 +488,7 @@ def run(stock_ids: list[str], token: str | None, today: date | None = None, fetc
                 errors.append(f"TXO/{day}: {e}")
                 return []
         txo_rows = txo_day(tx_dates[-1]) + (txo_day(tx_dates[-2]) if len(tx_dates) > 1 else [])
-        tx_inst_rows = get("TX", "TaiwanFuturesInstitutionalInvestors", ago(400))   # 400 天：長波段外資部位訊號
+        tx_inst_rows = get_years("TX", "TaiwanFuturesInstitutionalInvestors", LS_FUT_FROM)   # 長波段外資部位訊號
         market = safe("market/futopt", lambda: ta.market_futopt(
             tx_rows, tx_inst_rows,
             [r for r in txo_rows if r["date"] == tx_dates[-1]], [r for r in txo_rows if r["date"] != tx_dates[-1]],
@@ -478,7 +502,7 @@ def run(stock_ids: list[str], token: str | None, today: date | None = None, fetc
 
     for sid in stock_ids:
         d = {"name": (names or {}).get(sid) or NAMES.get(sid, sid)}
-        price_rows = get(sid, "TaiwanStockPrice", ago(3 * 365 + 40))   # 3 年，供月 K 與 52 週區間
+        price_rows = get(sid, "TaiwanStockPrice", LS_PRICE_FROM)   # 長波段從 2021/10 重播，需要更早的 200 日線
         inst_rows = get(sid, "TaiwanStockInstitutionalInvestorsBuySell", ago(420))   # 420 天：供 YoY 比較
         margin_rows = get(sid, "TaiwanStockMarginPurchaseShortSale", ago(400))
         fin_rows = get(sid, "TaiwanStockFinancialStatements", ago(2 * 365))
@@ -530,10 +554,10 @@ def run(stock_ids: list[str], token: str | None, today: date | None = None, fetc
             d["turnover"]["foreign_ratio_pct"] = float(sh_rows[-1]["ForeignInvestmentSharesRatio"])
         fut_code, opt_code = ta.futopt_codes(futopt_info, d["name"])
         d["futopt"] = {"futures_code": fut_code, "options_code": opt_code}
-        fut_rows = get(fut_code, "TaiwanFuturesDaily", ago(400)) if fut_code else []   # 400 天：長波段重播
+        fut_rows = get_years(fut_code, "TaiwanFuturesDaily", LS_FUT_FROM, position_only=True) if fut_code else []   # 長波段重播
         if fut_code:
             d["futopt"]["futures"] = safe(f"{sid}/futures", lambda: ta.stock_futures(
-                fut_rows, px["close"] if not px.empty else None), {})
+                [r for r in fut_rows if r["date"] >= ago(60)], px["close"] if not px.empty else None), {})
         opt_rows = get(opt_code, "TaiwanOptionDaily", ago(14)) if opt_code else []
         if opt_code:
             d["futopt"]["options"] = safe(f"{sid}/options", lambda: ta.stock_options(
