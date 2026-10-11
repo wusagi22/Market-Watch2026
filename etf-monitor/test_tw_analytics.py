@@ -309,6 +309,18 @@ def test_structure_reclaim_and_confluence():
     assert st["oi_map"]["illiquid"] and not any(r["judge"] in ("訊號分歧", "上方空間有限") for r in st["matrix"])
 
 
+def test_oi_build_signal():
+    fut = {"oi": 30000, "oi_chg_5d_pct": 6.2}
+    assert ta.oi_build_signal(fut, 1.0, validated=True)["tone"] == "bull"
+    assert ta.oi_build_signal(fut, 1.6) is None                      # 大增但放量：不給訊號
+    small = {"oi": 30000, "oi_chg_5d_pct": 3.0}
+    sig = ta.oi_build_signal(small, 1.5)
+    assert sig["tone"] == "bear" and "只驗證過台積電" in sig["text"]
+    assert ta.oi_build_signal({"oi": 500, "oi_chg_5d_pct": 9}, 1.0) is None   # 部位太少
+    st = ta.structure_map(_struct_df(99.5, 100.5), None, 1.0, None, {"oi": 30000, "oi_chg_5d_pct": 6.2, "label": "期貨未平倉持平", "oi_chg_1d_pct": 0.5}, validated=True)
+    assert any(r["judge"] == "偏多（回測驗證）" for r in st["matrix"])
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):
