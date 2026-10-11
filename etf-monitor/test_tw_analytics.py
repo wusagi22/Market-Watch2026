@@ -321,6 +321,26 @@ def test_oi_build_signal():
     assert any(r["judge"] == "偏多（回測驗證）" for r in st["matrix"])
 
 
+def test_macd_rsi_trigger_prices_and_plan():
+    rng = np.random.default_rng(3)
+    c = 100 * np.exp(np.cumsum(rng.normal(0.002, 0.015, 300)))
+    df = frame(c)
+    close = df["close"]
+    for n, t in [(6, 30), (6, 70), (12, 50)]:
+        p = ta.rsi_target_price(close, n, t)
+        nxt = pd.concat([close, pd.Series([p], index=[close.index[-1] + pd.Timedelta(days=1)])])
+        assert abs(float(ta.rsi(nxt, n).iloc[-1]) - t) < 0.05
+    m = ta.macd_cross_price(close)
+    nxt = pd.concat([close, pd.Series([m["cross"]], index=[close.index[-1] + pd.Timedelta(days=1)])])
+    dif = ta.ema(nxt, 12) - ta.ema(nxt, 26)
+    assert abs(float(dif.iloc[-1] - ta.ema(dif, 9).iloc[-1])) < 0.01
+    r = ta.macd_rsi_combo(df)
+    assert r["regime"] in ("強勢多頭加速", "動能減速", "震盪", "空頭加速", "空頭減速") and r["plan"]["state"]
+    up = ta.macd_rsi_combo(frame(np.linspace(100, 200, 200)))
+    assert up["plan"]["state"] == "多頭等回調" and up["plan"]["buy_limit"] < up["close"]
+    assert abs(up["plan"]["stop"] - up["plan"]["buy_limit"] * 0.93) < 0.02
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):
