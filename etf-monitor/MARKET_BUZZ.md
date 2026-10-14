@@ -1,5 +1,5 @@
 # 📰 每日市場討論表
-更新時間：2026-10-14 23:26:47 ｜ 共抓取 47 條標題（已去重）
+更新時間：2026-10-14 23:33:06 ｜ 共抓取 47 條標題（已去重）
 
 ---
 
@@ -8,11 +8,11 @@
 | 主題 | 熱度 | 則數 | 市場情緒 | 代表標題 |
 |------|:----:|:----:|:--------:|---------|
 | 📈 利率 / Fed | 🔥🔥🔥 | 12 | 😟 偏空 | Your Social Security check will rise an average of $75 … |
+| 🤖 AI / 科技 | 🔥🔥 | 7 | 😐 中性 | CoreWeave’s AI bonds tumble, raising red flags for the … |
 | 📊 股市整體 | 🔥🔥 | 7 | 😟 偏空 | CoreWeave’s AI bonds tumble, raising red flags for the … |
-| 🤖 AI / 科技 | 🔥🔥 | 6 | 😟 偏空 | CoreWeave’s AI bonds tumble, raising red flags for the … |
+| 🏦 財報 / 企業 | 🔥🔥 | 6 | 😊 偏多 | Azz raises fiscal 2027 outlook to $1.825B-$1.875B sales… |
 | 🌍 地緣政治 | 🔥🔥 | 5 | 😟 偏空 | Inflation on many everyday items was entirely due to ta… |
-| 🏦 財報 / 企業 | 🔥🔥 | 5 | 😊 偏多 | Azz raises fiscal 2027 outlook to $1.825B-$1.875B sales… |
-| ⚡ 能源 / 大宗 | 🔥 | 4 | 😟 偏空 | U.S. crude stockpiles fell 11.1M barrels last week, API… |
+| ⚡ 能源 / 大宗 | 🔥 | 3 | 😟 偏空 | U.S. crude stockpiles fell 11.1M barrels last week, API… |
 
 > **💡 指標定義說明：**
 > * **熱度 (🔥)**：根據當日新聞出現頻率加權計算 (🔥 ≥15%, 🔥🔥 ≥40%, 🔥🔥🔥 ≥70%)。
@@ -31,15 +31,15 @@
 
 ## 今日市場主軸
 1. 市場情緒偏向恐懼，Fear&Greed指數為32。
-2. 利率上升及通脹持續影響市場信心，特別是科技股。
-3. 大型銀行對AI融資風險表示擔憂，可能影響資金流向。
+2. 利率上升及通脹持續影響消費者信心，導致市場整體偏空。
+3. AI相關債券表現不佳，對科技股造成壓力。
 
 ## 風險／機會
-- **風險**：利率上升及通脹壓力可能導致消費者支出減少，影響企業財報。
-- **機會**：部分企業如Azz提升財務預測，顯示特定行業仍具增長潛力。
+- **風險**：利率上升可能進一步壓制經濟增長，影響企業獲利。
+- **機會**：部分企業如Azz調整財報展望，顯示出增長潛力，可能吸引投資者注意。
 
 ## 行動建議
-對於VOO及大盤投資人，建議密切關注利率及通脹數據，評估持倉風險。
+對於VOO及大盤投資人，建議密切關注利率變化及企業財報，以調整投資策略。
 
 
 ---
@@ -61,6 +61,7 @@
 | 排名 | 代號 | 出現則數 |
 |:----:|------|:-------:|
 | 1 | **BAC** | 1 |
+| 2 | **TSM** | 1 |
 
 ---
 
@@ -80,6 +81,15 @@
 - 📉 **[CNBC Markets 🧠]** [Inflation fears on the rise as one-year outlook in Fed survey hits highest level since May 2023 / 聯準會調查一年前景觸及 2023 年 5 月以來最高水平，通膨擔憂加劇](https://www.cnbc.com/2026/10/07/inflation-fears-on-the-rise-as-one-year-outlook-in-fed-survey-hits-highest-since-may-2023.html)
 - 📉 **[CNBC Markets 🧠]** [India’s central bank hikes rates for the first time since 2023 as inflation risks build / 印度央行自2023年以來首次加息，因通脹風險上升](https://www.cnbc.com/2026/10/07/india-rbi-interest-rates-inflation.html)
 
+### 🤖 AI / 科技 😐 中性 (7 則)
+- 📈 **[CNBC Markets 🧠]** [World Bank warns of AI concentration risks as it lifts East Asia and Pacific growth outlook to 4.5% / 世界銀行將東亞和太平洋地區經濟成長前景上調至 4.5%，警告人工智慧集中化風險](https://www.cnbc.com/2026/10/06/world-bank-east-asia-growth-inflation-ai-exports-.html)
+- 📈 **[Investing.com 🧠]** [TSMC expected to report sixth straight quarter of record profit thanks to AI boom / 由於人工智慧的繁榮，台積電預計將報告第六個連續季度的創紀錄利潤](https://www.investing.com/news/stock-market-news/tsmc-expected-to-report-sixth-straight-quarter-of-record-profit-thanks-to-ai-boom-4950243)
+- ➖ **[MarketWatch 🧠]** [Big banks see risks in financing the AI boom, but are happy to keep writing the checks / 大型銀行在資助 AI 繁榮中看到風險，但樂於繼續簽支票](https://www.marketwatch.com/story/big-banks-see-risks-in-financing-the-ai-boom-but-are-happy-to-keep-writing-the-checks-e459a206?mod=mw_rss_topstories)
+- ➖ **[CNBC Markets 🧠]** [IMF sees milder global slowdown as AI boom offsets war hit — warns resilience is nearing limits / IMF預測全球經濟放緩幅度較輕，因AI繁榮抵消戰爭影響——警告韌性接近極限](https://www.cnbc.com/2026/10/12/imf-world-bank-annual-meetings-october-bangkok-asia-.html)
+- ➖ **[CNBC Markets 🧠]** [Why AI is both the hope and the hazard for world leaders, according to IMF chief Georgieva / 國際貨幣基金組織總裁格奧爾基耶娃表示，為什麼人工智慧對世界領導人來說既是希望也是危險](https://www.cnbc.com/2026/10/07/economy-inflation-ai-trade-imf-iran-hormuz-trump-.html)
+- 📉 **[MarketWatch 🧠]** [CoreWeave’s AI bonds tumble, raising red flags for the wider market / CoreWeave 的 AI 債券暴跌，為更廣泛的市場敲響警鐘](https://www.marketwatch.com/story/coreweave-sparks-worry-about-broader-credit-market-stress-as-its-bonds-tumble-887458e4?mod=mw_rss_topstories)
+- 📉 **[CNBC Markets 🧠]** [World Bank jobs council urges 'crisis-era' employment support measures as IMF warns of AI ‘tsunami’ / 世界銀行就業委員會呼籲在 IMF 警告 AI “海嘯”之際提供“危機時期”就業支持措施](https://www.cnbc.com/2026/10/12/imf-world-bank-ai-jobs-inflation-.html)
+
 ### 📊 股市整體 😟 偏空 (7 則)
 - 📈 **[Investing.com 🧠]** [Iambic Therapeutics prices IPO at $16 per share on Nasdaq / Iambic Therapeutics 在納斯達克以每股 16 美元定價首次公開募股](https://www.investing.com/news/stock-market-news/iambic-therapeutics-prices-ipo-at-16-per-share-on-nasdaq-432SI-4950227)
 - 📉 **[MarketWatch 🧠]** [CoreWeave’s AI bonds tumble, raising red flags for the wider market / CoreWeave 的 AI 債券暴跌，為更廣泛的市場敲響警鐘](https://www.marketwatch.com/story/coreweave-sparks-worry-about-broader-credit-market-stress-as-its-bonds-tumble-887458e4?mod=mw_rss_topstories)
@@ -89,13 +99,13 @@
 - 📉 **[CNBC Markets 🧠]** [World Bank jobs council urges 'crisis-era' employment support measures as IMF warns of AI ‘tsunami’ / 世界銀行就業委員會呼籲在 IMF 警告 AI “海嘯”之際提供“危機時期”就業支持措施](https://www.cnbc.com/2026/10/12/imf-world-bank-ai-jobs-inflation-.html)
 - 📉 **[CNBC Markets 🧠]** [Trade deficit hits $105.6 billion, widest since just before Trump tariffs enacted last year / 貿易赤字達到1056億美元，為去年特朗普關稅實施前的最寬數字](https://www.cnbc.com/2026/10/06/trade-deficit-hits-105point6-billion-widest-since-just-before-trump-tariffs-enacted-last-year.html)
 
-### 🤖 AI / 科技 😟 偏空 (6 則)
-- 📈 **[CNBC Markets 🧠]** [World Bank warns of AI concentration risks as it lifts East Asia and Pacific growth outlook to 4.5% / 世界銀行將東亞和太平洋地區經濟成長前景上調至 4.5%，警告人工智慧集中化風險](https://www.cnbc.com/2026/10/06/world-bank-east-asia-growth-inflation-ai-exports-.html)
-- ➖ **[MarketWatch 🧠]** [Big banks see risks in financing the AI boom, but are happy to keep writing the checks / 大型銀行在資助 AI 繁榮中看到風險，但樂於繼續簽支票](https://www.marketwatch.com/story/big-banks-see-risks-in-financing-the-ai-boom-but-are-happy-to-keep-writing-the-checks-e459a206?mod=mw_rss_topstories)
-- ➖ **[CNBC Markets 🧠]** [IMF sees milder global slowdown as AI boom offsets war hit — warns resilience is nearing limits / IMF預測全球經濟放緩幅度較輕，因AI繁榮抵消戰爭影響——警告韌性接近極限](https://www.cnbc.com/2026/10/12/imf-world-bank-annual-meetings-october-bangkok-asia-.html)
-- ➖ **[CNBC Markets 🧠]** [Why AI is both the hope and the hazard for world leaders, according to IMF chief Georgieva / 國際貨幣基金組織總裁格奧爾基耶娃表示，為什麼人工智慧對世界領導人來說既是希望也是危險](https://www.cnbc.com/2026/10/07/economy-inflation-ai-trade-imf-iran-hormuz-trump-.html)
-- 📉 **[MarketWatch 🧠]** [CoreWeave’s AI bonds tumble, raising red flags for the wider market / CoreWeave 的 AI 債券暴跌，為更廣泛的市場敲響警鐘](https://www.marketwatch.com/story/coreweave-sparks-worry-about-broader-credit-market-stress-as-its-bonds-tumble-887458e4?mod=mw_rss_topstories)
-- 📉 **[CNBC Markets 🧠]** [World Bank jobs council urges 'crisis-era' employment support measures as IMF warns of AI ‘tsunami’ / 世界銀行就業委員會呼籲在 IMF 警告 AI “海嘯”之際提供“危機時期”就業支持措施](https://www.cnbc.com/2026/10/12/imf-world-bank-ai-jobs-inflation-.html)
+### 🏦 財報 / 企業 😊 偏多 (6 則)
+- 📈 **[Seeking Alpha 🧠]** [Azz raises fiscal 2027 outlook to $1.825B-$1.875B sales and $7-$7.30 adjusted EPS following record Q2 / Azz 將 2027 財年的展望上調至 18.25 億至 18.75 億美元的銷售和 7 至 7.30 美元的調整後每股盈餘](https://seekingalpha.com/news/4653215-azz-raises-fiscal-2027-outlook-to-1_825b-1_875b-sales-and-7-7_30-adjusted-eps-following?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
+- 📈 **[Investing.com 🧠]** [TSMC expected to report sixth straight quarter of record profit thanks to AI boom / 由於人工智慧的繁榮，台積電預計將報告第六個連續季度的創紀錄利潤](https://www.investing.com/news/stock-market-news/tsmc-expected-to-report-sixth-straight-quarter-of-record-profit-thanks-to-ai-boom-4950243)
+- 📈 **[Investing.com 🧠]** [Iambic Therapeutics prices IPO at $16 per share on Nasdaq / Iambic Therapeutics 在納斯達克以每股 16 美元定價首次公開募股](https://www.investing.com/news/stock-market-news/iambic-therapeutics-prices-ipo-at-16-per-share-on-nasdaq-432SI-4950227)
+- 📈 **[Investing.com 🧠]** [Anthropic’s Q3 revenue surges 45% to nearly $17 billion / Anthropic 第三季營收激增 45%，接近 170 億美元](https://www.investing.com/news/stock-market-news/anthropics-q3-revenue-surges-45-to-nearly-17-billion-4950208)
+- ➖ **[Seeking Alpha 🧠]** [Here are the major earnings before the open Thursday / 這裡是週四開盤前的主要財報](https://seekingalpha.com/news/4652645-here-are-the-major-earnings-before-the-open-thursday?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
+- 📉 **[MarketWatch 🧠]** [Bank of America adds a profit miss to the misery of a $1.2 billion government fine / 美國銀行在遭遇 12 億美元政府罰款的痛苦中又增加了利潤失誤](https://www.marketwatch.com/story/bank-of-america-adds-a-profit-miss-to-the-misery-of-a-1-2-billion-government-fine-d4420bfa?mod=mw_rss_topstories)
 
 ### 🌍 地緣政治 😟 偏空 (5 則)
 - ➖ **[MarketWatch 🧠]** [The COLA wars are coming for Social Security / COLA 戰爭即將來臨，影響社會安全](https://www.marketwatch.com/story/the-cola-wars-are-coming-for-social-security-10c177f1?mod=mw_rss_topstories)
@@ -104,17 +114,9 @@
 - 📉 **[CNBC Markets 🧠]** [Trade deficit hits $105.6 billion, widest since just before Trump tariffs enacted last year / 貿易赤字達到1056億美元，為去年特朗普關稅實施前的最寬數字](https://www.cnbc.com/2026/10/06/trade-deficit-hits-105point6-billion-widest-since-just-before-trump-tariffs-enacted-last-year.html)
 - 📉 **[Investing.com 🧠]** [Russia stocks lower at close of trade; MOEX Russia Index down 0.30% / 俄羅斯股市在交易結束時下跌；MOEX 俄羅斯指數下跌 0.30%](https://www.investing.com/news/stock-market-news/russia-stocks-lower-at-close-of-trade-moex-russia-index-down-030-4950135)
 
-### 🏦 財報 / 企業 😊 偏多 (5 則)
-- 📈 **[Seeking Alpha 🧠]** [Azz raises fiscal 2027 outlook to $1.825B-$1.875B sales and $7-$7.30 adjusted EPS following record Q2 / Azz 將 2027 財年的展望上調至 18.25 億至 18.75 億美元的銷售和 7 至 7.30 美元的調整後每股盈餘](https://seekingalpha.com/news/4653215-azz-raises-fiscal-2027-outlook-to-1_825b-1_875b-sales-and-7-7_30-adjusted-eps-following?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
-- 📈 **[Investing.com 🧠]** [Iambic Therapeutics prices IPO at $16 per share on Nasdaq / Iambic Therapeutics 在納斯達克以每股 16 美元定價首次公開募股](https://www.investing.com/news/stock-market-news/iambic-therapeutics-prices-ipo-at-16-per-share-on-nasdaq-432SI-4950227)
-- 📈 **[Investing.com 🧠]** [Anthropic’s Q3 revenue surges 45% to nearly $17 billion / Anthropic 第三季營收激增 45%，接近 170 億美元](https://www.investing.com/news/stock-market-news/anthropics-q3-revenue-surges-45-to-nearly-17-billion-4950208)
-- ➖ **[Seeking Alpha 🧠]** [Here are the major earnings before the open Thursday / 這裡是週四開盤前的主要財報](https://seekingalpha.com/news/4652645-here-are-the-major-earnings-before-the-open-thursday?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
-- 📉 **[MarketWatch 🧠]** [Bank of America adds a profit miss to the misery of a $1.2 billion government fine / 美國銀行在遭遇 12 億美元政府罰款的痛苦中又增加了利潤失誤](https://www.marketwatch.com/story/bank-of-america-adds-a-profit-miss-to-the-misery-of-a-1-2-billion-government-fine-d4420bfa?mod=mw_rss_topstories)
-
-### ⚡ 能源 / 大宗 😟 偏空 (4 則)
+### ⚡ 能源 / 大宗 😟 偏空 (3 則)
 - ➖ **[CNBC Markets 🧠]** [IMF sees milder global slowdown as AI boom offsets war hit — warns resilience is nearing limits / IMF預測全球經濟放緩幅度較輕，因AI繁榮抵消戰爭影響——警告韌性接近極限](https://www.cnbc.com/2026/10/12/imf-world-bank-annual-meetings-october-bangkok-asia-.html)
 - 📉 **[CNBC Markets 🧠]** ['Godzilla El Niño' is wreaking havoc with Philippine central bank's inflation forecasts / “哥吉拉厄爾尼諾”對菲律賓中央銀行的通脹預測造成嚴重影響](https://www.cnbc.com/2026/10/14/godzilla-el-nino-asia-inflation-philippines.html)
-- 📉 **[Investing.com 🧠]** [Yemen’s Houthis vow more attacks on Saudi airports, oil facilities after Aramco HQ hit / 也門胡塞武裝誓言在阿美石油總部遭襲後，對沙烏地阿拉伯的機場和石油設施發動更多攻擊](https://www.investing.com/news/stock-market-news/yemens-houthis-vow-more-attacks-on-saudi-airports-oil-facilities-after-aramco-hq-hit-4949648)
 - 📉 **[Seeking Alpha 🧠]** [U.S. crude stockpiles fell 11.1M barrels last week, API says / 美國原油庫存上週下降 111 萬桶，API 表示](https://seekingalpha.com/news/4653214-u-s-crude-stockpiles-fell-11_1m-barrels-last-week-api-says?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
 
 ---
@@ -156,6 +158,7 @@
 - 📉 [The 2029 tipping point: Western populations are about to start shrinking, piling pressure on public finances / 2029年的轉捩點：西方人口即將開始減少，公共財政壓力加大](https://www.cnbc.com/2026/10/05/aging-population-moodys-public-finances.html)
 
 ### Investing.com (10 則)
+- 📈 [TSMC expected to report sixth straight quarter of record profit thanks to AI boom / 由於人工智慧的繁榮，台積電預計將報告第六個連續季度的創紀錄利潤](https://www.investing.com/news/stock-market-news/tsmc-expected-to-report-sixth-straight-quarter-of-record-profit-thanks-to-ai-boom-4950243)
 - 📈 [Iambic Therapeutics prices IPO at $16 per share on Nasdaq / Iambic Therapeutics 在納斯達克以每股 16 美元定價首次公開募股](https://www.investing.com/news/stock-market-news/iambic-therapeutics-prices-ipo-at-16-per-share-on-nasdaq-432SI-4950227)
 - 📈 [Anthropic’s Q3 revenue surges 45% to nearly $17 billion / Anthropic 第三季營收激增 45%，接近 170 億美元](https://www.investing.com/news/stock-market-news/anthropics-q3-revenue-surges-45-to-nearly-17-billion-4950208)
 - 📈 [Colombia stocks higher at close of trade; COLCAP up 0.44% / 哥倫比亞股市在交易結束時上漲；COLCAP 上漲 0.44%](https://www.investing.com/news/stock-market-news/colombia-stocks-higher-at-close-of-trade-colcap-up-044-4950140)
@@ -165,7 +168,6 @@
 - 📉 [Why is Rocket Lab stock tumbling today? / 為什麼 Rocket Lab 的股價今天大幅下跌？](https://www.investing.com/news/stock-market-news/why-is-rocket-lab-stock-tumbling-today-93CH-4950150)
 - 📉 [Vanda Pharmaceuticals stock falls after anxiety drug trial fails / Vanda Pharmaceuticals 的股價在焦慮藥物試驗失敗後下跌](https://www.investing.com/news/stock-market-news/vanda-pharmaceuticals-stock-falls-after-anxiety-drug-trial-fails-4950139)
 - 📉 [Russia stocks lower at close of trade; MOEX Russia Index down 0.30% / 俄羅斯股市在交易結束時下跌；MOEX 俄羅斯指數下跌 0.30%](https://www.investing.com/news/stock-market-news/russia-stocks-lower-at-close-of-trade-moex-russia-index-down-030-4950135)
-- 📉 [Yemen’s Houthis vow more attacks on Saudi airports, oil facilities after Aramco HQ hit / 也門胡塞武裝誓言在阿美石油總部遭襲後，對沙烏地阿拉伯的機場和石油設施發動更多攻擊](https://www.investing.com/news/stock-market-news/yemens-houthis-vow-more-attacks-on-saudi-airports-oil-facilities-after-aramco-hq-hit-4949648)
 
 ### Seeking Alpha (7 則)
 - 📈 [Azz raises fiscal 2027 outlook to $1.825B-$1.875B sales and $7-$7.30 adjusted EPS following record Q2 / Azz 將 2027 財年的展望上調至 18.25 億至 18.75 億美元的銷售和 7 至 7.30 美元的調整後每股盈餘](https://seekingalpha.com/news/4653215-azz-raises-fiscal-2027-outlook-to-1_825b-1_875b-sales-and-7-7_30-adjusted-eps-following?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
@@ -181,50 +183,50 @@
 
 ---
 
-## 🇹🇼 台股市場討論（119 則，情緒引擎：中文詞典）
+## 🇹🇼 台股市場討論（118 則，情緒引擎：LLM）
 
 | 主題 | 則數 | 情緒 |
 |------|:----:|:----:|
-| 🤖 半導體 / AI | 55 | 😟 偏空 |
-| 📊 大盤 / 指數 | 28 | 😟 偏空 |
+| 🤖 半導體 / AI | 57 | 😊 偏多 |
+| 📊 大盤 / 指數 | 26 | 😐 中性 |
 | 🏦 營收 / 財報 | 25 | 😊 偏多 |
-| 📈 利率 / 匯率 | 18 | 😟 偏空 |
-| 💰 法人 / 資金 | 15 | 😟 偏空 |
+| 📈 利率 / 匯率 | 21 | 😟 偏空 |
+| 💰 法人 / 資金 | 15 | 😐 中性 |
 | 🌍 地緣 / 政策 | 3 | 😊 偏多 |
 | ⚡ 能源 / 原物料 | 2 | 😊 偏多 |
-| 🏠 房地產 / 金融 | 2 | 😐 中性 |
+| 🏠 房地產 / 金融 | 2 | 😟 偏空 |
 | 🚢 航運 / 傳產 | 1 | 😐 中性 |
 
-最常被提到：台積電(2330) 29、南亞科(2408) 3、中信金(2891) 2、聯發科(2454) 2、京元電(2449) 2、台塑(1301) 2、欣興(3037) 2、台達電(2308) 2
+最常被提到：台積電(2330) 31、南亞科(2408) 3、中信金(2891) 2、京元電(2449) 2、聯發科(2454) 2、台塑(1301) 2、欣興(3037) 2、台達電(2308) 2
 
 ## 今日台股主軸
-1. 美股因通膨升息疑慮收黑，台股夜盤大幅下跌，台指期下殺853點。
-2. 台積電ADR重挫，外資持續賣超，市場情緒偏向悲觀。
-3. 金融股表現相對穩健，公股行庫前三季獲利成長顯著。
+1. 台積電預期2027年產能提前達標，2奈米技術營收貢獻上升。
+2. 聯茂、欣興等公司EPS預估上修，顯示半導體產業持續向好。
+3. 公股金控前3季獲利表現亮眼，兆豐金成為雙冠王。
 
 ## 風險
-- 通膨數據引發升息疑慮，可能影響市場資金流動性，導致股市持續承壓。
+美國CPI數據引發升息疑慮，可能影響市場情緒及資金流向。
 
 ## 機會
-- 金融股獲利增長，可能成為防禦性投資的選擇，值得關注。
+半導體及AI相關股票持續受到市場關注，預估獲利上修可能帶動股價上漲。
 
 ## 觀察重點
-- 留意台積電法說會後的市場反應及外資動向。
+持續關注台積電及半導體產業的發展動向。
 
 ### 情緒最強的標題
 
-- -1.00 [【盤前】美CPI高預期4大指數全倒！台指夜盤崩853點　台股今恐失守4萬8](https://tw.news.yahoo.com/%E7%9B%A4%E5%89%8D-%E7%BE%8Ecpi%E9%AB%98%E9%A0%90%E6%9C%9F4%E5%A4%A7%E6%8C%87%E6%95%B8%E5%85%A8%E5%80%92-%E5%8F%B0%E6%8C%87%E5%A4%9C%E7%9B%A4%E5%B4%A9853%E9%BB%9E-%E5%8F%B0%E8%82%A1%E4%BB%8A%E6%81%90%E5%A4%B1%E5%AE%884%E8%90%AC8-223000407.html)（Yahoo奇摩股市）
-- -0.99 [通膨掀升息疑慮美股收黑 台指期下殺853點、台積電ADR挫逾3％](https://tw.stock.yahoo.com/news/%E9%80%9A%E8%86%A8%E6%8E%80%E5%8D%87%E6%81%AF%E7%96%91%E6%85%AE%E7%BE%8E%E8%82%A1%E6%94%B6%E9%BB%91-%E5%8F%B0%E6%8C%87%E6%9C%9F%E4%B8%8B%E6%AE%BA853%E9%BB%9E-%E5%8F%B0%E7%A9%8D%E9%9B%BBadr%E6%8C%AB%E9%80%BE3-221546492.html)（Yahoo奇摩股市）
-- -0.98 [台股震盪滿手AI慘被套？杜金龍分享「10%防禦密碼」：抱緊這檔金融股絕對不賣](https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E9%9C%87%E7%9B%AA%E6%BB%BF%E6%89%8Bai%E6%85%98%E8%A2%AB%E5%A5%97-%E6%9D%9C%E9%87%91%E9%BE%8D%E5%88%86%E4%BA%AB-10-%E9%98%B2%E7%A6%A6%E5%AF%86%E7%A2%BC-%E6%8A%B1%E7%B7%8A%E9%80%99%E6%AA%94%E9%87%91%E8%9E%8D%E8%82%A1%E7%B5%95%E5%B0%8D%E4%B8%8D%E8%B3%A3-111538874.html)（Yahoo奇摩股市）
-- -0.98 [美股收盤／通膨升息疑慮「美股收黑」　AMD重挫5.73%、台積電ADR跌3.4%](https://tw.news.yahoo.com/%E7%BE%8E%E8%82%A1%E6%94%B6%E7%9B%A4-%E9%80%9A%E8%86%A8%E5%8D%87%E6%81%AF%E7%96%91%E6%85%AE-%E7%BE%8E%E8%82%A1%E6%94%B6%E9%BB%91-amd%E9%87%8D%E6%8C%AB5-73-224100149.html)（Yahoo奇摩股市）
-- +0.96 [2奈米爆單！台積電股價飆近400%還沒完　外媒估「這1年」再翻倍](https://tw.news.yahoo.com/2%E5%A5%88%E7%B1%B3%E7%88%86%E5%96%AE-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E8%82%A1%E5%83%B9%E9%A3%86%E8%BF%91400-%E9%82%84%E6%B2%92%E5%AE%8C-%E5%A4%96%E5%AA%92%E4%BC%B0-%E9%80%991%E5%B9%B4-115200167.html)（Yahoo奇摩股市）
-- -0.95 [台股收紅外資賣壓收斂　新台幣由貶翻升終止連4黑](https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E6%94%B6%E7%B4%85%E5%A4%96%E8%B3%87%E8%B3%A3%E5%A3%93%E6%94%B6%E6%96%82-%E6%96%B0%E5%8F%B0%E5%B9%A3%E7%94%B1%E8%B2%B6%E7%BF%BB%E5%8D%87%E7%B5%82%E6%AD%A2%E9%80%A34%E9%BB%91-100014617.html)（Yahoo奇摩股市）
-- +0.89 [公股4金2銀前3季豪賺1345億成長逾2成 兆豐金奪雙冠王 華南金逼近去年全年](https://news.cnyes.com/news/id/6630472)（鉅亨網・台股）
-- +0.76 [台積電翻空2訊號！看到快跑 孫慶龍重押「大牛股」噴發](https://tw.stock.yahoo.com/news/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E7%BF%BB%E7%A9%BA2%E8%A8%8A%E8%99%9F-%E7%9C%8B%E5%88%B0%E5%BF%AB%E8%B7%91-%E5%AD%AB%E6%85%B6%E9%BE%8D%E9%87%8D%E6%8A%BC-%E5%A4%A7%E7%89%9B%E8%82%A1-%E5%99%B4%E7%99%BC-220530620.html)（Yahoo奇摩股市）
-- -0.76 [外資大逃殺！上週賣超台股236億元　它好慘遭砍近44萬張居冠](https://tw.news.yahoo.com/%E5%A4%96%E8%B3%87%E5%A4%A7%E9%80%83%E6%AE%BA-%E4%B8%8A%E9%80%B1%E8%B3%A3%E8%B6%85%E5%8F%B0%E8%82%A1236%E5%84%84%E5%85%83-%E5%AE%83%E5%A5%BD%E6%85%98%E9%81%AD%E7%A0%8D%E8%BF%9144%E8%90%AC%E5%BC%B5%E5%B1%85%E5%86%A0-213600187.html)（Yahoo奇摩股市）
-- -0.76 [台積電法說會前夕外資大賣　黃世聰：留意「好學生困境」重演](https://tw.news.yahoo.com/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E6%B3%95%E8%AA%AA%E6%9C%83%E5%89%8D%E5%A4%95%E5%A4%96%E8%B3%87%E5%A4%A7%E8%B3%A3-%E9%BB%83%E4%B8%96%E8%81%B0-%E7%95%99%E6%84%8F-%E5%A5%BD%E5%AD%B8%E7%94%9F%E5%9B%B0%E5%A2%83-%E9%87%8D%E6%BC%94-120000523.html)（Yahoo奇摩股市）
-- -0.70 [〈能源盤後〉沙烏地阿美遭襲、伊朗改變攻船戰術! Brent站上106美元](https://news.cnyes.com/news/id/6630620)（鉅亨網・頭條）
-- -0.70 [1兆美元恐蒸發！晶片股賣壓加劇 費半近六日跌一成](https://news.cnyes.com/news/id/6630617)（鉅亨網・頭條）
-- -0.66 [盤中速報 - Palo Alto Networks Inc(PANW-US)大跌5.03%，報377.07美元](https://news.cnyes.com/news/id/6630652)（鉅亨網・國際）
-- +0.66 [小錢放大術！外媒：5000美元買台積電　3年後變大1.6倍](https://tw.news.yahoo.com/%E5%B0%8F%E9%8C%A2%E6%94%BE%E5%A4%A7%E8%A1%93-%E5%A4%96%E5%AA%92-5000%E7%BE%8E%E5%85%83%E8%B2%B7%E5%8F%B0%E7%A9%8D%E9%9B%BB-3%E5%B9%B4%E5%BE%8C%E8%AE%8A1-6%E5%80%8D-181500548.html)（Yahoo奇摩股市）
-- -0.66 [連跌6天重挫13.36%淪弱勢股王！聯發科攜手子公司搶攻AI連網商機　WiFi 8、5G FWA新技術齊亮相](https://tw.stock.yahoo.com/news/%E9%80%A3%E8%B7%8C6%E5%A4%A9%E9%87%8D%E6%8C%AB13-36-%E6%B7%AA%E5%BC%B1%E5%8B%A2%E8%82%A1%E7%8E%8B-%E8%81%AF%E7%99%BC%E7%A7%91%E6%94%9C%E6%89%8B%E5%AD%90%E5%85%AC%E5%8F%B8%E6%90%B6%E6%94%BBai%E9%80%A3%E7%B6%B2%E5%95%86%E6%A9%9F-wifi-140000956.html)（Yahoo奇摩股市）
+- +1.00 [輝達、超微、蘋果爭相下單！美銀：台積電2027年產能有望提前達標　2奈米營收貢獻升至11%](https://news.cnyes.com/news/id/6630248)（鉅亨網・台股）
+- +1.00 [鉅亨速報 - Factset 最新調查：聯茂(6213-TW)EPS預估上修至17.47元，預估目標價為660元](https://news.cnyes.com/news/id/6630547)（鉅亨網・台股）
+- +1.00 [鉅亨速報 - Factset 最新調查：聯茂(6213-TW)目標價調升至660元，幅度約8.2%](https://news.cnyes.com/news/id/6630546)（鉅亨網・台股）
+- +1.00 [公股4金2銀前3季豪賺1345億成長逾2成 兆豐金奪雙冠王 華南金逼近去年全年](https://news.cnyes.com/news/id/6630472)（鉅亨網・台股）
+- +1.00 [鉅亨速報 - Factset 最新調查：欣興(3037-TW)EPS預估上修至21.6元，預估目標價為1262.5元](https://news.cnyes.com/news/id/6630455)（鉅亨網・台股）
+- +1.00 [施羅德首檔主動式ETF 00419A於11/2開募 10元甜甜價搶搭台股AI浪潮](https://news.cnyes.com/news/id/6630402)（鉅亨網・台股）
+- +1.00 [中信金前9月純益632億元 加計FVOCI股票狂賺1314億元超越歷年全年](https://news.cnyes.com/news/id/6630403)（鉅亨網・台股）
+- +1.00 [鉅亨速報 - Factset 最新調查：弘塑(3131-TW)EPS預估上修至62.4元，預估目標價為3800元](https://news.cnyes.com/news/id/6630361)（鉅亨網・台股）
+- +1.00 [績效前20%投資人買什麼基金？ 「鉅亨買基金」揭曉：近9成集中台股基金](https://news.cnyes.com/news/id/6630319)（鉅亨網・台股）
+- +1.00 [2奈米爆單！台積電股價飆近400%還沒完　外媒估「這1年」再翻倍](https://tw.news.yahoo.com/2%E5%A5%88%E7%B1%B3%E7%88%86%E5%96%AE-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E8%82%A1%E5%83%B9%E9%A3%86%E8%BF%91400-%E9%82%84%E6%B2%92%E5%AE%8C-%E5%A4%96%E5%AA%92%E4%BC%B0-%E9%80%991%E5%B9%B4-115200167.html)（Yahoo奇摩股市）
+- -0.96 [長鑫科技引發記憶體股崩！高盛示警：700億美元多頭恐成下一波風險](https://news.cnyes.com/news/id/6630615)（鉅亨網・頭條）
+- -0.80 [【盤前】美CPI高預期4大指數全倒！台指夜盤崩853點　台股今恐失守4萬8](https://tw.news.yahoo.com/%E7%9B%A4%E5%89%8D-%E7%BE%8Ecpi%E9%AB%98%E9%A0%90%E6%9C%9F4%E5%A4%A7%E6%8C%87%E6%95%B8%E5%85%A8%E5%80%92-%E5%8F%B0%E6%8C%87%E5%A4%9C%E7%9B%A4%E5%B4%A9853%E9%BB%9E-%E5%8F%B0%E8%82%A1%E4%BB%8A%E6%81%90%E5%A4%B1%E5%AE%884%E8%90%AC8-223000407.html)（Yahoo奇摩股市）
+- +0.80 [張忠謀送他一塊水晶牌！「FinFET之父」胡正明如何讓台積電從追隨者變領先者](https://tw.news.yahoo.com/%E5%BC%B5%E5%BF%A0%E8%AC%80%E9%80%81%E4%BB%96-%E5%A1%8A%E6%B0%B4%E6%99%B6%E7%89%8C-finfet%E4%B9%8B%E7%88%B6-%E8%83%A1%E6%AD%A3%E6%98%8E%E5%A6%82%E4%BD%95%E8%AE%93%E5%8F%B0%E7%A9%8D%E9%9B%BB%E5%BE%9E%E8%BF%BD%E9%9A%A8%E8%80%85%E8%AE%8A%E9%A0%98%E5%85%88%E8%80%85-113658399.html)（Yahoo奇摩股市）
+- -0.76 [1兆美元恐蒸發！晶片股賣壓加劇 費半近六日跌一成](https://news.cnyes.com/news/id/6630617)（鉅亨網・頭條）
+- -0.70 [〈美股盤後〉美CPI升溫、AI融資疑慮夾擊 費半重摔超4% 台積電ADR跌逾3%](https://news.cnyes.com/news/id/6630669)（鉅亨網・頭條）
