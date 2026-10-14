@@ -1,6 +1,6 @@
 {
   "version": 4,
-  "updatedAt": "2026-10-14 04:29:37",
+  "updatedAt": "2026-10-14 23:27:55",
   "spy": {
     "price": 778.01,
     "drawdownFromHigh": 0.0014,
@@ -10,127 +10,127 @@
   "regime": "訊號中性（正常波動）",
   "spyPulse": {
     "symbol": "SPY",
-    "updatedAt": "2026-10-14 04:29:37",
+    "updatedAt": "2026-10-14 23:27:55",
     "movingAverages": {
       "status": "ok",
-      "price": 778.01,
-      "ma5": 777.17,
-      "ma20": 769.68,
-      "ma30": 767.13,
-      "vsMa5": "flat",
-      "vsMa20": "above",
+      "price": 769.6,
+      "ma5": 775.64,
+      "ma20": 770.55,
+      "ma30": 767.45,
+      "vsMa5": "below",
+      "vsMa20": "flat",
       "vsMa30": "above",
       "structure": "多頭排列",
-      "distMa20Pct": 1.08
+      "distMa20Pct": -0.12
     },
     "rsi": {
       "status": "ok",
-      "value": 59.8,
+      "value": 50.1,
       "period": 14,
-      "zone": "偏多",
-      "tone": "bull",
+      "zone": "中性",
+      "tone": "neutral",
       "note": "Wilder RSI(14)；≥70 超買、≤30 超賣"
     },
     "priceVolume": {
       "status": "ok",
-      "pattern": "價量平穩",
-      "patternCode": "flat",
+      "pattern": "價跌量增",
+      "patternCode": "down_vol_up",
       "position": "高檔",
-      "positionPct": 0.979,
-      "priceChangePct": -0.01,
-      "volumeVsAvg20": 0.61,
-      "volMa5": 27703380,
-      "volMa20": 42515225,
+      "positionPct": 0.816,
+      "priceChangePct": -1.08,
+      "volumeVsAvg20": 1.31,
+      "volMa5": 32593029,
+      "volMa20": 42326212,
       "volMaCross": "death",
-      "daysAboveVolMa5": 0,
-      "divergence": "量縮價漲背離",
-      "interpretation": "價量訊號中性，需搭配位置與均線；量縮價漲背離，趨勢可信度下降",
-      "tone": "neutral",
-      "score": 0,
-      "detail": "價量平穩 · 高檔 · 量縮價漲背離",
+      "daysAboveVolMa5": 1,
+      "divergence": null,
+      "interpretation": "主力棄守，趨勢轉弱訊號；5 均量下穿 20 均量",
+      "tone": "bear",
+      "score": -2,
+      "detail": "價跌量增 · 高檔",
       "note": "以 20 日均量判斷量增縮；位置為近 60 日高低區間；連 3 日超 5 均量較具參考性"
     },
     "turnover": {
       "status": "ok",
-      "volume": 25787100,
-      "avgVolume20d": 42515225,
-      "volumeVsAvg": 0.61,
+      "volume": 55376546,
+      "avgVolume20d": 42326212,
+      "volumeVsAvg": 1.31,
       "sharesOutstanding": 917782016,
-      "turnoverPct": 2.8097,
-      "label": "穩定（低）",
-      "note": "換手約 2.810% · 日量相對 20 日均 0.61x"
+      "turnoverPct": 6.0337,
+      "label": "偏高",
+      "note": "換手約 6.034% · 日量相對 20 日均 1.31x"
     },
     "optionsOi": {
       "status": "ok",
       "expiries": [
-        "2026-10-16",
-        "2026-10-30"
+        "2026-10-14",
+        "2026-10-15"
       ],
-      "callOi": 301,
-      "putOi": 0,
-      "totalOi": 301,
-      "putCallOiRatio": 0.0,
-      "callVolume": 307072,
-      "putVolume": 363846,
-      "bias": "Call 偏多（追漲／看多情緒）",
-      "biasTone": "bull",
-      "spot": 778.01,
+      "callOi": 284469,
+      "putOi": 581648,
+      "totalOi": 866117,
+      "putCallOiRatio": 2.04,
+      "callVolume": 5502347,
+      "putVolume": 5960485,
+      "bias": "Put 偏多（避險／看空情緒升溫）",
+      "biasTone": "bear",
+      "spot": 769.6,
       "oiPercentile": 75.0,
       "oiPercentileLabel": "75%（偏高）",
-      "pressureLevel": "上方 Call 堡壘 980（OI 290 · +26.0%）",
+      "pressureLevel": "上方 Call 堡壘 790（OI 22,459 · +2.7%）；下方 Put 牆 736（OI 51,580 · -4.4%）",
       "callWall": {
-        "strike": 980.0,
-        "oi": 290
+        "strike": 790.0,
+        "oi": 22459
       },
       "putWall": {
-        "strike": 300.0,
-        "oi": 0
+        "strike": 736.0,
+        "oi": 51580
       },
       "atmCall": {
-        "strike": 778.0,
-        "price": 3.54,
-        "bid": 0.0,
-        "ask": 0.0
+        "strike": 770.0,
+        "price": 0.21,
+        "bid": 0.2,
+        "ask": 0.21
       },
       "atmPut": {
-        "strike": 778.0,
-        "price": 2.99,
-        "bid": 0.0,
-        "ask": 0.0
+        "strike": 770.0,
+        "price": 1.23,
+        "bid": 1.22,
+        "ask": 1.23
       },
-      "wallExpiry": "2026-10-16",
-      "interpretation": "P/C 0.00 極低，情緒偏極端樂觀／警惕。OI 處於偏高區，籌碼密集。",
+      "wallExpiry": "2026-10-14",
+      "interpretation": "P/C 2.04 偏高，避險／Put 需求強。OI 處於偏高區，籌碼密集。下方 Put 牆較厚，下跌有緩衝／支撐。",
       "oiStatus": "OI 總量偏高",
       "byExpiry": [
         {
-          "expiry": "2026-10-16",
-          "callOi": 294,
-          "putOi": 0,
-          "putCallOiRatio": 0.0
+          "expiry": "2026-10-14",
+          "callOi": 214243,
+          "putOi": 390597,
+          "putCallOiRatio": 1.82
         },
         {
-          "expiry": "2026-10-30",
-          "callOi": 7,
-          "putOi": 0,
-          "putCallOiRatio": 0.0
+          "expiry": "2026-10-15",
+          "callOi": 70226,
+          "putOi": 191051,
+          "putCallOiRatio": 2.72
         }
       ],
       "note": "OI 百分位為近月相對可掃到期日鏈內排名（非完整 52 週）；壓力位取最大 Call/Put OI 牆"
     },
     "turnoverOiDynamics": {
       "status": "ok",
-      "turnoverLabel": "穩定（低） · 2.8097%",
-      "turnoverDetail": "換手約 2.810% · 日量相對 20 日均 0.61x",
-      "volumeVsAvg": 0.61,
-      "turnoverPct": 2.8097,
-      "oiStatus": "OI 總量偏高（總 OI 301）",
-      "pcBias": "Call 偏多（追漲／看多情緒） · P/C 0.0",
-      "tone": "bull",
+      "turnoverLabel": "偏高 · 6.0337%",
+      "turnoverDetail": "換手約 6.034% · 日量相對 20 日均 1.31x",
+      "volumeVsAvg": 1.31,
+      "turnoverPct": 6.0337,
+      "oiStatus": "OI 總量偏高（總 OI 866,117）",
+      "pcBias": "Put 偏多（避險／看空情緒升溫） · P/C 2.04",
+      "tone": "bear",
       "note": "預估日換手＝日量/流通股；OI 狀態與 P/C 來自近月期權鏈"
     },
     "volumeProfile": {
       "status": "ok",
-      "last": 778.01,
+      "last": 769.6,
       "high52w": 781.62,
       "low52w": 626.11,
       "near52wHigh": true,
@@ -140,12 +140,12 @@
           "window": "1m",
           "bars": 21,
           "poc": 767.15,
-          "vah": 779.15,
-          "val": 762.21,
-          "last": 778.01,
-          "distPocPct": 1.42,
-          "zone": "poc_to_vah",
-          "zoneLabel": "POC～VAH",
+          "vah": 778.44,
+          "val": 763.62,
+          "last": 769.6,
+          "distPocPct": 0.32,
+          "zone": "at_poc",
+          "zoneLabel": "POC 附近（公允價值）",
           "note": "日 K 近似 VP（非 tick）；POC=最大成交量價位，VA≈70% 成交量區間"
         },
         "3m": {
@@ -154,11 +154,11 @@
           "bars": 63,
           "poc": 767.47,
           "vah": 776.53,
-          "val": 755.02,
-          "last": 778.01,
-          "distPocPct": 1.37,
-          "zone": "above_vah",
-          "zoneLabel": "VAH 之上（偏貴）",
+          "val": 756.15,
+          "last": 769.6,
+          "distPocPct": 0.28,
+          "zone": "at_poc",
+          "zoneLabel": "POC 附近（公允價值）",
           "note": "日 K 近似 VP（非 tick）；POC=最大成交量價位，VA≈70% 成交量區間"
         },
         "1y": {
@@ -166,10 +166,10 @@
           "window": "1y",
           "bars": 252,
           "poc": 676.33,
-          "vah": 728.16,
+          "vah": 731.4,
           "val": 627.73,
-          "last": 778.01,
-          "distPocPct": 15.03,
+          "last": 769.6,
+          "distPocPct": 13.79,
           "zone": "above_vah",
           "zoneLabel": "VAH 之上（偏貴）",
           "note": "日 K 近似 VP（非 tick）；POC=最大成交量價位，VA≈70% 成交量區間"
@@ -188,38 +188,37 @@
           "priority": 1
         },
         {
-          "level": 762.21,
+          "level": 763.62,
           "label": "短期 VAL 第二批加碼區",
           "priority": 2
         }
       ],
-      "advice": "現價 778.01 接近 52 週高 781.62，非補倉甜蜜點；宜等回測短期 POC（767.15）並出現價跌量縮再分批。",
+      "advice": "現價 769.60 接近 52 週高 781.62，非補倉甜蜜點；宜等回測短期 POC（767.15）並出現價跌量縮再分批。",
       "tone": "warn",
       "note": "日 K 近似 Volume Profile；ETF 參考力道弱於個股，請搭配大盤與價量"
     },
     "technicalSupport": {
       "status": "ok",
-      "last": 778.01,
+      "last": 769.6,
       "nearestSupport": {
-        "name": "MA5",
-        "price": 777.17,
+        "name": "MA20",
+        "price": 770.55,
         "kind": "ma"
       },
-      "nearestResistance": null,
+      "nearestResistance": {
+        "name": "MA5",
+        "price": 775.64,
+        "kind": "ma"
+      },
       "supports": [
         {
-          "name": "MA5",
-          "price": 777.17,
+          "name": "MA20",
+          "price": 770.55,
           "kind": "ma"
         },
         {
-          "name": "1M VAH",
-          "price": 779.15,
-          "kind": "vah"
-        },
-        {
-          "name": "MA20",
-          "price": 769.68,
+          "name": "MA30",
+          "price": 767.45,
           "kind": "ma"
         },
         {
@@ -228,57 +227,73 @@
           "kind": "poc"
         },
         {
-          "name": "MA30",
-          "price": 767.13,
-          "kind": "ma"
+          "name": "1M VAL",
+          "price": 763.62,
+          "kind": "val"
+        },
+        {
+          "name": "Put 牆",
+          "price": 736.0,
+          "kind": "put_wall"
         }
       ],
-      "resistances": [],
-      "observation": "現價 778.01 接近 52 週高，追價風險高；優先觀察回測 MA5（777.17）並搭配價跌量縮。",
+      "resistances": [
+        {
+          "name": "MA5",
+          "price": 775.64,
+          "kind": "ma"
+        },
+        {
+          "name": "1M VAH",
+          "price": 778.44,
+          "kind": "vah"
+        }
+      ],
+      "observation": "現價 769.60 接近 52 週高，追價風險高；優先觀察回測 MA20（770.55）並搭配價跌量縮。",
       "action": "高檔觀望，等 POC／VAL 回測再分批",
       "tone": "warn",
-      "rsi": 59.8,
+      "rsi": 50.1,
       "note": "支撐綜合 1M POC/VAL、均線與 Put 牆；高檔區避免追價補倉"
     },
     "vwap": {
       "status": "ok",
-      "value": 777.66,
-      "last": 778.04,
-      "biasPct": 0.049,
+      "value": 769.85,
+      "last": 769.61,
+      "biasPct": -0.031,
       "bias": "貼近 VWAP（中性）",
       "tone": "neutral"
     },
     "openingRange": {
       "status": "ok",
       "minutes": 30,
-      "high": 778.75,
-      "low": 777.16,
-      "volume": 3506004,
-      "volumeSharePct": 16.0,
-      "breakout": "仍在開盤區間內",
+      "high": 776.35,
+      "low": 773.2,
+      "volume": 5989503,
+      "volumeSharePct": 4.2,
+      "breakout": "向下跌破開盤區間",
       "note": "前 30 分鐘高低與量能佔全日比；量能過高常伴隨方向選擇"
     },
     "lateFib": {
       "status": "ok",
       "windowMinutes": 90,
-      "high": 778.6,
-      "low": 777.28,
+      "high": 769.72,
+      "low": 767.07,
       "levels": {
-        "0": 778.6,
-        "0.236": 778.29,
-        "0.382": 778.1,
-        "0.5": 777.94,
-        "0.618": 777.78,
-        "1": 777.28
+        "0": 769.72,
+        "0.236": 769.09,
+        "0.382": 768.71,
+        "0.5": 768.39,
+        "0.618": 768.08,
+        "1": 767.07
       },
-      "retracementFromHigh": 0.424,
+      "retracementFromHigh": 0.042,
       "nearest": {
-        "level": "0.382",
-        "price": 778.1
+        "level": "0",
+        "price": 769.72
       },
       "note": "尾盤區間由高點回撤比例；接近 0.382/0.618 常成短線攻防"
     },
-    "sessionDate": "2026-10-13"
+    "sessionDate": "2026-10-14"
   },
   "zScoreGuide": {
     "lookback": 120,
