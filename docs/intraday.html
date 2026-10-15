@@ -67,6 +67,9 @@
       .ranges button.on { background: #0f172a; color: #fff; border-color: #0f172a; }
       .legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: .76rem; color: var(--muted); margin: 0 0 6px; }
       .legend b { display: inline-block; width: 14px; height: 3px; vertical-align: middle; margin-right: 4px; border-radius: 2px; }
+      .info { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: .78rem; color: var(--muted); margin: 0 0 6px; min-height: 1.2em; font-variant-numeric: tabular-nums; }
+      .info b { color: var(--ink); font-weight: 600; }
+      .info .t { color: var(--ink); font-weight: 700; }
       .pane-title { font-size: .75rem; color: var(--muted); margin: 10px 0 2px; }
       #c-main { height: 380px; } #c-score { height: 70px; } #c-macd { height: 120px; } #c-rsi { height: 110px; }
       table { width: 100%; border-collapse: collapse; font-size: .84rem; font-variant-numeric: tabular-nums; }
@@ -153,6 +156,7 @@
           <div class="card-head"><h3>15 分 K 線</h3>
             <div class="ranges" id="ranges">${[[1, "1 日"], [3, "3 日"], [10, "10 日"]].map(([n, t]) => `<button data-n="${n}" class="${n === range ? "on" : ""}">${t}</button>`).join("")}</div></div>
           <div class="legend"><span><b style="background:#334155"></b>當日 VWAP</span><span><b style="background:#0ea5e9"></b>MA5</span><span><b style="background:#8b5cf6"></b>MA20</span><span><b style="background:#ec4899"></b>MA30</span><span><b style="background:#f59e0b"></b>開盤區間高／低（最新一日）</span></div>
+          <div class="info" id="c-info"></div>
           <div id="c-main"></div>
           <div class="pane-title">動能分數（每根 15 分 K，−5～+5）</div><div id="c-score"></div>
           <div class="pane-title">MACD (12, 26, 9)</div><div id="c-macd"></div>
@@ -204,13 +208,20 @@
           <tbody>${rows}</tbody></table></div></div></section>`;
       }
 
+      // 時間戳是「台北時間當 UTC」存的，所以一律用 UTC 欄位顯示
+      const pad = (n) => String(n).padStart(2, "0");
+      const fullTime = (t) => { const d = new Date(t * 1000); return `${pad(d.getUTCMonth() + 1)}/${pad(d.getUTCDate())} ${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}`; };
+      // 換日的刻度顯示日期，其餘顯示時:分
+      const tickFmt = (t, type) => { const d = new Date(t * 1000); return type <= 2 ? `${pad(d.getUTCMonth() + 1)}/${pad(d.getUTCDate())}` : `${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}`; };
+
       function mk(el, opts = {}) {
         return LightweightCharts.createChart(el, {
           autoSize: true,
           layout: { background: { color: "#ffffff" }, textColor: "#64748b", fontSize: 11 },
           grid: { vertLines: { color: "#f1f5f9" }, horzLines: { color: "#f1f5f9" } },
           rightPriceScale: { borderColor: "#e2e8f0", minimumWidth: 64 },
-          timeScale: { borderColor: "#e2e8f0", timeVisible: true, secondsVisible: false, ...(opts.timeScale || {}) },
+          timeScale: { borderColor: "#e2e8f0", timeVisible: true, secondsVisible: false, tickMarkFormatter: tickFmt, ...(opts.timeScale || {}) },
+          localization: { locale: "zh-TW", timeFormatter: fullTime },
           crosshair: { mode: 0 },
           handleScroll: { vertTouchDrag: false },
         });
@@ -224,8 +235,21 @@
         if (!window.LightweightCharts) { $("c-main").innerHTML = '<p class="empty">圖表元件載入失敗，請重新整理。</p>'; return; }
         const bars = m.bars;
         const hide = { timeScale: { visible: false } };
-        const main = mk($("c-main"), hide), sc = mk($("c-score"), hide), mac = mk($("c-macd"), hide), rsi = mk($("c-rsi"));
+        const main = mk($("c-main")), sc = mk($("c-score"), hide), mac = mk($("c-macd"), hide), rsi = mk($("c-rsi"));
         charts = [main, sc, mac, rsi];
+        const byT = new Map(bars.map((x) => [x.t, x]));
+        const info = (x) => {
+          if (!x) return;
+          const f = (v, d = 1) => (typeof v === "number" ? v.toLocaleString("zh-TW", { minimumFractionDigits: d, maximumFractionDigits: d }) : "—");
+          const c = x.c >= x.o ? "up" : "down";
+          $("c-info").innerHTML = `<span class="t">${fullTime(x.t)}–${fullTime(x.t + 900).slice(6)}</span>
+            <span>開 <b>${f(x.o)}</b></span><span>高 <b>${f(x.h)}</b></span><span>低 <b>${f(x.l)}</b></span><span>收 <b class="${c}">${f(x.c)}</b></span>
+            <span>量 <b>${f(x.v, 0)} 張</b></span><span>VWAP <b>${f(x.vw)}</b></span>
+            <span>MA5 <b>${f(x.ma5)}</b></span><span>MA20 <b>${f(x.ma)}</b></span><span>MA30 <b>${f(x.ma30)}</b></span>
+            <span>RSI <b>${f(x.rsi)}</b></span><span>分數 <b>${typeof x.s === "number" ? (x.s > 0 ? "+" : "") + x.s : "—"}</b></span>`;
+        };
+        info(bars[bars.length - 1]);
+        charts.forEach((c) => c.subscribeCrosshairMove((p) => info(p && p.time ? byT.get(p.time) : bars[bars.length - 1])));
 
         const candle = main.addCandlestickSeries({ upColor: UP, downColor: DOWN, borderUpColor: UP, borderDownColor: DOWN, wickUpColor: UP, wickDownColor: DOWN });
         candle.setData(bars.map((b) => ({ time: b.t, open: b.o, high: b.h, low: b.l, close: b.c })));
