@@ -395,6 +395,7 @@ def test_momentum15_trend_day_bull():
     assert {c["key"] for c in m["components"]} == {"vwap", "ma20", "macd", "rsi", "orb"}
     assert any("突破開盤區間" in e["text"] for e in m["events"])
     assert len(m["bars"]) == 5 * 18 and m["days"][0]["end_state"] == "強勢多頭"
+    assert all(k in m["bars"][-1] for k in ("ma5", "ma", "ma30"))
     assert m["days"][0]["bull_bars"] > m["days"][0]["bear_bars"]
 
 
