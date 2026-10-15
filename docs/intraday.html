@@ -52,6 +52,16 @@
       .events { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 6px; font-size: .86rem; }
       .events li { display: flex; gap: 10px; align-items: center; }
       .events time { font-variant-numeric: tabular-nums; color: var(--muted); min-width: 42px; }
+      .edges { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+      .edge { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+      .edge h4 { margin: 0 0 8px; font-size: .92rem; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+      .edge .nums { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .78rem; color: var(--muted); margin-bottom: 6px; font-variant-numeric: tabular-nums; }
+      .edge .nums b { color: var(--ink); }
+      .edge ul { margin: 0; padding-left: 18px; font-size: .85rem; line-height: 1.65; }
+      .combo { margin-top: 12px; padding: 10px 14px; border-radius: 10px; font-size: .9rem; font-weight: 600; }
+      .combo.bull { background: var(--up-soft); color: var(--up-ink); }
+      .combo.bear { background: var(--down-soft); color: var(--down-ink); }
+      .combo.neutral { background: #f1f5f9; color: #334155; }
       .ranges { display: flex; gap: 6px; }
       .ranges button { padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font: inherit; font-size: .78rem; cursor: pointer; }
       .ranges button.on { background: #0f172a; color: #fff; border-color: #0f172a; }
@@ -148,6 +158,36 @@
           <div class="pane-title">MACD (12, 26, 9)</div><div id="c-macd"></div>
           <div class="pane-title">RSI (14)</div><div id="c-rsi"></div>
         </div></section>`;
+      }
+
+      function edgeCard(e) {
+        if (!e || !e.open) return "";
+        const o = e.open, c = e.close, st = e.stats || {};
+        const rv = (x) => (typeof x === "number" ? `${x.toFixed(1)} 倍` : "—");
+        const box = (title, x, nums) => `<div class="edge"><h4>${esc(title)} <span class="tone ${x.tone}">${esc(x.label)}</span></h4>
+          <div class="nums">${nums}</div><ul>${x.reads.map((r) => `<li>${esc(r)}</li>`).join("")}</ul></div>`;
+        const on = box("開盤 15 分 K（09:00–09:15）", o,
+          `<span>跳空 <b class="${cls(o.gap_pct)}">${num(o.gap_pct, 2, "%")}</b></span><span>K 棒 <b class="${cls(o.chg_pct)}">${num(o.chg_pct, 2, "%")}</b></span>
+           <span>量 <b>${plain(o.vol)} 張</b></span><span>相對量 <b>${rv(o.rvol)}</b></span>`);
+        const cn = box("收盤 15 分 K（13:15–13:30）", c,
+          `<span>K 棒 <b class="${cls(c.chg_pct)}">${num(c.chg_pct, 2, "%")}</b></span><span>量 <b>${plain(c.vol)} 張</b></span>
+           <span>相對量 <b>${rv(c.rvol)}</b></span><span>收在全日 <b>${plain((c.day_pos ?? 0) * 100)}%</b></span>`);
+        const g = (st.next_gap_after_close) || {}, rd = (st.rest_of_day_after_open) || {};
+        const stat = (x, unit) => (x && x.n ? `${num(x.avg_pct, 2, "%")}（${x.n} 次，${x.up_pct}% 為正）` : "—");
+        const hist = (e.history || []).map((h) => `<tr><td>${esc(h.date.slice(5))}</td>
+          <td class="${cls(h.gap)}">${num(h.gap, 2, "%")}</td><td><span class="tone ${h.o_tone}">${esc(h.o_label)}</span></td><td>${rv(h.o_rvol)}</td>
+          <td><span class="tone ${h.c_tone}">${esc(h.c_label)}</span></td><td>${rv(h.c_rvol)}</td>
+          <td class="${cls(h.next_gap)}">${num(h.next_gap, 2, "%")}</td></tr>`).join("");
+        return `<section class="card"><div class="card-body">
+          <div class="card-head"><h3>開盤／收盤 15 分 K 價量解讀</h3><span class="meta">${esc(e.date)}</span></div>
+          <p class="hint">開盤 K 看主力當天第一個態度，收盤 K 看誰願意留倉過夜。相對量＝與前 10 日同一根 K 的量相比（≥ 1.5 倍為爆量、≤ 0.7 倍為量縮）。K 棒漲跌需 ≥ 2 檔且 ≥ 0.25% 才算有表態。</p>
+          <div class="edges">${on}${cn}</div>
+          <div class="combo ${e.combo_tone}">綜合：${esc(e.combo)}</div>
+          <p class="hint" style="margin:12px 0 6px">近 ${st.days || "—"} 日的對照（樣本少，僅供參考，非回測）：<br>
+            收盤 K 偏多 → 隔日平均跳空 ${stat(g.bull)}；偏空 → ${stat(g.bear)}；無表態 → ${stat(g.neutral)}<br>
+            開盤 K 偏多 → 收盤相對開盤 K 收盤 ${stat(rd.bull)}；偏空 → ${stat(rd.bear)}</p>
+          <div class="table-scroll"><table><thead><tr><th>日期</th><th>跳空</th><th>開盤 K</th><th>相對量</th><th>收盤 K</th><th>相對量</th><th>隔日跳空</th></tr></thead>
+          <tbody>${hist}</tbody></table></div></div></section>`;
       }
 
       function daysCard(m) {
@@ -248,7 +288,7 @@
           charts.forEach((c) => c.remove()); charts = [];
           return;
         }
-        $("view").innerHTML = summaryCard(sid, d, m) + chartCard() + daysCard(m);
+        $("view").innerHTML = summaryCard(sid, d, m) + edgeCard(m.edges) + chartCard() + daysCard(m);
         $("ranges").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) setRange(m, +b.dataset.n); });
         drawCharts(m);
       }
