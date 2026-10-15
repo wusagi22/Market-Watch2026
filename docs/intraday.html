@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>日內動能 15 分 K · Market Watch 2026</title>
+    <script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", sans-serif;
+        --bg: #f8fafc; --card: #fff; --line: #e2e8f0; --muted: #64748b; --ink: #0f172a;
+        --up: #dc2626; --up-ink: #b91c1c; --up-soft: #fef2f2;
+        --down: #059669; --down-ink: #047857; --down-soft: #ecfdf5;
+        --accent: #ea580c;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--bg); color: var(--ink); }
+      .nav { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center;
+        padding: 16px; background: rgba(255,255,255,.95); border-bottom: 1px solid var(--line); }
+      .nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
+      .btn { display: inline-block; padding: 10px 16px; border-radius: 999px; text-decoration: none; font-weight: 600;
+        font-size: .9rem; border: 1px solid var(--line); color: var(--ink); background: #fff; cursor: pointer; font-family: inherit; }
+      .btn-tw { background: #fff7ed; color: #c2410c; border-color: #fed7aa; }
+      .wrap { max-width: 1100px; margin: 0 auto; padding: 28px 16px 48px; }
+      h1 { margin: 0 0 8px; font-size: 1.6rem; }
+      .sub { color: var(--muted); margin: 0 0 18px; font-size: .92rem; line-height: 1.6; }
+      .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 1px 2px rgba(15,23,42,.06); margin-bottom: 18px; overflow: hidden; }
+      .card-body { padding: 18px 18px 20px; }
+      .card-head { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+      .card-head h3 { margin: 0; font-size: 1rem; }
+      .meta { color: var(--muted); font-size: .8rem; }
+      .hint { margin: 0 0 12px; font-size: .78rem; color: var(--muted); line-height: 1.6; }
+      .up { color: var(--up-ink); } .down { color: var(--down-ink); }
+      .tone { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: .74rem; font-weight: 700; white-space: nowrap; }
+      .tone.bull { background: var(--up-soft); color: var(--up-ink); }
+      .tone.bear { background: var(--down-soft); color: var(--down-ink); }
+      .tone.neutral { background: #f1f5f9; color: #475569; }
+      .picker { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+      .picker button { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font: inherit; font-size: .88rem; font-weight: 600; cursor: pointer; }
+      .picker button.on { background: #fff7ed; border-color: #fdba74; color: #c2410c; }
+      .hero { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-bottom: 14px; }
+      .hero .px { font-size: 1.8rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+      .gauge { display: flex; gap: 3px; align-items: center; }
+      .gauge i { width: 16px; height: 10px; border-radius: 3px; background: #e2e8f0; display: block; }
+      .gauge i.b { background: var(--up); } .gauge i.r { background: var(--down); }
+      .state { font-size: 1.15rem; font-weight: 800; }
+      .comps { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+      .comp { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+      .comp .k { display: flex; justify-content: space-between; font-size: .78rem; color: var(--muted); }
+      .comp .v { font-size: .86rem; margin-top: 4px; line-height: 1.5; font-variant-numeric: tabular-nums; }
+      .events { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 6px; font-size: .86rem; }
+      .events li { display: flex; gap: 10px; align-items: center; }
+      .events time { font-variant-numeric: tabular-nums; color: var(--muted); min-width: 42px; }
+      .ranges { display: flex; gap: 6px; }
+      .ranges button { padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font: inherit; font-size: .78rem; cursor: pointer; }
+      .ranges button.on { background: #0f172a; color: #fff; border-color: #0f172a; }
+      .legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: .76rem; color: var(--muted); margin: 0 0 6px; }
+      .legend b { display: inline-block; width: 14px; height: 3px; vertical-align: middle; margin-right: 4px; border-radius: 2px; }
+      .pane-title { font-size: .75rem; color: var(--muted); margin: 10px 0 2px; }
+      #c-main { height: 380px; } #c-score { height: 70px; } #c-macd { height: 120px; } #c-rsi { height: 110px; }
+      table { width: 100%; border-collapse: collapse; font-size: .84rem; font-variant-numeric: tabular-nums; }
+      th, td { padding: 7px 8px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+      th { color: var(--muted); font-weight: 600; font-size: .76rem; }
+      th:first-child, td:first-child { text-align: left; }
+      .table-scroll { overflow-x: auto; }
+      .empty { color: var(--muted); font-size: .88rem; padding: 12px 0; }
+      .foot { color: var(--muted); font-size: .8rem; line-height: 1.7; }
+      @media (max-width: 600px) { #c-main { height: 300px; } .hero .px { font-size: 1.5rem; } }
+    </style>
+  </head>
+  <body>
+    <nav class="nav">
+      <strong>Market Watch 2026 · 日內動能</strong>
+      <div class="nav-links">
+        <a class="btn btn-tw" href="/taiwan.html">← 台股監控</a>
+        <a class="btn" href="/">ETF 觀察名單</a>
+        <a class="btn" href="/price-action.html">價格行為</a>
+      </div>
+    </nav>
+
+    <main class="wrap">
+      <h1>⚡ 日內動能（15 分 K 線）</h1>
+      <p class="sub" id="page-meta">載入中…</p>
+      <div class="picker" id="picker"></div>
+      <div id="view"></div>
+      <p class="foot">
+        15 分 K 由 Yahoo Finance 5 分 K 合成（09:00–13:30 共 18 根），最後一根併入日線收盤價（13:30 收盤集合競價）。
+        資料每天 07:00 與 14:00 更新，14:00 那次涵蓋當天完整盤中走勢；非即時報價。<br />
+        動能分數由五個面向各給 −1／0／+1：收盤相對當日 VWAP（±0.1% 內算 0）、MA20 位置且斜率同向、MACD 柱同號且擴大、RSI(14) ≥ 60 或 ≤ 40、突破或跌破開盤區間（第一根 15 分 K 的高低）。
+        合計 ≥ +3 強勢多頭、+1～+2 偏多、0 盤整、−1～−2 偏空、≤ −3 強勢空頭。此為觀測指標，尚未回測，僅供研究參考，不構成投資建議。
+      </p>
+    </main>
+
+    <script>
+      const UP = "#dc2626", DOWN = "#059669";
+      const $ = (id) => document.getElementById(id);
+      const esc = (t) => String(t ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      function num(v, d = 0, s = "", signed = true) {
+        if (typeof v !== "number" || Number.isNaN(v)) return "—";
+        return `${signed && v > 0 ? "+" : ""}${v.toLocaleString("zh-TW", { minimumFractionDigits: d, maximumFractionDigits: d })}${s}`;
+      }
+      const plain = (v, d = 0, s = "") => num(v, d, s, false);
+      const cls = (v) => (typeof v !== "number" || v === 0 ? "" : v > 0 ? "up" : "down");
+      const scoreTone = (s) => (s >= 1 ? "bull" : s <= -1 ? "bear" : "neutral");
+
+      let report = null, charts = [], range = 3;
+
+      function gauge(score) {
+        // −5 … +5：左邊 5 格空方、右邊 5 格多方
+        let h = "";
+        for (let i = -5; i <= 5; i++) {
+          if (i === 0) { h += '<i style="width:2px;background:#94a3b8"></i>'; continue; }
+          const on = (i < 0 && score <= i) || (i > 0 && score >= i);
+          h += `<i class="${on ? (i > 0 ? "b" : "r") : ""}"></i>`;
+        }
+        return `<span class="gauge" title="動能分數 ${score}">${h}</span>`;
+      }
+
+      function summaryCard(sid, d, m) {
+        const comps = m.components.map((c) => `<div class="comp"><div class="k"><span>${esc(c.name)}</span>
+          <span class="tone ${scoreTone(c.score)}">${c.score > 0 ? "+1 多" : c.score < 0 ? "−1 空" : "0"}</span></div>
+          <div class="v">${esc(c.detail)}</div></div>`).join("");
+        const ev = m.events.length
+          ? `<ul class="events">${m.events.map((e) => `<li><time>${esc(e.time)}</time><span class="tone ${e.tone}">${e.tone === "bull" ? "多" : e.tone === "bear" ? "空" : "留意"}</span><span>${esc(e.text)}</span></li>`).join("")}</ul>`
+          : '<p class="empty">當日沒有 MACD 交叉、VWAP 或開盤區間的突破／跌破。</p>';
+        return `<section class="card"><div class="card-body">
+          <div class="card-head"><h3>${esc(sid)} ${esc(d.name || "")}｜收盤動能</h3><span class="meta">${esc(m.date)} 最後一根 ${esc(m.time)}–13:30</span></div>
+          <div class="hero">
+            <span class="px">${plain(m.close, 2)}</span>
+            <span class="tone ${m.tone}" style="font-size:.95rem;padding:4px 12px">${esc(m.state)}</span>
+            ${gauge(m.score)}<span class="meta">分數 ${num(m.score)}／±5</span>
+            ${m.rvol_note ? `<span class="meta">最後一根 ${esc(m.rvol_note)}</span>` : ""}
+          </div>
+          <div class="comps">${comps}</div>
+          <div class="card-head" style="margin:16px 0 0"><h3 style="font-size:.92rem">當日轉折（${esc(m.date)}）</h3></div>
+          ${ev}
+        </div></section>`;
+      }
+
+      function chartCard() {
+        return `<section class="card"><div class="card-body">
+          <div class="card-head"><h3>15 分 K 線</h3>
+            <div class="ranges" id="ranges">${[[1, "1 日"], [3, "3 日"], [10, "10 日"]].map(([n, t]) => `<button data-n="${n}" class="${n === range ? "on" : ""}">${t}</button>`).join("")}</div></div>
+          <div class="legend"><span><b style="background:#334155"></b>當日 VWAP</span><span><b style="background:#8b5cf6"></b>MA20</span><span><b style="background:#f59e0b"></b>開盤區間高／低（最新一日）</span></div>
+          <div id="c-main"></div>
+          <div class="pane-title">動能分數（每根 15 分 K，−5～+5）</div><div id="c-score"></div>
+          <div class="pane-title">MACD (12, 26, 9)</div><div id="c-macd"></div>
+          <div class="pane-title">RSI (14)</div><div id="c-rsi"></div>
+        </div></section>`;
+      }
+
+      function daysCard(m) {
+        const rows = m.days.map((x) => `<tr><td>${esc(x.date.slice(5))}</td>
+          <td>${plain(x.open, 1)}</td><td>${plain(x.high, 1)}</td><td>${plain(x.low, 1)}</td><td>${plain(x.close, 1)}</td>
+          <td>${plain(x.or_low, 1)}–${plain(x.or_high, 1)}</td><td>${plain(x.vwap, 1)}</td>
+          <td class="${cls(x.close_vs_vwap_pct)}">${num(x.close_vs_vwap_pct, 2, "%")}</td>
+          <td><span class="up">${x.bull_bars}</span> / <span class="down">${x.bear_bars}</span></td>
+          <td><span class="tone ${scoreTone(x.end_score)}">${esc(x.end_state)} ${num(x.end_score)}</span></td></tr>`).join("");
+        return `<section class="card"><div class="card-body">
+          <div class="card-head"><h3>近 ${m.days.length} 個交易日</h3></div>
+          <p class="hint">多／空根數：當天 18 根 15 分 K 中，動能分數 ≥ +1 與 ≤ −1 的根數。收盤動能：最後一根（含集合競價）的分數。</p>
+          <div class="table-scroll"><table><thead><tr><th>日期</th><th>開</th><th>高</th><th>低</th><th>收</th><th>開盤區間</th><th>VWAP</th><th>收 vs VWAP</th><th>多／空根數</th><th>收盤動能</th></tr></thead>
+          <tbody>${rows}</tbody></table></div></div></section>`;
+      }
+
+      function mk(el, opts = {}) {
+        return LightweightCharts.createChart(el, {
+          autoSize: true,
+          layout: { background: { color: "#ffffff" }, textColor: "#64748b", fontSize: 11 },
+          grid: { vertLines: { color: "#f1f5f9" }, horzLines: { color: "#f1f5f9" } },
+          rightPriceScale: { borderColor: "#e2e8f0", minimumWidth: 64 },
+          timeScale: { borderColor: "#e2e8f0", timeVisible: true, secondsVisible: false, ...(opts.timeScale || {}) },
+          crosshair: { mode: 0 },
+          handleScroll: { vertTouchDrag: false },
+        });
+      }
+      const line = (chart, color, extra = {}) => chart.addLineSeries({ color, lineWidth: 1, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false, ...extra });
+      const pts = (bars, k) => bars.filter((b) => typeof b[k] === "number").map((b) => ({ time: b.t, value: b[k] }));
+
+      function drawCharts(m) {
+        charts.forEach((c) => c.remove());
+        charts = [];
+        if (!window.LightweightCharts) { $("c-main").innerHTML = '<p class="empty">圖表元件載入失敗，請重新整理。</p>'; return; }
+        const bars = m.bars;
+        const hide = { timeScale: { visible: false } };
+        const main = mk($("c-main"), hide), sc = mk($("c-score"), hide), mac = mk($("c-macd"), hide), rsi = mk($("c-rsi"));
+        charts = [main, sc, mac, rsi];
+
+        const candle = main.addCandlestickSeries({ upColor: UP, downColor: DOWN, borderUpColor: UP, borderDownColor: DOWN, wickUpColor: UP, wickDownColor: DOWN });
+        candle.setData(bars.map((b) => ({ time: b.t, open: b.o, high: b.h, low: b.l, close: b.c })));
+        candle.priceScale().applyOptions({ scaleMargins: { top: 0.06, bottom: 0.24 } });
+        const vol = main.addHistogramSeries({ priceScaleId: "vol", priceFormat: { type: "volume" }, lastValueVisible: false, priceLineVisible: false });
+        main.priceScale("vol").applyOptions({ scaleMargins: { top: 0.8, bottom: 0 } });
+        vol.setData(bars.map((b) => ({ time: b.t, value: b.v, color: b.c >= b.o ? "rgba(220,38,38,.4)" : "rgba(5,150,105,.4)" })));
+        // VWAP 每天重設：每天一條線，避免跨日連線
+        const byDay = {};
+        bars.forEach((b) => { if (typeof b.vw === "number") (byDay[new Date(b.t * 1000).toISOString().slice(0, 10)] ||= []).push({ time: b.t, value: b.vw }); });
+        Object.values(byDay).forEach((arr) => line(main, "#334155", { lineStyle: 2 }).setData(arr));
+        line(main, "#8b5cf6").setData(pts(bars, "ma"));
+        const last = m.days[0];
+        if (last && typeof last.or_high === "number") {
+          [[last.or_high, "開盤區間高"], [last.or_low, "開盤區間低"]].forEach(([p, t]) =>
+            candle.createPriceLine({ price: p, color: "#f59e0b", lineWidth: 1, lineStyle: 1, axisLabelVisible: true, title: t }));
+        }
+
+        const sh = sc.addHistogramSeries({ priceLineVisible: false, lastValueVisible: false });
+        sh.setData(bars.map((b) => ({ time: b.t, value: b.s, color: b.s >= 3 ? UP : b.s >= 1 ? "rgba(220,38,38,.45)" : b.s <= -3 ? DOWN : b.s <= -1 ? "rgba(5,150,105,.45)" : "#cbd5e1" })));
+        sh.priceScale().applyOptions({ autoScale: false });
+        sh.applyOptions({ autoscaleInfoProvider: () => ({ priceRange: { minValue: -5, maxValue: 5 } }) });
+
+        const hh = mac.addHistogramSeries({ priceLineVisible: false, lastValueVisible: false });
+        hh.setData(bars.filter((b) => typeof b.hist === "number").map((b) => ({ time: b.t, value: b.hist, color: b.hist >= 0 ? "rgba(220,38,38,.5)" : "rgba(5,150,105,.5)" })));
+        line(mac, "#0f172a").setData(pts(bars, "dif"));
+        line(mac, "#f59e0b").setData(pts(bars, "dea"));
+
+        const rs = line(rsi, "#7c3aed", { lastValueVisible: true });
+        rs.setData(pts(bars, "rsi"));
+        rs.applyOptions({ autoscaleInfoProvider: () => ({ priceRange: { minValue: 0, maxValue: 100 } }) });
+        [[80, UP], [60, "#cbd5e1"], [40, "#cbd5e1"], [20, DOWN]].forEach(([p, c]) => rs.createPriceLine({ price: p, color: c, lineWidth: 1, lineStyle: 2, axisLabelVisible: false }));
+
+        // 四張圖同步捲動／縮放
+        let syncing = false;
+        charts.forEach((c) => c.timeScale().subscribeVisibleLogicalRangeChange((r) => {
+          if (syncing || !r) return;
+          syncing = true;
+          charts.forEach((o) => o !== c && o.timeScale().setVisibleLogicalRange(r));
+          syncing = false;
+        }));
+        setRange(m, range);
+      }
+
+      function setRange(m, n) {
+        range = n;
+        const len = m.bars.length, want = Math.min(len, n * 18);
+        charts[0] && charts[0].timeScale().setVisibleLogicalRange({ from: len - want - 0.5, to: len - 0.5 });
+        document.querySelectorAll("#ranges button").forEach((b) => b.classList.toggle("on", +b.dataset.n === n));
+      }
+
+      function show(sid) {
+        const d = report.stocks[sid] || {}, m = d.momentum15;
+        document.querySelectorAll("#picker button").forEach((b) => b.classList.toggle("on", b.dataset.sid === sid));
+        history.replaceState(null, "", `#${sid}`);
+        if (!m || !m.bars || !m.bars.length) {
+          $("view").innerHTML = `<div class="card"><div class="card-body"><p class="empty">${esc(sid)} 尚無 15 分 K 資料（Yahoo 盤中資料可能抓取失敗，或下次排程才會產生）。</p></div></div>`;
+          charts.forEach((c) => c.remove()); charts = [];
+          return;
+        }
+        $("view").innerHTML = summaryCard(sid, d, m) + chartCard() + daysCard(m);
+        $("ranges").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) setRange(m, +b.dataset.n); });
+        drawCharts(m);
+      }
+
+      async function main() {
+        try {
+          const res = await fetch("/reports/tw-semis.json", { cache: "no-store" });
+          if (res.ok) report = await res.json();
+        } catch {}
+        const sids = Object.keys((report && report.stocks) || {});
+        if (!sids.length) { $("page-meta").textContent = "尚未產生台股資料。"; return; }
+        const ready = sids.filter((s) => report.stocks[s].momentum15 && report.stocks[s].momentum15.bars);
+        $("page-meta").textContent = `更新 ${report.updatedAt || report.generated_at_tw || "—"} · ${ready.length}／${sids.length} 檔有 15 分 K` +
+          (ready.length ? "" : " · 新指標將於下次排程（07:00 或 14:00）產生");
+        $("picker").innerHTML = sids.map((s) => {
+          const m = report.stocks[s].momentum15;
+          const t = m && m.tone ? `<span class="tone ${m.tone}" style="margin-left:6px">${esc(m.state)}</span>` : "";
+          return `<button data-sid="${esc(s)}">${esc(s)} ${esc(report.stocks[s].name || "")}${t}</button>`;
+        }).join("");
+        $("picker").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) show(b.dataset.sid); });
+        const want = decodeURIComponent(location.hash.slice(1));
+        show(sids.includes(want) ? want : (ready[0] || sids[0]));
+      }
+      main();
+    </script>
+  </body>
+</html>
