@@ -2107,16 +2107,20 @@ def momentum15(bars5: pd.DataFrame, daily: pd.DataFrame | None = None) -> dict:
     last_day = dates.iloc[-1]
     idx = [i for i in range(len(b)) if dates.iloc[i] == last_day]
     events = []
+    vw_side = 0
     for i in idx[1:]:
         tm = b.index[i].strftime("%H:%M")
         if dif.iloc[i - 1] <= dea.iloc[i - 1] and dif.iloc[i] > dea.iloc[i]:
             events.append({"time": tm, "tone": "bull", "text": "MACD 黃金交叉"})
         if dif.iloc[i - 1] >= dea.iloc[i - 1] and dif.iloc[i] < dea.iloc[i]:
             events.append({"time": tm, "tone": "bear", "text": "MACD 死亡交叉"})
-        if c.iloc[i - 1] <= vwap.iloc[i - 1] and c.iloc[i] > vwap.iloc[i]:
-            events.append({"time": tm, "tone": "bull", "text": f"站回 VWAP {vwap.iloc[i]:,.1f}"})
-        if c.iloc[i - 1] >= vwap.iloc[i - 1] and c.iloc[i] < vwap.iloc[i]:
-            events.append({"time": tm, "tone": "bear", "text": f"跌破 VWAP {vwap.iloc[i]:,.1f}"})
+        # VWAP 以 ±0.1% 為緩衝帶，價格貼著 VWAP 來回時不重複報
+        side = 1 if c.iloc[i] > vwap.iloc[i] * 1.001 else -1 if c.iloc[i] < vwap.iloc[i] * 0.999 else 0
+        if side and side != vw_side:
+            if vw_side:
+                events.append({"time": tm, "tone": "bull" if side > 0 else "bear",
+                               "text": f"{'站回' if side > 0 else '跌破'} VWAP {vwap.iloc[i]:,.1f}"})
+            vw_side = side
         if c.iloc[i - 1] <= or_hi.iloc[i] < c.iloc[i]:
             events.append({"time": tm, "tone": "bull", "text": f"突破開盤區間高點 {or_hi.iloc[i]:,.1f}"})
         if c.iloc[i - 1] >= or_lo.iloc[i] > c.iloc[i]:
