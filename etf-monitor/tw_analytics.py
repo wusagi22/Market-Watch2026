@@ -2056,6 +2056,7 @@ def momentum15(bars5: pd.DataFrame, daily: pd.DataFrame | None = None) -> dict:
         return {}
     c = b["close"]
     ma20 = c.rolling(20).mean()
+    ma5, ma30 = c.rolling(5).mean(), c.rolling(30).mean()
     e12, e26 = c.ewm(span=12, adjust=False).mean(), c.ewm(span=26, adjust=False).mean()
     dif = e12 - e26
     dea = dif.ewm(span=9, adjust=False).mean()
@@ -2159,7 +2160,7 @@ def momentum15(bars5: pd.DataFrame, daily: pd.DataFrame | None = None) -> dict:
     for k, i in enumerate(range(start, len(b))):
         ts = b.index[i]
         series.append({"t": int(ts.timestamp()), "o": r(b["open"].iloc[i]), "h": r(b["high"].iloc[i]), "l": r(b["low"].iloc[i]),
-                       "c": r(c.iloc[i]), "v": int(round(b["volume"].iloc[i] / LOT)), "vw": r(vwap.iloc[i]), "ma": r(ma20.iloc[i]),
+                       "c": r(c.iloc[i]), "v": int(round(b["volume"].iloc[i] / LOT)), "vw": r(vwap.iloc[i]), "ma": r(ma20.iloc[i]), "ma5": r(ma5.iloc[i]), "ma30": r(ma30.iloc[i]),
                        "dif": r(dif.iloc[i], 3), "dea": r(dea.iloc[i], 3), "hist": r(hist.iloc[i], 3), "rsi": r(rsi.iloc[i], 1),
                        "s": scores[k]})
     return {
