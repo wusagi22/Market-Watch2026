@@ -2008,3 +2008,163 @@ def long_swing(px: pd.DataFrame, adr: pd.Series | None = None, fx: pd.Series | N
     if not validated:
         out["text"] += "（回測只驗證過台積電，其他個股僅供參考）"
     return out
+
+
+# ================================================================ 日內動能（15 分 K）
+# 由 Yahoo 5 分 K 合成 15 分 K：09:00、09:15 … 13:15 共 18 根；最後一根併入日線收盤（13:30 集合競價）。
+# 指標跨日連續計算（看盤軟體慣例）；VWAP 與開盤區間（第一根 15 分 K）每天重新起算。
+# 動能分數 = 五個面向各 ±1：VWAP 位置、MA20 位置與斜率、MACD 柱、RSI(14)、開盤區間突破。
+# 這是觀測指標，尚未回測。
+M15_KEEP_DAYS = 10
+
+
+def _bars15(bars: pd.DataFrame, daily: pd.DataFrame | None) -> pd.DataFrame:
+    bars = bars[bars["close"] > 0]
+    out = []
+    for d in sorted(set(bars.index.date)):
+        day = bars[bars.index.date == d]
+        t = day.index.strftime("%H:%M")
+        day = day[(t >= "09:00") & (t < "13:30")]
+        if len(day) < 12:
+            continue
+        g = day.resample("15min", origin="start_day").agg(
+            {"open": "first", "high": "max", "low": "min", "close": "last", "volume": "sum"}).dropna(subset=["close"])
+        ts = pd.Timestamp(d)
+        if daily is not None and ts in daily.index and len(g):
+            dc = float(daily.loc[ts, "close"])
+            i = g.index[-1]
+            g.loc[i, "close"] = dc
+            g.loc[i, "high"] = max(float(g.loc[i, "high"]), dc)
+            g.loc[i, "low"] = min(float(g.loc[i, "low"]), dc)
+        out.append(g)
+    return pd.concat(out) if out else pd.DataFrame()
+
+
+def _rsi_series(close: pd.Series, n: int = 14) -> pd.Series:
+    d = close.diff()
+    up = d.clip(lower=0).ewm(alpha=1 / n, adjust=False).mean()
+    dn = (-d.clip(upper=0)).ewm(alpha=1 / n, adjust=False).mean()
+    rs = up / dn.replace(0, np.nan)
+    return (100 - 100 / (1 + rs)).fillna(100.0)
+
+
+def momentum15(bars5: pd.DataFrame, daily: pd.DataFrame | None = None) -> dict:
+    if bars5 is None or bars5.empty:
+        return {}
+    b = _bars15(bars5, daily)
+    if len(b) < 40:
+        return {}
+    c = b["close"]
+    ma20 = c.rolling(20).mean()
+    e12, e26 = c.ewm(span=12, adjust=False).mean(), c.ewm(span=26, adjust=False).mean()
+    dif = e12 - e26
+    dea = dif.ewm(span=9, adjust=False).mean()
+    hist = dif - dea
+    rsi = _rsi_series(c, 14)
+    dates = pd.Series(b.index.date, index=b.index)
+    typ = (b["high"] + b["low"] + b["close"]) / 3
+    pv = (typ * b["volume"]).groupby(dates).cumsum()
+    vv = b["volume"].groupby(dates).cumsum()
+    vwap = (pv / vv.replace(0, np.nan)).fillna(typ)
+    first = b.groupby(dates).head(1)
+    or_hi = dates.map(dict(zip(first.index.date, first["high"])))
+    or_lo = dates.map(dict(zip(first.index.date, first["low"])))
+    slot = pd.Series(b.index.strftime("%H:%M"), index=b.index)
+    # 同時段相對量：與前 10 個交易日同一時段平均相比
+    rvol = pd.Series(np.nan, index=b.index)
+    for s, grp in b.groupby(slot):
+        avg = grp["volume"].shift(1).rolling(10, min_periods=3).mean()
+        rvol.loc[grp.index] = grp["volume"] / avg.replace(0, np.nan)
+
+    def comp(i):
+        px, vw = float(c.iloc[i]), float(vwap.iloc[i])
+        m, mp = ma20.iloc[i], ma20.iloc[i - 3] if i >= 3 else np.nan
+        h, hp = float(hist.iloc[i]), float(hist.iloc[i - 1]) if i >= 1 else 0.0
+        r = float(rsi.iloc[i])
+        sc = {
+            "vwap": 0 if abs(px / vw - 1) < 0.001 else (1 if px > vw else -1),
+            "ma20": 0 if pd.isna(m) or pd.isna(mp) else (1 if px > m and m >= mp else -1 if px < m and m <= mp else 0),
+            "macd": 1 if h > 0 and h >= hp else -1 if h < 0 and h <= hp else 0,
+            "rsi": 1 if r >= 60 else -1 if r <= 40 else 0,
+            "orb": 0 if b.index[i] == first.index[first.index.date == b.index[i].date()][0]
+            else (1 if px > or_hi.iloc[i] else -1 if px < or_lo.iloc[i] else 0),
+        }
+        return sc, sum(sc.values())
+
+    def state(s):
+        return ("強勢多頭", "bull") if s >= 3 else ("偏多", "bull") if s >= 1 else \
+               ("強勢空頭", "bear") if s <= -3 else ("偏空", "bear") if s <= -1 else ("盤整", "neutral")
+
+    keep_days = sorted(set(dates))[-M15_KEEP_DAYS:]
+    start = int(np.argmax(dates.isin(keep_days).values))
+    scores = [comp(i)[1] for i in range(start, len(b))]
+    n = len(b) - 1
+    sc, total = comp(n)
+    label, tone = state(total)
+    r = lambda x, k=2: None if x is None or pd.isna(x) else round(float(x), k)  # noqa: E731
+
+    # 最新一個交易日的轉折事件
+    last_day = dates.iloc[-1]
+    idx = [i for i in range(len(b)) if dates.iloc[i] == last_day]
+    events = []
+    for i in idx[1:]:
+        tm = b.index[i].strftime("%H:%M")
+        if dif.iloc[i - 1] <= dea.iloc[i - 1] and dif.iloc[i] > dea.iloc[i]:
+            events.append({"time": tm, "tone": "bull", "text": "MACD 黃金交叉"})
+        if dif.iloc[i - 1] >= dea.iloc[i - 1] and dif.iloc[i] < dea.iloc[i]:
+            events.append({"time": tm, "tone": "bear", "text": "MACD 死亡交叉"})
+        if c.iloc[i - 1] <= vwap.iloc[i - 1] and c.iloc[i] > vwap.iloc[i]:
+            events.append({"time": tm, "tone": "bull", "text": f"站回 VWAP {vwap.iloc[i]:,.1f}"})
+        if c.iloc[i - 1] >= vwap.iloc[i - 1] and c.iloc[i] < vwap.iloc[i]:
+            events.append({"time": tm, "tone": "bear", "text": f"跌破 VWAP {vwap.iloc[i]:,.1f}"})
+        if c.iloc[i - 1] <= or_hi.iloc[i] < c.iloc[i]:
+            events.append({"time": tm, "tone": "bull", "text": f"突破開盤區間高點 {or_hi.iloc[i]:,.1f}"})
+        if c.iloc[i - 1] >= or_lo.iloc[i] > c.iloc[i]:
+            events.append({"time": tm, "tone": "bear", "text": f"跌破開盤區間低點 {or_lo.iloc[i]:,.1f}"})
+        if rsi.iloc[i] >= 80 > rsi.iloc[i - 1]:
+            events.append({"time": tm, "tone": "neutral", "text": "RSI 進入 80 以上超買區"})
+        if rsi.iloc[i] <= 20 < rsi.iloc[i - 1]:
+            events.append({"time": tm, "tone": "neutral", "text": "RSI 進入 20 以下超賣區"})
+
+    names = {"vwap": "VWAP", "ma20": "MA20", "macd": "MACD 柱", "rsi": "RSI(14)", "orb": "開盤區間"}
+    px = float(c.iloc[n])
+    detail = {
+        "vwap": f"收 {px:,.1f} {'高於' if px >= vwap.iloc[n] else '低於'} VWAP {vwap.iloc[n]:,.1f}（{(px / vwap.iloc[n] - 1) * 100:+.2f}%）",
+        "ma20": f"MA20 {ma20.iloc[n]:,.1f}，{'上彎' if ma20.iloc[n] >= ma20.iloc[n - 3] else '下彎'}" if not pd.isna(ma20.iloc[n]) else "資料不足",
+        "macd": f"柱狀 {hist.iloc[n]:+.2f}，{'擴大' if abs(hist.iloc[n]) >= abs(hist.iloc[n - 1]) else '收斂'}",
+        "rsi": f"{rsi.iloc[n]:.0f}" + ("，超買" if rsi.iloc[n] >= 80 else "，超賣" if rsi.iloc[n] <= 20 else ""),
+        "orb": f"開盤區間 {or_lo.iloc[n]:,.1f}–{or_hi.iloc[n]:,.1f}",
+    }
+    rv_last = rvol.iloc[n]
+
+    days = []
+    for d in keep_days:
+        ii = [i for i in range(len(b)) if dates.iloc[i] == d]
+        seg = b.iloc[ii]
+        s_end = comp(ii[-1])[1]
+        days.append({
+            "date": d.isoformat(), "open": r(seg["open"].iloc[0]), "close": r(seg["close"].iloc[-1]),
+            "high": r(seg["high"].max()), "low": r(seg["low"].min()),
+            "or_high": r(or_hi.iloc[ii[0]]), "or_low": r(or_lo.iloc[ii[0]]),
+            "vwap": r(vwap.iloc[ii[-1]]), "close_vs_vwap_pct": r((seg["close"].iloc[-1] / vwap.iloc[ii[-1]] - 1) * 100),
+            "end_score": s_end, "end_state": state(s_end)[0],
+            "bull_bars": sum(1 for i in ii if comp(i)[1] >= 1), "bear_bars": sum(1 for i in ii if comp(i)[1] <= -1),
+        })
+
+    series = []
+    for k, i in enumerate(range(start, len(b))):
+        ts = b.index[i]
+        series.append({"t": int(ts.timestamp()), "o": r(b["open"].iloc[i]), "h": r(b["high"].iloc[i]), "l": r(b["low"].iloc[i]),
+                       "c": r(c.iloc[i]), "v": int(round(b["volume"].iloc[i] / LOT)), "vw": r(vwap.iloc[i]), "ma": r(ma20.iloc[i]),
+                       "dif": r(dif.iloc[i], 3), "dea": r(dea.iloc[i], 3), "hist": r(hist.iloc[i], 3), "rsi": r(rsi.iloc[i], 1),
+                       "s": scores[k]})
+    return {
+        "date": last_day.isoformat(),
+        "time": b.index[n].strftime("%H:%M"),
+        "source": "Yahoo Finance 5 分 K 合成 15 分 K（最後一根含 13:30 收盤集合競價）",
+        "close": r(px), "score": total, "state": label, "tone": tone,
+        "components": [{"key": k, "name": names[k], "score": v, "detail": detail[k]} for k, v in sc.items()],
+        "rvol": r(rv_last), "rvol_note": None if pd.isna(rv_last) else
+            ("放量" if rv_last >= 1.5 else "量縮" if rv_last <= 0.6 else "量能正常") + f"（同時段 10 日均量的 {rv_last:.1f} 倍）",
+        "events": events, "days": days[::-1], "bars": series,
+    }

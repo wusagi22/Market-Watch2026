@@ -591,7 +591,9 @@ def run(stock_ids: list[str], token: str | None, today: date | None = None, fetc
             d["compare"]["pulse"] = safe(f"{sid}/pulse", lambda: ta.chip_pulse(d["compare"], (d.get("quote") or {}).get("volume_lots")), {})
         d["cnyes_news"] = safe(f"{sid}/cnyes_news", lambda: cnyes_news(d["name"]), [])
         d["news"] = safe(f"{sid}/news", lambda: fetch_news(sid, today, token, fetcher), [])
-        d["intraday"] = safe(f"{sid}/intraday", lambda: ta.intraday(intraday_fetch(sid), px, d["chips"]), {}) if not px.empty else {}
+        bars5 = safe(f"{sid}/intraday_bars", lambda: intraday_fetch(sid), None) if not px.empty else None
+        d["intraday"] = safe(f"{sid}/intraday", lambda: ta.intraday(bars5, px, d["chips"]), {}) if bars5 is not None else {}
+        d["momentum15"] = safe(f"{sid}/momentum15", lambda: ta.momentum15(bars5, px), {}) if bars5 is not None else {}
         if d["quote"].get("outer_ratio_pct") is not None:
             d["quote"]["orderflow"] = safe(f"{sid}/orderflow", lambda: ta.orderflow_read(
                 d["quote"], d["intraday"], d["institutional"], px), {})

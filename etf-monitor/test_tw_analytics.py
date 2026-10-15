@@ -376,3 +376,33 @@ def test_stock_options_chain():
     atm = next(r for r in ch["rows"] if r["atm"])
     assert atm["call"]["close"] == 40 and atm["call"]["volume"] == 3
     assert ch["rows"][0]["put"]["close"] is None and ch["rows"][0]["put"]["settle"] == 35
+
+
+def _m15_days(paths, start="2026-09-01"):
+    ds = pd.bdate_range(start, periods=len(paths))
+    bars = pd.concat([intraday_day(str(d.date()), p) for d, p in zip(ds, paths)])
+    daily = daily_for([(str(d.date()), float(p[-1])) for d, p in zip(ds, paths)])
+    return bars, daily
+
+
+def test_momentum15_trend_day_bull():
+    flat = [[100, 100.5, 99.5, 100]] * 4
+    bars, daily = _m15_days(flat + [[100, 101, 102, 103, 104, 105]])
+    m = ta.momentum15(bars, daily)
+    assert m["date"] == "2026-09-07"
+    assert m["time"] == "13:15" and m["close"] == 105.0       # 最後一根併入日線收盤
+    assert m["tone"] == "bull" and m["score"] >= 3 and m["state"] == "強勢多頭"
+    assert {c["key"] for c in m["components"]} == {"vwap", "ma20", "macd", "rsi", "orb"}
+    assert any("突破開盤區間" in e["text"] for e in m["events"])
+    assert len(m["bars"]) == 5 * 18 and m["days"][0]["end_state"] == "強勢多頭"
+    assert m["days"][0]["bull_bars"] > m["days"][0]["bear_bars"]
+
+
+def test_momentum15_trend_day_bear_and_short_input():
+    flat = [[100, 100.5, 99.5, 100]] * 4
+    bars, daily = _m15_days(flat + [[100, 99, 98, 97, 96, 95]])
+    m = ta.momentum15(bars, daily)
+    assert m["tone"] == "bear" and m["score"] <= -3
+    assert any("跌破 VWAP" in e["text"] or "跌破開盤區間" in e["text"] for e in m["events"])
+    assert ta.momentum15(bars.iloc[:60], daily) == {}
+    assert ta.momentum15(pd.DataFrame(), daily) == {}
