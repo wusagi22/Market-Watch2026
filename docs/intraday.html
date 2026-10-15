@@ -142,7 +142,7 @@
         return `<section class="card"><div class="card-body">
           <div class="card-head"><h3>15 分 K 線</h3>
             <div class="ranges" id="ranges">${[[1, "1 日"], [3, "3 日"], [10, "10 日"]].map(([n, t]) => `<button data-n="${n}" class="${n === range ? "on" : ""}">${t}</button>`).join("")}</div></div>
-          <div class="legend"><span><b style="background:#334155"></b>當日 VWAP</span><span><b style="background:#8b5cf6"></b>MA20</span><span><b style="background:#f59e0b"></b>開盤區間高／低（最新一日）</span></div>
+          <div class="legend"><span><b style="background:#334155"></b>當日 VWAP</span><span><b style="background:#0ea5e9"></b>MA5</span><span><b style="background:#8b5cf6"></b>MA20</span><span><b style="background:#ec4899"></b>MA30</span><span><b style="background:#f59e0b"></b>開盤區間高／低（最新一日）</span></div>
           <div id="c-main"></div>
           <div class="pane-title">動能分數（每根 15 分 K，−5～+5）</div><div id="c-score"></div>
           <div class="pane-title">MACD (12, 26, 9)</div><div id="c-macd"></div>
@@ -197,7 +197,9 @@
         const byDay = {};
         bars.forEach((b) => { if (typeof b.vw === "number") (byDay[new Date(b.t * 1000).toISOString().slice(0, 10)] ||= []).push({ time: b.t, value: b.vw }); });
         Object.values(byDay).forEach((arr) => line(main, "#334155", { lineStyle: 2 }).setData(arr));
+        line(main, "#0ea5e9").setData(pts(bars, "ma5"));
         line(main, "#8b5cf6").setData(pts(bars, "ma"));
+        line(main, "#ec4899").setData(pts(bars, "ma30"));
         const last = m.days[0];
         if (last && typeof last.or_high === "number") {
           [[last.or_high, "開盤區間高"], [last.or_low, "開盤區間低"]].forEach(([p, t]) =>
