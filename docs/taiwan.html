@@ -273,7 +273,7 @@
           <button class="btn btn-ghost" id="wl-refresh" type="button">立即更新資料</button>
         </form>
         <div class="msg" id="wl-msg"></div>
-        <p class="hint" style="margin:10px 0 0">新增後會在下一次更新時抓取資料（每個交易日 22:22 自動執行，或按「立即更新資料」約 3 分鐘）。</p>
+        <p class="hint" style="margin:10px 0 0">新增後會在下一次更新時抓取資料（每天 07:00 與 14:00 自動執行，或按「立即更新資料」約 3 分鐘）。</p>
       </div></section>
 
       <div id="stocks"></div>
@@ -281,7 +281,7 @@
         <div class="card-body foot">
           <strong>資料與方法</strong><br />
           FinMind：日線、三大法人、融資融券、借券賣出、本益比、月營收、新聞、持股與發行股數、期交所期貨／選擇權未平倉；Yahoo Finance：TSM ADR 與美元/台幣。
-          每個交易日 22:22（台北／新加坡）自動更新。<br />
+          每天 07:00（開盤前，補齊前一日法人、融資與美股 ADR）與 14:00（收盤後）自動更新，台北／新加坡時間。<br />
           籌碼分布是以近 120 日每根 K 棒成交量攤入價格區間的<strong>估算</strong>，不是真實持股成本；
           moomoo 的大單/中單/小單需要逐筆成交資料，這裡以三大法人與融資代替。
           ADR 溢價＝TSM × 匯率 ÷（5 × 台股收盤）− 1，美台收盤時間不同，日間會有誤差。<br />
