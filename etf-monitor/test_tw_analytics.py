@@ -407,3 +407,14 @@ def test_momentum15_trend_day_bear_and_short_input():
     assert any("跌破 VWAP" in e["text"] or "跌破開盤區間" in e["text"] for e in m["events"])
     assert ta.momentum15(bars.iloc[:60], daily) == {}
     assert ta.momentum15(pd.DataFrame(), daily) == {}
+
+
+def test_momentum15_edges_open_close_read():
+    flat = [[100, 100.5, 99.5, 100]] * 4
+    bars, daily = _m15_days(flat + [[98, 100, 101, 102, 103]])   # 跳空開低後一路拉
+    e = ta.momentum15(bars, daily)["edges"]
+    assert e["open"]["gap_pct"] == -2.0 and e["open"]["label"] == "開低走高" and e["open"]["tone"] == "bull"
+    assert any("站在開盤 K 高點" in r for r in e["open"]["reads"])
+    assert e["close"]["tone"] in ("bull", "neutral") and e["close"]["day_pos"] >= 0.8
+    assert e["history"][0]["date"] == e["date"] and e["history"][1]["next_gap"] == -2.0
+    assert e["stats"]["next_gap_after_close"]["neutral"]["n"] >= 1

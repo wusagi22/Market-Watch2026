@@ -2172,4 +2172,164 @@ def momentum15(bars5: pd.DataFrame, daily: pd.DataFrame | None = None) -> dict:
         "rvol": r(rv_last), "rvol_note": None if pd.isna(rv_last) else
             ("放量" if rv_last >= 1.5 else "量縮" if rv_last <= 0.6 else "量能正常") + f"（同時段 10 日均量的 {rv_last:.1f} 倍）",
         "events": events, "days": days[::-1], "bars": series,
+        "edges": edge_bars(b, vwap),
+    }
+
+
+# ---------------------------------------------------------------- 開盤／收盤 15 分 K 價量解讀
+# 開盤 K：09:00–09:15；收盤 K：13:15–13:30（含收盤集合競價的價格，但 Yahoo 量不含集合競價量）。
+# 相對量：與前 10 個交易日同一根 K 的量相比（Yahoo 量只有官方約六成，只能跟自己比）。
+EDGE_RVOL_HI, EDGE_RVOL_LO = 1.5, 0.7
+
+
+def _vol_word(rv):
+    if rv is None:
+        return "量能資料不足"
+    return f"爆量（{rv:.1f} 倍）" if rv >= EDGE_RVOL_HI else f"量縮（{rv:.1f} 倍）" if rv <= EDGE_RVOL_LO else f"量能正常（{rv:.1f} 倍）"
+
+
+def edge_bars(b: pd.DataFrame, vwap: pd.Series) -> dict:
+    dates = pd.Series(b.index.date, index=b.index)
+    sess = []
+    for d in sorted(set(dates)):
+        seg = b[dates == d]
+        if len(seg) < 12:
+            continue
+        sess.append((d, seg, float(vwap[dates == d].iloc[-1])))
+    if len(sess) < 2:
+        return {}
+    rows = []
+    for k, (d, seg, vw) in enumerate(sess):
+        f, l = seg.iloc[0], seg.iloc[-1]
+        prev_close = float(sess[k - 1][1]["close"].iloc[-1]) if k else None
+        hi, lo, close = float(seg["high"].max()), float(seg["low"].min()), float(l.close)
+        fv_hist = [float(s[1]["volume"].iloc[0]) for s in sess[max(0, k - 10):k]]
+        lv_hist = [float(s[1]["volume"].iloc[-1]) for s in sess[max(0, k - 10):k]]
+        rv = lambda v, h: round(v / (sum(h) / len(h)), 2) if len(h) >= 3 and sum(h) else None  # noqa: E731
+        pos = lambda x, a, z: round((x - a) / (z - a), 2) if z > a else 0.5  # noqa: E731
+        rows.append({
+            "date": d, "prev_close": prev_close, "close": close, "day_high": hi, "day_low": lo, "vwap": vw,
+            "day_vol": float(seg["volume"].sum()),
+            "o": {"open": float(f.open), "high": float(f.high), "low": float(f.low), "close": float(f.close), "vol": float(f.volume),
+                  "gap_pct": round((float(f.open) / prev_close - 1) * 100, 2) if prev_close else None,
+                  "chg_pct": round((float(f.close) / float(f.open) - 1) * 100, 2),
+                  "close_pos": pos(float(f.close), float(f.low), float(f.high)),
+                  "rvol": rv(float(f.volume), fv_hist)},
+            "c": {"open": float(l.open), "high": float(l.high), "low": float(l.low), "close": close, "vol": float(l.volume),
+                  "chg_pct": round((close / float(l.open) - 1) * 100, 2),
+                  "close_pos": pos(close, float(l.low), float(l.high)),
+                  "day_pos": pos(close, lo, hi),
+                  "vs_vwap_pct": round((close / vw - 1) * 100, 2) if vw else None,
+                  "rvol": rv(float(l.volume), lv_hist)},
+        })
+
+    def move(op, cl):
+        """K 棒漲跌是否有意義：至少 2 個升降單位且 ≥ 0.25%，避免一檔跳動就判多空。"""
+        need = max(2 * _tick(op), op * 0.0025)
+        return 1 if cl - op >= need - 1e-9 else -1 if op - cl >= need - 1e-9 else 0
+
+    def read_open(x):
+        o, g, ch = x["o"], x["o"]["gap_pct"], x["o"]["chg_pct"]
+        g = g or 0.0
+        mv = move(o["open"], o["close"])
+        if g >= 0.3:
+            lab, tone, why = ("開高走高", "bull", "跳空後仍有買盤追價") if mv > 0 else \
+                             ("開高走低", "bear", "開高被賣，開盤追價的買盤被套") if mv < 0 else ("開高後持平", "neutral", "跳空後多空拉鋸")
+        elif g <= -0.3:
+            lab, tone, why = ("開低走高", "bull", "開低有買盤承接") if mv > 0 else \
+                             ("開低走低", "bear", "開低續殺，賣壓未止") if mv < 0 else ("開低後持平", "neutral", "開低後無明顯承接也無續殺")
+        else:
+            lab, tone, why = ("平開走高", "bull", "開盤買方主動") if mv > 0 else \
+                             ("平開走低", "bear", "開盤賣方主動") if mv < 0 else ("平開觀望", "neutral", "開盤無表態")
+        reads = [f"{'跳空開高' if g >= 0.3 else '跳空開低' if g <= -0.3 else '平盤附近開出'} {g:+.2f}%，第一根 15 分 K {ch:+.2f}%（{o['open']:,.1f} → {o['close']:,.1f}）",
+                 f"收在這根 K 的{'高檔' if o['close_pos'] >= 0.7 else '低檔' if o['close_pos'] <= 0.3 else '中段'}（{o['close_pos'] * 100:.0f}%），{why}",
+                 f"開盤 K 成交 {_vol_word(o['rvol'])}；占全日盤中量 {o['vol'] / x['day_vol'] * 100:.0f}%"]
+        if o["rvol"] is not None and o["rvol"] <= EDGE_RVOL_LO and tone != "neutral":
+            reads.append("量縮，開盤方向的可信度低")
+        elif o["rvol"] is not None and o["rvol"] >= EDGE_RVOL_HI and tone != "neutral":
+            reads.append(f"放量確認：{'買方' if tone == 'bull' else '賣方'}在開盤積極表態")
+        # 全天是否延續
+        if x["close"] > o["high"]:
+            follow, ft = f"收盤 {x['close']:,.1f} 站在開盤 K 高點 {o['high']:,.1f} 之上，開盤後買方延續", "bull"
+        elif x["close"] < o["low"]:
+            follow, ft = f"收盤 {x['close']:,.1f} 跌破開盤 K 低點 {o['low']:,.1f}，開盤後賣方延續", "bear"
+        else:
+            follow, ft = f"收盤 {x['close']:,.1f} 仍在開盤 K 區間 {o['low']:,.1f}–{o['high']:,.1f} 內，全天沒有脫離開盤區間（盤整）", "neutral"
+        reads.append(follow)
+        if x["prev_close"] and g <= -0.3 and x["day_high"] >= x["prev_close"]:
+            reads.append("盤中回補跳空缺口")
+        elif x["prev_close"] and g >= 0.3 and x["day_low"] <= x["prev_close"]:
+            reads.append("盤中回補跳空缺口（開高的漲幅全吐）")
+        elif x["prev_close"] and abs(g) >= 0.3:
+            reads.append(f"缺口未回補（前一日收盤 {x['prev_close']:,.1f}）")
+        return {"label": lab, "tone": tone, "follow_tone": ft, "reads": reads}
+
+    def read_close(x):
+        c, ch, rv = x["c"], x["c"]["chg_pct"], x["c"]["rvol"]
+        heavy = rv is not None and rv >= 1.2
+        mv = move(c["open"], c["close"])
+        if mv > 0:
+            lab, tone, why = ("尾盤放量拉抬", "bull", "有人願意加碼留倉過夜") if heavy else ("尾盤小幅拉抬", "bull", "尾盤偏多但量不大")
+        elif mv < 0:
+            lab, tone, why = ("尾盤放量調節", "bear", "有人不願抱股過夜") if heavy else ("尾盤走弱", "bear", "尾盤偏空但量不大")
+        else:
+            lab, tone, why = ("量大價平，多空換手", "neutral", "尾盤成交大但價格沒動") if rv is not None and rv >= EDGE_RVOL_HI \
+                else ("尾盤持平", "neutral", "尾盤漲跌不到 2 檔，沒有表態")
+        reads = [f"最後一根 15 分 K {ch:+.2f}%（{c['open']:,.1f} → {c['close']:,.1f}，含收盤集合競價），{why}",
+                 f"收盤 K 成交 {_vol_word(rv)}（不含集合競價量）",
+                 f"收在全日區間的{'高檔' if c['day_pos'] >= 0.8 else '低檔' if c['day_pos'] <= 0.2 else '中段'}（{c['day_pos'] * 100:.0f}%，{x['day_low']:,.1f}–{x['day_high']:,.1f}）",
+                 f"收盤{'高於' if (c['vs_vwap_pct'] or 0) >= 0 else '低於'}當日 VWAP {x['vwap']:,.1f}（{c['vs_vwap_pct']:+.2f}%）："
+                 + ("當天進場者平均是賺的" if (c['vs_vwap_pct'] or 0) >= 0.1 else "當天進場者平均是賠的" if (c['vs_vwap_pct'] or 0) <= -0.1 else "與當天平均成本打平")]
+        if c["day_pos"] >= 0.8 and tone == "bull":
+            reads.append("收在高點附近且尾盤有買盤：隔日開盤通常較有支撐")
+        elif c["day_pos"] <= 0.2 and tone == "bear":
+            reads.append("收在低點附近且尾盤有賣壓：隔日開盤通常承壓")
+        return {"label": lab, "tone": tone, "reads": reads}
+
+    def combo(ro, rc):
+        a, z = ro["tone"], rc["tone"]
+        if a == "bull" and z == "bull":
+            return "開收同向偏多：開盤買方表態、尾盤再加碼，買盤一路主導", "bull"
+        if a == "bear" and z == "bear":
+            return "開收同向偏空：開盤賣壓、尾盤續調節，賣方一路主導", "bear"
+        if a == "bull" and z == "bear":
+            return "開盤承接、尾盤轉弱：開盤的買盤沒有撐到收盤", "bear"
+        if a == "bear" and z == "bull":
+            return "開盤被賣、尾盤拉回：低檔有買盤，賣壓可能告一段落", "bull"
+        if a == "bull":
+            return "開盤偏多、尾盤無表態：等下一個交易日確認", "neutral"
+        if a == "bear":
+            return "開盤偏空、尾盤無表態：等下一個交易日確認", "neutral"
+        if z != "neutral":
+            return ("開盤無表態、尾盤偏多" if z == "bull" else "開盤無表態、尾盤偏空"), z
+        return "開收都沒有表態：盤整", "neutral"
+
+    reads = [(read_open(x), read_close(x)) for x in rows]
+    # 歷史對照：近 60 日內，收盤 K 偏多／偏空後的隔日開盤跳空，與開盤 K 偏多／偏空後當天收盤相對開盤 K 收盤
+    def avg(xs):
+        return {"n": len(xs), "avg_pct": round(sum(xs) / len(xs), 2) if xs else None,
+                "up_pct": round(sum(1 for v in xs if v > 0) / len(xs) * 100) if xs else None}
+    nxt = {"bull": [], "bear": [], "neutral": []}
+    rest = {"bull": [], "bear": [], "neutral": []}
+    for k, (x, (ro, rc)) in enumerate(zip(rows, reads)):
+        if k + 1 < len(rows) and rows[k + 1]["o"]["gap_pct"] is not None:
+            nxt[rc["tone"]].append(rows[k + 1]["o"]["gap_pct"])
+        if k:   # 第一天沒有前一日收盤，開盤判讀不完整
+            rest[ro["tone"]].append((x["close"] / x["o"]["close"] - 1) * 100)
+    x, (ro, rc) = rows[-1], reads[-1]
+    cl, ct = combo(ro, rc)
+    r2 = lambda v: None if v is None else round(v, 2)  # noqa: E731
+    return {
+        "date": x["date"].isoformat(),
+        "open": {**{k: r2(v) if isinstance(v, float) else v for k, v in x["o"].items()}, "vol": int(round(x["o"]["vol"] / LOT)), **ro},
+        "close": {**{k: r2(v) if isinstance(v, float) else v for k, v in x["c"].items()}, "vol": int(round(x["c"]["vol"] / LOT)), **rc},
+        "combo": cl, "combo_tone": ct,
+        "stats": {"days": len(rows),
+                  "next_gap_after_close": {k: avg(v) for k, v in nxt.items()},
+                  "rest_of_day_after_open": {k: avg(v) for k, v in rest.items()}},
+        "history": [{"date": y["date"].isoformat(), "gap": y["o"]["gap_pct"], "o_chg": y["o"]["chg_pct"], "o_rvol": y["o"]["rvol"],
+                     "o_label": a["label"], "o_tone": a["tone"], "c_chg": y["c"]["chg_pct"], "c_rvol": y["c"]["rvol"],
+                     "c_label": z["label"], "c_tone": z["tone"],
+                     "next_gap": rows[k + 1]["o"]["gap_pct"] if k + 1 < len(rows) else None}
+                    for k, (y, (a, z)) in list(enumerate(zip(rows, reads)))[-M15_KEEP_DAYS:]][::-1],
     }
