@@ -76,6 +76,9 @@ code{font-family:var(--mono);font-size:.9em}
 .why li::before{content:"✓";color:var(--c-bopb);font-weight:700;margin-right:8px}
 .why li.x::before{content:"!";color:var(--c-h)}
 .dc .meta{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted)}
+.histbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;padding:10px 14px;border-radius:8px;background:#facc15;color:#1c1917;font-size:.88rem;font-weight:600;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.histbar[hidden]{display:none}
+.histbar button{flex:none;border:0;border-radius:999px;padding:6px 14px;background:#1c1917;color:#fff;font:inherit;font-size:.82rem;cursor:pointer}
 .badge{display:block;text-align:center;font-size:1.6rem;font-weight:700;letter-spacing:.06em;padding:6px;border-radius:6px;margin:6px 0 8px}
 .b-long{background:var(--up);color:#fff} .b-short{background:var(--down);color:#062712} .b-wait{background:var(--line);color:var(--muted)}
 .b-prep-long{background:transparent;color:var(--up);border:2px solid var(--up)} .b-prep-short{background:transparent;color:var(--down);border:2px solid var(--down)}
@@ -124,10 +127,11 @@ tbody tr{cursor:pointer} tbody tr:hover{background:var(--bg)} tbody tr.sel{backg
     <div class="lg" id="lg3"></div>
     <div id="chart"></div>
   </div>
-  <p class="hint">移動游標看每根 K 棒當時的判讀；點一下 K 棒把下方摘要固定在那一根（並畫出它的 Entry / SL / TP）。預設顯示最新一根。</p>
+  <p class="hint">移動游標看每根 K 棒當時的判讀（手機上只更新圖上讀數）；點一下 K 棒把下方摘要固定在那一根（並畫出它的 Entry / SL / TP），黃色提示條按「回到最新」即可回到最新一根。預設顯示最新一根。</p>
 
   <section class="cards" id="cards" aria-label="型態說明"></section>
 
+  <div class="histbar" id="histbar" hidden><span id="histtxt"></span><button type="button" id="tolatest">回到最新</button></div>
   <section class="sum" aria-label="本筆交易摘要">
     <div class="panel"><h2>這筆交易的關鍵條件<span class="mu" id="sumdate"></span></h2><ul class="ck" id="ck"></ul></div>
     <div class="panel"><h2>Entry / Stop / Target</h2><div class="order" id="order"></div></div>
@@ -247,7 +251,8 @@ function build(){
     document.getElementById("lg2").style.top=(h[0]+6)+"px"; document.getElementById("lg3").style.top=(h[0]+h[1]+6)+"px"; };
   place(); new ResizeObserver(()=>requestAnimationFrame(place)).observe(el);
   const idxOf = t => byT[typeof t==="string"?t:`${t.year}-${String(t.month).padStart(2,"0")}-${String(t.day).padStart(2,"0")}`];
-  chart.subscribeCrosshairMove(p=>{ const i=p&&p.time?idxOf(p.time):undefined; const j=i??pinned??B.length-1; legend(j); summary(j); });
+  // 手機上手指碰到圖表就會出現十字線，不讓它改掉下方摘要；只有「點一下」才固定到那一根
+  chart.subscribeCrosshairMove(p=>{ const i=p&&p.time?idxOf(p.time):undefined; legend(i??pinned??B.length-1); if(!TOUCH) summary(i??pinned??B.length-1); });
   chart.subscribeClick(p=>{ if(!p||!p.time) return; pinned=idxOf(p.time); summary(pinned); planLines(pinned); });
 }
 
@@ -299,8 +304,14 @@ function planLines(i){
 
 /* ---------- 摘要（對應圖下方四塊） ---------- */
 const ACT = {LONG:["LONG","b-long"],SHORT:["SHORT","b-short"],PREP_LONG:["準備做多","b-prep-long"],PREP_SHORT:["準備做空","b-prep-short"],WAIT:["WAIT","b-wait"]};
+const TOUCH = window.matchMedia && matchMedia("(hover: none)").matches;
+function toLatest(){ pinned=null; chart&&chart.clearCrosshairPosition&&chart.clearCrosshairPosition(); legend(B.length-1); summary(B.length-1); planLines(B.length-1);
+  document.querySelectorAll("#rows tr").forEach(x=>x.classList.remove("sel")); }
 function summary(i){
   const L=DATA.ladders&&DATA.ladders[i], b=B[i];
+  const old=i!==B.length-1, hb=document.getElementById("histbar");
+  hb.hidden=!old;
+  if(old) document.getElementById("histtxt").textContent=`目前顯示 ${b.t} 的歷史判讀（最新是 ${B[B.length-1].t}）`;
   document.getElementById("sumdate").textContent=`｜${b.t}${i===B.length-1?"（最新）":""}`;
   if(!L){ document.getElementById("ck").innerHTML='<li class="z"><b>·</b>這檔的決策資料尚未產生</li>'; return; }
   const a=L.d.action, st=L.st;
@@ -327,7 +338,7 @@ function summary(i){
                              : [[L.d.why,""],...okSteps.map(x=>[x,""])];
   document.getElementById("why").innerHTML=reasons.slice(0,6).map(([t,c])=>`<li class="${c}">${t}</li>`).join("");
   // 4. 決策卡
-  document.getElementById("dcdate").textContent=b.t;
+  document.getElementById("dcdate").textContent=`${b.t}${old?"（歷史）":"（最新）"}`;
   document.getElementById("dctick").textContent=`${DATA.ticker} 日K`;
   const bd=document.getElementById("badge"); bd.textContent=ACT[a][0]; bd.className="badge "+ACT[a][1];
   document.getElementById("conf").textContent=L.sc==="—"?"條件：不適用":`條件符合：${L.sc}`;
@@ -335,7 +346,7 @@ function summary(i){
     ? (long?`注意：若跌破 ${f(L.p.stop)}，多頭結構失敗，重新評估。`:`注意：若突破 ${f(L.p.stop)}，空頭結構失敗，重新評估。`)
     : "沒有計畫單；等條件改善再看。";
   // 決策流程、對照表、型態卡高亮
-  document.getElementById("flowdate").textContent=`｜${b.t}`;
+  document.getElementById("flowdate").textContent=`｜${b.t}${old?"（歷史）":"（最新）"}`;
   document.getElementById("flow").innerHTML=DATA.ladder_q.map((q,k)=>`<li class="st-${st[k][1]}"><span class="dot"></span><span class="q">${q}</span><span class="a">${st[k][0]}</span></li>`).join("");
   document.querySelectorAll("#pb tr").forEach(tr=>tr.classList.toggle("hit",L.rw.includes(tr.dataset.k)));
   const hitK=new Set(L.rw.map(r=>({h1:"h",h2:"h",db:"dbdt",dt:"dbdt",wedge:"wedge",bopb:"bopb",mtr:"mtr",mtr_wait:"mtr"})[r]).filter(Boolean));
@@ -390,6 +401,7 @@ function load(id){
 }
 
 cards(); chips();
+document.getElementById("tolatest").addEventListener("click",toLatest);
 const want=()=>decodeURIComponent(location.hash.slice(1));
 fetch("/reports/pa-demo-index.json",{cache:"no-store"}).then(r=>r.ok?r.json():{stocks:[{id:"2330",name:"台積電"}]})
   .catch(()=>({stocks:[{id:"2330",name:"台積電"}]}))
