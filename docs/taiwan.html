@@ -220,6 +220,7 @@
       .fibs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; font-size: .76rem; font-variant-numeric: tabular-nums; }
       .fibs span { background: #f1f5f9; border-radius: 6px; padding: 2px 8px; color: #475569; }
       .fibs span.hit { background: #fff7ed; color: #c2410c; font-weight: 700; }
+      tr.hit td { background: #fff7ed; font-weight: 700; }
       .empty { color: var(--muted); font-size: 0.88rem; padding: 12px 0; }
       .foot { color: var(--muted); font-size: 0.8rem; line-height: 1.7; }
       .to-top {
@@ -560,6 +561,40 @@
           <div class="card-head"><h3>K 線</h3>${tabs(`k-${sid}`, [["daily", "日K"], ["weekly", "週K"], ["monthly", "月K"]], "daily")}</div>
           <div class="kchart" id="kchart-${sid}"></div>
           <div class="legend" id="klegend-${sid}"><span><i style="background:#f59e0b"></i>MA5</span><span><i style="background:#8b5cf6"></i>MA20</span><span><i style="background:#0ea5e9"></i>MA60</span></div>
+        </div></section>`;
+      }
+
+      function fswCard(w) {
+        if (!w || !w.tier) return "";
+        const pre = w.mode === "pre_open";
+        const head = pre ? `${esc(w.target_date)} 盤前預警` : `${esc(w.target_date)} 預警 vs 實際`;
+        const st = (w.stats || {})[w.tier_key] || {};
+        const border = w.tone === "bear" ? "#fecaca" : w.tone === "bull" ? "#a7f3d0" : "var(--line)";
+        const actual = pre ? "" : `<div class="tile"><div class="k">實際外資（收盤後）</div><div class="v ${tone(w.actual_bn)}">${num(w.actual_bn, 0)} 億</div>
+            <div class="s">${num(w.actual_lots)} 張｜z ${num(w.actual_z, 2)}</div></div>`;
+        const tiers = [["high", "高"], ["mid", "中"], ["low", "低"], ["buy", "偏買"]].map(([k, lab]) => { const x = (w.stats || {})[k] || {};
+          return `<tr class="${k === w.tier_key ? "hit" : ""}"><td>${lab}</td><td>${plain(x.share_pct, 0)}%</td><td>${plain(x.big_sell_pct, 0)}%</td><td>${plain(x.oos_big_sell_pct, 0)}%</td>
+            <td class="${tone(x.avg_flow_bn)}">${num(x.avg_flow_bn, 0)}</td><td class="${tone(-x.avg_fx_pct)}">${x.avg_fx_pct > 0 ? "貶" : "升"} ${plain(Math.abs(x.avg_fx_pct), 2)}%</td></tr>`; }).join("");
+        const hist = (w.history || []).map((h) => `<tr><td>${esc(h.date.slice(5))}</td><td class="${tone(h.tsm_pct)}">${num(h.tsm_pct, 2, "%")}</td><td class="${tone(-h.dxy_pct)}">${num(h.dxy_pct, 2, "%")}</td>
+          <td><span class="tone ${h.tone}">${esc(h.tier)}</span></td><td class="${tone(h.actual_bn)}">${num(h.actual_bn, 0)}</td></tr>`).join("");
+        return `<section class="card" style="border-color:${border}"><div class="card-body">
+          <div class="card-head"><h3>🌙 外資賣壓預警：${head}</h3><span class="meta">依美股 ${esc(w.us_date)} 收盤｜前一晚美元指數＋TSM＋前一日外資</span></div>
+          <div class="tiles">
+            <div class="tile"><div class="k">預警等級</div><div class="v"><span class="tone ${w.tone}" style="font-size:1rem">${esc(w.tier)}</span></div>
+              <div class="s">歷史 ${plain(st.big_sell_pct, 0)}% 為外資大賣日（平常 ${plain(w.base_big_sell_pct, 0)}%）</div></div>
+            <div class="tile"><div class="k">預估外資買賣超</div><div class="v ${tone(w.pred_bn)}">${num(w.pred_bn, 0)} 億</div><div class="s">z ${num(w.pred_z, 2)}（60 日波動 ${plain(w.sd_bn, 0)} 億）</div></div>
+            ${actual}
+            <div class="tile"><div class="k">TSM ${w.us_sessions > 1 ? `（${w.us_sessions} 日累計）` : "昨夜"}</div><div class="v ${tone(w.tsm_pct)}">${num(w.tsm_pct, 2, "%")}</div><div class="s">美元指數 ${num(w.dxy_pct, 2, "%")}</div></div>
+          </div>
+          <ul style="margin:12px 0 0;padding-left:18px;font-size:.86rem;line-height:1.7">${(w.reads || []).map((r) => `<li>${esc(r)}</li>`).join("")}</ul>
+          <div class="grid2" style="margin-top:14px;gap:14px">
+            <div><h4 style="margin:0 0 6px;font-size:.9rem">各等級回測（2021/10–2026/10，證交所 T86）</h4>
+              <div class="table-scroll"><table class="matrix"><thead><tr><th>等級</th><th>天數占比</th><th>外資大賣</th><th>樣本外</th><th>外資平均(億)</th><th>台幣</th></tr></thead><tbody>${tiers}</tbody></table></div>
+              <p class="hint" style="margin:6px 0 0">外資大賣＝當日賣超落在最大 10%。樣本外＝用前四年係數預測最後一年（該年基準 16%）。</p></div>
+            <div><h4 style="margin:0 0 6px;font-size:.9rem">近 10 日預警 vs 實際</h4>
+              <div class="table-scroll"><table><thead><tr><th>日期</th><th>TSM</th><th>美元指數</th><th>預警</th><th>實際(億)</th></tr></thead><tbody>${hist}</tbody></table></div></div>
+          </div>
+          <p class="hint" style="margin:10px 0 0">每天 07:00 更新為當天盤前預警；14:00 更新後改為對照當天實際。統計上的傾向，不是買賣建議。</p>
         </div></section>`;
       }
 
@@ -944,7 +979,7 @@
       }
 
       function renderStock(sid, d) {
-        return `${heroCard(sid, d)}${quoteCard(d.quote)}${analysisCard(d.analysis)}${compareCard(d.compare)}${turnoverFutoptCard(d.turnover, d.futopt, d.structure)}${longSwingCard(d.long_swing)}${macdRsiCard(d.macd_rsi)}${klineCard(sid)}${intradayCard(sid, d.intraday)}
+        return `${heroCard(sid, d)}${fswCard(d.foreign_warning)}${quoteCard(d.quote)}${analysisCard(d.analysis)}${compareCard(d.compare)}${turnoverFutoptCard(d.turnover, d.futopt, d.structure)}${longSwingCard(d.long_swing)}${macdRsiCard(d.macd_rsi)}${klineCard(sid)}${intradayCard(sid, d.intraday)}
           <div class="grid2">${indicatorCard(d.indicators)}${chipsCard(d.chips)}</div>
           <div class="grid2">${flowsCard(sid, d.flows)}${instCard(d.institutional)}</div>
           <div class="grid2">${marginCard(d.margin)}${shortCard(d)}</div>
