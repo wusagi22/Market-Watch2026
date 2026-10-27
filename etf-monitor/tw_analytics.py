@@ -2333,3 +2333,121 @@ def edge_bars(b: pd.DataFrame, vwap: pd.Series) -> dict:
                      "next_gap": rows[k + 1]["o"]["gap_pct"] if k + 1 < len(rows) else None}
                     for k, (y, (a, z)) in list(enumerate(zip(rows, reads)))[-M15_KEEP_DAYS:]][::-1],
     }
+
+
+# ================================================================ 盤前外資賣壓預警（2330）
+# 用前一晚美股收盤後已知的資訊，預估今天台積電外資買賣超：
+#   z_今日 = −0.102 + 0.227×TSM 昨夜漲跌% − 0.297×美元指數昨夜漲跌% + 0.227×z_昨日
+# z = 外資買賣超（億元）÷ 過去 60 日外資買賣超的標準差（不減均值）。
+# 回測 2021/10–2026/10 共 1,171 日（證交所 T86）：預估 z ≤ −1.0 的日子 44% 是外資大賣日（基準 10%），
+# 樣本外（最後一年，用前四年係數）同樣 44%（基準 16%）。
+FSW_COEF = (-0.102, 0.227, -0.297, 0.227)
+FSW_TIERS = ((-1.0, "high", "高", "bear"), (-0.5, "mid", "中", "bear"), (0.3, "low", "低", "neutral"), (99, "buy", "偏買", "bull"))
+FSW_STATS = {   # 全期回測（1,171 日）／樣本外最後一年（242 日）
+    "high": {"share_pct": 9.1, "big_sell_pct": 43.9, "avg_flow_bn": -165.3, "avg_fx_pct": 0.184, "avg_ret_pct": -1.59, "oos_big_sell_pct": 44.4, "oos_avg_flow_bn": -308.1},
+    "mid": {"share_pct": 16.5, "big_sell_pct": 16.6, "avg_flow_bn": -80.2, "avg_fx_pct": 0.14, "avg_ret_pct": -0.78, "oos_big_sell_pct": 25.7, "oos_avg_flow_bn": -222.6},
+    "low": {"share_pct": 49.4, "big_sell_pct": 6.0, "avg_flow_bn": -9.6, "avg_fx_pct": 0.016, "avg_ret_pct": 0.21, "oos_big_sell_pct": 14.8, "oos_avg_flow_bn": -70.8},
+    "buy": {"share_pct": 24.9, "big_sell_pct": 1.4, "avg_flow_bn": 54.6, "avg_fx_pct": -0.137, "avg_ret_pct": 1.23, "oos_big_sell_pct": 2.8, "oos_avg_flow_bn": 20.4},
+}
+FSW_BASE_BIG_SELL_PCT = 10.1
+
+
+def _fsw_tier(z):
+    for thr, key, lab, tone in FSW_TIERS:
+        if z <= thr:
+            return key, lab, tone
+    return FSW_TIERS[-1][1:]
+
+
+def foreign_sell_warning(px: pd.DataFrame, inst_days: list[dict], tsm: pd.Series, dxy: pd.Series) -> dict:
+    """px：日線（close）；inst_days：inst_by_day 輸出（外資，張）；tsm、dxy：美股日收盤序列。"""
+    if px is None or px.empty or not inst_days or tsm is None or dxy is None or len(tsm) < 3 or len(dxy) < 3:
+        return {}
+    f = pd.Series({pd.Timestamp(r["date"]): float(r["foreign"]) for r in inst_days}).sort_index()
+    close = px["close"].reindex(f.index).ffill()
+    f_bn = (f * close / 1e5).dropna()                       # 張 × 股價 × 1000 ÷ 1 億
+    sd = f_bn.rolling(60, min_periods=40).std().shift(1)
+    z = (f_bn / sd).dropna()
+    if len(z) < 5:
+        return {}
+    tsm = tsm.dropna().sort_index(); dxy = dxy.dropna().sort_index()
+    dxy_a = dxy.reindex(dxy.index.union(tsm.index)).ffill().reindex(tsm.index)
+    tsm_chg = tsm.pct_change() * 100     # 只用來取美股交易日索引
+
+    def us_before(t):
+        """台股日 t 開盤前最後一個美股收盤日（嚴格早於 t）。"""
+        i = tsm_chg.index.searchsorted(t) - 1
+        return tsm_chg.index[i] if i >= 0 else None
+
+    def predict(u, u0, zp):
+        """u：台股日開盤前最後一個美股收盤；u0：前一個台股日開盤前最後一個美股收盤。
+        台股連假時，累計這段期間 TSM 與美元指數的變動（平常就是一天）。"""
+        a, b1, b2, b3 = FSW_COEF
+        if u0 is None or u0 >= u:
+            i = tsm.index.get_loc(u)
+            if i == 0:
+                return None
+            u0 = tsm.index[i - 1]
+        tc = (float(tsm.loc[u]) / float(tsm.loc[u0]) - 1) * 100
+        dc = (float(dxy_a.loc[u]) / float(dxy_a.loc[u0]) - 1) * 100
+        if np.isnan(tc) or np.isnan(dc):
+            return None
+        return a + b1 * tc + b2 * dc + b3 * zp, tc, dc, tsm.index.get_loc(u) - tsm.index.get_loc(u0)
+
+    # 最近 10 個台股日的回放（預估 vs 實際）
+    hist = []
+    zs = z.index
+    for k in range(max(1, len(zs) - 10), len(zs)):
+        t, tp = zs[k], zs[k - 1]
+        u = us_before(t)
+        if u is None or u < tp:
+            continue
+        p = predict(u, us_before(tp), float(z.iloc[k - 1]))
+        if not p:
+            continue
+        key, lab, tone = _fsw_tier(p[0])
+        hist.append({"date": t.strftime("%Y-%m-%d"), "us_date": u.strftime("%Y-%m-%d"), "tsm_pct": round(p[1], 2), "dxy_pct": round(p[2], 2),
+                     "pred_z": round(p[0], 2), "tier": lab, "tone": tone, "actual_bn": round(float(f_bn.loc[t]), 1),
+                     "actual_lots": int(f.loc[t]), "actual_z": round(float(z.iloc[k]), 2)})
+
+    u = tsm_chg.index[-1]
+    t_last = zs[-1]
+    if u >= t_last:      # 美股收盤在最後一個台股日之後 → 盤前預警
+        mode = "pre_open"
+        target = u + pd.offsets.BDay(1)
+        while target <= t_last:
+            target += pd.offsets.BDay(1)
+        zp, prev_day = float(z.iloc[-1]), t_last
+    else:                # 台股已收盤，回報今天的預估與實際
+        mode = "settled"
+        target = t_last
+        zp, prev_day = float(z.iloc[-2]), zs[-2]
+        u = us_before(t_last)
+    p = predict(u, us_before(prev_day), zp)
+    if not p:
+        return {}
+    pz, tc, dc, n_us = p
+    when = "昨夜" if n_us <= 1 else f"台股休市期間 {n_us} 個美股交易日累計"
+    key, lab, tone = _fsw_tier(pz)
+    sd_now = float(sd.dropna().iloc[-1]) if mode == "pre_open" else float(sd.loc[t_last])
+    a, b1, b2, b3 = FSW_COEF
+    contrib = {"TSM": round(b1 * tc, 2), "美元指數": round(b2 * dc, 2), "昨日外資": round(b3 * zp, 2), "常數": a}
+    reads = [
+        f"TSM {when}（美股至 {u:%m/%d}）{tc:+.2f}%：{'拉高' if b1 * tc > 0 else '壓低'}預估 {abs(b1 * tc):.2f}",
+        f"美元指數{when} {dc:+.2f}%：{'美元走強，' if dc > 0 else '美元走弱，'}{'壓低' if b2 * dc < 0 else '拉高'}預估 {abs(b2 * dc):.2f}",
+        f"前一交易日（{prev_day:%m/%d}）外資 {float(f.loc[prev_day]):+,.0f} 張（{float(f_bn.loc[prev_day]):+,.0f} 億，z {zp:+.2f}）：賣超通常延續一天",
+    ]
+    st = FSW_STATS[key]
+    reads.append(f"歷史上落在「{lab}」的日子：{st['big_sell_pct']:.0f}% 出現外資大賣（平常 {FSW_BASE_BIG_SELL_PCT:.0f}%），"
+                 f"外資平均 {st['avg_flow_bn']:+.0f} 億、台幣平均{'貶' if st['avg_fx_pct'] > 0 else '升'} {abs(st['avg_fx_pct']):.2f}%")
+    out = {
+        "mode": mode, "target_date": target.strftime("%Y-%m-%d"), "us_date": u.strftime("%Y-%m-%d"),
+        "tsm_pct": round(tc, 2), "dxy_pct": round(dc, 2), "us_sessions": int(n_us),
+        "prev_date": prev_day.strftime("%Y-%m-%d"), "prev_lots": int(f.loc[prev_day]), "prev_bn": round(float(f_bn.loc[prev_day]), 1), "prev_z": round(zp, 2),
+        "pred_z": round(pz, 2), "pred_bn": round(pz * sd_now, 0), "sd_bn": round(sd_now, 1),
+        "tier_key": key, "tier": lab, "tone": tone, "contrib": contrib, "reads": reads,
+        "stats": FSW_STATS, "base_big_sell_pct": FSW_BASE_BIG_SELL_PCT, "history": hist[::-1],
+    }
+    if mode == "settled":
+        out["actual_lots"] = int(f.loc[t_last]); out["actual_bn"] = round(float(f_bn.loc[t_last]), 1); out["actual_z"] = round(float(z.iloc[-1]), 2)
+    return out
