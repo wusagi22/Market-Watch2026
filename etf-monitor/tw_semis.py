@@ -533,6 +533,10 @@ def run(stock_ids: list[str], token: str | None, today: date | None = None, fetc
             fx_s = safe(f"{sid}/fx", lambda: yahoo("TWD=X"), None)
             if adr_s is not None and fx_s is not None:
                 d["adr"] = safe(f"{sid}/adr", lambda: {"symbol": sym, **ta.adr_premium(px["close"], adr_s, fx_s, adr_ratio)}, {})
+        if sid == "2330" and adr_s is not None and not px.empty:
+            dxy_s = safe(f"{sid}/dxy", lambda: yahoo("DX-Y.NYB"), None)
+            d["foreign_warning"] = safe(f"{sid}/foreign_warning", lambda: ta.foreign_sell_warning(
+                px, inst_by_day(inst_rows), adr_s, dxy_s), {}) if dxy_s is not None else {}
         d["profile"] = safe(f"{sid}/profile", lambda: cnyes_profile(sid), {})
         cq = safe(f"{sid}/cnyes_quote", lambda: cnyes_quote(sid), {})
         d["quote"] = safe(f"{sid}/quote", lambda: ta.quote_detail(price_rows, px, fin_rows, bs_rows, d["valuation"], cq), {}) if not px.empty else {}

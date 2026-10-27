@@ -153,6 +153,7 @@ def test_run():
     for k in ("kline", "indicators", "chips", "flows", "short", "valuation", "adr", "news", "analysis", "intraday",
               "profile", "quote", "compare", "cnyes_news", "macd_rsi", "long_swing", "momentum15"):
         assert s[k], k
+    assert isinstance(s["foreign_warning"], dict)   # 假資料只有 30 日外資，不足 40 日 → 空
     assert len(s["kline"]["daily"]) == 130 and s["kline"]["monthly"]
     assert 0 <= s["chips"]["profit_ratio_pct"] <= 100
     assert s["short"]["sbl_short"] == 20_000 + 29 * 500   # 股 → 張

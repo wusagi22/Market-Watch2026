@@ -418,3 +418,38 @@ def test_momentum15_edges_open_close_read():
     assert e["close"]["tone"] in ("bull", "neutral") and e["close"]["day_pos"] >= 0.8
     assert e["history"][0]["date"] == e["date"] and e["history"][1]["next_gap"] == -2.0
     assert e["stats"]["next_gap_after_close"]["neutral"]["n"] >= 1
+
+
+def _fsw_inputs(last_tsm_pct, last_dxy_pct, n=120):
+    idx = pd.bdate_range("2026-04-01", periods=n)
+    px = pd.DataFrame({"close": 1000.0, "open": 1000.0, "high": 1000.0, "low": 1000.0, "volume": 3e7}, index=idx)
+    rng = np.random.default_rng(3)
+    days = [{"date": str(d.date()), "foreign": int(v)} for d, v in zip(idx, rng.normal(0, 5000, n))]
+    us = idx  # 美股日與台股日相同；最後一個美股收盤與最後一個台股日同日 → 盤前模式
+    tsm = pd.Series(100.0, index=us); tsm.iloc[-1] = 100 * (1 + last_tsm_pct / 100)
+    dxy = pd.Series(100.0, index=us); dxy.iloc[-1] = 100 * (1 + last_dxy_pct / 100)
+    return px, days, tsm, dxy
+
+
+def test_foreign_sell_warning_pre_open_high_and_buy():
+    px, days, tsm, dxy = _fsw_inputs(-4.0, 0.6)
+    w = ta.foreign_sell_warning(px, days, tsm, dxy)
+    assert w["mode"] == "pre_open" and w["target_date"] > w["prev_date"]
+    assert w["tier"] == "高" and w["tone"] == "bear" and w["pred_bn"] < 0
+    assert w["tsm_pct"] == -4.0 and w["us_sessions"] == 1
+    assert len(w["history"]) >= 5 and set(w["stats"]) == {"high", "mid", "low", "buy"}
+    px, days, tsm, dxy = _fsw_inputs(3.0, -0.4)
+    assert ta.foreign_sell_warning(px, days, tsm, dxy)["tier"] == "偏買"
+
+
+def test_foreign_sell_warning_settled_and_holiday_accumulates():
+    px, days, tsm, dxy = _fsw_inputs(-2.0, 0.0)
+    # 美股最後一天早於台股最後一天 → 已收盤對照模式
+    w = ta.foreign_sell_warning(px, days, tsm.iloc[:-1], dxy.iloc[:-1])
+    assert w["mode"] == "settled" and "actual_bn" in w and w["target_date"] == str(px.index[-1].date())
+    # 台股休市 2 天（美股照開）：TSM 連跌兩天要累計
+    px, days, tsm, dxy = _fsw_inputs(0.0, 0.0)
+    tsm.iloc[-2], tsm.iloc[-1] = 98.0, 96.04
+    w = ta.foreign_sell_warning(px.iloc[:-2], days[:-2], tsm, dxy)
+    assert w["mode"] == "pre_open" and w["us_sessions"] == 3 and abs(w["tsm_pct"] + 3.96) < 0.01
+    assert ta.foreign_sell_warning(px, days, None, dxy) == {}
