@@ -1,109 +1,26 @@
 name: TW Semis Monitor
-
-# 台積電（2330）籌碼 + 月營收監控，資料來源 FinMind（免費方案即可）
-# 每天兩次（台北／新加坡時間）：
-#   14:00 收盤後：當日價量、內外盤、期貨已出；法人約 15:00、融資晚間才公布，先用前一日
-#   07:00 開盤前：補齊前一日法人與融資，並帶入美股收盤後的 ADR
-# 月營收每月 10 日前公布，每次一起抓，公布後自動更新。
-# GitHub 排程在整點常延遲數分鐘到數十分鐘。
 on:
-  schedule:
-    - cron: "0 6 * * *"    # 06:00 UTC = 14:00 台北／新加坡
-    - cron: "0 23 * * *"   # 23:00 UTC = 隔天 07:00 台北／新加坡
   workflow_dispatch:
     inputs:
       commit_report:
-        description: Commit and push the generated report
         required: false
-        type: boolean
-        default: true
-
-concurrency:
-  group: tw-semis
-  cancel-in-progress: false
-
+        default: "false"
 permissions:
   contents: write
-  actions: write # 用來觸發 Cloudflare Pages 部署
-
 jobs:
-  build:
+  fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-
-    env:
-      GIT_AUTHOR_NAME: github-actions[bot]
-      GIT_AUTHOR_EMAIL: github-actions[bot]@users.noreply.github.com
-      GIT_COMMITTER_NAME: github-actions[bot]
-      GIT_COMMITTER_EMAIL: github-actions[bot]@users.noreply.github.com
-
+    timeout-minutes: 180
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ github.ref_name }}
-          token: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
-      # 不必裝整份 requirements.txt（torch/transformers 很重）
-      - name: Install dependencies
-        run: pip install requests "pandas>=2.0" numpy yfinance "psycopg[binary]>=3.1"
-
-      - name: Offline tests
-        working-directory: etf-monitor
-        run: |
-          python test_tw_analytics.py
-          python test_tw_semis.py
-
-      - name: Build TW semis report
-        env:
+      - run: pip install requests "pandas>=2.0" yfinance
+      - env:
           FINMIND_TOKEN: ${{ secrets.FINMIND_TOKEN }}
-          FUGLE_API_KEY: ${{ secrets.FUGLE_API_KEY }}
-          # 名單來自 Neon tw_watchlist（台股頁可新增/刪除）；設定 vars.TW_SEMIS_IDS 會覆蓋
-          DATABASE_URL: ${{ secrets.DATABASE_URL }}
-          TW_SEMIS_IDS: ${{ vars.TW_SEMIS_IDS }}
-        run: python etf-monitor/tw_semis.py
-
-      - name: Commit report
-        id: commit
-        if: ${{ github.event_name == 'schedule' || inputs.commit_report }}
+        run: python bt-data/fetch_fx_flow.py
+      - if: always()
         run: |
-          set -e
-          BRANCH="${GITHUB_REF_NAME:-main}"
-          git add etf-monitor/TW_SEMIS.md \
-                  etf-monitor/data/tw-semis.json \
-                  docs/reports/tw-semis.json
-          if git diff --cached --quiet; then
-            echo "沒有變更，略過 commit"
-            exit 0
-          fi
-          git commit -m "chore: update tw semis $(date -u +%Y-%m-%d)"
-          # 與其他排程撞在一起時重試，沿用 report-pipeline 的模式
-          for attempt in 1 2 3 4 5; do
-            git fetch origin "$BRANCH"
-            if git rebase -X theirs "origin/$BRANCH"; then
-              if git push origin "HEAD:refs/heads/$BRANCH"; then
-                echo "第 $attempt 次嘗試推送成功"
-                echo "pushed=true" >> "$GITHUB_OUTPUT"
-                exit 0
-              fi
-            else
-              git rebase --abort || true
-            fi
-            echo "推送失敗（第 $attempt 次），重試中…"
-            sleep 3
-          done
-          echo "重試 5 次後仍無法推送"
-          exit 1
-
-      # GITHUB_TOKEN 推的 commit 不會觸發 on: push 的部署 workflow，
-      # 所以這裡手動 dispatch，讓網站當晚就看得到新數據。
-      - name: Trigger Cloudflare Pages deploy
-        if: ${{ steps.commit.outputs.pushed == 'true' && github.ref_name == 'main' }}
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh workflow run deploy-cloudflare-pages.yml --repo "${{ github.repository }}" --ref main
+          git config user.name github-actions[bot]; git config user.email github-actions[bot]@users.noreply.github.com
+          git add bt-data/fxflow && git commit -m "bt data fx flow" && git push origin HEAD:tmp/bt-fx-foreign
