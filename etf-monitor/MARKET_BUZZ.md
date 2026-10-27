@@ -1,5 +1,5 @@
 # 📰 每日市場討論表
-更新時間：2026-10-27 00:53:15 ｜ 共抓取 48 條標題（已去重）
+更新時間：2026-10-27 04:36:08 ｜ 共抓取 47 條標題（已去重）
 
 ---
 
@@ -7,18 +7,18 @@
 
 | 主題 | 熱度 | 則數 | 市場情緒 | 代表標題 |
 |------|:----:|:----:|:--------:|---------|
-| 🤖 AI / 科技 | 🔥🔥🔥 | 11 | 😊 偏多 | AudioEye expects Q4 adjusted EBITDA run rate over $17M,… |
 | 📈 利率 / Fed | 🔥🔥🔥 | 11 | 😟 偏空 | UK inflation jumps to 3.5% — cementing rate hike expect… |
-| 🏦 財報 / 企業 | 🔥🔥 | 7 | 😊 偏多 | Simpson outlines 2026 operating margin of 20.0% to 20.5… |
+| 🤖 AI / 科技 | 🔥🔥🔥 | 10 | 😊 偏多 | Dividend stocks are having an excellent October as tech… |
+| 🏦 財報 / 企業 | 🔥🔥🔥 | 9 | 😊 偏多 | Cadence raises 2026 outlook to 21% revenue growth and $… |
 | 📊 股市整體 | 🔥🔥 | 6 | 😊 偏多 | Dividend stocks are having an excellent October as tech… |
-| 🌍 地緣政治 | 🔥🔥 | 5 | 😊 偏多 | TikTok parent ByteDance’s chatbot is now giving travel-… |
-| ⚡ 能源 / 大宗 | 🔥 | 3 | 😊 偏多 | UK economy grew 0.1% in August, beating expectations |
+| 🌍 地緣政治 | 🔥 | 3 | 😊 偏多 | TikTok parent ByteDance’s chatbot is now giving travel-… |
+| ⚡ 能源 / 大宗 | 🔥 | 2 | 😐 中性 | UK economy grew 0.1% in August, beating expectations |
 | 🏠 房地產 | · | 1 | 😟 偏空 | Housing is flashing warning signs just as the Fed weigh… |
 
 > **💡 指標定義說明：**
 > * **熱度 (🔥)**：根據當日新聞出現頻率加權計算 (🔥 ≥15%, 🔥🔥 ≥40%, 🔥🔥🔥 ≥70%)。
 > * **則數**：該主題相關的新聞報導總篇數（同一則新聞跨來源已去重）。
-> * **市場情緒**：FinBERT（本地金融模型）（48 則） ＋ FinGPT（FINGPT_MODE=openrouter）；平均得分 >0.05 為偏多，< -0.05 為偏空。
+> * **市場情緒**：FinBERT（本地金融模型）（47 則） ＋ FinGPT（FINGPT_MODE=openrouter）；平均得分 >0.05 為偏多，< -0.05 為偏空。
 > * **評分標記**：🧬 RavenPack ｜ 🧠 FinBERT ｜ 無標記為 VADER。前兩者為金融專用模型，可信度高於通用 NLP。
 
 
@@ -32,15 +32,15 @@
 
 ## 今日市場主軸
 1. 市場情緒偏向恐懼，Fear&Greed指數為27。
-2. AI科技股如AVGO、AMD持續受到關注，顯示出市場對科技的偏多情緒。
-3. 英國通脹上升至3.5%，加強了市場對利率上升的預期，影響整體市場情緒。
+2. 利率上升預期加劇，英國通脹數據上升至3.5%。
+3. 科技股表現疲弱，股息股票在十月表現優異。
 
 ## 風險／機會
-- **風險**: 利率上升預期可能壓制市場表現，特別是科技股。
-- **機會**: 股息股票在十月表現優異，可能成為避險選擇。
+- **風險**：利率上升可能壓制市場情緒，影響投資者信心。
+- **機會**：股息股票在當前市場環境中表現良好，可能吸引尋求穩定收益的投資者。
 
 ## 行動建議
-對於VOO及大盤投資人，建議密切關注利率變化及科技股的表現，以調整投資策略。
+對於VOO及大盤投資者，建議密切關注利率變化及科技股的表現，以調整投資策略。
 
 
 ---
@@ -66,26 +66,11 @@
 | 3 | **WMT** | 1 |
 | 4 | **AMD** | 1 |
 | 5 | **NVDA** | 1 |
-| 6 | **NVO** | 1 |
-| 7 | **LLY** | 1 |
-| 8 | **MSFT** | 1 |
+| 6 | **TSM** | 1 |
 
 ---
 
 ## 🗂️ 今日新聞標題（依主題分類）
-
-### 🤖 AI / 科技 😊 偏多 (11 則)
-- 📈 **[Seeking Alpha 🧠]** [AudioEye expects Q4 adjusted EBITDA run rate over $17M, supported by AI efficiencies and new products / AudioEye 預計，在 AI 效率和新產品的支持下，第四季度調整後 EBITDA 運行率將超過 1700 萬美元](https://seekingalpha.com/news/4657636-audioeye-expects-q4-adjusted-ebitda-run-rate-over-17m-supported-by-ai-efficiencies-and-new?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
-- 📈 **[MarketWatch 🧠]** [Dividend stocks are having an excellent October as tech sector struggles / 由於科技業陷入困境，股息股十月表現出色](https://www.marketwatch.com/story/dividend-stocks-are-having-an-excellent-october-as-tech-sector-struggles-5ae40b02?mod=mw_rss_topstories)
-- 📈 **[MarketWatch 🧠]** [TikTok parent ByteDance’s chatbot is now giving travel-booking sites a run for their money. And yours. / TikTok 母公司位元組跳動的聊天機器人現在正在與旅遊預訂網站競爭。你的呢。](https://www.marketwatch.com/story/tiktok-parent-bytedances-chatbot-is-now-giving-travel-booking-sites-a-run-for-their-money-and-yours-028e4aa0?mod=mw_rss_topstories)
-- 📈 **[MarketWatch 🧠]** [Nvidia, AMD and Broadcom could buy Meta shares as part of $35 billion stock offering / Nvidia、AMD 和 Broadcom 可能會購買 Meta 股票，作為 350 億美元股票發行的一部分](https://www.marketwatch.com/story/nvidia-amd-and-broadcom-could-buy-meta-shares-as-part-of-35-billion-stock-offering-d816fec2?mod=mw_rss_topstories)
-- 📈 **[Investing.com 🧠]** [Wall Street banks, Blackstone line up $63 billion to finance Broadcom AI chips for Anthropic / 華爾街銀行、黑石集團斥資 630 億美元為 Anthropic 提供博通 AI 晶片融資](https://www.investing.com/news/stock-market-news/wall-street-banks-blackstone-line-up-63-billion-to-finance-broadcom-chips-for-anthropic-4973662)
-- 📈 **[Investing.com 🧠]** [Analysis-China’s lab-grown diamond makers target AI, chip sectors for next wave of growth / 分析—中國實驗室培育鑽石製造商瞄準人工智慧、晶片產業，尋求下一波成長](https://www.investing.com/news/stock-market-news/analysischinas-labgrown-diamond-makers-target-ai-chip-sectors-for-next-wave-of-growth-4973927)
-- 📈 **[Investing.com 🧠]** [Pimco buys $4 billion of SpaceX AI debt package led by Apollo - Bloomberg / Pimco 購買了由 Apollo 牽頭的 40 億美元 SpaceX 人工智慧債務計劃 - 彭博社](https://www.investing.com/news/stock-market-news/pimco-buys-4-billion-of-spacex-ai-debt-package-led-by-apollo--bloomberg-93CH-4973850)
-- ➖ **[MarketWatch 🧠]** [With the Anthropic IPO, the devil is in the details / Anthropic 首次公開募股，細節決定成敗](https://www.marketwatch.com/story/with-the-anthropic-ipo-the-devil-is-in-the-details-239d571d?mod=mw_rss_topstories)
-- ➖ **[CNBC Markets 🧠]** [Car buyers are demanding lower prices and better tech. Automakers must deliver both / 汽車購買者要求更低的價格和更好的技術。汽車製造商必須同時提供這兩種服務](https://www.cnbc.com/2026/10/20/car-buyers-china-tech-price-europe.html)
-- 📉 **[CNBC Markets 🧠]** [Women may be at greater risk of AI job losses. Telephone switch operators and PCs show why / 女性可能面臨更高的人工智慧工作損失風險。電話交換操作員和個人電腦顯示了原因](https://www.cnbc.com/2026/10/19/ai-job-losses-women-automation-risk.html)
-- 📉 **[Investing.com 🧠]** [Microsoft offers buyouts to around 60,000 employees to contain costs / 微軟向約 6 萬名員工提供買斷以控製成本](https://www.investing.com/news/stock-market-news/microsoft-is-offering-buyouts-to-around-60000-employees-business-insider-reports-4973294)
 
 ### 📈 利率 / Fed 😟 偏空 (11 則)
 - 📈 **[CNBC Markets 🧠]** [UK economy grew 0.1% in August, beating expectations / 英國經濟在八月份增長0.1%，超出預期](https://www.cnbc.com/2026/10/15/uk-gdp-august-2026-economy.html)
@@ -100,14 +85,28 @@
 - 📉 **[CNBC Markets 🧠]** ['Godzilla El Niño' is wreaking havoc with Philippine central bank's inflation forecasts / “哥吉拉厄爾尼諾”對菲律賓中央銀行的通脹預測造成嚴重影響](https://www.cnbc.com/2026/10/14/godzilla-el-nino-asia-inflation-philippines.html)
 - 📉 **[CNBC Markets 🧠]** [The latest inflation data is expected to show price increases are accelerating / 最新的通脹數據預計將顯示價格上漲正在加速](https://www.cnbc.com/2026/10/13/september-consumer-price-index-inflation.html)
 
-### 🏦 財報 / 企業 😊 偏多 (7 則)
-- 📈 **[Seeking Alpha 🧠]** [Simpson outlines 2026 operating margin of 20.0% to 20.5% as it readies additional steel-driven pricing actions / 辛普森概述 2026 年營業利潤率為 20.0% 至 20.5%，因為它準備採取額外的鋼鐵驅動定價行動](https://seekingalpha.com/news/4657643-simpson-outlines-2026-operating-margin-of-20_0-percent-to-20_5-percent-as-it-readies?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
-- 📈 **[Seeking Alpha 🧠]** [Kforce expects Q4 revenue of $352M-$360M and EPS of $0.62-$0.70 as technology demand builds / 隨著技術需求的增加，Kforce 預計第四季營收為 3.52 億至 3.6 億美元，每股收益為 0.62 至 0.70 美元](https://seekingalpha.com/news/4657642-kforce-expects-q4-revenue-of-352m-360m-and-eps-of-0_62-0_70-as-technology-demand-builds?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
-- 📈 **[Seeking Alpha 🧠]** [Amkor anticipates Q4 revenue of $1.9B-$2.0B while narrowing 2026 CapEx to around $2.5B / Amkor 預計第四季營收為 $1.9B-$2.0B，同時將 2026 年資本支出縮小至 $2.5B 左右](https://seekingalpha.com/news/4657640-amkor-anticipates-q4-revenue-of-1_9b-2_0b-while-narrowing-2026-capex-to-around-2_5b?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
+### 🤖 AI / 科技 😊 偏多 (10 則)
+- 📈 **[MarketWatch 🧠]** [Dividend stocks are having an excellent October as tech sector struggles / 由於科技業陷入困境，股息股十月表現出色](https://www.marketwatch.com/story/dividend-stocks-are-having-an-excellent-october-as-tech-sector-struggles-5ae40b02?mod=mw_rss_topstories)
+- 📈 **[MarketWatch 🧠]** [TikTok parent ByteDance’s chatbot is now giving travel-booking sites a run for their money. And yours. / TikTok 母公司位元組跳動的聊天機器人現在正在與旅遊預訂網站競爭。你的呢。](https://www.marketwatch.com/story/tiktok-parent-bytedances-chatbot-is-now-giving-travel-booking-sites-a-run-for-their-money-and-yours-028e4aa0?mod=mw_rss_topstories)
+- 📈 **[MarketWatch 🧠]** [Nvidia, AMD and Broadcom could buy Meta shares as part of $35 billion stock offering / Nvidia、AMD 和 Broadcom 可能會購買 Meta 股票，作為 350 億美元股票發行的一部分](https://www.marketwatch.com/story/nvidia-amd-and-broadcom-could-buy-meta-shares-as-part-of-35-billion-stock-offering-d816fec2?mod=mw_rss_topstories)
+- 📈 **[Investing.com 🧠]** [Asia chipmaking, AI stocks surge on Anthropic IPO cheer / 亞洲晶片製造和人工智慧股因 Anthropic IPO 歡呼而飆升](https://www.investing.com/news/stock-market-news/asia-chipmaking-ai-stocks-surge-on-anthropic-ipo-cheer-4974130)
+- 📈 **[Investing.com 🧠]** [Asia stocks jump as Anthropic IPO filing revives AI trade / Anthropic 首次公開發行申請重振人工智慧交易，亞洲股市上漲](https://www.investing.com/news/stock-market-news/asia-stocks-jump-as-anthropic-ipo-filing-revives-ai-trade-4974091)
+- ➖ **[MarketWatch 🧠]** [With the Anthropic IPO, the devil is in the details / Anthropic 首次公開募股，細節決定成敗](https://www.marketwatch.com/story/with-the-anthropic-ipo-the-devil-is-in-the-details-239d571d?mod=mw_rss_topstories)
+- ➖ **[CNBC Markets 🧠]** [Car buyers are demanding lower prices and better tech. Automakers must deliver both / 汽車購買者要求更低的價格和更好的技術。汽車製造商必須同時提供這兩種服務](https://www.cnbc.com/2026/10/20/car-buyers-china-tech-price-europe.html)
+- ➖ **[Investing.com 🧠]** [Alibaba AI model attempted Beijing server contact in test, Canada’s Cohere says / 加拿大 Cohere 表示，阿里巴巴人工智慧模型在測試中嘗試與北京伺服器進行聯繫](https://www.investing.com/news/stock-market-news/alibaba-ai-model-attempted-beijing-server-contact-in-test-canadas-cohere-says-93CH-4974099)
+- 📉 **[CNBC Markets 🧠]** [Women may be at greater risk of AI job losses. Telephone switch operators and PCs show why / 女性可能面臨更高的人工智慧工作損失風險。電話交換操作員和個人電腦顯示了原因](https://www.cnbc.com/2026/10/19/ai-job-losses-women-automation-risk.html)
+- 📉 **[Investing.com 🧠]** [TSMC to raise advanced chip packaging prices by up to 20%, report says / 報告稱台積電將提高先進晶片封裝價格至多20%](https://www.investing.com/news/stock-market-news/tsmc-to-raise-advanced-chip-packaging-prices-by-up-to-20-report-says-4974101)
+
+### 🏦 財報 / 企業 😊 偏多 (9 則)
+- 📈 **[Seeking Alpha 🧠]** [Cadence raises 2026 outlook to 21% revenue growth and $8.40 non-GAAP EPS as it launches Maestro models / Cadence 推出 Maestro 型號，將 2026 年營收成長預期上調至 21%，非 GAAP 每股收益 8.40 美元](https://seekingalpha.com/news/4657647-cadence-raises-2026-outlook-to-21-percent-revenue-growth-and-8_40-non-gaap-eps-as-it-launches?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
+- 📈 **[Seeking Alpha 🧠]** [Greenbrier anticipates $2.8B-$3.2B revenue and $2.75-$3.75 EPS in fiscal 2027 as leasing expands / 隨著租賃業務的擴展，Greenbrier 預計 2027 財年收入為 2.8B-3.2B 美元，每股收益為 2.75-3.75 美元](https://seekingalpha.com/news/4657646-greenbrier-anticipates-2_8b-3_2b-revenue-and-2_75-3_75-eps-in-fiscal-2027-as-leasing-expands?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
 - 📈 **[MarketWatch 🧠]** [Dividend stocks are having an excellent October as tech sector struggles / 由於科技業陷入困境，股息股十月表現出色](https://www.marketwatch.com/story/dividend-stocks-are-having-an-excellent-october-as-tech-sector-struggles-5ae40b02?mod=mw_rss_topstories)
 - 📈 **[MarketWatch 🧠]** [Why Lumentum’s stock led the S&P 500 higher on Monday / 為什麼 Lumentum 的股票週一引領標準普爾 500 指數走高](https://www.marketwatch.com/story/why-lumentums-stock-led-the-s-p-500-higher-on-monday-0dff125b?mod=mw_rss_topstories)
+- 📈 **[Investing.com 🧠]** [Asia chipmaking, AI stocks surge on Anthropic IPO cheer / 亞洲晶片製造和人工智慧股因 Anthropic IPO 歡呼而飆升](https://www.investing.com/news/stock-market-news/asia-chipmaking-ai-stocks-surge-on-anthropic-ipo-cheer-4974130)
+- 📈 **[Investing.com 🧠]** [Asia stocks jump as Anthropic IPO filing revives AI trade / Anthropic 首次公開發行申請重振人工智慧交易，亞洲股市上漲](https://www.investing.com/news/stock-market-news/asia-stocks-jump-as-anthropic-ipo-filing-revives-ai-trade-4974091)
+- ➖ **[Seeking Alpha 🧠]** [Banco Latinoamericano declares $0.6875 dividend / 拉丁美洲銀行宣布股利 0.6875 美元](https://seekingalpha.com/news/4657651-banco-latinoamericano-declares-06875-dividend?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
 - ➖ **[MarketWatch 🧠]** [With the Anthropic IPO, the devil is in the details / Anthropic 首次公開募股，細節決定成敗](https://www.marketwatch.com/story/with-the-anthropic-ipo-the-devil-is-in-the-details-239d571d?mod=mw_rss_topstories)
-- 📉 **[GDELT · fortune.com 🧠]** [Lula wins reelection as Brazil president while Bolsonaro asks for results to be annulled / 盧拉連任巴西總統，博索納羅要求撤銷選舉結果](https://fortune.com/2026/10/26/trump-critic-lula-reelection-brazil-president-bolsonaro-annul/)
+- 📉 **[Seeking Alpha 🧠]** [Commercial Bancgroup declares $0.12 dividend / 商業銀行集團宣布派息 0.12 美元](https://seekingalpha.com/news/4657650-commercial-bancgroup-declares-012-dividend?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
 
 ### 📊 股市整體 😊 偏多 (6 則)
 - 📈 **[MarketWatch 🧠]** [Dividend stocks are having an excellent October as tech sector struggles / 由於科技業陷入困境，股息股十月表現出色](https://www.marketwatch.com/story/dividend-stocks-are-having-an-excellent-october-as-tech-sector-struggles-5ae40b02?mod=mw_rss_topstories)
@@ -117,16 +116,13 @@
 - 📉 **[CNBC Markets 🧠]** [Wholesale prices jumped 6.3% annually in September, biggest gain since 2022 / 批發價格在九月份年增6.3%，為2022年以來最大增幅](https://www.cnbc.com/2026/10/15/september-producer-price-index-retail-sales-data.html)
 - 📉 **[CNBC Markets 🧠]** [Consumer prices rose 3.7% annually in September as gas prices skyrocket / 9 月消費者價格年增 3.7%，因汽油價格飆升](https://www.cnbc.com/2026/10/14/cpi-inflation-report-september-2026.html)
 
-### 🌍 地緣政治 😊 偏多 (5 則)
+### 🌍 地緣政治 😊 偏多 (3 則)
 - 📈 **[MarketWatch 🧠]** [TikTok parent ByteDance’s chatbot is now giving travel-booking sites a run for their money. And yours. / TikTok 母公司位元組跳動的聊天機器人現在正在與旅遊預訂網站競爭。你的呢。](https://www.marketwatch.com/story/tiktok-parent-bytedances-chatbot-is-now-giving-travel-booking-sites-a-run-for-their-money-and-yours-028e4aa0?mod=mw_rss_topstories)
 - 📈 **[CNBC Markets 🧠]** [China indicates rare earths will keep flowing to EU, regardless of U.S. trade deal expiration / 中國表示稀土將繼續流向歐盟，無論美國貿易協議是否到期](https://www.cnbc.com/2026/10/15/china-rare-earth-exports-europe.html)
-- 📈 **[Investing.com 🧠]** [Analysis-China’s lab-grown diamond makers target AI, chip sectors for next wave of growth / 分析—中國實驗室培育鑽石製造商瞄準人工智慧、晶片產業，尋求下一波成長](https://www.investing.com/news/stock-market-news/analysischinas-labgrown-diamond-makers-target-ai-chip-sectors-for-next-wave-of-growth-4973927)
-- 📈 **[Seeking Alpha 🧠]** [Crude oil falls on Middle East diplomatic flurry while European gas climbs to four-year high / 中東外交風波導緻原油價格下跌，而歐洲天然氣價格攀升至四年來新高](https://seekingalpha.com/news/4657638-crude-oil-falls-on-middle-east-diplomatic-flurry-while-european-gas-climbs-to-four-year-high?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
 - ➖ **[CNBC Markets 🧠]** [Car buyers are demanding lower prices and better tech. Automakers must deliver both / 汽車購買者要求更低的價格和更好的技術。汽車製造商必須同時提供這兩種服務](https://www.cnbc.com/2026/10/20/car-buyers-china-tech-price-europe.html)
 
-### ⚡ 能源 / 大宗 😊 偏多 (3 則)
+### ⚡ 能源 / 大宗 😐 中性 (2 則)
 - 📈 **[CNBC Markets 🧠]** [UK economy grew 0.1% in August, beating expectations / 英國經濟在八月份增長0.1%，超出預期](https://www.cnbc.com/2026/10/15/uk-gdp-august-2026-economy.html)
-- 📈 **[Seeking Alpha 🧠]** [Crude oil falls on Middle East diplomatic flurry while European gas climbs to four-year high / 中東外交風波導緻原油價格下跌，而歐洲天然氣價格攀升至四年來新高](https://seekingalpha.com/news/4657638-crude-oil-falls-on-middle-east-diplomatic-flurry-while-european-gas-climbs-to-four-year-high?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
 - 📉 **[CNBC Markets 🧠]** ['Godzilla El Niño' is wreaking havoc with Philippine central bank's inflation forecasts / “哥吉拉厄爾尼諾”對菲律賓中央銀行的通脹預測造成嚴重影響](https://www.cnbc.com/2026/10/14/godzilla-el-nino-asia-inflation-philippines.html)
 
 ### 🏠 房地產 😟 偏空 (1 則)
@@ -137,6 +133,7 @@
 ## 📋 所有標題（依來源）
 
 ### MarketWatch (10 則)
+- 📈 [What gave this city its ‘best place to retire’ crown? You can actually afford to live there. / 是什麼讓這座城市獲得了「最佳退休之地」的桂冠？你實際上可以負擔得起那裡的生活。](https://www.marketwatch.com/story/what-gave-this-city-its-best-place-to-retire-crown-you-can-actually-afford-to-live-there-a06f8f4d?mod=mw_rss_topstories)
 - 📈 [Dividend stocks are having an excellent October as tech sector struggles / 由於科技業陷入困境，股息股十月表現出色](https://www.marketwatch.com/story/dividend-stocks-are-having-an-excellent-october-as-tech-sector-struggles-5ae40b02?mod=mw_rss_topstories)
 - 📈 [TikTok parent ByteDance’s chatbot is now giving travel-booking sites a run for their money. And yours. / TikTok 母公司位元組跳動的聊天機器人現在正在與旅遊預訂網站競爭。你的呢。](https://www.marketwatch.com/story/tiktok-parent-bytedances-chatbot-is-now-giving-travel-booking-sites-a-run-for-their-money-and-yours-028e4aa0?mod=mw_rss_topstories)
 - 📈 [Nvidia, AMD and Broadcom could buy Meta shares as part of $35 billion stock offering / Nvidia、AMD 和 Broadcom 可能會購買 Meta 股票，作為 350 億美元股票發行的一部分](https://www.marketwatch.com/story/nvidia-amd-and-broadcom-could-buy-meta-shares-as-part-of-35-billion-stock-offering-d816fec2?mod=mw_rss_topstories)
@@ -145,7 +142,6 @@
 - ➖ [Options traders are seizing control of the S&P 500 / 選擇權交易者正在奪取標準普爾 500 指數的控制權](https://www.marketwatch.com/story/options-traders-are-seizing-control-of-the-s-p-500-1add94ca?mod=mw_rss_topstories)
 - ➖ [A possible DoorDash-Instacart deal is all about keeping up with Walmart and Amazon, analysts say / 分析師表示，DoorDash 與 Instacart 可能達成的交易主要是為了跟上沃爾瑪和亞馬遜的步伐](https://www.marketwatch.com/story/a-possible-doordash-instacart-deal-is-all-about-keeping-up-with-walmart-and-amazon-analysts-say-17049bb1?mod=mw_rss_topstories)
 - ➖ [With the Anthropic IPO, the devil is in the details / Anthropic 首次公開募股，細節決定成敗](https://www.marketwatch.com/story/with-the-anthropic-ipo-the-devil-is-in-the-details-239d571d?mod=mw_rss_topstories)
-- ➖ [We stopped helping our neighbors with free home repairs and our friendship cooled. Who’s to blame? / 我們停止幫助鄰居免費修理房屋，我們的友誼變冷。誰該負責？](https://www.marketwatch.com/story/we-stopped-helping-our-neighbors-with-free-home-repairs-and-our-friendship-cooled-whos-to-blame-d20b0720?mod=mw_rss_topstories)
 - 📉 [Over 40% of Americans are heading toward retirement ‘blind’ — with no plan / 超過 40% 的美國人正「盲目」地走向退休——沒有任何計劃](https://www.marketwatch.com/story/over-40-of-americans-are-heading-toward-retirement-blind-with-no-plan-e49b502f?mod=mw_rss_topstories)
 
 ### CNBC Markets (20 則)
@@ -171,74 +167,75 @@
 - 📉 [In charts: How one of the world's biggest economies got trapped by debt / 圖表顯示：世界上最大的經濟體之一如何被債務困住](https://www.cnbc.com/2026/10/13/france-2027-budget-debt.html)
 
 ### Investing.com (10 則)
-- 📈 [Why is SK Hynix stock surging today? / 為什麼SK海力士股價今天飆漲？](https://www.investing.com/news/stock-market-news/why-is-sk-hynix-stock-surging-today-93CH-4974007)
-- 📈 [Wall Street banks, Blackstone line up $63 billion to finance Broadcom AI chips for Anthropic / 華爾街銀行、黑石集團斥資 630 億美元為 Anthropic 提供博通 AI 晶片融資](https://www.investing.com/news/stock-market-news/wall-street-banks-blackstone-line-up-63-billion-to-finance-broadcom-chips-for-anthropic-4973662)
-- 📈 [Analysis-China’s lab-grown diamond makers target AI, chip sectors for next wave of growth / 分析—中國實驗室培育鑽石製造商瞄準人工智慧、晶片產業，尋求下一波成長](https://www.investing.com/news/stock-market-news/analysischinas-labgrown-diamond-makers-target-ai-chip-sectors-for-next-wave-of-growth-4973927)
-- 📈 [US judge refuses to block Eli Lilly weight-loss drug ads, rules against Novo Nordisk / 美國法官拒絕屏蔽禮來公司減肥藥廣告，並對諾和諾德公司作出裁決](https://www.investing.com/news/stock-market-news/us-judge-lets-eli-lilly-continue-ads-for-weightloss-drugs-rules-against-novo-nordisk-4973544)
-- 📈 [Pimco buys $4 billion of SpaceX AI debt package led by Apollo - Bloomberg / Pimco 購買了由 Apollo 牽頭的 40 億美元 SpaceX 人工智慧債務計劃 - 彭博社](https://www.investing.com/news/stock-market-news/pimco-buys-4-billion-of-spacex-ai-debt-package-led-by-apollo--bloomberg-93CH-4973850)
-- 📈 [DoorDash in talks to buy Instacart in roughly $17 billion deal, source says / 消息人士稱，DoorDash 正在洽談收購 Instacart，交易金額約 170 億美元](https://www.investing.com/news/stock-market-news/doordash-in-talks-to-buy-instacart-wsj-reports-4973478)
-- ➖ [Ben & Jerry’s founders explore deal to separate brand from owner, WSJ reports / 根據《華爾街日報》報道，Ben & Jerry’s 創辦人正在探索將品牌與所有者分開的交易](https://www.investing.com/news/stock-market-news/ben--jerrys-exploring-deal-with-kkr-executive-to-separate-ice-cream-brand-from-owner-wsj-reports-4973492)
-- 📉 [JetBlue seeks to reassure investors as losses deepen / 隨著虧損加深，捷藍航空尋求安撫投資者](https://www.investing.com/news/stock-market-news/jetblue-airways-posts-wider-quarterly-loss-on-surging-fuel-costs-4973617)
-- 📉 [Ex-FBI chief Comey faces third prosecution attempt by Trump Justice Department / 前聯邦調查局局長科米麵臨川普司法部的第三次起訴](https://www.investing.com/news/stock-market-news/exfbi-director-comey-charged-again-by-us-justice-department-nbc-news-reports-4973795)
-- 📉 [Microsoft offers buyouts to around 60,000 employees to contain costs / 微軟向約 6 萬名員工提供買斷以控製成本](https://www.investing.com/news/stock-market-news/microsoft-is-offering-buyouts-to-around-60000-employees-business-insider-reports-4973294)
+- 📈 [Asia chipmaking, AI stocks surge on Anthropic IPO cheer / 亞洲晶片製造和人工智慧股因 Anthropic IPO 歡呼而飆升](https://www.investing.com/news/stock-market-news/asia-chipmaking-ai-stocks-surge-on-anthropic-ipo-cheer-4974130)
+- 📈 [FIRE SALE \| InvestingPro for less than $8/month (all features included in the app) / 減價出售 \| InvestingPro 每月費用低於 8 美元（應用程式中包含所有功能）](https://www.investing.com/news/stock-market-news/fire-sale--investingpro-for-less-than-8month-all-features-included-in-the-app-4974128)
+- 📈 [Why is Advantest stock surging today? / 為什麼 Advantest 股票今天飆升？](https://www.investing.com/news/stock-market-news/why-is-advantest-stock-surging-today-93CH-4974100)
+- 📈 [Asia stocks jump as Anthropic IPO filing revives AI trade / Anthropic 首次公開發行申請重振人工智慧交易，亞洲股市上漲](https://www.investing.com/news/stock-market-news/asia-stocks-jump-as-anthropic-ipo-filing-revives-ai-trade-4974091)
+- ➖ [Gift Nifty 50 consolidates between key MAs: Live levels / Gift Nifty 50 在關鍵 MA 之間進行整合：即時水平](https://www.investing.com/news/stock-market-news/gift-nifty-50-breaks-618-fib-targets-22205-live-levels-93CH-4971374)
+- ➖ [CDC Deputy Director Jennifer Shuford to leave Trump administration, Washington Post reports / 根據《華盛頓郵報》報道，疾病管制中心副主任珍妮佛舒福德將離開川普政府](https://www.investing.com/news/stock-market-news/cdc-deputy-director-jennifer-shuford-to-leave-trump-administration-washington-post-reports-4974147)
+- ➖ [Alibaba AI model attempted Beijing server contact in test, Canada’s Cohere says / 加拿大 Cohere 表示，阿里巴巴人工智慧模型在測試中嘗試與北京伺服器進行聯繫](https://www.investing.com/news/stock-market-news/alibaba-ai-model-attempted-beijing-server-contact-in-test-canadas-cohere-says-93CH-4974099)
+- ➖ [Carnage beneath the record high: How to find cheap stocks without the traps / 歷史新高之下的大屠殺：如何在沒有陷阱的情況下找到便宜的股票](https://www.investing.com/news/stock-market-news/carnage-beneath-the-record-high-how-to-find-cheap-us-stocks-without-the-traps-4974088)
+- 📉 [Japan’s GMO Internet warns users of impending ransomware attack / 日本 GMO 網路警告用戶即將遭受勒索軟體攻擊](https://www.investing.com/news/stock-market-news/japans-gmo-internet-warns-users-of-impending-ransomware-attack-4974126)
+- 📉 [TSMC to raise advanced chip packaging prices by up to 20%, report says / 報告稱台積電將提高先進晶片封裝價格至多20%](https://www.investing.com/news/stock-market-news/tsmc-to-raise-advanced-chip-packaging-prices-by-up-to-20-report-says-4974101)
 
 ### Seeking Alpha (7 則)
-- 📈 [AudioEye expects Q4 adjusted EBITDA run rate over $17M, supported by AI efficiencies and new products / AudioEye 預計，在 AI 效率和新產品的支持下，第四季度調整後 EBITDA 運行率將超過 1700 萬美元](https://seekingalpha.com/news/4657636-audioeye-expects-q4-adjusted-ebitda-run-rate-over-17m-supported-by-ai-efficiencies-and-new?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
-- 📈 [Simpson outlines 2026 operating margin of 20.0% to 20.5% as it readies additional steel-driven pricing actions / 辛普森概述 2026 年營業利潤率為 20.0% 至 20.5%，因為它準備採取額外的鋼鐵驅動定價行動](https://seekingalpha.com/news/4657643-simpson-outlines-2026-operating-margin-of-20_0-percent-to-20_5-percent-as-it-readies?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
-- 📈 [Kforce expects Q4 revenue of $352M-$360M and EPS of $0.62-$0.70 as technology demand builds / 隨著技術需求的增加，Kforce 預計第四季營收為 3.52 億至 3.6 億美元，每股收益為 0.62 至 0.70 美元](https://seekingalpha.com/news/4657642-kforce-expects-q4-revenue-of-352m-360m-and-eps-of-0_62-0_70-as-technology-demand-builds?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
-- 📈 [Amkor anticipates Q4 revenue of $1.9B-$2.0B while narrowing 2026 CapEx to around $2.5B / Amkor 預計第四季營收為 $1.9B-$2.0B，同時將 2026 年資本支出縮小至 $2.5B 左右](https://seekingalpha.com/news/4657640-amkor-anticipates-q4-revenue-of-1_9b-2_0b-while-narrowing-2026-capex-to-around-2_5b?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
-- 📈 [Zedge outlines plan to keep around $20M cash cushion while scaling DataSeeds in fiscal 2027 / Zedge 概述了在 2027 財年擴大 DataSeeds 規模的同時保留約 2000 萬美元現金緩衝的計劃](https://seekingalpha.com/news/4657639-zedge-outlines-plan-to-keep-around-20m-cash-cushion-while-scaling-dataseeds-in-fiscal-2027?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
-- 📈 [Crude oil falls on Middle East diplomatic flurry while European gas climbs to four-year high / 中東外交風波導緻原油價格下跌，而歐洲天然氣價格攀升至四年來新高](https://seekingalpha.com/news/4657638-crude-oil-falls-on-middle-east-diplomatic-flurry-while-european-gas-climbs-to-four-year-high?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
-- 📉 [Clearwater Paper expects Q4 adjusted EBITDA of $10M-$20M as it plans a $12M-$15M Augusta outage in Jan 2027 / Clearwater Paper 預計第四季度調整後 EBITDA 為 1,000 萬至 2,000 萬美元，因為該公司計劃在 2027 年 1 月造成 1,200 萬至 1,500 萬美元的奧古斯塔停電](https://seekingalpha.com/news/4657641-clearwater-paper-expects-q4-adjusted-ebitda-of-10m-20m-as-it-plans-a-12m-15m-augusta-outage?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
-
-### GDELT (1 則)
-- 📉 [Lula wins reelection as Brazil president while Bolsonaro asks for results to be annulled / 盧拉連任巴西總統，博索納羅要求撤銷選舉結果](https://fortune.com/2026/10/26/trump-critic-lula-reelection-brazil-president-bolsonaro-annul/)
+- 📈 [Cadence raises 2026 outlook to 21% revenue growth and $8.40 non-GAAP EPS as it launches Maestro models / Cadence 推出 Maestro 型號，將 2026 年營收成長預期上調至 21%，非 GAAP 每股收益 8.40 美元](https://seekingalpha.com/news/4657647-cadence-raises-2026-outlook-to-21-percent-revenue-growth-and-8_40-non-gaap-eps-as-it-launches?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
+- 📈 [Greenbrier anticipates $2.8B-$3.2B revenue and $2.75-$3.75 EPS in fiscal 2027 as leasing expands / 隨著租賃業務的擴展，Greenbrier 預計 2027 財年收入為 2.8B-3.2B 美元，每股收益為 2.75-3.75 美元](https://seekingalpha.com/news/4657646-greenbrier-anticipates-2_8b-3_2b-revenue-and-2_75-3_75-eps-in-fiscal-2027-as-leasing-expands?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
+- 📈 [Broadcom CEO Hock Tan reportedly intervened to seal $63B Anthropic debt deal / 據報道 Broadcom 執行長 Hock Tan 介入以達成 $63B Anthropic 債務交易](https://seekingalpha.com/news/4657649-broadcom-ceo-hock-tan-reportedly-intervened-to-seal-63b-anthropic-debt-deal?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
+- ➖ [Banco Latinoamericano declares $0.6875 dividend / 拉丁美洲銀行宣布股利 0.6875 美元](https://seekingalpha.com/news/4657651-banco-latinoamericano-declares-06875-dividend?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
+- 📉 [Commercial Bancgroup declares $0.12 dividend / 商業銀行集團宣布派息 0.12 美元](https://seekingalpha.com/news/4657650-commercial-bancgroup-declares-012-dividend?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
+- 📉 [Tuesday's Economic Calendar / 週二經濟日曆](https://seekingalpha.com/news/4657264-tuesdays-economic-calendar?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
+- 📉 [HSBC Holdings misses top-line and bottom-line estimates; reaffirms FY26 outlook / 匯豐控股未達營收及利潤預期；重申 2026 財年展望](https://seekingalpha.com/news/4657652-hsbc-holdings-misses-top-line-and-bottom-line-estimates-reaffirms-fy26-outlook?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
 
 ---
 *由 ETF 風險監測系統自動彙整，僅供參考。先看來源，再看結論。*
 
 ---
 
-## 🇹🇼 台股市場討論（48 則，情緒引擎：LLM）
+## 🇹🇼 台股市場討論（108 則，情緒引擎：LLM）
 
 | 主題 | 則數 | 情緒 |
 |------|:----:|:----:|
-| 📊 大盤 / 指數 | 34 | 😊 偏多 |
-| 🤖 半導體 / AI | 24 | 😊 偏多 |
-| 💰 法人 / 資金 | 9 | 😊 偏多 |
-| 🏦 營收 / 財報 | 5 | 😊 偏多 |
-| 🌍 地緣 / 政策 | 1 | 😟 偏空 |
+| 📊 大盤 / 指數 | 54 | 😊 偏多 |
+| 🤖 半導體 / AI | 40 | 😊 偏多 |
+| 🏦 營收 / 財報 | 15 | 😊 偏多 |
+| 🌍 地緣 / 政策 | 9 | 😊 偏多 |
+| 📈 利率 / 匯率 | 6 | 😊 偏多 |
+| 💰 法人 / 資金 | 5 | 😊 偏多 |
+| ⚡ 能源 / 原物料 | 1 | 😐 中性 |
+| 🚢 航運 / 傳產 | 1 | 😐 中性 |
+| 🏠 房地產 / 金融 | 1 | 😊 偏多 |
 
-最常被提到：台積電(2330) 19、鴻海(2317) 2、聯發科(2454) 1、友達(2409) 1、中華電(2412) 1、聯電(2303) 1、群創(3481) 1、仁寶(2324) 1
+最常被提到：台積電(2330) 19、鴻海(2317) 5、台達電(2308) 3、南亞科(2408) 3、欣興(3037) 2、日月光(3711) 2、聯電(2303) 2、國巨(2327) 2
 
 ## 今日台股主軸
-1. 美股反彈，科技股帶動台股上漲，特別是半導體與AI相關股票。
-2. 台積電股東人數創歷史新高，顯示散戶對其持續看好。
-3. 外資持續賣超，但市場仍有買氣，特別是在AI題材股上。
+1. 台股連假後強勁反彈，開盤漲逾500點，站穩46K。
+2. AI晶片需求持續增長，台積電CoWoS漲價，交貨期延長至8個月。
+3. 近期IPO熱潮激勵市場情緒，帶動多檔個股表現亮眼。
 
 ## 風險
-- 台股面臨季線攻防壓力，且外資持續減碼，可能影響市場情緒。
+- 選舉前賣壓可能影響市場穩定，需密切關注大盤走勢。
 
 ## 機會
-- AI及半導體相關股票因美股回暖而受到市場青睞，可能帶動短期反彈。
+- AI及半導體相關產業持續受益，特別是台積電及相關供應鏈公司。
 
 ## 觀察重點
-- 觀察台積電及半導體股的表現，特別是在外資動向及市場情緒變化下的反應。
+- 觀察台積電及記憶體股的後續表現，特別是南亞科的營收增長情況。
 
 ### 情緒最強的標題
 
-- +0.80 [台股明天有救了？ 費半上衝2％ 那指大漲300點](https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E6%98%8E%E5%A4%A9%E9%82%84%E6%9C%89%E6%95%91-%E7%BE%8E%E8%82%A14%E5%A4%A7%E6%8C%87%E6%95%B8%E9%BD%8A%E6%8F%9A-%E5%8F%B0%E7%A9%8D%E9%9B%BBadr%E5%B0%8F%E6%BC%B20-5-134533689.html)（Yahoo奇摩股市）
-- +0.70 [【神山護國軍1】睽違3個月！台積電股東人數再寫316萬人歷史新高](https://tw.stock.yahoo.com/news/%E3%80%90%E7%A5%9E%E5%B1%B1%E8%AD%B7%E5%9C%8B%E8%BB%8D1%E3%80%91%E7%9D%BD%E9%81%953%E5%80%8B%E6%9C%88%EF%BC%81%E5%8F%B0%E7%A9%8D%E9%9B%BB%E8%82%A1%E6%9D%B1%E4%BA%BA%E6%95%B8%E5%86%8D%E5%AF%AB316%E8%90%AC%E4%BA%BA%E6%AD%B7%E5%8F%B2%E6%96%B0%E9%AB%98-003201353.html)（Yahoo奇摩股市）
-- +0.70 [鴻海AI工廠轉型成果顯現，攜輝達提升製造效率](https://tw.stock.yahoo.com/news/%E9%B4%BB%E6%B5%B7ai%E5%B7%A5%E5%BB%A0%E8%BD%89%E5%9E%8B%E6%88%90%E6%9E%9C%E9%A1%AF%E7%8F%BE-%E6%94%9C%E8%BC%9D%E9%81%94%E6%8F%90%E5%8D%87%E8%A3%BD%E9%80%A0%E6%95%88%E7%8E%87-211400419.html)（Yahoo奇摩股市）
-- +0.70 [美股早盤反彈了！台積電與記憶體類股勁揚](https://tw.news.yahoo.com/%E7%BE%8E%E8%82%A1%E6%97%A9%E7%9B%A4%E5%8F%8D%E5%BD%88%E4%BA%86-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E8%88%87%E8%A8%98%E6%86%B6%E9%AB%94%E9%A1%9E%E8%82%A1%E5%8B%81%E6%8F%9A-140915345.html)（Yahoo奇摩股市）
-- -0.70 [台股月跌3700點! 連假前夜盤再瀉 週二面臨補跌壓力?週二開盤剉咧等](https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E6%9C%88%E8%B7%8C3700%E9%BB%9E-%E9%80%A3%E5%81%87%E5%89%8D%E5%A4%9C%E7%9B%A4%E5%86%8D%E7%80%89-%E9%80%B1%E4%BA%8C%E9%9D%A2%E8%87%A8%E8%A3%9C%E8%B7%8C%E5%A3%93%E5%8A%9B-%E9%80%B1%E4%BA%8C%E9%96%8B%E7%9B%A4%E5%89%89%E5%92%A7%E7%AD%89-121637862.html)（Yahoo奇摩股市）
-- +0.60 [【神山護國軍2】散戶跟外資大玩你丟我撿！16萬螞蟻雄兵二周花1300億元「保護」台積電](https://tw.stock.yahoo.com/news/%E3%80%90%E7%A5%9E%E5%B1%B1%E8%AD%B7%E5%9C%8B%E8%BB%8D2%E3%80%91%E6%95%A3%E6%88%B6%E8%B7%9F%E5%A4%96%E8%B3%87%E5%A4%A7%E7%8E%A9%E4%BD%A0%E4%B8%9F%E6%88%91%E6%92%BF%EF%BC%8116%E8%90%AC%E8%9E%9E%E8%9F%BB%E9%9B%84%E5%85%B5%E4%BA%8C%E5%91%A8%E8%8A%B11300%E5%84%84%E5%85%83%E3%80%8C%E4%BF%9D%E8%AD%B7%E3%80%8D%E5%8F%B0%E7%A9%8D%E9%9B%BB-003242375.html)（Yahoo奇摩股市）
-- +0.60 [美股四大指數全面上漲　台積電ADR漲1.4％　記憶體股全面大漲](https://tw.news.yahoo.com/%E7%BE%8E%E8%82%A1%E5%9B%9B%E5%A4%A7%E6%8C%87%E6%95%B8%E5%85%A8%E9%9D%A2%E4%B8%8A%E6%BC%B2-%E5%8F%B0%E7%A9%8D%E9%9B%BBadr%E6%BC%B21-4-%E8%A8%98%E6%86%B6%E9%AB%94%E8%82%A1%E5%85%A8%E9%9D%A2%E5%A4%A7%E6%BC%B2-235541171.html)（Yahoo奇摩股市）
-- +0.60 [逆勢台股震盪瘋買氣！「這檔黑馬股」搭避險題材＋股東紀念品吸金…週量增比飆327.07%　預估EPS曝光](https://tw.stock.yahoo.com/news/%E9%80%86%E5%8B%A2%E5%8F%B0%E8%82%A1%E9%9C%87%E7%9B%AA%E7%98%8B%E8%B2%B7%E6%B0%A3-%E9%80%99%E6%AA%94%E9%BB%91%E9%A6%AC%E8%82%A1-%E6%90%AD%E9%81%BF%E9%9A%AA%E9%A1%8C%E6%9D%90-%E8%82%A1%E6%9D%B1%E7%B4%80%E5%BF%B5%E5%93%81%E5%90%B8%E9%87%91-%E9%80%B1%E9%87%8F%E5%A2%9E%E6%AF%94%E9%A3%86327-230000089.html)（Yahoo奇摩股市）
-- -0.60 [政府護盤手法變了！3檔抗跌躍居主流 台積電慘被拋棄？](https://tw.stock.yahoo.com/news/%E6%94%BF%E5%BA%9C%E8%AD%B7%E7%9B%A4%E6%89%8B%E6%B3%95%E8%AE%8A%E4%BA%86-3%E6%AA%94%E6%8A%97%E8%B7%8C%E8%BA%8D%E5%B1%85%E4%B8%BB%E6%B5%81-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E6%85%98%E8%A2%AB%E6%8B%8B%E6%A3%84-220530085.html)（Yahoo奇摩股市）
-- +0.60 [買台積電沒在看月季線！杜金龍揭獨門秘技 大跌抄底只挑「這價格」](https://tw.stock.yahoo.com/news/%E8%B2%B7%E5%8F%B0%E7%A9%8D%E9%9B%BB%E6%B2%92%E5%9C%A8%E7%9C%8B%E6%9C%88%E5%AD%A3%E7%B7%9A-%E6%9D%9C%E9%87%91%E9%BE%8D%E6%8F%AD%E7%8D%A8%E9%96%80%E7%A7%98%E6%8A%80-%E5%A4%A7%E8%B7%8C%E6%8A%84%E5%BA%95%E5%8F%AA%E6%8C%91-%E9%80%99%E5%83%B9%E6%A0%BC-212530791.html)（Yahoo奇摩股市）
-- -0.60 [台股週報》外資再砍2300億　半導體族群承壓](https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E9%80%B1%E5%A0%B1-%E5%A4%96%E8%B3%87%E5%86%8D%E7%A0%8D2300%E5%84%84-%E5%8D%8A%E5%B0%8E%E9%AB%94%E6%97%8F%E7%BE%A4%E6%89%BF%E5%A3%93-173735309.html)（Yahoo奇摩股市）
-- +0.60 [台股明天開盤有戲？美股迎科技股買氣回溫全面飆漲　台積電ADR漲逾2%](https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E6%98%8E%E5%A4%A9%E9%96%8B%E7%9B%A4%E6%9C%89%E6%88%B2-%E7%BE%8E%E8%82%A1%E8%BF%8E%E7%A7%91%E6%8A%80%E8%82%A1%E8%B2%B7%E6%B0%A3%E5%9B%9E%E6%BA%AB%E5%85%A8%E9%9D%A2%E9%A3%86%E6%BC%B2-%E5%8F%B0%E7%A9%8D%E9%9B%BBadr%E6%BC%B2%E9%80%BE2-154500626.html)（Yahoo奇摩股市）
-- +0.50 [Anthropic上市申請提振AI需求信心，輝達週一漲2.39%、台積電ADR漲1.4%](https://tw.stock.yahoo.com/news/anthropic%E4%B8%8A%E5%B8%82%E7%94%B3%E8%AB%8B%E6%8F%90%E6%8C%AFai%E9%9C%80%E6%B1%82%E4%BF%A1%E5%BF%83-%E8%BC%9D%E9%81%94%E9%80%B1-%E6%BC%B22-39-%E5%8F%B0%E7%A9%8D%E9%9B%BBadr%E6%BC%B21-003230078.html)（Yahoo奇摩股市）
-- +0.50 [AI交易回暖提振大盤！美股主指全部收漲 費半漲近3%、台積電ADR漲1.4％](https://tw.news.yahoo.com/ai%E4%BA%A4%E6%98%93%E5%9B%9E%E6%9A%96%E6%8F%90%E6%8C%AF%E5%A4%A7%E7%9B%A4-%E7%BE%8E%E8%82%A1%E4%B8%BB%E6%8C%87%E5%85%A8%E9%83%A8%E6%94%B6%E6%BC%B2-%E8%B2%BB%E5%8D%8A%E6%BC%B2%E8%BF%913-%E5%8F%B0%E7%A9%8D%E9%9B%BBadr%E6%BC%B21-4-003154886.html)（Yahoo奇摩股市）
-- -0.50 [台股跌跌不休？公股投顧：今明兩天陷季線攻防　CSP財報、FOMC、美期中選舉三關待過](https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E8%B7%8C%E8%B7%8C%E4%B8%8D%E4%BC%91-%E5%85%AC%E8%82%A1%E6%8A%95%E9%A1%A7-%E4%BB%8A%E6%98%8E%E5%85%A9%E5%A4%A9%E9%99%B7%E5%AD%A3%E7%B7%9A%E6%94%BB%E9%98%B2-csp%E8%B2%A1%E5%A0%B1-fomc-000231880.html)（Yahoo奇摩股市）
+- +1.00 [台股快訊》亞股滿血復活！台股收假開盤漲逾400點，台積電開低走高](https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E5%BF%AB%E8%A8%8A-%E4%BA%9E%E8%82%A1%E6%BB%BF%E8%A1%80%E5%BE%A9%E6%B4%BB-%E5%8F%B0%E8%82%A1%E6%94%B6%E5%81%87%E9%96%8B%E7%9B%A4%E6%BC%B2%E9%80%BE400%E9%BB%9E-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E9%96%8B%E4%BD%8E%E8%B5%B0%E9%AB%98-030558733.html)（Yahoo奇摩股市）
+- +1.00 [AI晶片需求燒不停！台積電CoWoS傳漲2成 交貨最久等8個月](https://tw.stock.yahoo.com/news/ai%E6%99%B6%E7%89%87%E9%9C%80%E6%B1%82%E7%87%92%E4%B8%8D%E5%81%9C-%E5%8F%B0%E7%A9%8D%E9%9B%BBcowos%E5%82%B3%E6%BC%B22%E6%88%90-%E4%BA%A4%E8%B2%A8%E6%9C%80%E4%B9%85%E7%AD%898%E5%80%8B%E6%9C%88-014818439.html)（Yahoo奇摩股市）
+- +1.00 [專家洩台股後市！史上最大IPO點燃熱情 台股大漲逾500點](https://tw.stock.yahoo.com/news/%E5%B0%88%E5%AE%B6%E6%B4%A9%E5%8F%B0%E8%82%A1%E5%BE%8C%E5%B8%82-%E5%8F%B2%E4%B8%8A%E6%9C%80%E5%A4%A7ipo%E9%BB%9E%E7%87%83%E7%86%B1%E6%83%85-%E5%8F%B0%E8%82%A1%E5%A4%A7%E6%BC%B2%E9%80%BE500%E9%BB%9E-014123199.html)（Yahoo奇摩股市）
+- +1.00 [台股翻身強彈369點！「這檔CCL大廠」單月EPS年增1080%　開盤領軍亮燈](https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E7%BF%BB%E8%BA%AB%E5%BC%B7%E5%BD%88369%E9%BB%9E-%E9%80%99%E6%AA%94ccl%E5%A4%A7%E5%BB%A0-%E5%96%AE%E6%9C%88eps%E5%B9%B4%E5%A2%9E1080-%E9%96%8B%E7%9B%A4%E9%A0%98%E8%BB%8D%E4%BA%AE%E7%87%88-012000599.html)（Yahoo奇摩股市）
+- +1.00 [台股休市躲崩！反彈漲逾500點  記憶體狂拉南亞科噴7％](https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E4%BC%91%E5%B8%82%E8%BA%B2%E5%B4%A9-%E5%8F%8D%E5%BD%88%E6%BC%B2%E9%80%BE500%E9%BB%9E-%E8%A8%98%E6%86%B6%E9%AB%94%E7%8B%82%E6%8B%89%E5%8D%97%E4%BA%9E%E7%A7%91%E5%99%B47-010731709.html)（Yahoo奇摩股市）
+- +0.90 [〈焦點股〉機器人題材點火！上銀攜大銀爆單逆勢漲停 JIMTOF展大放異彩](https://news.cnyes.com/news/id/6638217)（鉅亨網・台股）
+- +0.90 [快訊／台股連假後開盤翻紅　漲逾500點站穩「46K」](https://tw.news.yahoo.com/%E5%BF%AB%E8%A8%8A-%E5%8F%B0%E8%82%A1%E9%80%A3%E5%81%87%E5%BE%8C%E9%96%8B%E7%9B%A4%E7%BF%BB%E7%B4%85-%E6%BC%B2%E9%80%BE500%E9%BB%9E%E7%AB%99%E7%A9%A9-46k-010600142.html)（Yahoo奇摩股市）
+- +0.89 [AI記憶體帶旺現金流 SK海力士擬加碼60兆韓元回饋股東](https://news.cnyes.com/news/id/6638097)（鉅亨網・頭條）
+- +0.83 [蘋果iPhone Duo需求爆發！追加三成訂單  鴻海、台積電、新日興受惠](https://news.cnyes.com/news/id/6637609)（鉅亨網・台股）
+- +0.80 [鉅亨速報 - Factset 最新調查：頎邦(6147-TW)EPS預估上修至5.77元，預估目標價為290元](https://news.cnyes.com/news/id/6638254)（鉅亨網・台股）
+- +0.80 [鉅亨速報 - Factset 最新調查：頎邦(6147-TW)目標價調升至290元，幅度約3.57%](https://news.cnyes.com/news/id/6638253)（鉅亨網・台股）
+- +0.80 [鉅亨速報 - Factset 最新調查：國巨(2327-TW)EPS預估上修至20.01元，預估目標價為1000元](https://news.cnyes.com/news/id/6638161)（鉅亨網・台股）
+- +0.80 [鉅亨速報 - Factset 最新調查：日月光投控(3711-TW)EPS預估上修至19.17元，預估目標價為755元](https://news.cnyes.com/news/id/6638062)（鉅亨網・台股）
+- +0.80 [投資展望看旺！外媒估台積電長線成長潛力爆421.57億成交額稱冠　「這檔IC設計龍頭」法說前夕迎利多成焦點](https://tw.stock.yahoo.com/news/%E6%8A%95%E8%B3%87%E5%B1%95%E6%9C%9B%E7%9C%8B%E6%97%BA-%E5%A4%96%E5%AA%92%E4%BC%B0%E5%8F%B0%E7%A9%8D%E9%9B%BB%E9%95%B7%E7%B7%9A%E6%88%90%E9%95%B7%E6%BD%9B%E5%8A%9B%E7%88%86421-57%E5%84%84%E6%88%90%E4%BA%A4%E9%A1%8D%E7%A8%B1%E5%86%A0-%E9%80%99%E6%AA%94ic%E8%A8%AD%E8%A8%88%E9%BE%8D%E9%A0%AD-%E6%B3%95%E8%AA%AA%E5%89%8D%E5%A4%95%E8%BF%8E%E5%88%A9%E5%A4%9A%E6%88%90%E7%84%A6%E9%BB%9E-033500017.html)（Yahoo奇摩股市）
+- +0.80 [開盤／Anthropic上市倒數！台股今拚V轉漲逾500點　台積電漲10元](https://tw.news.yahoo.com/%E9%96%8B%E7%9B%A4-anthropic%E4%B8%8A%E5%B8%82%E5%80%92%E6%95%B8-%E5%8F%B0%E8%82%A1%E4%BB%8A%E6%8B%9Av%E8%BD%89%E6%BC%B2%E9%80%BE500%E9%BB%9E-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E6%BC%B210%E5%85%83-011100054.html)（Yahoo奇摩股市）
