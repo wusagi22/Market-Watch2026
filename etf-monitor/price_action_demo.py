@@ -153,6 +153,17 @@ def build(df: pd.DataFrame, show_from: str, cost_pct: float) -> dict:
                      "avg_r": round(sum(closed) / len(closed), 3) if closed else None, "cost_pct": cost_pct}}
 
 
+def _clean(o):
+    """NaN / inf 不是合法 JSON（瀏覽器 JSON.parse 會整份失敗），一律轉成 null。"""
+    if isinstance(o, float):
+        return None if o != o or o in (float("inf"), float("-inf")) else o
+    if isinstance(o, dict):
+        return {k: _clean(v) for k, v in o.items()}
+    if isinstance(o, (list, tuple)):
+        return [_clean(v) for v in o]
+    return o
+
+
 def _write(ticker: str, name: str, df: pd.DataFrame, show_from: str, cost: float) -> dict:
     out = {"ticker": ticker, "name": name, **build(df, show_from, cost)}
     sid = ticker.split(".")[0]
@@ -163,7 +174,8 @@ def _write(ticker: str, name: str, df: pd.DataFrame, show_from: str, cost: float
         adr = None
     if adr:
         out["adr"] = adr
-    (OUT / f"pa-demo-{sid}.json").write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
+    out = _clean(out)
+    (OUT / f"pa-demo-{sid}.json").write_text(json.dumps(out, ensure_ascii=False, allow_nan=False), encoding="utf-8")
     last, snap = out["bars"][-1], out["snapshot"]
     return {"id": sid, "name": name, "ticker": ticker, "date": last["t"], "close": last["c"],
             "regime": snap["regime"], "signals": len(out["signals"]), "pending": len(snap["pending_patterns"])}
