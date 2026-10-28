@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-10-27 23:09:12",
+  "updatedAt": "2026-10-28 00:45:06",
   "summary": "權益曝險 50% · 核心 40% VOO · 衛星空倉收息 · 轉折期（預警升溫）",
   "philosophy": "多時間框架趨勢政權 + 轉折預警：Bull 滿倉進攻／Transition 半倉收緊／Bear 25%+防禦 — 不空手避險",
   "paramPack": {
@@ -93,7 +93,7 @@
     "state": "transition",
     "label": "轉折期（預警升溫）",
     "aboveMa200": true,
-    "vix": 18.39,
+    "vix": 17.52,
     "exitRule": "收緊 ATR×0.75；只做高品質藍燈；其餘轉防禦袖套",
     "weekly": {
       "direction": "neutral",
@@ -133,9 +133,9 @@
           "elevated": false,
           "spike": false,
           "rising": false,
-          "label": "VIX 平靜 18.4",
+          "label": "VIX 平靜 17.5",
           "score": 0,
-          "level": 18.39
+          "level": 17.52
         },
         {
           "id": "defenseRotation",
@@ -187,14 +187,14 @@
       "picks": [
         {
           "symbol": "SGOV",
-          "weight": 0.07
+          "weight": 0.1
         },
         {
           "symbol": "TLT",
-          "weight": 0.03
+          "weight": 0.0
         }
       ],
-      "note": "波動升高：短債為主、部分長債"
+      "note": "平常市況：空倉全部轉入 SGOV 收息"
     },
     "defenseSleeve": {
       "weight": 0.5,
@@ -206,13 +206,13 @@
       "note": "轉折／空頭防禦袖套：公用事業 + 長債 + 短債（不空手）"
     },
     "idleCash": {
-      "vix": 18.39,
-      "mode": "caution",
+      "vix": 17.52,
+      "mode": "calm",
       "weights": {
-        "SGOV": 0.7,
-        "TLT": 0.3
+        "SGOV": 1.0,
+        "TLT": 0.0
       },
-      "note": "波動升高：短債為主、部分長債"
+      "note": "平常市況：空倉全部轉入 SGOV 收息"
     },
     "equityPct": 0.5,
     "execution": {
