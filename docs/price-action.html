@@ -76,7 +76,17 @@ code{font-family:var(--mono);font-size:.9em}
 .why li::before{content:"✓";color:var(--c-bopb);font-weight:700;margin-right:8px}
 .why li.x::before{content:"!";color:var(--c-h)}
 .dc .meta{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted)}
-.histbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;padding:10px 14px;border-radius:8px;background:#facc15;color:#1c1917;font-size:.88rem;font-weight:600;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.stick{position:sticky;top:0;z-index:20;margin:0 0 10px}
+.days{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 10px;background:var(--pane);border:1px solid var(--line);border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.days .lab{font-size:.8rem;color:var(--muted);margin-right:2px}
+#weekbtns{order:3;flex:1 1 100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.days button{font:inherit;font-size:.78rem;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:4px 2px;cursor:pointer;line-height:1.25;text-align:center;white-space:nowrap}
+.days button small{display:block;font-size:.66rem;color:var(--muted)}
+.days button.on{border-color:var(--accent);background:#16304f}
+.days button.on small{color:var(--fg)}
+.days button:disabled{cursor:default;opacity:.45}
+.days input[type=date]{font:inherit;font-size:.8rem;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:3px 6px;color-scheme:dark}
+.histbar{margin-top:6px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;padding:10px 14px;border-radius:8px;background:#facc15;color:#1c1917;font-size:.88rem;font-weight:600;box-shadow:0 4px 12px rgba(0,0,0,.35)}
 .histbar[hidden]{display:none}
 .histbar button{flex:none;border:0;border-radius:999px;padding:6px 14px;background:#1c1917;color:#fff;font:inherit;font-size:.82rem;cursor:pointer}
 .badge{display:block;text-align:center;font-size:1.6rem;font-weight:700;letter-spacing:.06em;padding:6px;border-radius:6px;margin:6px 0 8px}
@@ -131,7 +141,11 @@ tbody tr{cursor:pointer} tbody tr:hover{background:var(--bg)} tbody tr.sel{backg
 
   <section class="cards" id="cards" aria-label="型態說明"></section>
 
-  <div class="histbar" id="histbar" hidden><span id="histtxt"></span><button type="button" id="tolatest">回到最新</button></div>
+  <div class="stick">
+    <div class="days" id="days" aria-label="選擇日期"><span class="lab">本週價格行為</span><span id="weekbtns"></span>
+      <span class="lab" style="margin-left:auto">其他日期</span><input type="date" id="daypick" aria-label="選擇其他日期" title="選擇其他日期（非交易日會跳到前一個交易日）" /></div>
+    <div class="histbar" id="histbar" hidden><span id="histtxt"></span><button type="button" id="tolatest">回到最新</button></div>
+  </div>
   <section class="sum" aria-label="本筆交易摘要">
     <div class="panel"><h2>這筆交易的關鍵條件<span class="mu" id="sumdate"></span></h2><ul class="ck" id="ck"></ul></div>
     <div class="panel"><h2>Entry / Stop / Target</h2><div class="order" id="order"></div></div>
@@ -305,12 +319,40 @@ function planLines(i){
 /* ---------- 摘要（對應圖下方四塊） ---------- */
 const ACT = {LONG:["LONG","b-long"],SHORT:["SHORT","b-short"],PREP_LONG:["準備做多","b-prep-long"],PREP_SHORT:["準備做空","b-prep-short"],WAIT:["WAIT","b-wait"]};
 const TOUCH = window.matchMedia && matchMedia("(hover: none)").matches;
+// ---------- 日期選擇：本週（台北時間）每個交易日一顆按鈕，加上任意日期
+const WD="日一二三四五六";
+const tpeToday=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Taipei"}).format(new Date());
+const addDays=(ymd,n)=>{ const d=new Date(ymd+"T00:00:00Z"); d.setUTCDate(d.getUTCDate()+n); return d.toISOString().slice(0,10); };
+function weekButtons(){
+  const today=tpeToday(), dow=new Date(today+"T00:00:00Z").getUTCDay();
+  const mon=addDays(today, dow===0?-6:1-dow), last=B[B.length-1].t;
+  let html="";
+  for(let k=0;k<5;k++){
+    const d=addDays(mon,k), i=byT[d], lab=`${WD[k+1]} ${d.slice(5).replace("-","/")}`;
+    const note = i!=null ? (d===last?"最新":(d===today?"今日":"")) : d>today ? "未開盤" : d===today ? "14:00 後更新" : "休市";
+    html+=`<button type="button" data-d="${d}" ${i==null?"disabled":""}>${lab}<small>${note||"&nbsp;"}</small></button>`;
+  }
+  const box=document.getElementById("weekbtns"); box.innerHTML=html;
+  box.querySelectorAll("button[data-d]").forEach(b=>b.addEventListener("click",()=>pickDay(byT[b.dataset.d])));
+  const dp=document.getElementById("daypick"); dp.min=B[0].t; dp.max=last;
+}
+function pickDay(i){
+  if(i==null) return;
+  if(i===B.length-1){ toLatest(); return; }
+  pinned=i; chart&&chart.clearCrosshairPosition&&chart.clearCrosshairPosition(); legend(i); summary(i); planLines(i);
+  chart&&chart.timeScale().setVisibleLogicalRange({from:Math.max(0,i-60),to:Math.min(B.length+6,i+20)});
+}
+function syncDays(i){
+  const t=B[i]&&B[i].t; if(!t) return;
+  document.querySelectorAll("#weekbtns button").forEach(b=>b.classList.toggle("on",b.dataset.d===t));
+  const dp=document.getElementById("daypick"); if(dp.value!==t) dp.value=t;
+}
 function toLatest(){ pinned=null; chart&&chart.clearCrosshairPosition&&chart.clearCrosshairPosition(); legend(B.length-1); summary(B.length-1); planLines(B.length-1);
   document.querySelectorAll("#rows tr").forEach(x=>x.classList.remove("sel")); }
 function summary(i){
   const L=DATA.ladders&&DATA.ladders[i], b=B[i];
   const old=i!==B.length-1, hb=document.getElementById("histbar");
-  hb.hidden=!old;
+  hb.hidden=!old; syncDays(i);
   if(old) document.getElementById("histtxt").textContent=`目前顯示 ${b.t} 的歷史判讀（最新是 ${B[B.length-1].t}）`;
   document.getElementById("sumdate").textContent=`｜${b.t}${i===B.length-1?"（最新）":""}`;
   if(!L){ document.getElementById("ck").innerHTML='<li class="z"><b>·</b>這檔的決策資料尚未產生</li>'; return; }
@@ -387,7 +429,7 @@ function adrPanel(){
       :`<div class="v mu">—</div><div class="s">${a.symbol} 還沒有台股 ${a.tw_date} 收盤之後的新收盤</div>`}</div>`;
 }
 
-function start(){ pinned=null; adrPanel(); build(); legend(B.length-1); rows(); playbook(); summary(B.length-1); }
+function start(){ pinned=null; adrPanel(); build(); weekButtons(); legend(B.length-1); rows(); playbook(); summary(B.length-1); }
 
 function load(id){
   fetch(`/reports/pa-demo-${id}.json`,{cache:"no-store"}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); })
@@ -402,6 +444,8 @@ function load(id){
 
 cards(); chips();
 document.getElementById("tolatest").addEventListener("click",toLatest);
+document.getElementById("daypick").addEventListener("change",e=>{ const v=e.target.value; if(!v||!B.length) return;
+  let i=B.length-1; while(i>0&&B[i].t>v) i--; pickDay(i); });
 const want=()=>decodeURIComponent(location.hash.slice(1));
 fetch("/reports/pa-demo-index.json",{cache:"no-store"}).then(r=>r.ok?r.json():{stocks:[{id:"2330",name:"台積電"}]})
   .catch(()=>({stocks:[{id:"2330",name:"台積電"}]}))
