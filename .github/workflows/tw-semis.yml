@@ -2,14 +2,27 @@ name: TW Semis Monitor
 
 # 台積電（2330）籌碼 + 月營收監控，資料來源 FinMind（免費方案即可）
 # 每天兩次（台北／新加坡時間）：
-#   14:00 收盤後：當日價量、內外盤、期貨已出；法人約 15:00、融資晚間才公布，先用前一日
-#   07:00 開盤前：補齊前一日法人與融資，並帶入美股收盤後的 ADR
+#   盤前（目標 07:00 前）：補齊前一日法人與融資，帶入美股收盤後的 ADR、TSM、美元指數（外資賣壓預警）
+#   盤後（目標 14:00 後）：當日價量、內外盤、期貨已出；法人約 15:00、融資晚間才公布，先用前一日
 # 月營收每月 10 日前公布，每次一起抓，公布後自動更新。
-# GitHub 排程在整點常延遲數分鐘到數十分鐘。
+#
+# GitHub 排程常延遲數十分鐘到數小時（實測 07:00 的排程拖到 10:00 才跑），
+# 所以每個時段排 5 個時間點，第一個跑成功的才真的更新；之後的由 guard 檢查後自行取消。
+# 時間避開整點（整點最塞）。
 on:
   schedule:
-    - cron: "0 6 * * *"    # 06:00 UTC = 14:00 台北／新加坡
-    - cron: "0 23 * * *"   # 23:00 UTC = 隔天 07:00 台北／新加坡
+    # 盤前：台北 06:17、06:47、07:17、07:47、08:17
+    - cron: "17 22 * * *"
+    - cron: "47 22 * * *"
+    - cron: "17 23 * * *"
+    - cron: "47 23 * * *"
+    - cron: "17 0 * * *"
+    # 盤後：台北 14:03、14:23、14:43、15:03、15:33
+    - cron: "3 6 * * *"
+    - cron: "23 6 * * *"
+    - cron: "43 6 * * *"
+    - cron: "3 7 * * *"
+    - cron: "33 7 * * *"
   workflow_dispatch:
     inputs:
       commit_report:
@@ -27,7 +40,58 @@ permissions:
   actions: write # 用來觸發 Cloudflare Pages 部署
 
 jobs:
+  # 排程觸發時先檢查：這個時段（盤前／盤後）是否已經有新鮮的報告；有的話取消本次執行。
+  # 手動執行（workflow_dispatch）一律照跑。
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      skip: ${{ steps.check.outputs.skip }}
+    steps:
+      - id: check
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" != "schedule" ]; then echo "skip=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          gh api "repos/${{ github.repository }}/contents/docs/reports/tw-semis.json?ref=main" \
+            -H "Accept: application/vnd.github.raw" > report.json || echo '{}' > report.json
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          from datetime import datetime, timedelta, timezone
+          tz = timezone(timedelta(hours=8))
+          now = datetime.now(tz)
+          try:
+              r = json.load(open("report.json"))
+          except Exception:
+              r = {}
+          gen = r.get("generated_at_tw")
+          gen = datetime.fromisoformat(gen) if gen else None
+          today = now.date()
+          if now.hour < 12:   # 盤前時段：今天 05:00 之後產生過就算完成
+              done = gen is not None and gen >= now.replace(hour=5, minute=0, second=0, microsecond=0)
+              why = f"盤前報告已在 {gen:%H:%M} 產生" if done else "盤前報告尚未產生"
+          else:               # 盤後時段：今天 13:40 之後產生過，且 2330 已有今天的收盤（休市日 15:30 後不再等）
+              stocks = r.get("stocks") or {}
+              px_date = ((stocks.get("2330") or next(iter(stocks.values()), {})).get("price") or {}).get("date")
+              fresh = gen is not None and gen >= now.replace(hour=13, minute=40, second=0, microsecond=0)
+              done = fresh and (px_date == today.isoformat() or now.hour * 60 + now.minute >= 15 * 60 + 30)
+              why = f"盤後報告已在 {gen:%H:%M} 產生（價格日期 {px_date}）" if done else f"盤後報告尚未完成（產生 {gen}，價格日期 {px_date}）"
+          print(f"skip={'true' if done else 'false'}")
+          print(f"::notice::{why}", file=__import__("sys").stderr)
+          PY
+      - name: Cancel duplicate scheduled run
+        if: ${{ steps.check.outputs.skip == 'true' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "這個時段已更新過，取消本次排程（不觸發價格行為重算）"
+          gh api -X POST "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/cancel"
+          sleep 60
+
   build:
+    needs: guard
+    if: ${{ needs.guard.outputs.skip != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
