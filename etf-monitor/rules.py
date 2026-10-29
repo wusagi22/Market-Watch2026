@@ -32,6 +32,12 @@ DRAWDOWN_HIGH_THRESHOLD = -0.10  # 回撤 < 此值 → 高風險（-10%）
 DRAWDOWN_MED_THRESHOLD  = -0.05  # 回撤 < 此值 → 中風險（-5%）
 
 # ------------------------------------------------------------------
+# 長期層參數（第 1 步：只並行顯示，不取代現有 20 日指標與 5 分分數）
+# ------------------------------------------------------------------
+LT_VOLATILITY_WINDOW = 60   # 長期波動率視窗（交易日）
+LT_DRAWDOWN_WINDOW   = 180  # 長期回撤與區間位置視窗（交易日，需涵蓋 180 日資料）
+
+# ------------------------------------------------------------------
 # 五層框架評分參數
 # ------------------------------------------------------------------
 # 層 1.3 — 大盤趨勢：MA20
@@ -268,3 +274,35 @@ def calc_volume_score(df) -> dict:
         "detail": result.get("detail", "價量平穩"),
         "priceVolume": result,
     }
+
+
+# ============================================================
+# 長期層函式（第 1 步：並行顯示用，不影響現有風險與買入分數）
+# ============================================================
+def calc_long_term_volatility(prices: "pd.Series", window: int = LT_VOLATILITY_WINDOW) -> float:
+    """60 日年化波動率：與現有 20 日算法相同，只改視窗，避免短線噪音。"""
+    returns = prices.pct_change().dropna()
+    if len(returns) < window:
+        return float("nan")
+    rolling_std = returns.rolling(window).std().iloc[-1]
+    return rolling_std * np.sqrt(252)
+
+
+def calc_long_term_drawdown(prices: "pd.Series", window: int = LT_DRAWDOWN_WINDOW) -> float:
+    """180 日回撤：現價相對近 180 日高點的跌幅，負值表示已回落。"""
+    if len(prices) < window:
+        return float("nan")
+    recent = prices.iloc[-window:]
+    peak = recent.max()
+    return (prices.iloc[-1] - peak) / peak
+
+
+def calc_range_position(prices: "pd.Series", window: int = LT_DRAWDOWN_WINDOW) -> float:
+    """180 日區間位置：0.0 = 區間底部，1.0 = 區間頂部，越低越接近相對低點。"""
+    if len(prices) < window:
+        return float("nan")
+    recent = prices.iloc[-window:]
+    low, high = recent.min(), recent.max()
+    if high == low:
+        return float("nan")
+    return (prices.iloc[-1] - low) / (high - low)
