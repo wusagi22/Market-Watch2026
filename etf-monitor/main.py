@@ -228,6 +228,8 @@ def print_report(results: list[dict], calendar_events: list = None) -> None:
             print(f"    StockTwits : {tw['count']} 則  {bull_bear}  分數 {tw['avg_score']:+.3f}")
             print(f"    Reddit     : {sent['reddit']['count']} 則  分數 {sent['reddit']['avg_score']:+.3f}")
             print(f"    市場情緒   : {sent['label']}  (綜合分數 {sent['score']:+.3f})")
+            _counts = sent.get("counts") or {"news": sent['news']['count'], "stocktwits": sent['twits']['count'], "reddit": sent['reddit']['count']}
+            print(f"    樣本數：新聞 {_counts['news']} 則 / StockTwits {_counts['stocktwits']} 則 / Reddit {_counts['reddit']} 則，分母固定 1.0")
 
     print(f"\n{separator}\n")
 
@@ -462,6 +464,7 @@ def write_readme(results: list[dict], calendar_events: list = None) -> None:
                 f"  - 新聞 {sent['news']['count']} 則，分數 {sent['news']['avg_score']:+.3f}",
                 f"  - StockTwits {sent['twits']['count']} 則，多{sent['twits']['bullish']}/空{sent['twits']['bearish']}",
                 f"  - Reddit {sent['reddit']['count']} 則，分數 {sent['reddit']['avg_score']:+.3f}",
+                f"  - 綜合分數分母固定為 1.0（新聞 40% + StockTwits 40% + Reddit 20%），零樣本來源貢獻 0，不重新正規化",
             ]
 
         lines.append("")
@@ -529,6 +532,8 @@ def write_risk_summary_json(results: list[dict], watchlist_items: list[dict]) ->
                     else (pulse or {}).get("priceVolume")
                 ),
                 "sentiment": sent["label"] if sent else "⚠️ 無資料",
+                "sentimentScore": sent["score"] if sent else None,
+                "sentimentCounts": sent.get("counts") if sent else None,
                 "pulse": pulse,
             }
         )
