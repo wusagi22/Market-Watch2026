@@ -52,12 +52,16 @@ from watchlist import (
 REPORT_PATH = Path(__file__).parent / "README.md"
 
 
+CALENDAR_STATUS = "unknown"  # ok | empty | failed
+
+
 def fetch_economic_calendar() -> list:
     """從開源財經日曆抓取本週重大總經事件 (High Impact)。"""
     url = "https://nfs.faireconomy.media/ff_calendar_thisweek.xml"
     target_currencies = ["USD", "EUR", "JPY", "CNY", "GBP"]
     country_flags = {"USD": "🇺🇸 USD", "EUR": "🇪🇺 EUR", "JPY": "🇯🇵 JPY", "CNY": "🇨🇳 CNY", "GBP": "🇬🇧 GBP"}
     
+    global CALENDAR_STATUS
     events = []
     try:
         headers = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'}
@@ -88,8 +92,10 @@ def fetch_economic_calendar() -> list:
                     "forecast": forecast,
                     "previous": previous
                 })
+        CALENDAR_STATUS = "ok" if events else "empty"
         return events
     except Exception as e:
+        CALENDAR_STATUS = "failed"
         print(f"⚠️ 財經日曆抓取失敗: {e}")
         return []
 
@@ -122,9 +128,15 @@ def analyze(symbol: str, info: dict) -> dict:
             "vol_analysis": None, 
             "sentiment":    None,
             "long_term":    None,
+            "price_last_date": None,
         }
 
     prices = df_data["Close"]
+    # 第 3 步草稿：價格最後日期，供報告標示 as-of，不影響計算
+    try:
+        price_last_date = str(df_data.index[-1].date())
+    except Exception:
+        price_last_date = None
 
     volatility = calc_annualized_volatility(prices)
     drawdown   = calc_drawdown(prices)
@@ -165,6 +177,7 @@ def analyze(symbol: str, info: dict) -> dict:
         "vol_analysis": vol_analysis,
         "sentiment":    sentiment,
         "long_term":    long_term,
+        "price_last_date": price_last_date,
     }
 
 
@@ -184,7 +197,7 @@ def print_report(results: list[dict], calendar_events: list = None) -> None:
         for e in calendar_events:
             print(f"  {e['date']:<12} {e['time']:<10} {e['country']:<12} {e['title']:<35} {e['forecast']:<8} {e['previous']}")
     else:
-        print("\n  📅 本週財經日曆：無資料或抓取失敗")
+        print("\n  📅 本週財經日曆：抓取失敗（來源：Forex Factory XML），不是本週無事件" if CALENDAR_STATUS == "failed" else "\n  📅 本週財經日曆：本週無 High Impact 事件")
 
     for r in results:
         vol_str = f"{r['volatility']:.1%}" if r["volatility"] == r["volatility"] else "N/A"
@@ -295,7 +308,7 @@ def write_readme(results: list[dict], calendar_events: list = None) -> None:
                 f"| {e['date']} | {e['time']} | {e['country']} | {e['title']} | {e['forecast']} | {e['previous']} |"
             )
     else:
-        lines.append("| — | — | — | 本週無重大事件或資料抓取失敗 | — | — |")
+        lines.append("| — | — | — | 財經日曆抓取失敗（來源：Forex Factory XML），不是本週無事件 | — | — |" if CALENDAR_STATUS == "failed" else "| — | — | — | 本週無 High Impact 事件 | — | — |")
 
     # ── ETF 綜合評估總覽 ──
     lines += [
@@ -429,6 +442,7 @@ def write_readme(results: list[dict], calendar_events: list = None) -> None:
             f"- 年化波動率：{vol_str}",
             f"- 近期回撤：{dd_str}",
             f"- 風險評估：{r['risk']}",
+            f"- 價格最後日期：{r.get('price_last_date') or 'N/A'}",
             f"- 長期波動率（60日）：{r['long_term']['volatility_60d']:.1%}" if r.get('long_term') and r['long_term']['volatility_60d'] == r['long_term']['volatility_60d'] else "- 長期波動率（60日）：N/A",
             f"- 長期回撤（180日）：{r['long_term']['drawdown_180d']:.1%}" if r.get('long_term') and r['long_term']['drawdown_180d'] == r['long_term']['drawdown_180d'] else "- 長期回撤（180日）：N/A",
             f"- 180日區間位置：{r['long_term']['range_position_180d']:.0%}" if r.get('long_term') and r['long_term']['range_position_180d'] == r['long_term']['range_position_180d'] else "- 180日區間位置：N/A",
@@ -503,6 +517,7 @@ def write_risk_summary_json(results: list[dict], watchlist_items: list[dict]) ->
                 "addedAt": created_at,
                 "isNew": is_new,
                 "price": r["latest_price"],
+                "priceLastDate": r.get("price_last_date"),
                 "risk": r["risk"],
                 "score": f"{sc['total']}/{sc['max']}" if sc else None,
                 "scoreTotal": sc["total"] if sc else None,
