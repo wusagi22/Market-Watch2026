@@ -29,7 +29,10 @@ from rules import (
     SCORE_HOLD_THRESHOLD,
     MA_SHORT,
     MA_LONG,
-    MA_LONG_TERM
+    MA_LONG_TERM,
+    calc_long_term_volatility,
+    calc_long_term_drawdown,
+    calc_range_position
 )
 from sentiment import calc_sentiment
 from defense_rotation import write_defense_rotation_json
@@ -117,12 +120,19 @@ def analyze(symbol: str, info: dict) -> dict:
             "score":        None,
             "vol_analysis": None, 
             "sentiment":    None,
+            "long_term":    None,
         }
 
     prices = df_data["Close"]
 
     volatility = calc_annualized_volatility(prices)
     drawdown   = calc_drawdown(prices)
+    # 第 1 步：長期層只並行計算，不影響 volatility / drawdown / score / verdict
+    long_term  = {
+        "volatility_60d": calc_long_term_volatility(prices),
+        "drawdown_180d":  calc_long_term_drawdown(prices),
+        "range_position_180d": calc_range_position(prices),
+    }
     trends     = check_trend(prices)
     risk       = assess_risk(volatility, drawdown)
     
@@ -148,6 +158,7 @@ def analyze(symbol: str, info: dict) -> dict:
         "score":        base_score,
         "vol_analysis": vol_analysis,
         "sentiment":    sentiment,
+        "long_term":    long_term,
     }
 
 
@@ -412,6 +423,9 @@ def write_readme(results: list[dict], calendar_events: list = None) -> None:
             f"- 年化波動率：{vol_str}",
             f"- 近期回撤：{dd_str}",
             f"- 風險評估：{r['risk']}",
+            f"- 長期波動率（60日）：{r['long_term']['volatility_60d']:.1%}" if r.get('long_term') and r['long_term']['volatility_60d'] == r['long_term']['volatility_60d'] else "- 長期波動率（60日）：N/A",
+            f"- 長期回撤（180日）：{r['long_term']['drawdown_180d']:.1%}" if r.get('long_term') and r['long_term']['drawdown_180d'] == r['long_term']['drawdown_180d'] else "- 長期回撤（180日）：N/A",
+            f"- 180日區間位置：{r['long_term']['range_position_180d']:.0%}" if r.get('long_term') and r['long_term']['range_position_180d'] == r['long_term']['range_position_180d'] else "- 180日區間位置：N/A",
         ]
 
         if sc:
