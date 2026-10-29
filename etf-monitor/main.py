@@ -32,7 +32,8 @@ from rules import (
     MA_LONG_TERM,
     calc_long_term_volatility,
     calc_long_term_drawdown,
-    calc_range_position
+    calc_range_position,
+    is_leveraged
 )
 from sentiment import calc_sentiment
 from defense_rotation import write_defense_rotation_json
@@ -137,6 +138,11 @@ def analyze(symbol: str, info: dict) -> dict:
     risk       = assess_risk(volatility, drawdown)
     
     base_score = calc_buy_score(prices)
+    # 第 2 步：槓桿產品不進長期買入池。分數數值不改，只改建議文字，
+    # 並保留原建議，方便短線觀察時仍看得到原本的技術訊號。
+    if is_leveraged(symbol) and base_score:
+        base_score = dict(base_score)
+        base_score["verdict"] = f"⚠️ 槓桿/波動產品，不進長期買入池（原建議：{base_score['verdict']}）"
     
     vol_analysis = calc_volume_score(df_data) 
     
