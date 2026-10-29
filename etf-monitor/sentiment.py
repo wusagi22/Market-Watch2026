@@ -11,7 +11,7 @@ from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer
 _analyzer = SentimentIntensityAnalyzer()
 
 # ------------------------------------------------------------------
-# 各來源權重（加總不必為 1，程式會自動正規化）
+# 各來源權重（加總為 1.0；第 4 步起分母固定，不再因缺資料自動正規化）
 # ------------------------------------------------------------------
 WEIGHT_NEWS       = 0.4   # yfinance 新聞標題
 WEIGHT_STOCKTWITS = 0.4   # StockTwits 多空標籤
@@ -170,28 +170,25 @@ def calc_sentiment(symbol: str) -> dict:
     twits  = fetch_stocktwits_sentiment(symbol)
     reddit = fetch_reddit_sentiment(symbol)
 
-    # 只加入有資料的來源，再正規化權重
-    sources = []
-    if news["count"] > 0:
-        sources.append((news["avg_score"],   WEIGHT_NEWS))
-    if twits["count"] > 0:
-        sources.append((twits["avg_score"],  WEIGHT_STOCKTWITS))
-    if reddit["count"] > 0:
-        sources.append((reddit["avg_score"], WEIGHT_REDDIT))
+    # 第 4 步草稿：分母固定為全部權重和，不再因來源缺資料而重新正規化。
+    # 零樣本來源貢獻 0，但仍保留在 counts 裡，報告可標註樣本數。
+    total_w = WEIGHT_NEWS + WEIGHT_STOCKTWITS + WEIGHT_REDDIT
+    final = (
+        news["avg_score"] * WEIGHT_NEWS
+        + twits["avg_score"] * WEIGHT_STOCKTWITS
+        + reddit["avg_score"] * WEIGHT_REDDIT
+    ) / total_w if total_w else 0.0
 
-    if not sources:
-        return {
-            "score": 0.0,
-            "label": "⚠️ 無資料",
-            "news": news, "twits": twits, "reddit": reddit,
-        }
-
-    total_w = sum(w for _, w in sources)
-    final   = sum(s * w / total_w for s, w in sources)
+    if news["count"] == 0 and twits["count"] == 0 and reddit["count"] == 0:
+        label = "⚠️ 無資料"
+    else:
+        label = _score_to_label(final)
 
     return {
         "score":  round(final, 3),
-        "label":  _score_to_label(final),
+        "label":  label,
+        "counts": {"news": news["count"], "stocktwits": twits["count"], "reddit": reddit["count"]},
+        "denominator": total_w,
         "news":   news,
         "twits":  twits,
         "reddit": reddit,
