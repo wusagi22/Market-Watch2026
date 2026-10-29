@@ -306,3 +306,12 @@ def calc_range_position(prices: "pd.Series", window: int = LT_DRAWDOWN_WINDOW) -
     if high == low:
         return float("nan")
     return (prices.iloc[-1] - low) / (high - low)
+
+
+# ============================================================
+# 第 2 步：槓桿 / 波動產品分流
+# ============================================================
+LEVERAGED_SYMBOLS = {"SOXL", "TQQQ", "UVXY"}
+
+def is_leveraged(symbol: str) -> bool:
+    return str(symbol).upper() in LEVERAGED_SYMBOLS
