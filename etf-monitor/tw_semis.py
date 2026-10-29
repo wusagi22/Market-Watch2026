@@ -268,7 +268,8 @@ def fmt(v, suffix=""):
 
 
 def to_markdown(report: dict) -> str:
-    out = [f"## 台股半導體監控（{report['generated_at_tw'][:10]}）", ""]
+    out = [f"## 台股半導體監控（{report['generated_at_tw'][:10]}）",
+           f"資料基準日（各股最後收盤日最大值）：{report.get('data_as_of') or 'N/A'}；產生時間：{report['generated_at_tw']}（台北）", ""]
     for sid, d in report["stocks"].items():
         p, i, mg, rv = d.get("price", {}), d.get("institutional", {}), d.get("margin", {}), d.get("revenue", {})
         out.append(f"### {sid} {d['name']}")
@@ -605,9 +606,11 @@ def run(stock_ids: list[str], token: str | None, today: date | None = None, fetc
             d["indicators"], d["chips"], d["flows"], d["margin"], d["short"],
             d["revenue"], d["valuation"], d["adr"], d["intraday"], d["quote"]), {})
         stocks[sid] = d
+    price_dates = [s.get("price", {}).get("date") for s in stocks.values() if s.get("price", {}).get("date")]
     return {
         "generated_at_tw": datetime.now(TZ_TW).isoformat(timespec="seconds"),
         "updatedAt": datetime.now(TZ_TW).strftime("%Y-%m-%d %H:%M (台北)"),
+        "data_as_of": max(price_dates) if price_dates else None,
         "source": "FinMind（含期交所期權）, Yahoo Finance",
         "stocks": stocks,
         "market": market,
@@ -628,8 +631,19 @@ def main() -> int:
     if report["errors"]:
         print("Errors:\n  " + "\n  ".join(report["errors"]), file=sys.stderr)
     if all_empty:
-        # 全部失敗就不覆寫舊檔，避免前端變成空白；回傳錯誤碼讓 Actions 標紅
-        print("All datasets empty — keeping previous outputs.", file=sys.stderr)
+        # 第 3 步：全部失敗就不覆寫舊檔，避免前端變成空白；但要明確標 STALE，
+        # 不能讓舊檔看起來像新報告。回傳錯誤碼讓 Actions 標紅。
+        stale_path = ROOT / "etf-monitor" / "data" / "tw-semis-freshness.json"
+        try:
+            stale_path.parent.mkdir(parents=True, exist_ok=True)
+            stale_path.write_text(json.dumps({
+                "status": "stale",
+                "generated_at_tw": datetime.now(TZ_TW).isoformat(timespec="seconds"),
+                "reason": "All datasets empty — previous outputs kept, not updated.",
+            }, ensure_ascii=False, indent=2), encoding="utf-8")
+        except Exception as exc:  # noqa: BLE001
+            print(f"⚠️ STALE 標記寫入失敗：{exc}", file=sys.stderr)
+        print("STALE: All datasets empty — previous outputs kept, NOT updated.", file=sys.stderr)
         return 1
     payload = json.dumps(report, ensure_ascii=False, indent=2)
     for path in OUTPUTS_JSON:
