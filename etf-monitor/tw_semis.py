@@ -323,6 +323,16 @@ def fetch_yahoo_close(symbol: str, period: str = "6y"):
         raise RuntimeError(f"Yahoo {symbol}: {e}") from e
 
 
+def fetch_yahoo_ohlc(symbol: str, period: str = "2y"):
+    """日線開盤／收盤（例如 ^TWII；實測與證交所加權指數開收盤一致）。"""
+    import yfinance as yf
+    df = yf.download(symbol, period=period, progress=False, auto_adjust=False)
+    if hasattr(df.columns, "levels"):
+        df.columns = df.columns.get_level_values(0)
+    df.index = df.index.tz_localize(None) if getattr(df.index, "tz", None) else df.index
+    return df.rename(columns=str.lower)[["open", "close"]].dropna()
+
+
 def tsm_postmarket(symbol: str = "TSM") -> dict | None:
     """
     美股盤後（16:00–20:00 美東）最新價相對正規收盤的漲跌。
@@ -353,21 +363,26 @@ def fetch_yahoo_close_filled(symbol: str, period: str = "6y"):
     只補「已收完」的美國日期：早於紐約今天，或紐約今天且最後一根 ≥ 15:45。
     """
     s = fetch_yahoo_close(symbol, period)
+    import pandas as pd
+    # 美股盤中執行時（例如晚上手動更新），Yahoo 日 K 最後一根是「還在交易中」的今天，不能當收盤用
+    now_ny = pd.Timestamp.now(tz="America/New_York")
+    if len(s) and s.index[-1].date() == now_ny.date() and now_ny.hour * 60 + now_ny.minute < 16 * 60 + 15:
+        s = s.iloc[:-1]
     try:
-        import pandas as pd
         import yfinance as yf
         h = yf.Ticker(symbol).history(period="5d", interval="15m", auto_adjust=False)
         if h is None or h.empty:
             return s
         idx = h.index.tz_convert("America/New_York") if getattr(h.index, "tz", None) else h.index
         c = pd.Series(h["Close"].values, index=idx).dropna()
-        ny_today = pd.Timestamp.now(tz="America/New_York").date()
+        ny_today = now_ny.date()
         last = s.index[-1].date() if len(s) else None
         add = {}
         for d, g in c.groupby(c.index.date):
             if last is not None and d <= last:
                 continue
-            done = d < ny_today or (g.index[-1].hour * 60 + g.index[-1].minute) >= 15 * 60 + 45
+            done = d < ny_today or ((g.index[-1].hour * 60 + g.index[-1].minute) >= 15 * 60 + 45
+                                    and now_ny.hour * 60 + now_ny.minute >= 16 * 60 + 15)
             if done:
                 add[pd.Timestamp(d)] = float(g.iloc[-1])
         if add:
@@ -494,6 +509,7 @@ def run(stock_ids: list[str], token: str | None, today: date | None = None, fetc
     today = today or datetime.now(TZ_TW).date()
     ago = lambda days: (today - timedelta(days=days)).isoformat()  # noqa: E731
     stocks = {}
+    px2330 = None
     errors = []
 
     def get(sid, dataset, start):
@@ -666,6 +682,15 @@ def run(stock_ids: list[str], token: str | None, today: date | None = None, fetc
             d["indicators"], d["chips"], d["flows"], d["margin"], d["short"],
             d["revenue"], d["valuation"], d["adr"], d["intraday"], d["quote"]), {})
         stocks[sid] = d
+        if sid == "2330" and not px.empty:
+            px2330 = px
+    # 隔夜費半 → 開盤跳空（加權指數＋台積電）；只在正式執行時抓 Yahoo（測試注入假 yahoo 時略過）
+    overnight = {}
+    if yahoo is fetch_yahoo_close:
+        sox_s = safe("overnight/sox", lambda: fetch_yahoo_close_filled("^SOX"), None)
+        twii = safe("overnight/twii", lambda: fetch_yahoo_ohlc("^TWII"), None)
+        frames = {"taiex": twii, "2330": px2330[["open", "close"]] if px2330 is not None else None}
+        overnight = safe("overnight", lambda: ta.overnight_gap(sox_s, frames), {}) if sox_s is not None else {}
     price_dates = [s.get("price", {}).get("date") for s in stocks.values() if s.get("price", {}).get("date")]
     return {
         "generated_at_tw": datetime.now(TZ_TW).isoformat(timespec="seconds"),
@@ -674,6 +699,7 @@ def run(stock_ids: list[str], token: str | None, today: date | None = None, fetc
         "source": "FinMind（含期交所期權）, Yahoo Finance",
         "stocks": stocks,
         "market": market,
+        "overnight": overnight,
         "errors": errors,
     }
 

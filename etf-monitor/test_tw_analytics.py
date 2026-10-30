@@ -354,11 +354,6 @@ def test_long_swing_states():
     assert not r["above_ma200"] and r["state"] in ("空手觀望", "持有中") and "只驗證過台積電" in r["text"]
 
 
-if __name__ == "__main__":
-    for name, fn in list(globals().items()):
-        if name.startswith("test_"):
-            fn()
-    print("ALL TESTS PASSED")
 
 
 def test_stock_options_chain():
@@ -439,7 +434,8 @@ def test_foreign_sell_warning_pre_open_high_and_buy():
     assert w["tsm_pct"] == -4.0 and w["us_sessions"] == 1
     assert len(w["history"]) >= 5 and set(w["stats"]) == {"high", "mid", "low", "buy"}
     px, days, tsm, dxy = _fsw_inputs(3.0, -0.4)
-    assert ta.foreign_sell_warning(px, days, tsm, dxy)["tier"] == "偏買"
+    w2 = ta.foreign_sell_warning(px, days, tsm, dxy)
+    assert w2["tier_key"] == "buy" and w2["tier"] == "低（偏多）" and w2["tone"] == "neutral"   # 賣壓低，不是買訊號
 
 
 def test_foreign_sell_warning_settled_and_holiday_accumulates():
@@ -475,3 +471,30 @@ def test_foreign_sell_warning_night_and_postmarket():
     assert base["model"] == "basic" and base["post_pct"] is None and w["pred_z"] < base["pred_z"]
     stale = dict(post, us_date="2000-01-01")                         # 盤後日期不符 → 不採用
     assert ta.foreign_sell_warning(px, days, tsm, dxy, night, stale)["post_pct"] is None
+
+
+def test_overnight_gap_pre_open_and_settled():
+    idx = pd.bdate_range("2026-01-01", periods=300)
+    rng = np.random.default_rng(5)
+    sox = pd.Series(100 * np.cumprod(1 + rng.normal(0, 0.02, len(idx))), index=idx)
+    close = pd.Series(1000 * np.cumprod(1 + rng.normal(0, 0.01, len(idx))), index=idx)
+    df = pd.DataFrame({"open": close.shift(1).fillna(1000) * (1 + rng.normal(0, 0.003, len(idx))), "close": close})
+    sox_pre = sox.copy(); sox_pre.loc[idx[-1] + pd.offsets.BDay(1)] = sox.iloc[-1] * 0.96   # 美股多一天、跌 4%
+    o = ta.overnight_gap(sox_pre, {"taiex": df, "2330": df})
+    it = o["items"]["2330"]
+    # 與回測定義一致：從「台股最後一天開盤前的美股收盤」累計到最新美股收盤（含與台股同日、台股收盤後才收的那天）
+    exp = (sox_pre.iloc[-1] / sox_pre.iloc[-3] - 1) * 100
+    assert it["mode"] == "pre_open" and abs(it["sox_pct"] - exp) < 0.01 and it["us_sessions"] == 2
+    assert abs(it["pred_gap_pct"] - (ta.GAP_MODEL["2330"]["a"] + ta.GAP_MODEL["2330"]["b"] * exp)) < 0.01
+    assert it["band_pct"][0] < it["pred_gap_pct"] < it["band_pct"][1] and len(it["history"]) >= 5
+    o2 = ta.overnight_gap(sox.iloc[:-1], {"taiex": df})   # 最新美股收盤早於台股最後一天 → 已收盤模式（同日的美股收盤在台股收盤之後，仍算盤前）
+    t = o2["items"]["taiex"]
+    assert t["mode"] == "settled" and "actual" in t and set(t["actual"]) == {"gap_pct", "intra_pct", "ret_pct", "in_band"}
+    assert ta.overnight_gap(None, {"taiex": df}) == {}
+
+
+if __name__ == "__main__":
+    for name, fn in list(globals().items()):
+        if name.startswith("test_"):
+            fn()
+    print("ALL TESTS PASSED")
