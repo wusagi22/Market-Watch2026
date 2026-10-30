@@ -564,6 +564,44 @@
         </div></section>`;
       }
 
+      function overnightCard(o) {
+        if (!o || !o.items || !Object.keys(o.items).length) return "";
+        const NAMES = { taiex: "加權指數", "2330": "台積電" };
+        const items = ["taiex", "2330"].filter((k) => o.items[k]).map((k) => [k, o.items[k]]);
+        const first = items[0][1], pre = first.mode === "pre_open";
+        const pct = (k, n) => `${k}/${n}（${plain((k / n) * 100, 0)}%）`;
+        const ci = (c) => `區間 ${plain(c[0], 0)}–${plain(c[1], 0)}%`;
+        const tiles = items.map(([k, it]) => {
+          const unit = k === "taiex" ? 0 : 1;
+          const act = it.actual ? `<div class="s">實際跳空 <b class="${tone(it.actual.gap_pct)}">${num(it.actual.gap_pct, 2, "%")}</b>（${it.actual.in_band ? "在區間內" : "超出區間"}）｜盤中 ${num(it.actual.intra_pct, 2, "%")}</div>` : "";
+          return `<div class="tile"><div class="k">${NAMES[k]} 預估開盤跳空</div><div class="v ${tone(it.pred_gap_pct)}">${num(it.pred_gap_pct, 2, "%")}</div>
+            <div class="s">80% 區間 ${it.band_pct ? `${num(it.band_pct[0], 2, "%")} ～ ${num(it.band_pct[1], 2, "%")}` : "—"}<br>約 ${it.open_band ? `${plain(it.open_band[0], unit)} – ${plain(it.open_band[1], unit)}` : plain(it.pred_open, unit)}（前收 ${plain(it.ref_close, unit)}）</div>${act}</div>`;
+        }).join("");
+        const rows = items.map(([k, it]) => { const b = it.scenario, yrs = Object.entries(b.years || {}).sort((x, y) => y[1] - x[1]).slice(0, 2).map(([y, n]) => `${y} 年 ${n} 天`).join("、");
+          return `<tr><td style="white-space:nowrap">${NAMES[k]}</td><td>${b.n}</td><td class="${tone(b.gap_median)}">${num(b.gap_median, 2, "%")}<br><span class="meta">${num(b.gap_p10, 2)} ～ ${num(b.gap_p90, 2)}</span></td>
+            <td>${pct(b.day_down_k, b.n)}<br><span class="meta">${ci(b.day_down_ci)}</span></td><td>${pct(b.intra_down_k, b.n)}<br><span class="meta">${ci(b.intra_down_ci)}</span></td>
+            <td class="${tone(b.intra_mean)}">${num(b.intra_mean, 2, "%")}</td><td class="meta" style="white-space:normal">${esc(yrs)}</td></tr>`; }).join("");
+        const hist = items.map(([k, it]) => `<div><h4 style="margin:0 0 6px;font-size:.9rem">${NAMES[k]}：近 10 日預估 vs 實際跳空</h4>
+          <div class="table-scroll"><table><thead><tr><th>日期</th><th>費半</th><th>預估跳空</th><th>實際跳空</th><th>盤中</th></tr></thead><tbody>
+          ${(it.history || []).map((h) => `<tr><td>${esc(h.date.slice(5))}</td><td class="${tone(h.sox_pct)}">${num(h.sox_pct, 2, "%")}</td><td class="${tone(h.pred_gap_pct)}">${num(h.pred_gap_pct, 2, "%")}</td>
+            <td class="${tone(h.gap_pct)}">${num(h.gap_pct, 2, "%")}</td><td class="${tone(h.intra_pct)}">${num(h.intra_pct, 2, "%")}</td></tr>`).join("")}</tbody></table></div></div>`).join("");
+        const m = (o.items.taiex || first).model, m2 = (o.items["2330"] || first).model;
+        return `<section class="card"><div class="card-body">
+          <div class="card-head"><h3>🌙 隔夜費半 → 開盤跳空：${esc(first.target_date)} ${pre ? "盤前" : "預估 vs 實際"}</h3><span class="meta">歷史情境參考｜依美股 ${esc(o.us_date)} 收盤</span></div>
+          <div class="tiles"><div class="tile"><div class="k">費半${first.us_sessions > 1 ? `（${first.us_sessions} 個美股交易日累計）` : "隔夜"}</div><div class="v ${tone(first.sox_pct)}">${num(first.sox_pct, 2, "%")}</div>
+            <div class="s">落在「${esc(first.scenario.bin)}」分組</div></div>${tiles}</div>
+          <h4 style="margin:14px 0 6px;font-size:.9rem">歷史上費半隔夜落在「${esc(first.scenario.bin)}」時（2016-08–2026-10）</h4>
+          <div class="table-scroll"><table class="matrix"><thead><tr><th>標的</th><th>天數</th><th>跳空中位數<br>（p10～p90）</th><th>全日收黑</th><th>盤中收黑<br>（收盤低於開盤）</th><th>平均盤中</th><th>集中年份</th></tr></thead><tbody>${rows}</tbody></table></div>
+          <ul style="margin:10px 0 0;padding-left:18px;font-size:.84rem;line-height:1.7">
+            <li>隔夜資訊估計的是<b>開盤跳空</b>，不是盤中：樣本外跳空與盤中的相關，加權指數 ${num(m.gap_intra_corr_test, 2)}、台積電 ${num(m2.gap_intra_corr_test, 2)}（台積電開盤後方向約五五波，跌幅常在跳空就反映完）。</li>
+            <li>樣本外驗證（2016-08–2021-10 估係數，2021-11–2026-10 測試 ${m.n_test} 天）：跳空平均誤差加權指數 ${plain(m.mae_test, 2)} 個百分點（不看費半 ${plain(m.mae_base, 2)}）、台積電 ${plain(m2.mae_test, 2)}（${plain(m2.mae_base, 2)}）。加 S&P500、VOO、道瓊或匯率幾乎沒有改善。</li>
+            <li>80% 區間用近 250 個交易日的誤差估計，測試期實際涵蓋約 ${plain(m.cover_roll_test, 0)}%。</li>
+            <li>表中比例是歷史頻率，不是下一次的機率，也不是交易勝率（未計成本與進出場）。費半收盤不含盤後消息，請搭配下方台積電「外資賣壓預警」的 TSM 盤後價。</li>
+          </ul>
+          <div class="grid2" style="margin-top:14px;gap:14px">${hist}</div>
+        </div></section>`;
+      }
+
       function fswCard(w) {
         if (!w || !w.tier) return "";
         const pre = w.mode === "pre_open";
@@ -573,7 +611,7 @@
         const actual = pre ? "" : `<div class="tile"><div class="k">實際外資（收盤後）</div><div class="v ${tone(w.actual_bn)}">${num(w.actual_bn, 0)} 億</div>
             <div class="s">${num(w.actual_lots)} 張｜z ${num(w.actual_z, 2)}</div></div>`;
         const tiers = [["high", "高"], ["mid", "中"], ["low", "低"], ["buy", "低（偏多）"]].map(([k, lab]) => { const x = (w.stats || {})[k] || {};
-          return `<tr class="${k === w.tier_key ? "hit" : ""}"><td>${lab}</td><td>${plain(x.share_pct, 0)}%</td><td>${plain(x.big_sell_pct, 0)}%</td><td>${plain(x.oos_big_sell_pct, 0)}%</td>
+          return `<tr class="${k === w.tier_key ? "hit" : ""}"><td>${lab}</td><td>${plain(x.share_pct, 0)}%</td><td>${x.big_sell_n}/${x.n}<br><span class="meta">${plain(x.big_sell_pct, 0)}%</span></td><td>${x.oos_big_sell_n}/${x.oos_n}<br><span class="meta">${plain(x.oos_big_sell_pct, 0)}%</span></td>
             <td class="${tone(x.avg_flow_bn)}">${num(x.avg_flow_bn, 0)}</td><td class="${tone(-x.avg_fx_pct)}">${x.avg_fx_pct > 0 ? "貶" : "升"} ${plain(Math.abs(x.avg_fx_pct), 2)}%</td></tr>`; }).join("");
         const hist = (w.history || []).map((h) => `<tr><td>${esc(h.date.slice(5))}</td><td class="${tone(h.tsm_pct)}">${num(h.tsm_pct, 2, "%")}</td><td class="${tone(h.night_pct)}">${h.night_pct != null ? num(h.night_pct, 2, "%") : "—"}</td><td class="${tone(-h.dxy_pct)}">${num(h.dxy_pct, 2, "%")}</td>
           <td><span class="tone ${h.tone}">${esc(h.tier)}</span></td><td class="${tone(h.actual_bn)}">${num(h.actual_bn, 0)}</td></tr>`).join("");
@@ -581,7 +619,7 @@
           <div class="card-head"><h3>🌙 外資賣壓預警：${head}</h3><span class="meta">依美股 ${esc(w.us_date)}｜TSM（含盤後）＋台指期夜盤＋美元指數＋前一日外資${w.model === "basic" ? "（備援模型）" : ""}</span></div>
           <div class="tiles">
             <div class="tile"><div class="k">預警等級</div><div class="v"><span class="tone ${w.tone}" style="font-size:1rem">${esc(w.tier)}</span></div>
-              <div class="s">歷史 ${plain(st.big_sell_pct, 0)}% 為外資大賣日（平常 ${plain(w.base_big_sell_pct, 0)}%）</div></div>
+              <div class="s">歷史 ${st.n} 天中 ${st.big_sell_n} 天為外資大賣日（${plain(st.big_sell_pct, 0)}%；平常 ${plain(w.base_big_sell_pct, 0)}%）</div></div>
             <div class="tile"><div class="k">預估外資買賣超</div><div class="v ${tone(w.pred_bn)}">${num(w.pred_bn, 0)} 億</div><div class="s">z ${num(w.pred_z, 2)}（60 日波動 ${plain(w.sd_bn, 0)} 億）</div></div>
             ${actual}
             <div class="tile"><div class="k">TSM ${w.us_sessions > 1 ? `（${w.us_sessions} 日累計）` : "昨夜"}收盤</div><div class="v ${tone(w.tsm_pct)}">${num(w.tsm_pct, 2, "%")}</div>
@@ -1092,7 +1130,7 @@
         const entries = Object.entries(report.stocks);
         $("page-meta").textContent = `追蹤 ${entries.length} 檔 · 更新 ${report.updatedAt || report.generated_at_tw || "—"}` +
           (report.errors && report.errors.length ? ` · ⚠️ ${report.errors.length} 個資料來源抓取失敗` : "");
-        $("stocks").innerHTML = marketCard(report.market) + entries.map(([sid, d]) => renderStock(sid, d)).join("");
+        $("stocks").innerHTML = overnightCard(report.overnight) + marketCard(report.market) + entries.map(([sid, d]) => renderStock(sid, d)).join("");
         entries.forEach(([sid, d]) => afterRender(sid, d));
       }
       main();

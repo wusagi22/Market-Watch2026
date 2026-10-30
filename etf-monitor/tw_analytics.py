@@ -2355,16 +2355,16 @@ FSW_COEF_N = (-0.112, 0.135, -0.184, 0.270, 0.335)     # 主模型：再加台�
 # tier_key 保留 "buy" 以對應既有回測統計表，標籤與色調改為中性。
 FSW_TIERS = ((-1.0, "high", "高", "bear"), (-0.5, "mid", "中", "bear"), (0.3, "low", "低", "neutral"), (99, "buy", "低（偏多）", "neutral"))
 FSW_STATS = {   # 備援模型：全期回測（1,171 日）／樣本外最後一年（242 日）
-    "high": {"share_pct": 9.1, "big_sell_pct": 43.9, "avg_flow_bn": -165.3, "avg_fx_pct": 0.184, "avg_ret_pct": -1.59, "oos_big_sell_pct": 44.4, "oos_avg_flow_bn": -308.1},
-    "mid": {"share_pct": 16.5, "big_sell_pct": 16.6, "avg_flow_bn": -80.2, "avg_fx_pct": 0.14, "avg_ret_pct": -0.78, "oos_big_sell_pct": 25.7, "oos_avg_flow_bn": -222.6},
-    "low": {"share_pct": 49.4, "big_sell_pct": 6.0, "avg_flow_bn": -9.6, "avg_fx_pct": 0.016, "avg_ret_pct": 0.21, "oos_big_sell_pct": 14.8, "oos_avg_flow_bn": -70.8},
-    "buy": {"share_pct": 24.9, "big_sell_pct": 1.4, "avg_flow_bn": 54.6, "avg_fx_pct": -0.137, "avg_ret_pct": 1.23, "oos_big_sell_pct": 2.8, "oos_avg_flow_bn": 20.4},
+    "high": {"n": 107, "big_sell_n": 47, "oos_n": 27, "oos_big_sell_n": 12, "share_pct": 9.1, "big_sell_pct": 43.9, "avg_flow_bn": -165.3, "avg_fx_pct": 0.184, "avg_ret_pct": -1.59, "oos_big_sell_pct": 44.4, "oos_avg_flow_bn": -308.1},
+    "mid": {"n": 193, "big_sell_n": 32, "oos_n": 35, "oos_big_sell_n": 9, "share_pct": 16.5, "big_sell_pct": 16.6, "avg_flow_bn": -80.2, "avg_fx_pct": 0.14, "avg_ret_pct": -0.78, "oos_big_sell_pct": 25.7, "oos_avg_flow_bn": -222.6},
+    "low": {"n": 579, "big_sell_n": 35, "oos_n": 108, "oos_big_sell_n": 16, "share_pct": 49.4, "big_sell_pct": 6.0, "avg_flow_bn": -9.6, "avg_fx_pct": 0.016, "avg_ret_pct": 0.21, "oos_big_sell_pct": 14.8, "oos_avg_flow_bn": -70.8},
+    "buy": {"n": 292, "big_sell_n": 4, "oos_n": 72, "oos_big_sell_n": 2, "share_pct": 24.9, "big_sell_pct": 1.4, "avg_flow_bn": 54.6, "avg_fx_pct": -0.137, "avg_ret_pct": 1.23, "oos_big_sell_pct": 2.8, "oos_avg_flow_bn": 20.4},
 }
 FSW_STATS_N = {   # 主模型（含夜盤）：全期回測（1,171 日）／樣本外最後一年（242 日）
-    "high": {"share_pct": 10.5, "big_sell_pct": 46.3, "avg_flow_bn": -193.0, "avg_fx_pct": 0.192, "avg_ret_pct": -1.75, "oos_big_sell_pct": 42.5, "oos_avg_flow_bn": -311.3},
-    "mid": {"share_pct": 15.2, "big_sell_pct": 17.4, "avg_flow_bn": -77.8, "avg_fx_pct": 0.148, "avg_ret_pct": -0.95, "oos_big_sell_pct": 34.5, "oos_avg_flow_bn": -218.3},
-    "low": {"share_pct": 47.1, "big_sell_pct": 4.9, "avg_flow_bn": -9.6, "avg_fx_pct": 0.025, "avg_ret_pct": 0.17, "oos_big_sell_pct": 9.1, "oos_avg_flow_bn": -66.1},
-    "buy": {"share_pct": 27.2, "big_sell_pct": 0.9, "avg_flow_bn": 62.9, "avg_fx_pct": -0.15, "avg_ret_pct": 1.41, "oos_big_sell_pct": 4.7, "oos_avg_flow_bn": 27.2},
+    "high": {"n": 123, "big_sell_n": 57, "oos_n": 40, "oos_big_sell_n": 17, "share_pct": 10.5, "big_sell_pct": 46.3, "avg_flow_bn": -193.0, "avg_fx_pct": 0.192, "avg_ret_pct": -1.75, "oos_big_sell_pct": 42.5, "oos_avg_flow_bn": -311.3},
+    "mid": {"n": 178, "big_sell_n": 31, "oos_n": 29, "oos_big_sell_n": 10, "share_pct": 15.2, "big_sell_pct": 17.4, "avg_flow_bn": -77.8, "avg_fx_pct": 0.148, "avg_ret_pct": -0.95, "oos_big_sell_pct": 34.5, "oos_avg_flow_bn": -218.3},
+    "low": {"n": 551, "big_sell_n": 27, "oos_n": 88, "oos_big_sell_n": 8, "share_pct": 47.1, "big_sell_pct": 4.9, "avg_flow_bn": -9.6, "avg_fx_pct": 0.025, "avg_ret_pct": 0.17, "oos_big_sell_pct": 9.1, "oos_avg_flow_bn": -66.1},
+    "buy": {"n": 319, "big_sell_n": 3, "oos_n": 85, "oos_big_sell_n": 4, "share_pct": 27.2, "big_sell_pct": 0.9, "avg_flow_bn": 62.9, "avg_fx_pct": -0.15, "avg_ret_pct": 1.41, "oos_big_sell_pct": 4.7, "oos_avg_flow_bn": 27.2},
 }
 FSW_BASE_BIG_SELL_PCT = 10.1
 
@@ -2512,7 +2512,7 @@ def foreign_sell_warning(px: pd.DataFrame, inst_days: list[dict], tsm: pd.Series
         f"前一交易日（{prev_day:%m/%d}）外資 {float(f.loc[prev_day]):+,.0f} 張（{float(f_bn.loc[prev_day]):+,.0f} 億，z {zp:+.2f}）：賣超通常延續一天",
     ]
     st = stats[key]
-    reads.append(f"歷史上落在「{lab}」的日子：{st['big_sell_pct']:.0f}% 出現外資大賣（平常 {FSW_BASE_BIG_SELL_PCT:.0f}%），"
+    reads.append(f"歷史上落在「{lab}」的 {st['n']} 天中，{st['big_sell_n']} 天（{st['big_sell_pct']:.0f}%）出現外資大賣（平常 {FSW_BASE_BIG_SELL_PCT:.0f}%），"
                  f"外資平均 {st['avg_flow_bn']:+.0f} 億、台幣平均{'貶' if st['avg_fx_pct'] > 0 else '升'} {abs(st['avg_fx_pct']):.2f}%")
     out = {
         "mode": mode, "model": model, "target_date": target.strftime("%Y-%m-%d"), "us_date": u.strftime("%Y-%m-%d"),
@@ -2528,3 +2528,94 @@ def foreign_sell_warning(px: pd.DataFrame, inst_days: list[dict], tsm: pd.Series
     if mode == "settled":
         out["actual_lots"] = int(f.loc[t_last]); out["actual_bn"] = round(float(f_bn.loc[t_last]), 1); out["actual_z"] = round(float(z.iloc[-1]), 2)
     return out
+
+
+# ================================================================ 隔夜費半 → 開盤跳空（歷史情境參考）
+# 樣本外驗證：係數用 2016-08–2021-10 估計，2021-11–2026-10 測試（證交所加權指數開盤、FinMind 台積電）。
+#   跳空 ＝ 開盤 ÷ 前一日收盤 − 1；費半隔夜 ＝ 前一個台股日開盤前到今天開盤前的最後一個美股收盤（連假累計）。
+#   加權指數跳空平均誤差 0.305 個百分點（基準 0.403）；台積電 0.831（基準 1.161）。
+#   加 S&P500／VOO／道瓊／美元兌台幣幾乎沒有改善，所以只用費半。
+#   隔夜資訊預測的是跳空，不是盤中：台積電跳空與盤中相關 −0.03，盤中方向約五五波。
+# 預估區間：近 250 個交易日殘差的 p10–p90（測試期實際涵蓋約 78%）。
+# 情境表：2016-08–2026-10 依費半隔夜漲跌分組，全日與盤中分開統計，附樣本數與 Wilson 95% 區間；
+#   這是歷史頻率，不是下一次的機率。
+GAP_MODEL = {"taiex": {"a": 0.035, "b": 0.1449, "mae_test": 0.305, "mae_base": 0.403, "n_train": 1286, "n_test": 1211, "cover_roll_test": 78.3, "gap_intra_corr_test": 0.371, "buckets": [{"bin": "≤−3%", "n": 177, "gap_median": -0.57, "gap_p10": -1.67, "gap_p90": -0.13, "intra_mean": -0.6, "day_down_k": 154, "day_down_ci": [81.3, 91.2], "intra_down_k": 119, "intra_down_ci": [60.0, 73.7], "years": {"2016": 2, "2017": 3, "2018": 14, "2019": 8, "2020": 22, "2021": 13, "2022": 34, "2023": 9, "2024": 22, "2025": 19, "2026": 31}}, {"bin": "−3～−1.5%", "n": 261, "gap_median": -0.25, "gap_p10": -0.73, "gap_p90": 0.15, "intra_mean": -0.3, "day_down_k": 193, "day_down_ci": [68.3, 78.9], "intra_down_k": 163, "intra_down_ci": [56.4, 68.1], "years": {"2016": 4, "2017": 13, "2018": 24, "2019": 23, "2020": 24, "2021": 30, "2022": 43, "2023": 32, "2024": 24, "2025": 26, "2026": 18}}, {"bin": "−1.5～−0.5%", "n": 386, "gap_median": -0.04, "gap_p10": -0.42, "gap_p90": 0.27, "intra_mean": -0.02, "day_down_k": 197, "day_down_ci": [46.1, 56.0], "intra_down_k": 174, "intra_down_ci": [40.2, 50.1], "years": {"2016": 18, "2017": 37, "2018": 48, "2019": 48, "2020": 35, "2021": 36, "2022": 35, "2023": 43, "2024": 40, "2025": 28, "2026": 18}}, {"bin": "±0.5%", "n": 656, "gap_median": 0.05, "gap_p10": -0.25, "gap_p90": 0.36, "intra_mean": 0.01, "day_down_k": 299, "day_down_ci": [41.8, 49.4], "intra_down_k": 323, "intra_down_ci": [45.4, 53.1], "years": {"2016": 41, "2017": 107, "2018": 65, "2019": 70, "2020": 57, "2021": 64, "2022": 38, "2023": 63, "2024": 51, "2025": 68, "2026": 32}}, {"bin": "0.5～1.5%", "n": 473, "gap_median": 0.15, "gap_p10": -0.12, "gap_p90": 0.49, "intra_mean": 0.15, "day_down_k": 153, "day_down_ci": [28.3, 36.7], "intra_down_k": 192, "intra_down_ci": [36.3, 45.1], "years": {"2016": 32, "2017": 62, "2018": 62, "2019": 43, "2020": 41, "2021": 49, "2022": 31, "2023": 37, "2024": 44, "2025": 42, "2026": 30}}, {"bin": "1.5～3%", "n": 359, "gap_median": 0.29, "gap_p10": -0.0, "gap_p90": 0.83, "intra_mean": 0.16, "day_down_k": 91, "day_down_ci": [21.1, 30.1], "intra_down_k": 135, "intra_down_ci": [32.7, 42.7], "years": {"2016": 7, "2017": 23, "2018": 23, "2019": 38, "2020": 42, "2021": 33, "2022": 32, "2023": 38, "2024": 42, "2025": 42, "2026": 39}}, {"bin": "≥3%", "n": 185, "gap_median": 0.63, "gap_p10": 0.13, "gap_p90": 1.56, "intra_mean": 0.41, "day_down_k": 28, "day_down_ci": [10.7, 21.0], "intra_down_k": 61, "intra_down_ci": [26.6, 40.0], "years": {"2016": 2, "2017": 1, "2018": 11, "2019": 12, "2020": 24, "2021": 19, "2022": 33, "2023": 17, "2024": 19, "2025": 18, "2026": 29}}]}, "2330": {"a": 0.0611, "b": 0.381, "mae_test": 0.831, "mae_base": 1.161, "n_train": 1286, "n_test": 1212, "cover_roll_test": 77.3, "gap_intra_corr_test": -0.025, "buckets": [{"bin": "≤−3%", "n": 177, "gap_median": -1.85, "gap_p10": -3.98, "gap_p90": -0.53, "intra_mean": 0.11, "day_down_k": 154, "day_down_ci": [81.3, 91.2], "intra_down_k": 69, "intra_down_ci": [32.1, 46.3], "years": {"2016": 2, "2017": 3, "2018": 14, "2019": 8, "2020": 22, "2021": 13, "2022": 34, "2023": 9, "2024": 22, "2025": 19, "2026": 31}}, {"bin": "−3～−1.5%", "n": 261, "gap_median": -0.87, "gap_p10": -2.01, "gap_p90": 0.38, "intra_mean": 0.01, "day_down_k": 184, "day_down_ci": [64.7, 75.7], "intra_down_k": 113, "intra_down_ci": [37.4, 49.4], "years": {"2016": 4, "2017": 13, "2018": 24, "2019": 23, "2020": 24, "2021": 30, "2022": 43, "2023": 32, "2024": 24, "2025": 26, "2026": 18}}, {"bin": "−1.5～−0.5%", "n": 387, "gap_median": -0.22, "gap_p10": -1.25, "gap_p90": 0.86, "intra_mean": -0.0, "day_down_k": 216, "day_down_ci": [50.8, 60.7], "intra_down_k": 183, "intra_down_ci": [42.4, 52.3], "years": {"2016": 18, "2017": 37, "2018": 48, "2019": 48, "2020": 35, "2021": 36, "2022": 35, "2023": 43, "2024": 40, "2025": 28, "2026": 19}}, {"bin": "±0.5%", "n": 656, "gap_median": 0.0, "gap_p10": -0.85, "gap_p90": 1.03, "intra_mean": -0.0, "day_down_k": 283, "day_down_ci": [39.4, 47.0], "intra_down_k": 304, "intra_down_ci": [42.6, 50.2], "years": {"2016": 41, "2017": 107, "2018": 65, "2019": 70, "2020": 57, "2021": 64, "2022": 38, "2023": 63, "2024": 51, "2025": 68, "2026": 32}}, {"bin": "0.5～1.5%", "n": 473, "gap_median": 0.44, "gap_p10": -0.69, "gap_p90": 1.4, "intra_mean": 0.04, "day_down_k": 150, "day_down_ci": [27.7, 36.0], "intra_down_k": 205, "intra_down_ci": [38.9, 47.8], "years": {"2016": 32, "2017": 62, "2018": 62, "2019": 43, "2020": 41, "2021": 49, "2022": 31, "2023": 37, "2024": 44, "2025": 42, "2026": 30}}, {"bin": "1.5～3%", "n": 359, "gap_median": 0.87, "gap_p10": -0.34, "gap_p90": 2.17, "intra_mean": -0.02, "day_down_k": 85, "day_down_ci": [19.6, 28.3], "intra_down_k": 172, "intra_down_ci": [42.8, 53.1], "years": {"2016": 7, "2017": 23, "2018": 23, "2019": 38, "2020": 42, "2021": 33, "2022": 32, "2023": 38, "2024": 42, "2025": 42, "2026": 39}}, {"bin": "≥3%", "n": 185, "gap_median": 1.87, "gap_p10": 0.43, "gap_p90": 3.77, "intra_mean": -0.26, "day_down_k": 25, "day_down_ci": [9.3, 19.2], "intra_down_k": 101, "intra_down_ci": [47.4, 61.6], "years": {"2016": 2, "2017": 1, "2018": 11, "2019": 12, "2020": 24, "2021": 19, "2022": 33, "2023": 17, "2024": 19, "2025": 18, "2026": 29}}]}}
+GAP_BINS = [-99, -3, -1.5, -0.5, 0.5, 1.5, 3, 99]
+
+
+def _overnight_series(days: pd.DatetimeIndex, us: pd.Series) -> pd.Series:
+    ref = us.index
+    out = []
+    for i, t in enumerate(days):
+        if i == 0:
+            out.append(np.nan); continue
+        ia, ib = ref.searchsorted(days[i - 1]) - 1, ref.searchsorted(t) - 1
+        out.append((us.iloc[ib] / us.iloc[ia] - 1) * 100 if ia >= 0 and ib > ia else (0.0 if ib == ia and ia >= 0 else np.nan))
+    return pd.Series(out, index=days)
+
+
+def overnight_gap(sox: pd.Series, frames: dict) -> dict:
+    """
+    sox：費半日收盤（美股日期）；frames：{"taiex": df, "2330": df}，df 為台股日線（open, close）。
+    台股最後一天之後已有新的美股收盤 → 盤前模式（預估下一個台股日）；否則為已收盤模式（對照實際）。
+    """
+    if sox is None or len(sox) < 30:
+        return {}
+    sox = sox.dropna().sort_index()
+    u = sox.index[-1]
+    out = {"us_date": u.strftime("%Y-%m-%d"), "items": {}}
+    for key, df in frames.items():
+        if df is None or df.empty or key not in GAP_MODEL or len(df) < 30:
+            continue
+        M = GAP_MODEL[key]
+        df = df[["open", "close"]].astype(float).sort_index()
+        df = df[(df["open"] > 0) & (df["close"] > 0)]
+        prev = df["close"].shift(1)
+        gap = (df["open"] / prev - 1) * 100
+        intra = (df["close"] / df["open"] - 1) * 100
+        ov = _overnight_series(df.index, sox)
+        pred = M["a"] + M["b"] * ov
+        resid = (gap - pred).dropna().iloc[-250:]
+        lo, hi = (float(resid.quantile(0.1)), float(resid.quantile(0.9))) if len(resid) >= 120 else (None, None)
+        t_last = df.index[-1]
+        if u >= t_last:
+            mode = "pre_open"
+            target = u + pd.offsets.BDay(1)
+            while target <= t_last:
+                target += pd.offsets.BDay(1)
+            ia, ib = sox.index.searchsorted(t_last) - 1, len(sox) - 1
+            sx = (float(sox.iloc[ib]) / float(sox.iloc[ia]) - 1) * 100 if ia >= 0 else None
+            n_us = ib - ia
+            ref_close = float(df["close"].iloc[-1])
+        else:
+            mode = "settled"
+            target = t_last
+            sx = float(ov.iloc[-1]) if not np.isnan(ov.iloc[-1]) else None
+            n_us = int(sox.index.searchsorted(t_last) - sox.index.searchsorted(df.index[-2])) if len(df) > 1 else 1
+            ref_close = float(prev.iloc[-1])
+        if sx is None:
+            continue
+        pg = M["a"] + M["b"] * sx
+        i = int(np.searchsorted(GAP_BINS, sx, side="left")) - 1
+        i = min(max(i, 0), len(M["buckets"]) - 1)
+        bk = M["buckets"][i]
+        item = {"mode": mode, "target_date": target.strftime("%Y-%m-%d"), "sox_pct": round(sx, 2), "us_sessions": int(n_us),
+                "ref_close": round(ref_close, 2), "pred_gap_pct": round(pg, 2),
+                "band_pct": [round(pg + lo, 2), round(pg + hi, 2)] if lo is not None else None,
+                "pred_open": round(ref_close * (1 + pg / 100), 1),
+                "open_band": [round(ref_close * (1 + (pg + lo) / 100), 1), round(ref_close * (1 + (pg + hi) / 100), 1)] if lo is not None else None,
+                "scenario": bk, "model": {k: M[k] for k in ("mae_test", "mae_base", "n_train", "n_test", "cover_roll_test", "gap_intra_corr_test")}}
+        if mode == "settled":
+            item["actual"] = {"gap_pct": round(float(gap.iloc[-1]), 2), "intra_pct": round(float(intra.iloc[-1]), 2),
+                              "ret_pct": round(float((df["close"].iloc[-1] / prev.iloc[-1] - 1) * 100), 2),
+                              "in_band": bool(lo is not None and pg + lo <= gap.iloc[-1] <= pg + hi)}
+        hist = []
+        for t in df.index[-11:-1] if mode == "settled" else df.index[-10:]:
+            if np.isnan(ov.get(t, np.nan)) or np.isnan(gap.get(t, np.nan)):
+                continue
+            p_ = M["a"] + M["b"] * float(ov.loc[t])
+            hist.append({"date": t.strftime("%Y-%m-%d"), "sox_pct": round(float(ov.loc[t]), 2), "pred_gap_pct": round(p_, 2),
+                         "gap_pct": round(float(gap.loc[t]), 2), "intra_pct": round(float(intra.loc[t]), 2)})
+        item["history"] = hist[::-1]
+        out["items"][key] = item
+    return out if out["items"] else {}
