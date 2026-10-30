@@ -323,6 +323,29 @@ def fetch_yahoo_close(symbol: str, period: str = "6y"):
         raise RuntimeError(f"Yahoo {symbol}: {e}") from e
 
 
+def tsm_postmarket(symbol: str = "TSM") -> dict | None:
+    """
+    美股盤後（16:00–20:00 美東）最新價相對正規收盤的漲跌。
+    台北 06:20 約為美東 17:20（盤後進行中），08:40 約為 19:40；取當下最新一根。
+    """
+    import pandas as pd
+    import yfinance as yf
+    h = yf.Ticker(symbol).history(period="5d", interval="15m", prepost=True, auto_adjust=False)
+    if h is None or h.empty:
+        return None
+    h.index = h.index.tz_convert("America/New_York")
+    last_day = max(h.index.date)
+    g = h[h.index.date == last_day]
+    reg = g.between_time("09:30", "15:45")
+    post = g.between_time("16:00", "20:00")
+    if reg.empty or post.empty:
+        return None
+    rc, lp = float(reg["Close"].iloc[-1]), float(post["Close"].iloc[-1])
+    end = post.index[-1] + pd.Timedelta(minutes=15)
+    return {"us_date": str(last_day), "reg_close": round(rc, 2), "last": round(lp, 2),
+            "time_et": end.strftime("%H:%M"), "pct": round((lp / rc - 1) * 100, 2)}
+
+
 def fetch_yahoo_close_filled(symbol: str, period: str = "6y"):
     """
     日收盤＋用 15 分 K 補上 Yahoo 還沒發布的最新一天。
@@ -571,8 +594,10 @@ def run(stock_ids: list[str], token: str | None, today: date | None = None, fetc
             yf_fill = yahoo_fill or (fetch_yahoo_close_filled if yahoo is fetch_yahoo_close else yahoo)
             tsm_s = safe(f"{sid}/tsm_fill", lambda: yf_fill(ADR[sid][0]), None)
             dxy_s = safe(f"{sid}/dxy", lambda: yf_fill("DX-Y.NYB"), None)
+            post = safe(f"{sid}/tsm_post", lambda: tsm_postmarket(ADR[sid][0]), None) if yahoo is fetch_yahoo_close else None
+            night = safe(f"{sid}/night", lambda: ta.night_session(tx_rows), None)
             d["foreign_warning"] = safe(f"{sid}/foreign_warning", lambda: ta.foreign_sell_warning(
-                px, inst_by_day(inst_rows), tsm_s if tsm_s is not None else adr_s, dxy_s), {}) if dxy_s is not None else {}
+                px, inst_by_day(inst_rows), tsm_s if tsm_s is not None else adr_s, dxy_s, night, post), {}) if dxy_s is not None else {}
         d["profile"] = safe(f"{sid}/profile", lambda: cnyes_profile(sid), {})
         cq = safe(f"{sid}/cnyes_quote", lambda: cnyes_quote(sid), {})
         d["quote"] = safe(f"{sid}/quote", lambda: ta.quote_detail(price_rows, px, fin_rows, bs_rows, d["valuation"], cq), {}) if not px.empty else {}
