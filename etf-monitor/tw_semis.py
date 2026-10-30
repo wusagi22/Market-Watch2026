@@ -323,6 +323,38 @@ def fetch_yahoo_close(symbol: str, period: str = "6y"):
         raise RuntimeError(f"Yahoo {symbol}: {e}") from e
 
 
+def fetch_yahoo_close_filled(symbol: str, period: str = "6y"):
+    """
+    日收盤＋用 15 分 K 補上 Yahoo 還沒發布的最新一天。
+    實測 10/30：TSM 10/29 的日 K 到台北 09:10 都還沒出現（09:58 才有），盤前預警因此用到前一天的資料。
+    只補「已收完」的美國日期：早於紐約今天，或紐約今天且最後一根 ≥ 15:45。
+    """
+    s = fetch_yahoo_close(symbol, period)
+    try:
+        import pandas as pd
+        import yfinance as yf
+        h = yf.Ticker(symbol).history(period="5d", interval="15m", auto_adjust=False)
+        if h is None or h.empty:
+            return s
+        idx = h.index.tz_convert("America/New_York") if getattr(h.index, "tz", None) else h.index
+        c = pd.Series(h["Close"].values, index=idx).dropna()
+        ny_today = pd.Timestamp.now(tz="America/New_York").date()
+        last = s.index[-1].date() if len(s) else None
+        add = {}
+        for d, g in c.groupby(c.index.date):
+            if last is not None and d <= last:
+                continue
+            done = d < ny_today or (g.index[-1].hour * 60 + g.index[-1].minute) >= 15 * 60 + 45
+            if done:
+                add[pd.Timestamp(d)] = float(g.iloc[-1])
+        if add:
+            s = pd.concat([s, pd.Series(add)]).sort_index()
+            print(f"Yahoo {symbol}: 日 K 尚未更新，以 15 分 K 補上 {', '.join(str(k.date()) for k in add)}")
+    except Exception as e:  # noqa: BLE001  補值失敗就用原本的日 K
+        print(f"Yahoo {symbol} 15 分 K 補值失敗：{e}")
+    return s
+
+
 def fetch_yahoo_intraday(sid: str):
     """台股 5 分 K（近 60 日）。上市用 .TW，查不到再試上櫃 .TWO。index 轉成台北時間（無時區）。"""
     import pandas as pd
@@ -433,7 +465,7 @@ LS_FUT_FROM = "2021-08-01"
 
 
 def run(stock_ids: list[str], token: str | None, today: date | None = None, fetcher=fetch,
-        yahoo=fetch_yahoo_close, names: dict[str, str] | None = None,
+        yahoo=fetch_yahoo_close, names: dict[str, str] | None = None, yahoo_fill=None,
         intraday_fetch=fetch_yahoo_intraday, cnyes_profile=fetch_cnyes_profile,
         cnyes_quote=fetch_cnyes_quote, cnyes_news=fetch_cnyes_news, fugle_quote=fetch_fugle_quote) -> dict:
     today = today or datetime.now(TZ_TW).date()
@@ -535,9 +567,12 @@ def run(stock_ids: list[str], token: str | None, today: date | None = None, fetc
             if adr_s is not None and fx_s is not None:
                 d["adr"] = safe(f"{sid}/adr", lambda: {"symbol": sym, **ta.adr_premium(px["close"], adr_s, fx_s, adr_ratio)}, {})
         if sid == "2330" and adr_s is not None and not px.empty:
-            dxy_s = safe(f"{sid}/dxy", lambda: yahoo("DX-Y.NYB"), None)
+            # 盤前預警需要「昨夜」美股收盤：用會補最新一天的版本（測試時沿用注入的 yahoo）
+            yf_fill = yahoo_fill or (fetch_yahoo_close_filled if yahoo is fetch_yahoo_close else yahoo)
+            tsm_s = safe(f"{sid}/tsm_fill", lambda: yf_fill(ADR[sid][0]), None)
+            dxy_s = safe(f"{sid}/dxy", lambda: yf_fill("DX-Y.NYB"), None)
             d["foreign_warning"] = safe(f"{sid}/foreign_warning", lambda: ta.foreign_sell_warning(
-                px, inst_by_day(inst_rows), adr_s, dxy_s), {}) if dxy_s is not None else {}
+                px, inst_by_day(inst_rows), tsm_s if tsm_s is not None else adr_s, dxy_s), {}) if dxy_s is not None else {}
         d["profile"] = safe(f"{sid}/profile", lambda: cnyes_profile(sid), {})
         cq = safe(f"{sid}/cnyes_quote", lambda: cnyes_quote(sid), {})
         d["quote"] = safe(f"{sid}/quote", lambda: ta.quote_detail(price_rows, px, fin_rows, bs_rows, d["valuation"], cq), {}) if not px.empty else {}
