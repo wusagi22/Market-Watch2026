@@ -1,5 +1,5 @@
 # 📰 每日市場討論表
-更新時間：2026-10-30 05:03:10 ｜ 共抓取 45 條標題（已去重）
+更新時間：2026-10-30 05:20:26 ｜ 共抓取 46 條標題（已去重）
 
 ---
 
@@ -7,19 +7,19 @@
 
 | 主題 | 熱度 | 則數 | 市場情緒 | 代表標題 |
 |------|:----:|:----:|:--------:|---------|
-| 📈 利率 / Fed | 🔥🔥🔥 | 13 | 😟 偏空 | Our church has a $1.5 million bequest earning 3.75% in … |
-| 🏦 財報 / 企業 | 🔥🔥 | 7 | 😟 偏空 | Amazon’s stock drops — even in the face of a bold new c… |
-| 🤖 AI / 科技 | 🔥🔥 | 6 | 😟 偏空 | Why Intel’s stock is sinking toward its worst drop in t… |
-| 📊 股市整體 | 🔥 | 5 | 😐 中性 | Crypto markets slide as Binance probes $6.3B security b… |
-| ⚡ 能源 / 大宗 | 🔥 | 2 | 😊 偏多 | Forum Energy beats top-line and bottom-line estimates; … |
-| 🌍 地緣政治 | 🔥 | 2 | 😊 偏多 | The UK cuts energy bills, taxes banks and boosts defens… |
-| ₿ 加密貨幣 | 🔥 | 2 | 😟 偏空 | Crypto markets slide as Binance probes $6.3B security b… |
+| 📈 利率 / Fed | 🔥🔥🔥 | 14 | 😟 偏空 | Third-quarter U.S. GDP increases a better-than-expected… |
+| 🤖 AI / 科技 | 🔥🔥 | 7 | 😟 偏空 | Nvidia weighs billions in credit guarantees for Nscale’… |
+| 🏦 財報 / 企業 | 🔥🔥 | 7 | 😊 偏多 | GoDaddy expects to finish near the high end of $5.215B-… |
+| 📊 股市整體 | 🔥 | 4 | 😊 偏多 | Third-quarter U.S. GDP increases a better-than-expected… |
+| 🌍 地緣政治 | · | 2 | 😊 偏多 | The UK cuts energy bills, taxes banks and boosts defens… |
+| ⚡ 能源 / 大宗 | · | 1 | 😊 偏多 | The UK cuts energy bills, taxes banks and boosts defens… |
+| ₿ 加密貨幣 | · | 1 | 😟 偏空 | Factbox-Where Binance’s $6.3 billion breach ranks in cr… |
 | 🏠 房地產 | · | 1 | 😟 偏空 | Housing is flashing warning signs just as the Fed weigh… |
 
 > **💡 指標定義說明：**
 > * **熱度 (🔥)**：根據當日新聞出現頻率加權計算 (🔥 ≥15%, 🔥🔥 ≥40%, 🔥🔥🔥 ≥70%)。
 > * **則數**：該主題相關的新聞報導總篇數（同一則新聞跨來源已去重）。
-> * **市場情緒**：FinBERT（本地金融模型）（45 則） ＋ FinGPT（FINGPT_MODE=openrouter）；平均得分 >0.05 為偏多，< -0.05 為偏空。
+> * **市場情緒**：FinBERT（本地金融模型）（46 則） ＋ FinGPT（FINGPT_MODE=openrouter）；平均得分 >0.05 為偏多，< -0.05 為偏空。
 > * **評分標記**：🧬 RavenPack ｜ 🧠 FinBERT ｜ 無標記為 VADER。前兩者為金融專用模型，可信度高於通用 NLP。
 
 
@@ -32,16 +32,16 @@
 # 今日市場簡報
 
 ## 今日市場主軸
-1. 市場情緒偏向恐懼，Fear&Greed指數為35。
-2. 企業財報表現不佳，特別是亞馬遜和英特爾的股價下滑。
-3. 能源與地緣政治因素帶來部分正面影響，能源股表現強勁。
+1. 美國第三季度GDP增長超出預期，達3.4%。
+2. Nvidia考慮為Nscale的Anthropic數據中心提供數十億的信用擔保，影響科技股。
+3. 英國削減能源帳單並增稅銀行，提升國防預算，顯示地緣政治穩定性改善。
 
 ## 風險／機會
-- **風險**：利率上升及企業財報不如預期，可能進一步壓制市場情緒。
-- **機會**：能源股因預期增長而受益，地緣政治穩定可能促進市場回暖。
+- **風險**：利率上升的壓力可能影響企業獲利，特別是科技股。
+- **機會**：企業財報表現強勁，尤其是GoDaddy預期2026年收入接近高端範圍，顯示市場潛力。
 
 ## 行動建議
-對於VOO及大盤投資人，建議密切關注企業財報及利率變化，調整投資策略以應對市場波動。
+對於VOO及大盤投資人，建議密切關注經濟數據及企業財報，靈活調整持倉策略。
 
 
 ---
@@ -66,19 +66,21 @@
 | 2 | **SBUX** | 1 |
 | 3 | **INTC** | 1 |
 | 4 | **WMT** | 1 |
+| 5 | **NVDA** | 1 |
 
 ---
 
 ## 🗂️ 今日新聞標題（依主題分類）
 
-### 📈 利率 / Fed 😟 偏空 (13 則)
+### 📈 利率 / Fed 😟 偏空 (14 則)
 - 📈 **[CNBC Markets 🧠]** [Third-quarter U.S. GDP increases a better-than-expected 3.4% as September inflation accelerates / 第三季度美國GDP增長超出預期的3.4%，九月份通脹加速](https://www.cnbc.com/2026/10/29/pce-inflation-report-september-2026-.html)
+- ➖ **[MarketWatch 🧠]** [Our church has a $1.5 million bequest earning 3.75% in a bank account. Is inflation eroding it? / 我們的教會有150萬美元的遺產，存放在銀行賬戶中，年利率為3.75%。通脹是否在侵蝕它？](https://www.marketwatch.com/story/there-may-be-better-investment-options-my-church-received-1-5-million-from-a-parishioner-is-3-75-interest-enough-5164d790?mod=mw_rss_topstories)
 - ➖ **[CNBC Markets 🧠]** [European Central Bank keeps key interest rate on hold at 2.5% / 歐洲中央銀行將關鍵利率維持在2.5%不變](https://www.cnbc.com/2026/10/29/european-central-bank-interest-rates.html)
 - ➖ **[CNBC Markets 🧠]** [Analysis: Kevin Warsh is keeping Wall Street guessing. It may be his most powerful tool / 分析：凱文·沃什讓華爾街猜測不已。這可能是他最強大的工具](https://www.cnbc.com/2026/10/29/kevin-warsh-fed-october-rate-decision-december-hike.html)
 - ➖ **[CNBC Markets 🧠]** [Here are five key takeaways from the Fed rate decision and Warsh news conference / 這裡是美聯儲利率決策和Warsh新聞發布會的五個關鍵要點](https://www.cnbc.com/2026/10/28/fed-rate-decision-warsh-takeaways.html)
 - ➖ **[CNBC Markets 🧠]** [Bessent says 'not necessarily' a mistake if the Fed hikes again / Bessent表示如果美聯儲再次加息並不一定是錯誤](https://www.cnbc.com/2026/10/28/scott-bessent-interview.html)
 - ➖ **[CNBC Markets 🧠]** [Analysis: Everyone expects the Fed to hold rates in October. Kevin Warsh could surprise us all / 分析：大家都預期美聯儲在十月將維持利率不變。Kevin Warsh 可能會讓我們所有人感到驚訝](https://www.cnbc.com/2026/10/16/kevin-warsh-fed-october-rate-hike-interest-rates-markets.html)
-- 📉 **[MarketWatch 🧠]** [Our church has a $1.5 million bequest earning 3.75% in a bank account. Is inflation eroding it? / 我們的教會有150萬美元的遺產，存放在銀行賬戶中，年利率為3.75%。通脹是否在侵蝕它？](https://www.marketwatch.com/story/there-may-be-better-investment-options-my-church-received-1-5-million-from-a-parishioner-is-3-75-interest-enough-5164d790?mod=mw_rss_topstories)
+- ➖ **[Seeking Alpha 🧠]** [Australia's Q3 PPI rises 1.1% Q/Q; annual producer inflation holds steady at 3.6% / 澳洲第三季生產者物價指數(Q3 PPI)環比上升1.1%；年增生產者通脹保持在3.6%](https://seekingalpha.com/news/4661134-australia-q3-ppi-rises-11-qq-annual-producer-inflation-holds-steady-at-36?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
 - 📉 **[CNBC Markets 🧠]** [Fed rate hikes are coming, but not this week: CNBC survey / 聯邦儲備加息即將來臨，但本週不會：CNBC 調查](https://www.cnbc.com/2026/10/27/federal-reserve-rate-hike-timing-expectations.html)
 - 📉 **[CNBC Markets 🧠]** [UK inflation jumps to 3.5% — cementing rate hike expectations / 英國通脹上升至3.5%——鞏固加息預期](https://www.cnbc.com/2026/10/21/inflation-uk-cpi-interest-rates.html)
 - 📉 **[CNBC Markets 🧠]** [Housing is flashing warning signs just as the Fed weighs more interest rate hikes / 住房市場發出警告信號，正值美聯儲考慮進一步加息](https://www.cnbc.com/2026/10/20/housing-mortgage-rates-real-estate-federal-reserve.html)
@@ -86,16 +88,8 @@
 - 📉 **[CNBC Markets 🧠]** [Economists: Hot PPI shows Fed's work is not done / 經濟學家：熱的PPI顯示美聯儲的工作尚未完成](https://www.cnbc.com/2026/10/15/pce-ppi-september-fed-reserve-rate-hike.html)
 - 📉 **[CNBC Markets 🧠]** [U.S. Treasury dismisses IMF debt warning and 'messy' forecasting / 美國財政部駁斥IMF的債務警告和「混亂」預測](https://www.cnbc.com/2026/10/15/zervos-imf-us-debt-warning.html)
 
-### 🏦 財報 / 企業 😟 偏空 (7 則)
-- 📈 **[MarketWatch 🧠]** [Sandisk sees revenue nearly quintuple — and a stock split is on the way / Sandisk 的收入幾乎增長五倍——股票分割即將到來](https://www.marketwatch.com/story/sandisk-sees-revenue-nearly-quintuple-and-its-stock-is-heading-higher-b9318916?mod=mw_rss_topstories)
-- 📈 **[Seeking Alpha 🧠]** [Crawford & Company declares $0.08 dividend / 克勞福德公司宣佈每股派息$0.08](https://seekingalpha.com/news/4661140-crawford-and-company-declares-0_08-dividend?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
-- ➖ **[Seeking Alpha 🧠]** [First National Bank Alaska declares $4.00 dividend / 阿拉斯加第一國家銀行宣佈每股派息$4.00](https://seekingalpha.com/news/4661137-first-national-bank-alaska-declares-4_00-dividend?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
-- 📉 **[Seeking Alpha 🧠]** [TMX Group Limited declares CAD 0.26 dividend / TMX集團有限公司宣佈每股派息CAD 0.26](https://seekingalpha.com/news/4661136-tmx-group-limited-declares-cad-0_26-dividend?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
-- 📉 **[MarketWatch 🧠]** [Amazon’s stock drops — even in the face of a bold new cloud forecast / 亞馬遜的股價下跌——即使面對大膽的新雲預測](https://www.marketwatch.com/story/amazons-bold-cloud-forecast-isnt-enough-to-stave-off-a-stock-drop-ee23c1bb?mod=mw_rss_topstories)
-- 📉 **[Investing.com 🧠]** [Fujitsu shares slump 16% on weak first-half earnings / 富士通股價因上半年業績疲弱下滑16%](https://www.investing.com/news/stock-market-news/fujitsu-shares-slump-16-on-weak-firsthalf-earnings-4985780)
-- 📉 **[Investing.com 🧠]** [Asian tech stocks slump as AI rout deepens on disappointing U.S. earnings / 亞洲科技股因美國財報失望而加深AI崩潰而下滑](https://www.investing.com/news/stock-market-news/asian-tech-stocks-slump-as-ai-rout-deepens-on-disappointing-us-earnings-4985778)
-
-### 🤖 AI / 科技 😟 偏空 (6 則)
+### 🤖 AI / 科技 😟 偏空 (7 則)
+- 📈 **[Seeking Alpha 🧠]** [Nvidia weighs billions in credit guarantees for Nscale’s Anthropic data center - report / Nvidia 考慮為Nscale的Anthropic數據中心提供數十億的信用擔保 - 報導](https://seekingalpha.com/news/4661125-nvidia-weighs-billions-in-credit-guarantees-for-nscales-anthropic-data-center---report?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
 - 📈 **[CNBC Markets 🧠]** [The UK cuts energy bills, taxes banks and boosts defense in high-stakes budget / 英國削減能源帳單，對銀行徵稅並在高風險預算中增強國防](https://www.cnbc.com/2026/10/28/uk-autumn-budget-cost-living-defense-ai.html)
 - ➖ **[CNBC Markets 🧠]** [Car buyers are demanding lower prices and better tech. Automakers must deliver both / 汽車購買者要求更低的價格和更好的技術。汽車製造商必須同時提供這兩種服務](https://www.cnbc.com/2026/10/20/car-buyers-china-tech-price-europe.html)
 - 📉 **[MarketWatch 🧠]** [Why Intel’s stock is sinking toward its worst drop in two years / 為什麼英特爾的股票正在下跌，接近兩年來的最糟跌幅](https://www.marketwatch.com/story/why-intels-stock-is-sinking-toward-its-worst-drop-in-two-years-492d71a7?mod=mw_rss_topstories)
@@ -103,24 +97,30 @@
 - 📉 **[CNBC Markets 🧠]** [Women may be at greater risk of AI job losses. Telephone switch operators and PCs show why / 女性可能面臨更高的人工智慧工作損失風險。電話交換操作員和個人電腦顯示了原因](https://www.cnbc.com/2026/10/19/ai-job-losses-women-automation-risk.html)
 - 📉 **[Investing.com 🧠]** [Asian tech stocks slump as AI rout deepens on disappointing U.S. earnings / 亞洲科技股因美國財報失望而加深AI崩潰而下滑](https://www.investing.com/news/stock-market-news/asian-tech-stocks-slump-as-ai-rout-deepens-on-disappointing-us-earnings-4985778)
 
-### 📊 股市整體 😐 中性 (5 則)
+### 🏦 財報 / 企業 😊 偏多 (7 則)
+- 📈 **[Seeking Alpha 🧠]** [GoDaddy expects to finish near the high end of $5.215B-$5.255B 2026 revenue range while reaffirming normalized EBITDA margin of over 33% / GoDaddy 預期2026年營收將接近$5.215B-$5.255B的高端，同時重申正常化EBITDA利潤率超過33%](https://seekingalpha.com/news/4661144-godaddy-expects-to-finish-near-the-high-end-of-5_215b-5_255b-2026-revenue-range-while?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
+- 📈 **[Seeking Alpha 🧠]** [Ligand raises 2026 adjusted EPS guidance to $9.50-$9.75 while targeting ~$200M annual capital deployment / Ligand 將2026年調整後每股盈餘預測提高至$9.50-$9.75，同時目標每年資本部署約$200M](https://seekingalpha.com/news/4661146-ligand-raises-2026-adjusted-eps-guidance-to-9_50-9_75-while-targeting-200m-annual-capital?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
+- 📈 **[MarketWatch 🧠]** [Sandisk sees revenue nearly quintuple — and a stock split is on the way / Sandisk 的收入幾乎增長五倍——股票分割即將到來](https://www.marketwatch.com/story/sandisk-sees-revenue-nearly-quintuple-and-its-stock-is-heading-higher-b9318916?mod=mw_rss_topstories)
+- ➖ **[Seeking Alpha 🧠]** [Blue Owl Capital declares $0.23 dividend / Blue Owl Capital 宣布每股派息$0.23](https://seekingalpha.com/news/4661145-blue-owl-capital-declares-0_23-dividend?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
+- 📉 **[MarketWatch 🧠]** [Amazon’s stock drops — even in the face of a bold new cloud forecast / 亞馬遜的股價下跌——即使面對大膽的新雲預測](https://www.marketwatch.com/story/amazons-bold-cloud-forecast-isnt-enough-to-stave-off-a-stock-drop-ee23c1bb?mod=mw_rss_topstories)
+- 📉 **[Investing.com 🧠]** [Fujitsu shares slump 16% on weak first-half earnings / 富士通股價因上半年業績疲弱下滑16%](https://www.investing.com/news/stock-market-news/fujitsu-shares-slump-16-on-weak-firsthalf-earnings-4985780)
+- 📉 **[Investing.com 🧠]** [Asian tech stocks slump as AI rout deepens on disappointing U.S. earnings / 亞洲科技股因美國財報失望而加深AI崩潰而下滑](https://www.investing.com/news/stock-market-news/asian-tech-stocks-slump-as-ai-rout-deepens-on-disappointing-us-earnings-4985778)
+
+### 📊 股市整體 😊 偏多 (4 則)
 - 📈 **[CNBC Markets 🧠]** [Third-quarter U.S. GDP increases a better-than-expected 3.4% as September inflation accelerates / 第三季度美國GDP增長超出預期的3.4%，九月份通脹加速](https://www.cnbc.com/2026/10/29/pce-inflation-report-september-2026-.html)
 - 📈 **[CNBC Markets 🧠]** [India’s finance minister says market liquidity makes it easier for investors to exit / 印度財政部長表示，市場流動性使投資者更容易退出](https://www.cnbc.com/2026/10/18/india-ai-nifty50-sensex-investors.html)
 - ➖ **[CNBC Markets 🧠]** [European Central Bank keeps key interest rate on hold at 2.5% / 歐洲中央銀行將關鍵利率維持在2.5%不變](https://www.cnbc.com/2026/10/29/european-central-bank-interest-rates.html)
 - ➖ **[CNBC Markets 🧠]** [Here are five key takeaways from the Fed rate decision and Warsh news conference / 這裡是美聯儲利率決策和Warsh新聞發布會的五個關鍵要點](https://www.cnbc.com/2026/10/28/fed-rate-decision-warsh-takeaways.html)
-- 📉 **[Seeking Alpha 🧠]** [Crypto markets slide as Binance probes $6.3B security breach, aims to resume withdrawals in 48 hours / 加密貨幣市場下滑，因幣安調查$63億安全漏洞，計劃在48小時內恢復提款](https://seekingalpha.com/news/4661121-crypto-markets-slide-as-binance-probes-63b-security-breach-aims-to-resume-withdrawals-in-48-hours?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
-
-### ⚡ 能源 / 大宗 😊 偏多 (2 則)
-- 📈 **[Seeking Alpha 🧠]** [Forum Energy beats top-line and bottom-line estimates; gives Q4 and raises FY26 outlook / 諾姆能源超越營收和獲利預期；提供第四季預測並上調2026財年展望](https://seekingalpha.com/news/4661131-forum-energy-beats-top-line-and-bottom-line-estimates-gives-q4-and-raises-fy26-outlook?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
-- 📈 **[CNBC Markets 🧠]** [The UK cuts energy bills, taxes banks and boosts defense in high-stakes budget / 英國削減能源帳單，對銀行徵稅並在高風險預算中增強國防](https://www.cnbc.com/2026/10/28/uk-autumn-budget-cost-living-defense-ai.html)
 
 ### 🌍 地緣政治 😊 偏多 (2 則)
 - 📈 **[CNBC Markets 🧠]** [The UK cuts energy bills, taxes banks and boosts defense in high-stakes budget / 英國削減能源帳單，對銀行徵稅並在高風險預算中增強國防](https://www.cnbc.com/2026/10/28/uk-autumn-budget-cost-living-defense-ai.html)
 - ➖ **[CNBC Markets 🧠]** [Car buyers are demanding lower prices and better tech. Automakers must deliver both / 汽車購買者要求更低的價格和更好的技術。汽車製造商必須同時提供這兩種服務](https://www.cnbc.com/2026/10/20/car-buyers-china-tech-price-europe.html)
 
-### ₿ 加密貨幣 😟 偏空 (2 則)
+### ⚡ 能源 / 大宗 😊 偏多 (1 則)
+- 📈 **[CNBC Markets 🧠]** [The UK cuts energy bills, taxes banks and boosts defense in high-stakes budget / 英國削減能源帳單，對銀行徵稅並在高風險預算中增強國防](https://www.cnbc.com/2026/10/28/uk-autumn-budget-cost-living-defense-ai.html)
+
+### ₿ 加密貨幣 😟 偏空 (1 則)
 - 📉 **[Investing.com 🧠]** [Factbox-Where Binance’s $6.3 billion breach ranks in crypto’s biggest hacks and heists / 事實框-幣安$63億漏洞在加密貨幣最大黑客和盜竊事件中的排名](https://www.investing.com/news/stock-market-news/factboxwhere-binances-63-billion-breach-ranks-in-cryptos-biggest-hacks-and-heists-4985786)
-- 📉 **[Seeking Alpha 🧠]** [Crypto markets slide as Binance probes $6.3B security breach, aims to resume withdrawals in 48 hours / 加密貨幣市場下滑，因幣安調查$63億安全漏洞，計劃在48小時內恢復提款](https://seekingalpha.com/news/4661121-crypto-markets-slide-as-binance-probes-63b-security-breach-aims-to-resume-withdrawals-in-48-hours?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
 
 ### 🏠 房地產 😟 偏空 (1 則)
 - 📉 **[CNBC Markets 🧠]** [Housing is flashing warning signs just as the Fed weighs more interest rate hikes / 住房市場發出警告信號，正值美聯儲考慮進一步加息](https://www.cnbc.com/2026/10/20/housing-mortgage-rates-real-estate-federal-reserve.html)
@@ -132,11 +132,11 @@
 ### MarketWatch (9 則)
 - 📈 [What gave this city its ‘best place to retire’ crown? You can actually afford to live there. / 是什麼讓這座城市獲得了「最佳退休之地」的桂冠？你實際上可以負擔得起那裡的生活。](https://www.marketwatch.com/story/what-gave-this-city-its-best-place-to-retire-crown-you-can-actually-afford-to-live-there-a06f8f4d?mod=mw_rss_topstories)
 - 📈 [Sandisk sees revenue nearly quintuple — and a stock split is on the way / Sandisk 的收入幾乎增長五倍——股票分割即將到來](https://www.marketwatch.com/story/sandisk-sees-revenue-nearly-quintuple-and-its-stock-is-heading-higher-b9318916?mod=mw_rss_topstories)
+- ➖ [Our church has a $1.5 million bequest earning 3.75% in a bank account. Is inflation eroding it? / 我們的教會有150萬美元的遺產，存放在銀行賬戶中，年利率為3.75%。通脹是否在侵蝕它？](https://www.marketwatch.com/story/there-may-be-better-investment-options-my-church-received-1-5-million-from-a-parishioner-is-3-75-interest-enough-5164d790?mod=mw_rss_topstories)
 - ➖ [My abusive ex-husband promised $20,000 for our kids’ education. Now he refuses to pay. Is he legally obligated? / 我那虐待我的前夫承諾為我們孩子的教育提供2萬美元。現在他拒絕支付。他有法律義務嗎？](https://www.marketwatch.com/story/my-abusive-ex-husband-promised-20-000-for-our-kids-education-now-he-refuses-to-pay-is-he-legally-obligated-325ef50f?mod=mw_rss_topstories)
 - ➖ [The midterms are crucial to the future of Social Security — no matter how old you are / 中期選舉對社會安全的未來至關重要——無論你多大年紀](https://www.marketwatch.com/story/the-midterms-are-crucial-to-the-future-of-social-security-no-matter-how-old-you-are-0f080a9c?mod=mw_rss_topstories)
 - 📉 [Amazon’s stock drops — even in the face of a bold new cloud forecast / 亞馬遜的股價下跌——即使面對大膽的新雲預測](https://www.marketwatch.com/story/amazons-bold-cloud-forecast-isnt-enough-to-stave-off-a-stock-drop-ee23c1bb?mod=mw_rss_topstories)
 - 📉 [A Starbucks turnaround is brewing — but perhaps not quickly enough for investors / 星巴克的轉機正在醞釀中——但對投資者來說或許不夠快](https://www.marketwatch.com/story/a-starbucks-turnaround-is-brewing-but-perhaps-not-quickly-enough-3b5f57ac?mod=mw_rss_topstories)
-- 📉 [Our church has a $1.5 million bequest earning 3.75% in a bank account. Is inflation eroding it? / 我們的教會有150萬美元的遺產，存放在銀行賬戶中，年利率為3.75%。通脹是否在侵蝕它？](https://www.marketwatch.com/story/there-may-be-better-investment-options-my-church-received-1-5-million-from-a-parishioner-is-3-75-interest-enough-5164d790?mod=mw_rss_topstories)
 - 📉 [Why Intel’s stock is sinking toward its worst drop in two years / 為什麼英特爾的股票正在下跌，接近兩年來的最糟跌幅](https://www.marketwatch.com/story/why-intels-stock-is-sinking-toward-its-worst-drop-in-two-years-492d71a7?mod=mw_rss_topstories)
 - 📉 [‘Fancy cars hold no appeal’: We have a 99% chance of outliving our life savings. Why not spend, spend, spend? / ‘豪華車沒有吸引力’：我們有99%的機會活過我們的生活儲蓄。為什麼不花、花、再花？](https://www.marketwatch.com/story/fancy-cars-hold-no-appeal-my-wife-and-i-have-a-99-chance-of-outliving-our-savings-why-dont-we-spend-it-all-932a2166?mod=mw_rss_topstories)
 
@@ -166,71 +166,72 @@
 - 📈 [Foxconn unveils three new EV models as it expands contract manufacturing push / 鴻海推出三款新電動車型，擴大合約製造推進](https://www.investing.com/news/stock-market-news/foxconn-unveils-three-new-ev-models-as-it-expands-contract-manufacturing-push-4985791)
 - 📈 [Why is Konami stock surging today? / 為什麼Konami的股價今天飆升？](https://www.investing.com/news/stock-market-news/why-is-konami-stock-surging-today-93CH-4985789)
 - 📈 [Why is Oriental Land stock surging today? / 為什麼 Oriental Land 的股價今天飆升？](https://www.investing.com/news/stock-market-news/why-is-oriental-land-stock-surging-today-93CH-4985787)
-- ➖ [Gift Nifty 50 tests 200 SMA resistance with overbought MFI: Live / Nifty 50測試200日簡單移動平均線阻力，超買的MFI：實時](https://www.investing.com/news/stock-market-news/gift-nifty-50-breaks-618-fib-targets-22205-live-levels-93CH-4971374)
+- ➖ [SK Hynix trapped in cloud between SMA(20) and SMA(50): Live / SK Hynix 被困於SMA(20)和SMA(50)之間的雲端：即時](https://www.investing.com/news/stock-market-news/sk-hynix-neutral-in-notrade-zone-awaiting-breakout-live-93CH-4971337)
 - 📉 [Walmart investigates Flipkart over employee kickback claims: Moneycontrol / 沃爾瑪調查Flipkart員工回扣指控：Moneycontrol](https://www.investing.com/news/stock-market-news/walmart-investigates-flipkart-over-employee-kickback-claims-moneycontrol-93CH-4985790)
 - 📉 [Why is Fujitsu stock crashing today? / 為什麼富士通的股價今天崩盤？](https://www.investing.com/news/stock-market-news/why-is-fujitsu-stock-crashing-today-93CH-4985788)
 - 📉 [Factbox-Where Binance’s $6.3 billion breach ranks in crypto’s biggest hacks and heists / 事實框-幣安$63億漏洞在加密貨幣最大黑客和盜竊事件中的排名](https://www.investing.com/news/stock-market-news/factboxwhere-binances-63-billion-breach-ranks-in-cryptos-biggest-hacks-and-heists-4985786)
 - 📉 [Fujitsu shares slump 16% on weak first-half earnings / 富士通股價因上半年業績疲弱下滑16%](https://www.investing.com/news/stock-market-news/fujitsu-shares-slump-16-on-weak-firsthalf-earnings-4985780)
 - 📉 [Asian tech stocks slump as AI rout deepens on disappointing U.S. earnings / 亞洲科技股因美國財報失望而加深AI崩潰而下滑](https://www.investing.com/news/stock-market-news/asian-tech-stocks-slump-as-ai-rout-deepens-on-disappointing-us-earnings-4985778)
-- 📉 [US plans to ban Chinese telecom firms from direct access to US phone numbers / 美國計劃禁止中國電信公司直接訪問美國電話號碼](https://www.investing.com/news/stock-market-news/us-plans-to-ban-chinese-telecom-firms-from-direct-access-to-us-phone-numbers-4985764)
+- 📉 [Gift Nifty 50 tests 200 SMA resistance with overbought MFI: Live / Nifty 50測試200日簡單移動平均線阻力，超買的MFI：實時](https://www.investing.com/news/stock-market-news/gift-nifty-50-breaks-618-fib-targets-22205-live-levels-93CH-4971374)
 
-### Seeking Alpha (6 則)
-- 📈 [Origin Bancorp targets high single-digit loan growth as it forecasts ~4% Q4 NIM / Origin Bancorp目標高單位數的貸款增長，預測第四季淨利差約4%](https://seekingalpha.com/news/4661138-origin-bancorp-targets-high-single-digit-loan-growth-as-it-forecasts-4-percent-q4-nim?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
-- 📈 [Forum Energy beats top-line and bottom-line estimates; gives Q4 and raises FY26 outlook / 諾姆能源超越營收和獲利預期；提供第四季預測並上調2026財年展望](https://seekingalpha.com/news/4661131-forum-energy-beats-top-line-and-bottom-line-estimates-gives-q4-and-raises-fy26-outlook?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
-- 📈 [Crawford & Company declares $0.08 dividend / 克勞福德公司宣佈每股派息$0.08](https://seekingalpha.com/news/4661140-crawford-and-company-declares-0_08-dividend?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
-- ➖ [First National Bank Alaska declares $4.00 dividend / 阿拉斯加第一國家銀行宣佈每股派息$4.00](https://seekingalpha.com/news/4661137-first-national-bank-alaska-declares-4_00-dividend?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
-- 📉 [TMX Group Limited declares CAD 0.26 dividend / TMX集團有限公司宣佈每股派息CAD 0.26](https://seekingalpha.com/news/4661136-tmx-group-limited-declares-cad-0_26-dividend?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
-- 📉 [Crypto markets slide as Binance probes $6.3B security breach, aims to resume withdrawals in 48 hours / 加密貨幣市場下滑，因幣安調查$63億安全漏洞，計劃在48小時內恢復提款](https://seekingalpha.com/news/4661121-crypto-markets-slide-as-binance-probes-63b-security-breach-aims-to-resume-withdrawals-in-48-hours?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
+### Seeking Alpha (7 則)
+- 📈 [GoDaddy expects to finish near the high end of $5.215B-$5.255B 2026 revenue range while reaffirming normalized EBITDA margin of over 33% / GoDaddy 預期2026年營收將接近$5.215B-$5.255B的高端，同時重申正常化EBITDA利潤率超過33%](https://seekingalpha.com/news/4661144-godaddy-expects-to-finish-near-the-high-end-of-5_215b-5_255b-2026-revenue-range-while?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
+- 📈 [The RealReal forecasts $71.1M-$72.6M 2026 adjusted EBITDA as it raises full-year outlook / The RealReal 預測2026年調整後EBITDA為$71.1M-$72.6M，並提高全年展望](https://seekingalpha.com/news/4661147-the-realreal-forecasts-71_1m-72_6m-2026-adjusted-ebitda-as-it-raises-full-year-outlook?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
+- 📈 [Nvidia weighs billions in credit guarantees for Nscale’s Anthropic data center - report / Nvidia 考慮為Nscale的Anthropic數據中心提供數十億的信用擔保 - 報導](https://seekingalpha.com/news/4661125-nvidia-weighs-billions-in-credit-guarantees-for-nscales-anthropic-data-center---report?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
+- 📈 [Ligand raises 2026 adjusted EPS guidance to $9.50-$9.75 while targeting ~$200M annual capital deployment / Ligand 將2026年調整後每股盈餘預測提高至$9.50-$9.75，同時目標每年資本部署約$200M](https://seekingalpha.com/news/4661146-ligand-raises-2026-adjusted-eps-guidance-to-9_50-9_75-while-targeting-200m-annual-capital?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
+- ➖ [Blue Owl Capital declares $0.23 dividend / Blue Owl Capital 宣布每股派息$0.23](https://seekingalpha.com/news/4661145-blue-owl-capital-declares-0_23-dividend?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
+- ➖ [Australia's Q3 PPI rises 1.1% Q/Q; annual producer inflation holds steady at 3.6% / 澳洲第三季生產者物價指數(Q3 PPI)環比上升1.1%；年增生產者通脹保持在3.6%](https://seekingalpha.com/news/4661134-australia-q3-ppi-rises-11-qq-annual-producer-inflation-holds-steady-at-36?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
+- 📉 [Japan's industrial production growth hits fastest pace since January; retail sales slow to 2.3% Y/Y / 日本工業生產增長達到自一月以來最快的增速；零售銷售年增率放緩至2.3%](https://seekingalpha.com/news/4661135-japans-industrial-production-growth-hits-fastest-pace-since-january-retail-sales-slow-to-23-yy?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
 
 ---
 *由 ETF 風險監測系統自動彙整，僅供參考。先看來源，再看結論。*
 
 ---
 
-## 🇹🇼 台股市場討論（102 則，情緒引擎：LLM）
+## 🇹🇼 台股市場討論（101 則，情緒引擎：LLM）
 
 | 主題 | 則數 | 情緒 |
 |------|:----:|:----:|
-| 📊 大盤 / 指數 | 50 | 😟 偏空 |
-| 🤖 半導體 / AI | 31 | 😊 偏多 |
-| 🏦 營收 / 財報 | 16 | 😟 偏空 |
+| 📊 大盤 / 指數 | 49 | 😟 偏空 |
+| 🤖 半導體 / AI | 29 | 😊 偏多 |
+| 🏦 營收 / 財報 | 15 | 😟 偏空 |
 | 💰 法人 / 資金 | 5 | 😟 偏空 |
 | 📈 利率 / 匯率 | 5 | 😊 偏多 |
 | 🌍 地緣 / 政策 | 4 | 😊 偏多 |
-| 🏠 房地產 / 金融 | 3 | 😐 中性 |
+| 🏠 房地產 / 金融 | 3 | 😊 偏多 |
+| 🚢 航運 / 傳產 | 2 | 😟 偏空 |
 | ⚡ 能源 / 原物料 | 1 | 😐 中性 |
-| 🚢 航運 / 傳產 | 1 | 😟 偏空 |
 
-最常被提到：鴻海(2317) 13、聯電(2303) 4、台達電(2308) 4、台積電(2330) 4、聯發科(2454) 2、欣興(3037) 2、信驊(5274) 2、國泰金(2882) 1
+最常被提到：鴻海(2317) 13、台達電(2308) 4、台積電(2330) 3、聯電(2303) 3、聯發科(2454) 2、國泰金(2882) 1、特力屋(7867) 1、台嘉碩(3221) 1
 
 ## 今日台股主軸
-1. 台股大幅下跌，集中市場指數下滑1507.77點，失守45,000點關卡。
-2. 櫃買市場同樣表現不佳，指數下跌超過5%。
-3. 美股利空影響持續，科技股財報不佳引發市場恐慌。
+1. 大盤持續下跌，集中市場指數跌幅超過2%，櫃買市場跌幅更達5%。
+2. 特力屋掛牌上市，計畫每年開設6-8家新店，瞄準居家修繕市場。
+3. 台嘉碩等頻率元件廠掀起籌資潮，顯示行業資金需求增加。
 
 ## 風險
-- 全球科技股表現不佳，特別是美國大型科技公司財報失望，可能進一步拖累台股。
+- 整體市場情緒偏空，投資人需注意市場波動及潛在的下行風險。
 
 ## 機會
-- 部分投資者可能會尋找低點進場，特別是在高含金量的ETF中。
+- 特力屋及頻率元件廠的擴張計畫，可能為相關產業帶來成長機會。
 
 ## 觀察重點
-- 需關注美股後續表現及台股是否能穩住跌勢。
+- 觀察大盤指數的支撐位及後續反彈情況。
 
 ### 情緒最強的標題
 
-- -1.00 [盤中速報 - 集中市場加權指數下跌-1507.77點至44860.56點，跌幅3.25%](https://news.cnyes.com/news/id/6641622)（鉅亨網・台股）
-- -1.00 [盤中速報 - 櫃買市場加權指數下跌-21.65點至365.72點，跌幅5.59%](https://news.cnyes.com/news/id/6641621)（鉅亨網・台股）
-- -1.00 [盤中速報 - 櫃買市場加權指數下跌-20.79點至366.58點，跌幅5.37%](https://news.cnyes.com/news/id/6641613)（鉅亨網・台股）
-- -1.00 [Google禍不單行！市值單日蒸發4800億美元 資料中心又傳遭刑事調查](https://news.cnyes.com/news/id/6641607)（鉅亨網・頭條）
-- -1.00 [華航787新機躍2027年月曆主題 展現職人團隊服務](https://news.cnyes.com/news/id/6641551)（鉅亨網・頭條）
-- -1.00 [〈台股開盤〉美股利空籠罩 狂瀉逾1600點失守4萬5、摜破半年線](https://news.cnyes.com/news/id/6641555)（鉅亨網・頭條）
-- -1.00 [華爾街日報：美國施壓 烏克蘭已暫停攻擊俄羅斯煉油廠](https://news.cnyes.com/news/id/6641545)（鉅亨網・頭條）
-- -1.00 [比特幣跌破7.8萬美元！幣安疑遭駭客攻擊 Circle、Tether凍結25.4億美元資金](https://news.cnyes.com/news/id/6641478)（鉅亨網・頭條）
-- -1.00 [疑似遭駭客攻擊！全球最大加密貨幣交易所幣安凍資約30億美元 比特幣跌破7.9萬美元](https://news.cnyes.com/news/id/6641447)（鉅亨網・頭條）
-- -1.00 [友達、聯電…法說開一家死一家？台股狂崩1600點 專家揭「致命原因」：賺再多也殺](https://tw.stock.yahoo.com/news/%E5%8F%8B%E9%81%94-%E8%81%AF%E9%9B%BB-%E6%B3%95%E8%AA%AA%E9%96%8B-%E5%AE%B6%E6%AD%BB-%E5%AE%B6-023455947.html)（Yahoo奇摩股市）
-- -0.99 [一夜4790億美元沒了！谷歌暴跌12%、邁威爾崩13%  日股開低1.3%  KOSPI跌逾4%](https://news.cnyes.com/news/id/6641467)（鉅亨網・頭條）
-- -0.99 [魏哲家曾盼台積電追上「它」！聯發科法說當日重挫　網笑CC金口成真](https://tw.news.yahoo.com/%E9%AD%8F%E5%93%B2%E5%AE%B6%E6%9B%BE%E7%9B%BC%E5%8F%B0%E7%A9%8D%E9%9B%BB%E8%BF%BD%E4%B8%8A-%E5%AE%83-%E8%81%AF%E7%99%BC%E7%A7%91%E6%B3%95%E8%AA%AA%E7%95%B6%E6%97%A5%E9%87%8D%E6%8C%AB-%E7%B6%B2%E7%AC%91cc%E9%87%91%E5%8F%A3%E6%88%90%E7%9C%9F-043800155.html)（Yahoo奇摩股市）
-- -0.98 [「瑤池金母」不怕台股崩？為何7天狂掃「這檔」 背後操盤手法被抓到](https://tw.stock.yahoo.com/news/%E7%91%A4%E6%B1%A0%E9%87%91%E6%AF%8D-%E4%B8%8D%E6%80%95%E5%8F%B0%E8%82%A1%E5%B4%A9-%E7%82%BA%E4%BD%957%E5%A4%A9%E7%8B%82%E6%8E%83-%E9%80%99%E6%AA%94-%E8%83%8C%E5%BE%8C%E6%93%8D%E7%9B%A4%E6%89%8B%E6%B3%95%E8%A2%AB%E6%8A%93%E5%88%B0-042253284.html)（Yahoo奇摩股市）
-- -0.96 [台股狂瀉千點誰扛得住？ 10檔「高含金量」ETF 出列、6檔比重逾5成](https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E7%8B%82%E7%80%89%E5%8D%83%E9%BB%9E%E8%AA%B0%E6%89%9B%E5%BE%97%E4%BD%8F-10%E6%AA%94-%E9%AB%98%E5%90%AB%E9%87%91%E9%87%8F-etf-%E5%87%BA%E5%88%97-043754924.html)（Yahoo奇摩股市）
-- -0.90 [台股悲情10月！股民財富平均每人蒸發71萬元](https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E6%82%B2%E6%83%8510%E6%9C%88%EF%BC%81%E8%82%A1%E6%B0%91%E8%B2%A1%E5%AF%8C%E5%B9%B3%E5%9D%87%E6%AF%8F%E4%BA%BA%E8%92%B8%E7%99%BC71%E8%90%AC%E5%85%83-044209069.html)（Yahoo奇摩股市）
+- -1.00 [盤中速報 - 櫃買市場加權指數下跌-15.51點至371.86點，跌幅4%](https://news.cnyes.com/news/id/6641767)（鉅亨網・台股）
+- -1.00 [盤中速報 - 集中市場加權指數下跌-1003.41點至45364.92點，跌幅2.16%](https://news.cnyes.com/news/id/6641751)（鉅亨網・台股）
+- -1.00 [盤中速報 - 櫃買市場加權指數下跌-14.25點至373.12點，跌幅3.68%](https://news.cnyes.com/news/id/6641750)（鉅亨網・台股）
+- -1.00 [盤中速報 - 櫃買市場加權指數下跌-14.09點至373.28點，跌幅3.64%](https://news.cnyes.com/news/id/6641747)（鉅亨網・台股）
+- -1.00 [盤中速報 - 集中市場加權指數下跌-945.34點至45422.99點，跌幅2.04%](https://news.cnyes.com/news/id/6641746)（鉅亨網・台股）
+- -1.00 [盤中速報 - 櫃買市場加權指數下跌-14.31點至373.06點，跌幅3.69%](https://news.cnyes.com/news/id/6641745)（鉅亨網・台股）
+- -1.00 [盤中速報 - 櫃買市場加權指數下跌-14.47點至372.9點，跌幅3.74%](https://news.cnyes.com/news/id/6641744)（鉅亨網・台股）
+- -1.00 [盤中速報 - 集中市場加權指數下跌-994.8點至45373.53點，跌幅2.15%](https://news.cnyes.com/news/id/6641743)（鉅亨網・台股）
+- -1.00 [盤中速報 - 櫃買市場加權指數下跌-17.63點至369.74點，跌幅4.55%](https://news.cnyes.com/news/id/6641722)（鉅亨網・台股）
+- -1.00 [盤中速報 - 櫃買市場加權指數下跌-17.88點至369.49點，跌幅4.62%](https://news.cnyes.com/news/id/6641721)（鉅亨網・台股）
+- -1.00 [盤中速報 - 櫃買市場加權指數下跌-18.09點至369.28點，跌幅4.67%](https://news.cnyes.com/news/id/6641720)（鉅亨網・台股）
+- -1.00 [盤中速報 - 集中市場加權指數下跌-1140.44點至45227.89點，跌幅2.46%](https://news.cnyes.com/news/id/6641681)（鉅亨網・台股）
+- -1.00 [盤中速報 - 櫃買市場加權指數下跌-15.98點至371.39點，跌幅4.13%](https://news.cnyes.com/news/id/6641680)（鉅亨網・台股）
+- -1.00 [盤中速報 - 櫃買市場加權指數下跌-16.06點至371.31點，跌幅4.15%](https://news.cnyes.com/news/id/6641679)（鉅亨網・台股）
+- -1.00 [盤中速報 - 集中市場加權指數下跌-1179.22點至45189.11點，跌幅2.54%](https://news.cnyes.com/news/id/6641666)（鉅亨網・台股）
