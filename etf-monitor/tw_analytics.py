@@ -2336,18 +2336,30 @@ def edge_bars(b: pd.DataFrame, vwap: pd.Series) -> dict:
 
 
 # ================================================================ 盤前外資賣壓預警（2330）
-# 用前一晚美股收盤後已知的資訊，預估今天台積電外資買賣超：
-#   z_今日 = −0.102 + 0.227×TSM 昨夜漲跌% − 0.297×美元指數昨夜漲跌% + 0.227×z_昨日
-# z = 外資買賣超（億元）÷ 過去 60 日外資買賣超的標準差（不減均值）。
-# 回測 2021/10–2026/10 共 1,171 日（證交所 T86）：預估 z ≤ −1.0 的日子 44% 是外資大賣日（基準 10%），
-# 樣本外（最後一年，用前四年係數）同樣 44%（基準 16%）。
-FSW_COEF = (-0.102, 0.227, -0.297, 0.227)
+# 用開盤前已知的資訊，預估今天台積電外資買賣超（z ＝ 外資億元 ÷ 過去 60 日外資買賣超標準差，不減均值）：
+#   有台指期夜盤時（主模型）：
+#     z = −0.112 + 0.135×TSM% − 0.184×美元指數% + 0.270×z_昨日 + 0.335×台指期夜盤%
+#   夜盤資料還沒出來時（備援）：
+#     z = −0.102 + 0.227×TSM% − 0.297×美元指數% + 0.227×z_昨日
+# TSM% ＝ 收盤漲跌＋盤後（16:00 後）漲跌：盤後消息（例如 10/29 Intel 財測、AI 財報）常在收盤後才出現，
+#   盤後部分沿用 TSM 的係數（53 日樣本：相關 0.61 → 0.64，樣本小，不另外估係數）。
+# 夜盤％ ＝ 夜盤（前一日 15:00 – 當日 05:00）主力合約收盤 ÷ 前一日日盤同合約收盤 − 1。
+# 回測 2021/12–2026/10 共 1,171 日（證交所 T86）：主模型預估 z ≤ −1.0 的日子 46% 是外資大賣日（基準 10%）；
+#   樣本外（最後一年，用前四年係數）42.5%（基準 16%），與實際的相關 0.58（備援模型 0.50）。
+FSW_COEF = (-0.102, 0.227, -0.297, 0.227)              # 備援：常數、TSM、美元指數、昨日外資
+FSW_COEF_N = (-0.112, 0.135, -0.184, 0.270, 0.335)     # 主模型：再加台指期夜盤
 FSW_TIERS = ((-1.0, "high", "高", "bear"), (-0.5, "mid", "中", "bear"), (0.3, "low", "低", "neutral"), (99, "buy", "偏買", "bull"))
-FSW_STATS = {   # 全期回測（1,171 日）／樣本外最後一年（242 日）
+FSW_STATS = {   # 備援模型：全期回測（1,171 日）／樣本外最後一年（242 日）
     "high": {"share_pct": 9.1, "big_sell_pct": 43.9, "avg_flow_bn": -165.3, "avg_fx_pct": 0.184, "avg_ret_pct": -1.59, "oos_big_sell_pct": 44.4, "oos_avg_flow_bn": -308.1},
     "mid": {"share_pct": 16.5, "big_sell_pct": 16.6, "avg_flow_bn": -80.2, "avg_fx_pct": 0.14, "avg_ret_pct": -0.78, "oos_big_sell_pct": 25.7, "oos_avg_flow_bn": -222.6},
     "low": {"share_pct": 49.4, "big_sell_pct": 6.0, "avg_flow_bn": -9.6, "avg_fx_pct": 0.016, "avg_ret_pct": 0.21, "oos_big_sell_pct": 14.8, "oos_avg_flow_bn": -70.8},
     "buy": {"share_pct": 24.9, "big_sell_pct": 1.4, "avg_flow_bn": 54.6, "avg_fx_pct": -0.137, "avg_ret_pct": 1.23, "oos_big_sell_pct": 2.8, "oos_avg_flow_bn": 20.4},
+}
+FSW_STATS_N = {   # 主模型（含夜盤）：全期回測（1,171 日）／樣本外最後一年（242 日）
+    "high": {"share_pct": 10.5, "big_sell_pct": 46.3, "avg_flow_bn": -193.0, "avg_fx_pct": 0.192, "avg_ret_pct": -1.75, "oos_big_sell_pct": 42.5, "oos_avg_flow_bn": -311.3},
+    "mid": {"share_pct": 15.2, "big_sell_pct": 17.4, "avg_flow_bn": -77.8, "avg_fx_pct": 0.148, "avg_ret_pct": -0.95, "oos_big_sell_pct": 34.5, "oos_avg_flow_bn": -218.3},
+    "low": {"share_pct": 47.1, "big_sell_pct": 4.9, "avg_flow_bn": -9.6, "avg_fx_pct": 0.025, "avg_ret_pct": 0.17, "oos_big_sell_pct": 9.1, "oos_avg_flow_bn": -66.1},
+    "buy": {"share_pct": 27.2, "big_sell_pct": 0.9, "avg_flow_bn": 62.9, "avg_fx_pct": -0.15, "avg_ret_pct": 1.41, "oos_big_sell_pct": 4.7, "oos_avg_flow_bn": 27.2},
 }
 FSW_BASE_BIG_SELL_PCT = 10.1
 
@@ -2359,8 +2371,43 @@ def _fsw_tier(z):
     return FSW_TIERS[-1][1:]
 
 
-def foreign_sell_warning(px: pd.DataFrame, inst_days: list[dict], tsm: pd.Series, dxy: pd.Series) -> dict:
-    """px：日線（close）；inst_days：inst_by_day 輸出（外資，張）；tsm、dxy：美股日收盤序列。"""
+def night_session(tx_rows: list[dict]) -> pd.DataFrame:
+    """
+    台指期夜盤漲跌。FinMind TaiwanFuturesDaily 的 after_market 日期 D ＝ D−1 15:00 至 D 05:00 的夜盤
+    （D 日盤開盤前已知）。回傳 index 為台股日期 D：night_pct、close、prev_close、contract。
+    """
+    if not tx_rows:
+        return pd.DataFrame()
+    df = pd.DataFrame(tx_rows)
+    need = {"date", "contract_date", "close", "trading_session", "volume"}
+    if not need <= set(df.columns):
+        return pd.DataFrame()
+    df = df[df["contract_date"].astype(str).str.fullmatch(r"\d{6}") & (pd.to_numeric(df["close"], errors="coerce") > 0)].copy()
+    df["close"] = pd.to_numeric(df["close"]); df["volume"] = pd.to_numeric(df["volume"], errors="coerce").fillna(0)
+    pos = df[df["trading_session"] == "position"]
+    am = df[df["trading_session"] == "after_market"].sort_values("volume").groupby("date").tail(1)
+    if pos.empty or am.empty:
+        return pd.DataFrame()
+    pos_close = {(r.date, str(r.contract_date)): float(r.close) for r in pos.itertuples()}
+    pos_days = sorted(pos["date"].unique())
+    out = {}
+    for r in am.itertuples():
+        prior = [d for d in pos_days if d < r.date]
+        if not prior:
+            continue
+        pc = pos_close.get((prior[-1], str(r.contract_date)))
+        if pc:
+            out[pd.Timestamp(r.date)] = {"night_pct": (float(r.close) / pc - 1) * 100, "close": float(r.close),
+                                         "prev_close": pc, "contract": str(r.contract_date), "prev_date": prior[-1]}
+    return pd.DataFrame(out).T.sort_index() if out else pd.DataFrame()
+
+
+def foreign_sell_warning(px: pd.DataFrame, inst_days: list[dict], tsm: pd.Series, dxy: pd.Series,
+                         night: pd.DataFrame | None = None, post: dict | None = None) -> dict:
+    """
+    px：日線（close）；inst_days：inst_by_day 輸出（外資，張）；tsm、dxy：美股日收盤序列；
+    night：night_session() 輸出；post：TSM 盤後 {us_date, reg_close, last, time_et, pct}（只用於盤前模式）。
+    """
     if px is None or px.empty or not inst_days or tsm is None or dxy is None or len(tsm) < 3 or len(dxy) < 3:
         return {}
     f = pd.Series({pd.Timestamp(r["date"]): float(r["foreign"]) for r in inst_days}).sort_index()
@@ -2372,17 +2419,16 @@ def foreign_sell_warning(px: pd.DataFrame, inst_days: list[dict], tsm: pd.Series
         return {}
     tsm = tsm.dropna().sort_index(); dxy = dxy.dropna().sort_index()
     dxy_a = dxy.reindex(dxy.index.union(tsm.index)).ffill().reindex(tsm.index)
-    tsm_chg = tsm.pct_change() * 100     # 只用來取美股交易日索引
+    nmap = night["night_pct"].astype(float).to_dict() if night is not None and len(night) else {}
 
     def us_before(t):
         """台股日 t 開盤前最後一個美股收盤日（嚴格早於 t）。"""
-        i = tsm_chg.index.searchsorted(t) - 1
-        return tsm_chg.index[i] if i >= 0 else None
+        i = tsm.index.searchsorted(t) - 1
+        return tsm.index[i] if i >= 0 else None
 
-    def predict(u, u0, zp):
-        """u：台股日開盤前最後一個美股收盤；u0：前一個台股日開盤前最後一個美股收盤。
+    def predict(u, u0, zp, t, post_pct=0.0):
+        """u：台股日 t 開盤前最後一個美股收盤；u0：前一個台股日開盤前最後一個美股收盤。
         台股連假時，累計這段期間 TSM 與美元指數的變動（平常就是一天）。"""
-        a, b1, b2, b3 = FSW_COEF
         if u0 is None or u0 >= u:
             i = tsm.index.get_loc(u)
             if i == 0:
@@ -2392,9 +2438,21 @@ def foreign_sell_warning(px: pd.DataFrame, inst_days: list[dict], tsm: pd.Series
         dc = (float(dxy_a.loc[u]) / float(dxy_a.loc[u0]) - 1) * 100
         if np.isnan(tc) or np.isnan(dc):
             return None
-        return a + b1 * tc + b2 * dc + b3 * zp, tc, dc, tsm.index.get_loc(u) - tsm.index.get_loc(u0)
+        n_us = tsm.index.get_loc(u) - tsm.index.get_loc(u0)
+        tt = tc + post_pct
+        nt = nmap.get(pd.Timestamp(t))
+        if nt is not None and not np.isnan(nt):
+            a, b1, b2, b3, b4 = FSW_COEF_N
+            parts = {"TSM": b1 * tt, "美元指數": b2 * dc, "昨日外資": b3 * zp, "夜盤": b4 * nt, "常數": a}
+            model = "night"
+        else:
+            a, b1, b2, b3 = FSW_COEF
+            parts = {"TSM": b1 * tt, "美元指數": b2 * dc, "昨日外資": b3 * zp, "常數": a}
+            model = "basic"
+            nt = None
+        return sum(parts.values()), tc, dc, n_us, nt, model, parts
 
-    # 最近 10 個台股日的回放（預估 vs 實際）
+    # 最近 10 個台股日的回放（預估 vs 實際；回放不含當時的盤後價）
     hist = []
     zs = z.index
     for k in range(max(1, len(zs) - 10), len(zs)):
@@ -2402,15 +2460,16 @@ def foreign_sell_warning(px: pd.DataFrame, inst_days: list[dict], tsm: pd.Series
         u = us_before(t)
         if u is None or u < tp:
             continue
-        p = predict(u, us_before(tp), float(z.iloc[k - 1]))
+        p = predict(u, us_before(tp), float(z.iloc[k - 1]), t)
         if not p:
             continue
         key, lab, tone = _fsw_tier(p[0])
         hist.append({"date": t.strftime("%Y-%m-%d"), "us_date": u.strftime("%Y-%m-%d"), "tsm_pct": round(p[1], 2), "dxy_pct": round(p[2], 2),
+                     "night_pct": None if p[4] is None else round(p[4], 2),
                      "pred_z": round(p[0], 2), "tier": lab, "tone": tone, "actual_bn": round(float(f_bn.loc[t]), 1),
                      "actual_lots": int(f.loc[t]), "actual_z": round(float(z.iloc[k]), 2)})
 
-    u = tsm_chg.index[-1]
+    u = tsm.index[-1]
     t_last = zs[-1]
     if u >= t_last:      # 美股收盤在最後一個台股日之後 → 盤前預警
         mode = "pre_open"
@@ -2423,30 +2482,43 @@ def foreign_sell_warning(px: pd.DataFrame, inst_days: list[dict], tsm: pd.Series
         target = t_last
         zp, prev_day = float(z.iloc[-2]), zs[-2]
         u = us_before(t_last)
-    p = predict(u, us_before(prev_day), zp)
+    use_post = (mode == "pre_open" and post and post.get("pct") is not None
+                and str(post.get("us_date")) == u.strftime("%Y-%m-%d"))
+    post_pct = float(post["pct"]) if use_post else 0.0
+    p = predict(u, us_before(prev_day), zp, target, post_pct)
     if not p:
         return {}
-    pz, tc, dc, n_us = p
+    pz, tc, dc, n_us, nt, model, parts = p
     when = "昨夜" if n_us <= 1 else f"台股休市期間 {n_us} 個美股交易日累計"
     key, lab, tone = _fsw_tier(pz)
     sd_now = float(sd.dropna().iloc[-1]) if mode == "pre_open" else float(sd.loc[t_last])
-    a, b1, b2, b3 = FSW_COEF
-    contrib = {"TSM": round(b1 * tc, 2), "美元指數": round(b2 * dc, 2), "昨日外資": round(b3 * zp, 2), "常數": a}
-    reads = [
-        f"TSM {when}（美股至 {u:%m/%d}）{tc:+.2f}%：{'拉高' if b1 * tc > 0 else '壓低'}預估 {abs(b1 * tc):.2f}",
-        f"美元指數{when} {dc:+.2f}%：{'美元走強，' if dc > 0 else '美元走弱，'}{'壓低' if b2 * dc < 0 else '拉高'}預估 {abs(b2 * dc):.2f}",
+    stats = FSW_STATS_N if model == "night" else FSW_STATS
+    up = lambda v: "拉高" if v > 0 else "壓低"  # noqa: E731
+    reads = [f"TSM {when}（美股至 {u:%m/%d}）收盤 {tc:+.2f}%"
+             + (f"，盤後再 {post_pct:+.2f}%（截至美東 {post.get('time_et')}，{post.get('last'):,.2f}）" if use_post else "")
+             + f"：{up(parts['TSM'])}預估 {abs(parts['TSM']):.2f}"]
+    if model == "night":
+        nr = night.loc[pd.Timestamp(target)]
+        reads.append(f"台指期夜盤（{nr['contract']}）收 {nr['close']:,.0f}，較前一日日盤 {nt:+.2f}%：{up(parts['夜盤'])}預估 {abs(parts['夜盤']):.2f}")
+    else:
+        reads.append("台指期夜盤資料還沒出來，改用不含夜盤的備援模型（準確度較低）")
+    reads += [
+        f"美元指數{when} {dc:+.2f}%：{'美元走強，' if dc > 0 else '美元走弱，'}{up(parts['美元指數'])}預估 {abs(parts['美元指數']):.2f}",
         f"前一交易日（{prev_day:%m/%d}）外資 {float(f.loc[prev_day]):+,.0f} 張（{float(f_bn.loc[prev_day]):+,.0f} 億，z {zp:+.2f}）：賣超通常延續一天",
     ]
-    st = FSW_STATS[key]
+    st = stats[key]
     reads.append(f"歷史上落在「{lab}」的日子：{st['big_sell_pct']:.0f}% 出現外資大賣（平常 {FSW_BASE_BIG_SELL_PCT:.0f}%），"
                  f"外資平均 {st['avg_flow_bn']:+.0f} 億、台幣平均{'貶' if st['avg_fx_pct'] > 0 else '升'} {abs(st['avg_fx_pct']):.2f}%")
     out = {
-        "mode": mode, "target_date": target.strftime("%Y-%m-%d"), "us_date": u.strftime("%Y-%m-%d"),
+        "mode": mode, "model": model, "target_date": target.strftime("%Y-%m-%d"), "us_date": u.strftime("%Y-%m-%d"),
         "tsm_pct": round(tc, 2), "dxy_pct": round(dc, 2), "us_sessions": int(n_us),
+        "post_pct": round(post_pct, 2) if use_post else None, "post_time_et": post.get("time_et") if use_post else None,
+        "night_pct": None if nt is None else round(nt, 2),
+        "night_close": float(night.loc[pd.Timestamp(target), "close"]) if model == "night" else None,
         "prev_date": prev_day.strftime("%Y-%m-%d"), "prev_lots": int(f.loc[prev_day]), "prev_bn": round(float(f_bn.loc[prev_day]), 1), "prev_z": round(zp, 2),
         "pred_z": round(pz, 2), "pred_bn": round(pz * sd_now, 0), "sd_bn": round(sd_now, 1),
-        "tier_key": key, "tier": lab, "tone": tone, "contrib": contrib, "reads": reads,
-        "stats": FSW_STATS, "base_big_sell_pct": FSW_BASE_BIG_SELL_PCT, "history": hist[::-1],
+        "tier_key": key, "tier": lab, "tone": tone, "contrib": {k: round(v, 2) for k, v in parts.items()}, "reads": reads,
+        "stats": stats, "base_big_sell_pct": FSW_BASE_BIG_SELL_PCT, "history": hist[::-1],
     }
     if mode == "settled":
         out["actual_lots"] = int(f.loc[t_last]); out["actual_bn"] = round(float(f_bn.loc[t_last]), 1); out["actual_z"] = round(float(z.iloc[-1]), 2)
