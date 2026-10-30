@@ -1,23 +1,36 @@
-import os, json, requests, pandas as pd, yfinance as yf
-OUT="bt-data/night"; os.makedirs(OUT, exist_ok=True)
-TOKEN=os.getenv("FINMIND_TOKEN","")
-def fm(dataset, data_id, start, end=None):
-    p={"dataset":dataset,"data_id":data_id,"start_date":start}
-    if end: p["end_date"]=end
-    r=requests.get("https://api.finmindtrade.com/api/v4/data",params=p,headers={"Authorization":f"Bearer {TOKEN}"} if TOKEN else {},timeout=120); r.raise_for_status()
-    return pd.DataFrame(r.json().get("data",[]))
-parts=[]
-for y in range(2021,2027):
-    d=fm("TaiwanFuturesDaily","TX",f"{y}-01-01",f"{y}-12-31"); print(y,len(d)); parts.append(d)
-tx=pd.concat(parts); tx.to_csv(f"{OUT}/tx_daily.csv",index=False)
-print("::notice::TX cols",list(tx.columns), "sessions", tx.get("trading_session",pd.Series()).unique().tolist() if "trading_session" in tx else None)
-last=tx[tx["date"]>="2026-10-20"]
-print("::notice::recent", last[["date","contract_date","trading_session","open","close","volume"]].head(30).to_dict("records") if "trading_session" in last else last.head(5).to_dict("records"))
-h=yf.Ticker("TSM").history(period="60d",interval="15m",prepost=True,auto_adjust=False)
-h.index=h.index.tz_convert("America/New_York"); h[["Open","High","Low","Close","Volume"]].to_csv(f"{OUT}/tsm_15m_prepost.csv")
-d=h[h.index.date==pd.Timestamp("2026-10-29").date()]
-print("::notice::TSM 10/29 rows",len(d), "last", str(d.index[-1]) if len(d) else None, "close1600", float(d.between_time("15:45","15:45")["Close"].iloc[0]) if len(d) else None, "last_px", float(d["Close"].iloc[-1]) if len(d) else None)
-for s in ("INTC","^SOX"):
+import os, time, requests, pandas as pd, yfinance as yf
+OUT="bt-data/us_tw"; os.makedirs(OUT, exist_ok=True)
+H={"User-Agent":"Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/537.36 Chrome/126 Safari/537.36"}
+for sym in ("^DJI","^GSPC","VOO","^IXIC","^SOX","TSM","TWD=X","DX-Y.NYB","^TWII","ES=F"):
+    d=yf.download(sym,start="2021-08-01",progress=False,auto_adjust=False)
+    if hasattr(d.columns,"levels"): d.columns=d.columns.get_level_values(0)
+    d.to_csv(f"{OUT}/{sym.replace('^','').replace('=','_')}.csv"); print(sym,len(d))
+# 證交所：加權指數每日開高低收（MI_5MINS_HIST，每月一次）
+rows=[]
+for m in pd.period_range("2021-09","2026-10",freq="M"):
+    ymd=f"{m.year}{m.month:02d}01"
+    for k in range(4):
+        try:
+            j=requests.get(f"https://www.twse.com.tw/rwd/zh/TAIEX/MI_5MINS_HIST?date={ymd}&response=json",headers=H,timeout=30).json()
+            if j.get("stat")=="OK":
+                for r in j["data"]: rows.append({"roc_date":r[0],"open":r[1],"high":r[2],"low":r[3],"close":r[4]})
+                break
+        except Exception: pass
+        time.sleep(6)
+    time.sleep(2.5)
+pd.DataFrame(rows).to_csv(f"{OUT}/twse_taiex.csv",index=False)
+# 成交金額（FMTQIK）
+rows=[]
+for m in pd.period_range("2021-09","2026-10",freq="M"):
+    ymd=f"{m.year}{m.month:02d}01"
     try:
-        x=yf.Ticker(s).history(period="5d",interval="15m",prepost=True); x.index=x.index.tz_convert("America/New_York"); print("::notice::",s,str(x.index[-1]),float(x["Close"].iloc[-1]))
-    except Exception as e: print("::warning::",s,e)
+        j=requests.get(f"https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date={ymd}&response=json",headers=H,timeout=30).json()
+        if j.get("stat")=="OK":
+            for r in j["data"]: rows.append({"roc_date":r[0],"shares":r[1],"value":r[2],"trades":r[3],"taiex":r[4],"chg":r[5]})
+    except Exception as e: print("fmtqik",ymd,e)
+    time.sleep(2.5)
+pd.DataFrame(rows).to_csv(f"{OUT}/twse_fmtqik.csv",index=False)
+TOKEN=os.getenv("FINMIND_TOKEN","")
+r=requests.get("https://api.finmindtrade.com/api/v4/data",params={"dataset":"TaiwanExchangeRate","data_id":"USD","start_date":"2021-08-01"},headers={"Authorization":f"Bearer {TOKEN}"} if TOKEN else {},timeout=60)
+pd.DataFrame(r.json().get("data",[])).to_csv(f"{OUT}/fm_usd.csv",index=False)
+print(f"::notice::done taiex rows={len(pd.read_csv(f'{OUT}/twse_taiex.csv'))}")
