@@ -23,4 +23,4 @@ jobs:
       - if: always()
         run: |
           git config user.name github-actions[bot]; git config user.email github-actions[bot]@users.noreply.github.com
-          git add bt-data/fxflow && git commit -m "bt data fx flow" && git push origin HEAD:tmp/bt-fx-foreign
+          git add bt-data && git commit -m "bt data fx flow" && git push origin HEAD:tmp/bt-fx-foreign
