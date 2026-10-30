@@ -572,7 +572,7 @@
         const border = w.tone === "bear" ? "#fecaca" : w.tone === "bull" ? "#a7f3d0" : "var(--line)";
         const actual = pre ? "" : `<div class="tile"><div class="k">實際外資（收盤後）</div><div class="v ${tone(w.actual_bn)}">${num(w.actual_bn, 0)} 億</div>
             <div class="s">${num(w.actual_lots)} 張｜z ${num(w.actual_z, 2)}</div></div>`;
-        const tiers = [["high", "高"], ["mid", "中"], ["low", "低"], ["buy", "偏買"]].map(([k, lab]) => { const x = (w.stats || {})[k] || {};
+        const tiers = [["high", "高"], ["mid", "中"], ["low", "低"], ["buy", "低（偏多）"]].map(([k, lab]) => { const x = (w.stats || {})[k] || {};
           return `<tr class="${k === w.tier_key ? "hit" : ""}"><td>${lab}</td><td>${plain(x.share_pct, 0)}%</td><td>${plain(x.big_sell_pct, 0)}%</td><td>${plain(x.oos_big_sell_pct, 0)}%</td>
             <td class="${tone(x.avg_flow_bn)}">${num(x.avg_flow_bn, 0)}</td><td class="${tone(-x.avg_fx_pct)}">${x.avg_fx_pct > 0 ? "貶" : "升"} ${plain(Math.abs(x.avg_fx_pct), 2)}%</td></tr>`; }).join("");
         const hist = (w.history || []).map((h) => `<tr><td>${esc(h.date.slice(5))}</td><td class="${tone(h.tsm_pct)}">${num(h.tsm_pct, 2, "%")}</td><td class="${tone(h.night_pct)}">${h.night_pct != null ? num(h.night_pct, 2, "%") : "—"}</td><td class="${tone(-h.dxy_pct)}">${num(h.dxy_pct, 2, "%")}</td>
@@ -589,6 +589,7 @@
             <div class="tile"><div class="k">台指期夜盤</div><div class="v ${tone(w.night_pct)}">${w.night_pct != null ? num(w.night_pct, 2, "%") : "—"}</div>
               <div class="s">${w.night_close ? `收 ${plain(w.night_close)}（較前一日日盤）` : "夜盤資料尚未更新，用備援模型"}</div></div>
           </div>
+          <p class="hint" style="margin:10px 0 0">Z值說明：Z＝預估外資買賣超（億元）÷ 過去60日外資買賣超標準差（不減均值）。Z為負代表預估賣超，絕對值越大賣壓越大；預估億元＝Z×60日波動（見上方「預估外資買賣超」一格）。等級門檻：Z≤-1.0為高、≤-0.5為中、≤0.3為低、&gt;0.3為低（偏多）。Z不是機率，也不是漲跌幅，只表示預估金額相對於過去60日波動的大小。</p>
           <ul style="margin:12px 0 0;padding-left:18px;font-size:.86rem;line-height:1.7">${(w.reads || []).map((r) => `<li>${esc(r)}</li>`).join("")}</ul>
           <div class="grid2" style="margin-top:14px;gap:14px">
             <div><h4 style="margin:0 0 6px;font-size:.9rem">各等級回測（${w.model === "basic" ? "備援模型，2021/10" : "含夜盤，2021/12"}–2026/10，證交所 T86）</h4>
