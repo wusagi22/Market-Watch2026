@@ -68,9 +68,12 @@ jobs:
           gen = r.get("generated_at_tw")
           gen = datetime.fromisoformat(gen) if gen else None
           today = now.date()
-          if now.hour < 12:   # 盤前時段：今天 05:00 之後產生過就算完成
-              done = gen is not None and gen >= now.replace(hour=5, minute=0, second=0, microsecond=0)
-              why = f"盤前報告已在 {gen:%H:%M} 產生" if done else "盤前報告尚未產生"
+          if now.hour < 12:   # 盤前時段：外資賣壓預警已指向今天（或之後，週末時為下週一）才算完成
+              # 只看產生時間不夠：其他手動執行也會改寫這份檔案，且 Yahoo 有時清晨還沒發布昨夜美股收盤
+              w = ((r.get("stocks") or {}).get("2330") or {}).get("foreign_warning") or {}
+              tgt = w.get("target_date") or ""
+              done = gen is not None and gen >= now.replace(hour=5, minute=0, second=0, microsecond=0) and tgt >= today.isoformat()
+              why = f"盤前報告已在 {gen:%H:%M} 產生，預警日期 {tgt}" if done else f"盤前報告尚未完成（產生 {gen}，預警日期 {tgt or '無'}）"
           else:               # 盤後時段：今天 13:40 之後產生過，且 2330 已有今天的收盤（休市日 15:30 後不再等）
               stocks = r.get("stocks") or {}
               px_date = ((stocks.get("2330") or next(iter(stocks.values()), {})).get("price") or {}).get("date")
