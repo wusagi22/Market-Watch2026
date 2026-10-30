@@ -453,3 +453,25 @@ def test_foreign_sell_warning_settled_and_holiday_accumulates():
     w = ta.foreign_sell_warning(px.iloc[:-2], days[:-2], tsm, dxy)
     assert w["mode"] == "pre_open" and w["us_sessions"] == 3 and abs(w["tsm_pct"] + 3.96) < 0.01
     assert ta.foreign_sell_warning(px, days, None, dxy) == {}
+
+
+def test_foreign_sell_warning_night_and_postmarket():
+    px, days, tsm, dxy = _fsw_inputs(-1.0, 0.0)
+    last = px.index[-1]
+    target = last + pd.offsets.BDay(1)
+    rows = []
+    for d in list(px.index[-5:]):   # 日盤
+        rows.append({"date": str(d.date()), "contract_date": "202611", "trading_session": "position", "close": 46000.0, "volume": 90000})
+    rows.append({"date": str(target.date()), "contract_date": "202611", "trading_session": "after_market", "close": 45540.0, "volume": 30000})
+    rows.append({"date": str(target.date()), "contract_date": "202612", "trading_session": "after_market", "close": 1.0, "volume": 10})
+    night = ta.night_session(rows)
+    assert abs(night.loc[target, "night_pct"] + 1.0) < 1e-9
+    post = {"us_date": str(tsm.index[-1].date()), "reg_close": 99.0, "last": 96.0, "time_et": "17:15", "pct": -3.0}
+    w = ta.foreign_sell_warning(px, days, tsm, dxy, night, post)
+    assert w["model"] == "night" and w["night_pct"] == -1.0 and w["post_pct"] == -3.0
+    assert set(w["contrib"]) == {"TSM", "美元指數", "昨日外資", "夜盤", "常數"}
+    assert abs(w["contrib"]["TSM"] - 0.135 * (-4.0)) < 0.01        # 盤後併入 TSM
+    base = ta.foreign_sell_warning(px, days, tsm, dxy)              # 沒有夜盤 → 備援模型
+    assert base["model"] == "basic" and base["post_pct"] is None and w["pred_z"] < base["pred_z"]
+    stale = dict(post, us_date="2000-01-01")                         # 盤後日期不符 → 不採用
+    assert ta.foreign_sell_warning(px, days, tsm, dxy, night, stale)["post_pct"] is None
