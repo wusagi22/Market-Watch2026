@@ -1,5 +1,5 @@
 # 📰 每日市場討論表
-更新時間：2026-10-30 04:57:37 ｜ 共抓取 45 條標題（已去重）
+更新時間：2026-10-30 05:03:10 ｜ 共抓取 45 條標題（已去重）
 
 ---
 
@@ -32,16 +32,16 @@
 # 今日市場簡報
 
 ## 今日市場主軸
-1. 市場情緒偏向恐懼，Fear & Greed 指數為 35。
+1. 市場情緒偏向恐懼，Fear&Greed指數為35。
 2. 企業財報表現不佳，特別是亞馬遜和英特爾的股價下滑。
-3. 能源與地緣政治因素帶來部分正面影響，尤其是英國的能源政策調整。
+3. 能源與地緣政治因素帶來部分正面影響，能源股表現強勁。
 
 ## 風險／機會
-- **風險**：利率上升及企業財報不佳可能進一步壓制市場情緒。
-- **機會**：能源市場表現強勁，地緣政治穩定可能促進投資者信心。
+- **風險**：利率上升及企業財報不如預期，可能進一步壓制市場情緒。
+- **機會**：能源股因預期增長而受益，地緣政治穩定可能促進市場回暖。
 
 ## 行動建議
-對於 VOO／大盤投資人，建議密切關注企業財報及利率動向，以調整投資策略。
+對於VOO及大盤投資人，建議密切關注企業財報及利率變化，調整投資策略以應對市場波動。
 
 
 ---
@@ -166,12 +166,12 @@
 - 📈 [Foxconn unveils three new EV models as it expands contract manufacturing push / 鴻海推出三款新電動車型，擴大合約製造推進](https://www.investing.com/news/stock-market-news/foxconn-unveils-three-new-ev-models-as-it-expands-contract-manufacturing-push-4985791)
 - 📈 [Why is Konami stock surging today? / 為什麼Konami的股價今天飆升？](https://www.investing.com/news/stock-market-news/why-is-konami-stock-surging-today-93CH-4985789)
 - 📈 [Why is Oriental Land stock surging today? / 為什麼 Oriental Land 的股價今天飆升？](https://www.investing.com/news/stock-market-news/why-is-oriental-land-stock-surging-today-93CH-4985787)
+- ➖ [Gift Nifty 50 tests 200 SMA resistance with overbought MFI: Live / Nifty 50測試200日簡單移動平均線阻力，超買的MFI：實時](https://www.investing.com/news/stock-market-news/gift-nifty-50-breaks-618-fib-targets-22205-live-levels-93CH-4971374)
 - 📉 [Walmart investigates Flipkart over employee kickback claims: Moneycontrol / 沃爾瑪調查Flipkart員工回扣指控：Moneycontrol](https://www.investing.com/news/stock-market-news/walmart-investigates-flipkart-over-employee-kickback-claims-moneycontrol-93CH-4985790)
 - 📉 [Why is Fujitsu stock crashing today? / 為什麼富士通的股價今天崩盤？](https://www.investing.com/news/stock-market-news/why-is-fujitsu-stock-crashing-today-93CH-4985788)
 - 📉 [Factbox-Where Binance’s $6.3 billion breach ranks in crypto’s biggest hacks and heists / 事實框-幣安$63億漏洞在加密貨幣最大黑客和盜竊事件中的排名](https://www.investing.com/news/stock-market-news/factboxwhere-binances-63-billion-breach-ranks-in-cryptos-biggest-hacks-and-heists-4985786)
 - 📉 [Fujitsu shares slump 16% on weak first-half earnings / 富士通股價因上半年業績疲弱下滑16%](https://www.investing.com/news/stock-market-news/fujitsu-shares-slump-16-on-weak-firsthalf-earnings-4985780)
 - 📉 [Asian tech stocks slump as AI rout deepens on disappointing U.S. earnings / 亞洲科技股因美國財報失望而加深AI崩潰而下滑](https://www.investing.com/news/stock-market-news/asian-tech-stocks-slump-as-ai-rout-deepens-on-disappointing-us-earnings-4985778)
-- 📉 [Gift Nifty 50 tests 200 SMA resistance with overbought MFI: Live / Nifty 50測試200日簡單移動平均線阻力，超買的MFI：實時](https://www.investing.com/news/stock-market-news/gift-nifty-50-breaks-618-fib-targets-22205-live-levels-93CH-4971374)
 - 📉 [US plans to ban Chinese telecom firms from direct access to US phone numbers / 美國計劃禁止中國電信公司直接訪問美國電話號碼](https://www.investing.com/news/stock-market-news/us-plans-to-ban-chinese-telecom-firms-from-direct-access-to-us-phone-numbers-4985764)
 
 ### Seeking Alpha (6 則)
@@ -187,50 +187,50 @@
 
 ---
 
-## 🇹🇼 台股市場討論（102 則，情緒引擎：中文詞典）
+## 🇹🇼 台股市場討論（102 則，情緒引擎：LLM）
 
 | 主題 | 則數 | 情緒 |
 |------|:----:|:----:|
-| 📊 大盤 / 指數 | 51 | 😟 偏空 |
-| 🤖 半導體 / AI | 32 | 😐 中性 |
-| 🏦 營收 / 財報 | 17 | 😟 偏空 |
+| 📊 大盤 / 指數 | 50 | 😟 偏空 |
+| 🤖 半導體 / AI | 31 | 😊 偏多 |
+| 🏦 營收 / 財報 | 16 | 😟 偏空 |
 | 💰 法人 / 資金 | 5 | 😟 偏空 |
 | 📈 利率 / 匯率 | 5 | 😊 偏多 |
 | 🌍 地緣 / 政策 | 4 | 😊 偏多 |
-| 🏠 房地產 / 金融 | 3 | 😊 偏多 |
+| 🏠 房地產 / 金融 | 3 | 😐 中性 |
 | ⚡ 能源 / 原物料 | 1 | 😐 中性 |
 | 🚢 航運 / 傳產 | 1 | 😟 偏空 |
 
-最常被提到：鴻海(2317) 13、聯電(2303) 4、台達電(2308) 4、台積電(2330) 4、欣興(3037) 2、聯發科(2454) 2、信驊(5274) 2、國泰金(2882) 1
+最常被提到：鴻海(2317) 13、聯電(2303) 4、台達電(2308) 4、台積電(2330) 4、聯發科(2454) 2、欣興(3037) 2、信驊(5274) 2、國泰金(2882) 1
 
 ## 今日台股主軸
-1. 台股因美股利空影響，開盤重挫逾1600點，失守45,000點。
-2. 科技股及PCB族群普遍下跌，台達電跌停，市場情緒偏空。
-3. 法人資金流出，投資人需謹慎觀察市場動向。
+1. 台股大幅下跌，集中市場指數下滑1507.77點，失守45,000點關卡。
+2. 櫃買市場同樣表現不佳，指數下跌超過5%。
+3. 美股利空影響持續，科技股財報不佳引發市場恐慌。
 
 ## 風險
-- 美股科技巨頭財報不佳，對台股造成負面影響，特別是半導體及AI相關股票。
+- 全球科技股表現不佳，特別是美國大型科技公司財報失望，可能進一步拖累台股。
 
 ## 機會
-- 部分投資人可能視當前回檔為建倉機會，特別是在高含金量的ETF及成長股中。
+- 部分投資者可能會尋找低點進場，特別是在高含金量的ETF中。
 
 ## 觀察重點
-- 注意台股是否能穩住在45,000點之上，及科技股的後續表現。
+- 需關注美股後續表現及台股是否能穩住跌勢。
 
 ### 情緒最強的標題
 
+- -1.00 [盤中速報 - 集中市場加權指數下跌-1507.77點至44860.56點，跌幅3.25%](https://news.cnyes.com/news/id/6641622)（鉅亨網・台股）
+- -1.00 [盤中速報 - 櫃買市場加權指數下跌-21.65點至365.72點，跌幅5.59%](https://news.cnyes.com/news/id/6641621)（鉅亨網・台股）
+- -1.00 [盤中速報 - 櫃買市場加權指數下跌-20.79點至366.58點，跌幅5.37%](https://news.cnyes.com/news/id/6641613)（鉅亨網・台股）
+- -1.00 [Google禍不單行！市值單日蒸發4800億美元 資料中心又傳遭刑事調查](https://news.cnyes.com/news/id/6641607)（鉅亨網・頭條）
+- -1.00 [華航787新機躍2027年月曆主題 展現職人團隊服務](https://news.cnyes.com/news/id/6641551)（鉅亨網・頭條）
 - -1.00 [〈台股開盤〉美股利空籠罩 狂瀉逾1600點失守4萬5、摜破半年線](https://news.cnyes.com/news/id/6641555)（鉅亨網・頭條）
-- -1.00 [台股血流成河！PCB族群綠油油　「二哥」被踢出千金俱樂部](https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E8%A1%80%E6%B5%81%E6%88%90%E6%B2%B3-pcb%E6%97%8F%E7%BE%A4%E7%B6%A0%E6%B2%B9%E6%B2%B9-%E4%BA%8C%E5%93%A5-%E8%A2%AB%E8%B8%A2%E5%87%BA%E5%8D%83%E9%87%91%E4%BF%B1%E6%A8%82%E9%83%A8-035200359.html)（Yahoo奇摩股市）
-- -1.00 [台股崩跌逾1600點！科技巨頭股價遭血洗　阮慕驊揭AI財報警訊：市場只問一件事](https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E5%B4%A9%E8%B7%8C%E9%80%BE1600%E9%BB%9E-%E7%A7%91%E6%8A%80%E5%B7%A8%E9%A0%AD%E8%82%A1%E5%83%B9%E9%81%AD%E8%A1%80%E6%B4%97-%E9%98%AE%E6%85%95%E9%A9%8A%E6%8F%ADai%E8%B2%A1%E5%A0%B1%E8%AD%A6%E8%A8%8A-%E5%B8%82%E5%A0%B4%E5%8F%AA%E5%95%8F-%E4%BB%B6%E4%BA%8B-035049648.html)（Yahoo奇摩股市）
+- -1.00 [華爾街日報：美國施壓 烏克蘭已暫停攻擊俄羅斯煉油廠](https://news.cnyes.com/news/id/6641545)（鉅亨網・頭條）
+- -1.00 [比特幣跌破7.8萬美元！幣安疑遭駭客攻擊 Circle、Tether凍結25.4億美元資金](https://news.cnyes.com/news/id/6641478)（鉅亨網・頭條）
+- -1.00 [疑似遭駭客攻擊！全球最大加密貨幣交易所幣安凍資約30億美元 比特幣跌破7.9萬美元](https://news.cnyes.com/news/id/6641447)（鉅亨網・頭條）
+- -1.00 [友達、聯電…法說開一家死一家？台股狂崩1600點 專家揭「致命原因」：賺再多也殺](https://tw.stock.yahoo.com/news/%E5%8F%8B%E9%81%94-%E8%81%AF%E9%9B%BB-%E6%B3%95%E8%AA%AA%E9%96%8B-%E5%AE%B6%E6%AD%BB-%E5%AE%B6-023455947.html)（Yahoo奇摩股市）
 - -0.99 [一夜4790億美元沒了！谷歌暴跌12%、邁威爾崩13%  日股開低1.3%  KOSPI跌逾4%](https://news.cnyes.com/news/id/6641467)（鉅亨網・頭條）
-- -0.99 [美科技巨頭財報接連爆雷！台股早盤重挫逾1600點破半年線　台達電慘摔跌停](https://tw.news.yahoo.com/%E7%BE%8E%E7%A7%91%E6%8A%80%E5%B7%A8%E9%A0%AD%E8%B2%A1%E5%A0%B1%E6%8E%A5%E9%80%A3%E7%88%86%E9%9B%B7-%E5%8F%B0%E8%82%A1%E6%97%A9%E7%9B%A4%E9%87%8D%E6%8C%AB%E9%80%BE1600%E9%BB%9E%E7%A0%B4%E5%8D%8A%E5%B9%B4%E7%B7%9A-%E5%8F%B0%E9%81%94%E9%9B%BB%E6%85%98%E6%91%94%E8%B7%8C%E5%81%9C-033215277.html)（Yahoo奇摩股市）
 - -0.99 [魏哲家曾盼台積電追上「它」！聯發科法說當日重挫　網笑CC金口成真](https://tw.news.yahoo.com/%E9%AD%8F%E5%93%B2%E5%AE%B6%E6%9B%BE%E7%9B%BC%E5%8F%B0%E7%A9%8D%E9%9B%BB%E8%BF%BD%E4%B8%8A-%E5%AE%83-%E8%81%AF%E7%99%BC%E7%A7%91%E6%B3%95%E8%AA%AA%E7%95%B6%E6%97%A5%E9%87%8D%E6%8C%AB-%E7%B6%B2%E7%AC%91cc%E9%87%91%E5%8F%A3%E6%88%90%E7%9C%9F-043800155.html)（Yahoo奇摩股市）
-- -0.99 [Google重挫12%拖累台股　00418A迎回檔布局機會、尋找下一波成長股](https://tw.stock.yahoo.com/news/google%E9%87%8D%E6%8C%AB12-%E6%8B%96%E7%B4%AF%E5%8F%B0%E8%82%A1-00418a%E8%BF%8E%E5%9B%9E%E6%AA%94%E5%B8%83%E5%B1%80%E6%A9%9F%E6%9C%83-%E5%B0%8B%E6%89%BE%E4%B8%8B-%E6%B3%A2%E6%88%90%E9%95%B7%E8%82%A1-035100399.html)（Yahoo奇摩股市）
-- -0.98 [台股殺聲隆隆！「這檔」逆勢守住74元　陳重銘喊出百元目標](https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E6%AE%BA%E8%81%B2%E9%9A%86%E9%9A%86-%E9%80%99%E6%AA%94-%E9%80%86%E5%8B%A2%E5%AE%88%E4%BD%8F74%E5%85%83-%E9%99%B3%E9%87%8D%E9%8A%98%E5%96%8A%E5%87%BA%E7%99%BE%E5%85%83%E7%9B%AE%E6%A8%99-032500398.html)（Yahoo奇摩股市）
-- -0.98 [台股狂瀉逾1600點　失守45K](https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E7%8B%82%E7%80%89%E9%80%BE1600%E9%BB%9E-%E5%A4%B1%E5%AE%8845k-031554238.html)（Yahoo奇摩股市）
-- -0.98 [台股失守4萬5！18檔慘亮綠燈「5千金」摜跌停、欣興跌破千元　股王信驊1張已虧123萬](https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E5%A4%B1%E5%AE%884%E8%90%AC5-18%E6%AA%94%E6%85%98%E4%BA%AE%E7%B6%A0%E7%87%88-5%E5%8D%83%E9%87%91-%E6%91%9C%E8%B7%8C%E5%81%9C-%E6%AC%A3%E8%88%88%E8%B7%8C%E7%A0%B4%E5%8D%83%E5%85%83-023500488.html)（Yahoo奇摩股市）
 - -0.98 [「瑤池金母」不怕台股崩？為何7天狂掃「這檔」 背後操盤手法被抓到](https://tw.stock.yahoo.com/news/%E7%91%A4%E6%B1%A0%E9%87%91%E6%AF%8D-%E4%B8%8D%E6%80%95%E5%8F%B0%E8%82%A1%E5%B4%A9-%E7%82%BA%E4%BD%957%E5%A4%A9%E7%8B%82%E6%8E%83-%E9%80%99%E6%AA%94-%E8%83%8C%E5%BE%8C%E6%93%8D%E7%9B%A4%E6%89%8B%E6%B3%95%E8%A2%AB%E6%8A%93%E5%88%B0-042253284.html)（Yahoo奇摩股市）
-- -0.98 [【台股盤中】挫逾1400點破半年線　AI股受挫](https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E7%9B%A4%E4%B8%AD-%E6%8C%AB%E9%80%BE1400%E9%BB%9E%E7%A0%B4%E5%8D%8A%E5%B9%B4%E7%B7%9A-ai%E8%82%A1%E5%8F%97%E6%8C%AB-031019584.html)（Yahoo奇摩股市）
-- -0.98 [台股挫逾1400點破半年線　台達電跌停、AI股受挫](https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E6%8C%AB%E9%80%BE1400%E9%BB%9E%E7%A0%B4%E5%8D%8A%E5%B9%B4%E7%B7%9A-%E5%8F%B0%E9%81%94%E9%9B%BB%E8%B7%8C%E5%81%9C-ai%E8%82%A1%E5%8F%97%E6%8C%AB-030919331.html)（Yahoo奇摩股市）
 - -0.96 [台股狂瀉千點誰扛得住？ 10檔「高含金量」ETF 出列、6檔比重逾5成](https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E7%8B%82%E7%80%89%E5%8D%83%E9%BB%9E%E8%AA%B0%E6%89%9B%E5%BE%97%E4%BD%8F-10%E6%AA%94-%E9%AB%98%E5%90%AB%E9%87%91%E9%87%8F-etf-%E5%87%BA%E5%88%97-043754924.html)（Yahoo奇摩股市）
-- -0.96 [台股急跌逾1500點　00418A迎建倉時機、逢低布局受關注](https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E6%80%A5%E8%B7%8C%E9%80%BE1500%E9%BB%9E-00418a%E8%BF%8E%E5%BB%BA%E5%80%89%E6%99%82%E6%A9%9F-%E9%80%A2%E4%BD%8E%E5%B8%83%E5%B1%80%E5%8F%97%E9%97%9C%E6%B3%A8-035431142.html)（Yahoo奇摩股市）
+- -0.90 [台股悲情10月！股民財富平均每人蒸發71萬元](https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E6%82%B2%E6%83%8510%E6%9C%88%EF%BC%81%E8%82%A1%E6%B0%91%E8%B2%A1%E5%AF%8C%E5%B9%B3%E5%9D%87%E6%AF%8F%E4%BA%BA%E8%92%B8%E7%99%BC71%E8%90%AC%E5%85%83-044209069.html)（Yahoo奇摩股市）
