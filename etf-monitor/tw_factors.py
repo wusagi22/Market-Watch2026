@@ -1,0 +1,314 @@
+#!/usr/bin/env python3
+"""每日動態影響因素快照，供日報 main.py 的 write_readme 使用。
+
+每一列都帶自己的資料日期和來源。任一來源失敗時，該列寫「未驗證」，
+絕不用舊數字冒充當日數字；全部失敗時，整節只寫未能取得，不偽造快照。
+本模組不做買賣建議，不改任何分數或門檻。
+"""
+
+import datetime
+import os
+import re
+import time
+from zoneinfo import ZoneInfo
+
+import requests
+
+FINMIND_URL = "https://api.finmindtrade.com/api/v4/data"
+FOREIGN_NAMES = {"Foreign_Investor", "Foreign_Dealer_Self"}
+SGT = ZoneInfo("Asia/Singapore")
+
+
+def _pct(new, old):
+    if new is None or old in (None, 0):
+        return None
+    return round((new / old - 1) * 100, 2)
+
+
+def _fmt_pct(v):
+    if v is None:
+        return "—"
+    return f"{v:+.2f}%"
+
+
+def finmind_fetch(dataset, data_id, start, token=None, end=None, retries=2):
+    params = {"dataset": dataset, "start_date": start}
+    if data_id:
+        params["data_id"] = data_id
+    if end:
+        params["end_date"] = end
+    headers = {}
+    if token:
+        params["token"] = token
+        headers["Authorization"] = f"Bearer {token}"
+    last_err = None
+    for attempt in range(retries + 1):
+        try:
+            r = requests.get(FINMIND_URL, params=params, headers=headers, timeout=30)
+            r.raise_for_status()
+            body = r.json()
+            if body.get("status") not in (200, None):
+                raise RuntimeError(f"{dataset}: {body.get('msg')}")
+            return body.get("data", []) or []
+        except Exception as e:  # noqa: BLE001
+            last_err = e
+            time.sleep(2 * (attempt + 1))
+    raise RuntimeError(f"FinMind fetch failed for {dataset}/{data_id}: {last_err}")
+
+
+def yahoo_closes(symbol, period="10d"):
+    """回傳 [(date, close)]，由舊到新；失敗時拋出例外，由呼叫端轉為未驗證。"""
+    import yfinance as yf
+
+    df = yf.download(symbol, period=period, progress=False, auto_adjust=False)
+    if df is None or df.empty:
+        raise RuntimeError(f"Yahoo {symbol}: empty")
+    s = df["Close"]
+    if hasattr(s, "columns"):
+        s = s.iloc[:, 0]
+    idx = s.index
+    if getattr(idx, "tz", None) is not None:
+        idx = idx.tz_localize(None)
+    out = []
+    for d, v in zip(idx, s):
+        try:
+            out.append((str(d.date()), float(v)))
+        except (TypeError, ValueError):
+            continue
+    out = [(d, v) for d, v in out if v == v]
+    if len(out) < 2:
+        raise RuntimeError(f"Yahoo {symbol}: too few points")
+    return out
+
+
+def tsm_postmarket():
+    """TSM 美股盤後（16:00-20:00 美東）最新價相對正規收盤的漲跌；非盤後時段回 None。"""
+    try:
+        import pandas as pd
+        import yfinance as yf
+
+        h = yf.Ticker("TSM").history(period="5d", interval="15m", prepost=True, auto_adjust=False)
+        if h is None or h.empty:
+            return None
+        h.index = h.index.tz_convert("America/New_York")
+        last_day = max(h.index.date)
+        g = h[h.index.date == last_day]
+        reg = g.between_time("09:30", "15:45")
+        post = g.between_time("16:00", "20:00")
+        if reg.empty or post.empty:
+            return None
+        rc, lp = float(reg["Close"].iloc[-1]), float(post["Close"].iloc[-1])
+        return {"us_date": str(last_day), "reg_close": round(rc, 2),
+                "post_close": round(lp, 2), "chg_pct": round((lp / rc - 1) * 100, 2)}
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def _row(indicator, value, change, data_date, source, ok=True):
+    return {"indicator": indicator, "value": value if ok else "未驗證",
+            "change": change if ok else "—", "data_date": data_date if ok else "—",
+            "source": source, "ok": ok}
+
+
+def build_snapshot():
+    """抓取各列最新值。任一列失敗就標未驗證，不讓整節垮掉。"""
+    token = os.getenv("FINMIND_TOKEN") or None
+    today = datetime.datetime.now(SGT).date()
+    start30 = (today - datetime.timedelta(days=40)).isoformat()
+    start10 = (today - datetime.timedelta(days=15)).isoformat()
+    rows = []
+
+    # 1. 隔夜美股：S&P 500、Nasdaq、SOX
+    us_map = [("^GSPC", "隔夜美股 S&P 500"), ("^IXIC", "隔夜美股 Nasdaq"), ("^SOX", "隔夜美股費半 SOX")]
+    for sym, name in us_map:
+        try:
+            s = yahoo_closes(sym)
+            (d0, c0), (d1, c1) = s[-2], s[-1]
+            rows.append(_row(name, f"{c1:,.2f}", _fmt_pct(_pct(c1, c0)), d1, "Yahoo Finance"))
+        except Exception:  # noqa: BLE001
+            rows.append(_row(name, None, None, None, "Yahoo Finance", ok=False))
+
+    # 2. TSM ADR 收盤與盤後
+    tsm_close = tsm_date = None
+    try:
+        s = yahoo_closes("TSM")
+        (d0, c0), (d1, c1) = s[-2], s[-1]
+        tsm_close, tsm_date = c1, d1
+        rows.append(_row("TSM ADR 收盤", f"{c1:,.2f} 美元", _fmt_pct(_pct(c1, c0)), d1, "Yahoo Finance"))
+    except Exception:  # noqa: BLE001
+        rows.append(_row("TSM ADR 收盤", None, None, None, "Yahoo Finance", ok=False))
+    post = tsm_postmarket()
+    if post:
+        rows.append(_row("TSM ADR 盤後（美東 16:00-20:00）",
+                         f"{post['post_close']:,.2f} 美元", _fmt_pct(post["chg_pct"]),
+                         post["us_date"], "Yahoo Finance 盤後 15 分 K"))
+
+    # 3. 美元／台幣與台積電現貨、ADR 溢價
+    twd_close = twd_date = None
+    try:
+        s = yahoo_closes("TWD=X")
+        (d0, c0), (d1, c1) = s[-2], s[-1]
+        twd_close, twd_date = c1, d1
+        rows.append(_row("美元／台幣", f"{c1:.3f}", _fmt_pct(_pct(c1, c0)), d1, "Yahoo Finance"))
+    except Exception:  # noqa: BLE001
+        rows.append(_row("美元／台幣", None, None, None, "Yahoo Finance", ok=False))
+    tw2330_close = tw2330_date = None
+    try:
+        s = yahoo_closes("2330.TW")
+        (d0, c0), (d1, c1) = s[-2], s[-1]
+        tw2330_close, tw2330_date = c1, d1
+        rows.append(_row("台積電現貨收盤", f"{c1:,.0f}", _fmt_pct(_pct(c1, c0)), d1, "Yahoo Finance"))
+    except Exception:  # noqa: BLE001
+        rows.append(_row("台積電現貨收盤", None, None, None, "Yahoo Finance", ok=False))
+    if tsm_close and twd_close and tw2330_close and tsm_date and tw2330_date:
+        try:
+            d_tsm = datetime.date.fromisoformat(tsm_date)
+            d_tw = datetime.date.fromisoformat(tw2330_date)
+            if abs((d_tsm - d_tw).days) <= 3:
+                premium = (tsm_close * twd_close / 5) / tw2330_close - 1
+                rows.append(_row("TSM ADR 溢價（ADR 價×匯率÷5 對現貨）",
+                                 f"{premium * 100:+.1f}%", "—",
+                                 f"ADR {tsm_date}／現貨 {tw2330_date}", "Yahoo Finance 換算"))
+            else:
+                rows.append(_row("TSM ADR 溢價（ADR 價×匯率÷5 對現貨）",
+                                 None, None, None, "Yahoo Finance 換算", ok=False))
+        except Exception:  # noqa: BLE001
+            rows.append(_row("TSM ADR 溢價（ADR 價×匯率÷5 對現貨）",
+                             None, None, None, "Yahoo Finance 換算", ok=False))
+    else:
+        rows.append(_row("TSM ADR 溢價（ADR 價×匯率÷5 對現貨）",
+                         None, None, None, "Yahoo Finance 換算", ok=False))
+
+    # 4. 台指期夜盤（FinMind TX TaiwanFuturesDaily）
+    try:
+        tx = finmind_fetch("TaiwanFuturesDaily", "TX", start10, token)
+        # 契約月份只取 6 碼純月份（排除 202611/202612 這類價差契約，其 close 是價差不是價格）；
+        # 每日取成交量最大的契約為近月。
+        def _front(rs):
+            outright = [r for r in rs if re.fullmatch(r"\d{6}", str(r.get("contract_date", "")))
+                        and r.get("close")]
+            if not outright:
+                return None
+            return max(outright, key=lambda r: float(r.get("volume") or 0))
+        day_by_date = {}
+        night_by_date = {}
+        for r in tx:
+            sess = r.get("trading_session", "position")
+            if sess == "position":
+                day_by_date[r["date"]] = day_by_date.get(r["date"], []) + [r]
+            elif sess == "after_market":
+                night_by_date[r["date"]] = night_by_date.get(r["date"], []) + [r]
+        drow = _front(day_by_date[max(day_by_date)]) if day_by_date else None
+        nrow = _front(night_by_date[max(night_by_date)]) if night_by_date else None
+        if drow and nrow:
+            dc, nc = float(drow["close"]), float(nrow["close"])
+            rows.append(_row("台指期夜盤收盤",
+                             f"{nc:,.0f}", _fmt_pct(_pct(nc, dc)),
+                             f"夜盤 {nrow['date']}（FinMind 以次一交易日標示）／日盤 {drow['date']}",
+                             "FinMind TX 期貨日資料（夜盤較日盤，近月）"))
+        else:
+            raise RuntimeError("TX futures daily: missing day or night rows")
+    except Exception:  # noqa: BLE001
+        rows.append(_row("台指期夜盤收盤", None, None, None, "FinMind", ok=False))
+
+    # 5. 外資台指期淨部位（FinMind，近月 proxy：最新一日未平倉量最大的契約月份）
+    try:
+        inst = finmind_fetch("TaiwanFuturesInstitutionalInvestors", "TX", start30, token)
+        foreign = [r for r in inst if r.get("institutional_investors") == "外資"
+                   and r.get("long_open_interest_balance_volume") is not None
+                   and r.get("short_open_interest_balance_volume") is not None]
+        if not foreign:
+            raise RuntimeError("TX institutional: no foreign rows")
+        dates = sorted({r["date"] for r in foreign})
+        last_date = dates[-1]
+        front = [r for r in foreign if r["date"] == last_date][0]
+        net = float(front["long_open_interest_balance_volume"]) - float(front["short_open_interest_balance_volume"])
+        prev_net = None
+        if len(dates) >= 2:
+            pr = [r for r in foreign if r["date"] == dates[-2]][0]
+            prev_net = float(pr["long_open_interest_balance_volume"]) - float(pr["short_open_interest_balance_volume"])
+        chg = f"{net - prev_net:+,.0f} 口" if prev_net is not None else "—"
+        rows.append(_row("外資台指期淨部位",
+                         f"{net:+,.0f} 口", chg, last_date, "FinMind"))
+    except Exception:  # noqa: BLE001
+        rows.append(_row("外資台指期淨部位",
+                         None, None, None, "FinMind", ok=False))
+
+    # 6. 台積電外資現貨（FinMind 2330，Foreign_Investor + Foreign_Dealer_Self）
+    try:
+        inst = finmind_fetch("TaiwanStockInstitutionalInvestorsBuySell", "2330", start30, token)
+        by_date = {}
+        for r in inst:
+            if r.get("name") in FOREIGN_NAMES:
+                by_date[r["date"]] = by_date.get(r["date"], 0.0) + float(r.get("buy", 0)) - float(r.get("sell", 0))
+        if not by_date:
+            raise RuntimeError("2330 institutional: no foreign rows")
+        last_date = sorted(by_date)[-1]
+        net_shares = by_date[last_date]
+        net_lots = int(round(net_shares / 1000))
+        amt = None
+        if tw2330_close:
+            amt = net_lots * 1000 * tw2330_close / 1e8
+        value = f"{net_lots:+,.0f} 張" + (f"（估算 {amt:+,.1f} 億）" if amt is not None else "")
+        rows.append(_row("台積電外資現貨買賣超（單一個股）", value, "—", last_date, "FinMind"))
+    except Exception:  # noqa: BLE001
+        rows.append(_row("台積電外資現貨買賣超（單一個股）", None, None, None, "FinMind", ok=False))
+
+    # 7. 台積電融資餘額與借券餘額（FinMind，單一個股）
+    try:
+        mg = finmind_fetch("TaiwanStockMarginPurchaseShortSale", "2330", start10, token)
+        mg = sorted([r for r in mg if r.get("MarginPurchaseTodayBalance") is not None], key=lambda r: r["date"])
+        if not mg:
+            raise RuntimeError("2330 margin: no rows")
+        last, prev = mg[-1], mg[-2] if len(mg) >= 2 else None
+        bal = int(last["MarginPurchaseTodayBalance"])
+        chg = f"{bal - int(prev['MarginPurchaseTodayBalance']):+,.0f} 張" if prev else "—"
+        rows.append(_row("台積電融資餘額（單一個股，專案慣例單位：張）",
+                         f"{bal:,.0f} 張", chg, last["date"], "FinMind"))
+    except Exception:  # noqa: BLE001
+        rows.append(_row("台積電融資餘額（單一個股，專案慣例單位：張）",
+                         None, None, None, "FinMind", ok=False))
+    try:
+        sh = finmind_fetch("TaiwanDailyShortSaleBalances", "2330", start10, token)
+        sh = sorted([r for r in sh if r.get("SBLShortSalesCurrentDayBalance") is not None],
+                    key=lambda r: r["date"])
+        if not sh:
+            raise RuntimeError("2330 short sale: no SBL balance field")
+        r = sh[-1]
+        bal = int(float(r["SBLShortSalesCurrentDayBalance"]))
+        prev_bal = r.get("SBLShortSalesPreviousDayBalance")
+        chg = f"{bal - int(float(prev_bal)):+,.0f} 股" if prev_bal is not None else "—"
+        rows.append(_row("台積電借券賣出餘額（單一個股，股）",
+                         f"{bal:,.0f} 股", chg, r["date"], "FinMind"))
+    except Exception:  # noqa: BLE001
+        rows.append(_row("台積電借券賣出餘額（單一個股，股）",
+                         None, None, None, "FinMind", ok=False))
+
+    return {"generated_at_sgt": datetime.datetime.now(SGT).strftime("%Y-%m-%d %H:%M"),
+            "rows": rows}
+
+
+def render_snapshot_markdown(snapshot):
+    """把快照轉成日報用的 markdown 行。"""
+    if snapshot is None:
+        return [
+            "## 影響台股的因素（每日動態快照）",
+            "本日快照未能取得（來源失敗），以下留白。完整框架見本站「影響因素」頁：[影響台股的因素](../docs/market-factors.html)。",
+        ]
+    rows = snapshot.get("rows", [])
+    verified = [r for r in rows if r["ok"]]
+    lines = [
+        "## 影響台股的因素（每日動態快照）",
+        f"快照產生時間（新加坡時間）：{snapshot.get('generated_at_sgt', '—')}。各列資料日期不同，以各列為準；「未驗證」代表該來源本次未取得，不代表沒有變化。",
+        "",
+        "| 指標 | 最新值 | 變化 | 資料日期 | 來源 |",
+        "|------|--------|------|----------|------|",
+    ]
+    for r in rows:
+        lines.append(f"| {r['indicator']} | {r['value']} | {r['change']} | {r['data_date']} | {r['source']} |")
+    lines += [
+        "",
+        f"本節共 {len(rows)} 列，其中 {len(verified)} 列已驗證、{len(rows) - len(verified)} 列未驗證。",
+        "完整框架見本站「影響因素」頁：[影響台股的因素](../docs/market-factors.html)。本節不是投資建議。",
+    ]
+    return lines

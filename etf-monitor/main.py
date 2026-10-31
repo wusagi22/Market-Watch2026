@@ -234,8 +234,8 @@ def print_report(results: list[dict], calendar_events: list = None) -> None:
     print(f"\n{separator}\n")
 
 
-def write_readme(results: list[dict], calendar_events: list = None) -> None:
-    """將風險報告寫入 README.md（含市場簡報、五層框架、情緒總覽與影響台股因素框架）"""
+def write_readme(results: list[dict], calendar_events: list = None, factors_lines: list = None) -> None:
+    """將風險報告寫入 README.md（含市場簡報、五層框架、情緒總覽與影響台股因素動態快照）"""
     now = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
     vol_high_str = f"{VOLATILITY_HIGH_THRESHOLD:.0%}"
@@ -291,21 +291,14 @@ def write_readme(results: list[dict], calendar_events: list = None) -> None:
         f"3. **近期最大回撤 (門檻：{dd_med_str} / {dd_high_str})**：",
         "   - 衡量資產從近期最高點跌下來的「重摔程度」。",
         f"   - 回撤在 `{dd_med_str}` 以內屬於健康回檔；一旦跌破 `{dd_high_str}` 則進入**高風險重摔區**，暗示技術面可能已經實質破位，需要注意結構性轉弱的風險。",
-        "",
-        "## 影響台股的因素",
-        "靜態參考框架，每天內容相同，不含當日數字。完整版見本站「影響因素」頁：[影響台股的因素](../docs/market-factors.html)。",
-        "",
-        "1. **隔夜美國**：只影響開盤缺口。SOX 預測缺口最準，但日內走勢預測力很弱，不能用隔夜美股估全天方向。",
-        "2. **ADR 與匯率**：TSM ADR 換算為 ADR 價乘匯率除以 5，溢價約 14～15%；美元指數和台幣高度相關，不能當獨立證據相加。",
-        "3. **台指期**：夜盤約 05:00 結算，夜盤價不是現貨開盤價、不是現貨預測；外資期貨淨部位看 TAIFEX 15:00 公布，大台、小台、微台不能加總。",
-        "4. **三大法人與散戶籌碼**：全市場外資買賣超推論不到台積電；外資賣壓預警只當天有效，次日不能沿用；融資餘額是散戶槓桿溫度計，維持率在 TWSE 日表上沒有這個欄位。",
-        "5. **總體與政策**：出口、景氣燈號、利率、關稅、半導體政策，影響以季、年為單位，不是每天交易的理由。",
-        "6. **產業與個股基本面**：輝達財報與 GB200 出貨、超大規模業者資本支出、CoWoS 產能、台積電月營收與法說，才是長期持有者真正該追的。",
-        "",
-        "> **不要做的事**：用前一天的外資預警級別推隔天股價；用全市場外資買賣超推論台積電；把夜盤價當現貨預測；把融資暴增當買訊。",
-        "",
-        "---",
     ]
+
+    # ── 影響台股因素動態快照 ──
+    if factors_lines:
+        lines += ["", *factors_lines, "", "---"]
+    else:
+        lines += ["", "## 影響台股的因素（每日動態快照）", "本日快照未能取得（來源失敗），以下留白。完整框架見本站「影響因素」頁：[影響台股的因素](../docs/market-factors.html)。", "", "---"]
+
 
     # ── 財經日曆事件列 ──
     lines += [
@@ -582,7 +575,14 @@ def main():
     
     # 3. 輸出報告 (將財經日曆傳給報告生成函數)
     print_report(results, calendar_events)
-    write_readme(results, calendar_events)
+    # 影響台股因素動態快照（失敗不影響主報告）
+    factors_lines = None
+    try:
+        from tw_factors import build_snapshot, render_snapshot_markdown
+        factors_lines = render_snapshot_markdown(build_snapshot())
+    except Exception as exc:
+        print(f"⚠️ 影響因素快照失敗：{exc}")
+    write_readme(results, calendar_events, factors_lines)
     write_risk_summary_json(results, watchlist_items)
     write_defense_rotation_json()
     write_core_satellite_json()
