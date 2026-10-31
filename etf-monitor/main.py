@@ -575,13 +575,21 @@ def main():
     
     # 3. 輸出報告 (將財經日曆傳給報告生成函數)
     print_report(results, calendar_events)
-    # 影響台股因素動態快照（失敗不影響主報告）
+    # 影響台股因素動態快照（失敗不影響主報告）＋統計分析證據表（靜態回測結果）
     factors_lines = None
     try:
-        from tw_factors import build_snapshot, render_snapshot_markdown
-        factors_lines = render_snapshot_markdown(build_snapshot())
+        from tw_factors import (build_snapshot, render_snapshot_markdown,
+                                render_factor_stats_markdown)
+        try:
+            factors_lines = render_snapshot_markdown(build_snapshot())
+        except Exception as exc:
+            print(f"⚠️ 影響因素快照失敗：{exc}")
+            factors_lines = ["## 影響台股的因素（每日動態快照）",
+                             "本日快照未能取得（來源失敗），以下留白。完整框架見本站「影響因素」頁：[影響台股的因素](../docs/market-factors.html)。"]
+        factors_lines = factors_lines + ["", "---", ""] + render_factor_stats_markdown()
     except Exception as exc:
-        print(f"⚠️ 影響因素快照失敗：{exc}")
+        print(f"⚠️ 影響因素章節失敗：{exc}")
+        factors_lines = None
     write_readme(results, calendar_events, factors_lines)
     write_risk_summary_json(results, watchlist_items)
     write_defense_rotation_json()
