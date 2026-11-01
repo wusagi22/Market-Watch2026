@@ -234,8 +234,8 @@ def print_report(results: list[dict], calendar_events: list = None) -> None:
     print(f"\n{separator}\n")
 
 
-def write_readme(results: list[dict], calendar_events: list = None, factors_lines: list = None) -> None:
-    """將風險報告寫入 README.md（含市場簡報、五層框架、情緒總覽與影響台股因素動態快照）"""
+def write_readme(results: list[dict], calendar_events: list = None, factors_lines: list = None, reuters_lines: list = None) -> None:
+    """將風險報告寫入 README.md（含市場簡報、五層框架、情緒總覽、影響台股因素動態快照與路透社頭條）"""
     now = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
     vol_high_str = f"{VOLATILITY_HIGH_THRESHOLD:.0%}"
@@ -298,6 +298,12 @@ def write_readme(results: list[dict], calendar_events: list = None, factors_line
         lines += ["", *factors_lines, "", "---"]
     else:
         lines += ["", "## 影響台股的因素（每日動態快照）", "本日快照未能取得（來源失敗），以下留白。完整框架見本站「影響因素」頁：[影響台股的因素](../docs/market-factors.html)。", "", "---"]
+
+    # ── 路透社頭條 ──
+    if reuters_lines:
+        lines += ["", *reuters_lines, "", "---"]
+    else:
+        lines += ["", "## 📰 路透社頭條（Reuters，GDELT 檢索）", "本日路透社頭條未能取得（來源失敗），以下留白。", "", "---"]
 
 
     # ── 財經日曆事件列 ──
@@ -590,7 +596,15 @@ def main():
     except Exception as exc:
         print(f"⚠️ 影響因素章節失敗：{exc}")
         factors_lines = None
-    write_readme(results, calendar_events, factors_lines)
+    # 路透社頭條（失敗不影響主報告）
+    reuters_lines = None
+    try:
+        from reuters_daily import build_reuters_lines
+        reuters_lines = build_reuters_lines()
+    except Exception as exc:
+        print(f"⚠️ 路透社頭條失敗：{exc}")
+        reuters_lines = None
+    write_readme(results, calendar_events, factors_lines, reuters_lines)
     write_risk_summary_json(results, watchlist_items)
     write_defense_rotation_json()
     write_core_satellite_json()
