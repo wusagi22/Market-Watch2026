@@ -1,5 +1,5 @@
 # 📰 每日市場討論表
-更新時間：2026-11-02 00:37:55 ｜ 共抓取 47 條標題（已去重）
+更新時間：2026-11-02 05:32:30 ｜ 共抓取 47 條標題（已去重）
 
 ---
 
@@ -8,12 +8,11 @@
 | 主題 | 熱度 | 則數 | 市場情緒 | 代表標題 |
 |------|:----:|:----:|:--------:|---------|
 | 📈 利率 / Fed | 🔥🔥🔥 | 11 | 😟 偏空 | Third-quarter U.S. GDP increases a better-than-expected… |
-| 🤖 AI / 科技 | 🔥🔥🔥 | 9 | 😟 偏空 | This is the biggest threat to the AI-powered bull marke… |
-| 🏦 財報 / 企業 | 🔥🔥🔥 | 8 | 😟 偏空 | This is the biggest threat to the AI-powered bull marke… |
-| 🌍 地緣政治 | 🔥🔥 | 6 | 😊 偏多 | The UK cuts energy bills, taxes banks and boosts defens… |
+| 🤖 AI / 科技 | 🔥🔥 | 7 | 😟 偏空 | This is the biggest threat to the AI-powered bull marke… |
 | 📊 股市整體 | 🔥🔥 | 5 | 😊 偏多 | This is the biggest threat to the AI-powered bull marke… |
+| 🌍 地緣政治 | 🔥 | 3 | 😟 偏空 | Tesla, Samsung flag manufacturing risks from Trump's Vi… |
+| 🏦 財報 / 企業 | 🔥 | 3 | 😟 偏空 | This is the biggest threat to the AI-powered bull marke… |
 | ⚡ 能源 / 大宗 | 🔥 | 2 | 😟 偏空 | Oil prices retreat ahead of U.S. midterms despite renew… |
-| ₿ 加密貨幣 | · | 1 | 😟 偏空 | Binance sees spike in withdrawals as exchange returns o… |
 | 🏠 房地產 | · | 1 | 😟 偏空 | Housing is flashing warning signs just as the Fed weigh… |
 
 > **💡 指標定義說明：**
@@ -32,16 +31,16 @@
 # 今日市場簡報
 
 ## 今日市場主軸
-1. 美國第三季GDP增長超出預期，達3.4%，但市場對未來利率走向仍感到擔憂。
-2. AI及科技股面臨潛在威脅，市場情緒偏向保守。
-3. 地緣政治因素對市場有一定支撐，英國在高風險預算中減少能源費用及增稅銀行。
+1. 美國第三季GDP增長超出預期，達到3.4%。
+2. AI市場面臨重大威脅，可能影響科技股表現。
+3. 地緣政治風險上升，特斯拉和三星警告製造風險。
 
 ## 風險／機會
-- **風險**：持續的利率上升及AI市場的潛在威脅可能壓制科技股表現。
-- **機會**：地緣政治穩定及強勁的經濟數據可能為市場提供支撐。
+- **風險**：持續的高利率和地緣政治緊張可能壓制市場情緒，特別是科技股。
+- **機會**：若經濟數據持續強勁，可能為大盤帶來支撐，特別是與AI相關的企業。
 
 ## 行動建議
-對於VOO及大盤投資人，建議密切關注經濟數據及利率變化，以調整投資策略。
+對於VOO及大盤投資人，建議密切關注經濟數據及地緣政治動態，以調整投資策略。
 
 
 ---
@@ -62,8 +61,9 @@
 
 | 排名 | 代號 | 出現則數 |
 |:----:|------|:-------:|
-| 1 | **AAPL** | 1 |
-| 2 | **JNJ** | 1 |
+| 1 | **AAPL** | 2 |
+| 2 | **TSLA** | 1 |
+| 3 | **SSNLF** | 1 |
 
 ---
 
@@ -82,34 +82,14 @@
 - 📉 **[CNBC Markets 🧠]** [U.S. budget deficit swells to almost $2 trillion for fiscal 2026, up 12% in a single year / 美國預算赤字在2026財年膨脹至近2萬億美元，單年增長12%](https://www.cnbc.com/2026/10/16/us-budget-deficit-2026.html)
 - 📉 **[CNBC Markets 🧠]** [Economists: Hot PPI shows Fed's work is not done / 經濟學家：熱的PPI顯示美聯儲的工作尚未完成](https://www.cnbc.com/2026/10/15/pce-ppi-september-fed-reserve-rate-hike.html)
 
-### 🤖 AI / 科技 😟 偏空 (9 則)
+### 🤖 AI / 科技 😟 偏空 (7 則)
 - 📈 **[CNBC Markets 🧠]** [The UK cuts energy bills, taxes banks and boosts defense in high-stakes budget / 英國削減能源帳單，對銀行徵稅並在高風險預算中增強國防](https://www.cnbc.com/2026/10/28/uk-autumn-budget-cost-living-defense-ai.html)
-- 📈 **[Investing.com 🧠]** [After a +193% return: A new list of AI-picks for November is NOW LIVE / 在 +193% 的回報後：11 月的新 AI 選股名單現在已經上線](https://www.investing.com/news/stock-market-news/after-a-193-return-a-new-list-of-aipicks-for-november-is-now-live-4986615)
 - ➖ **[MarketWatch 🧠]** [Apple’s new earnings era begins at a critical time for Big Tech / 蘋果的新獲利時代在大型科技公司的關鍵時刻開啟](https://www.marketwatch.com/story/apples-new-earnings-era-begins-at-a-critical-time-for-big-tech-2236a44e?mod=mw_rss_topstories)
 - ➖ **[CNBC Markets 🧠]** [Car buyers are demanding lower prices and better tech. Automakers must deliver both / 汽車購買者要求更低的價格和更好的技術。汽車製造商必須同時提供這兩種服務](https://www.cnbc.com/2026/10/20/car-buyers-china-tech-price-europe.html)
-- ➖ **[Investing.com 🧠]** [China’s robot makers have mastered the moves. Now comes the race for brains / 中国的机器人制造商已经掌握了这些动作。現在是大腦比賽](https://www.investing.com/news/stock-market-news/chinas-robot-makers-have-mastered-the-moves-now-comes-the-race-for-brains-4989782)
-- 📉 **[Seeking Alpha 🧠]** [Elon Musk sees orbital AI surpassing data centers as Colossus leads / 伊隆·馬斯克預見軌道 AI 將超越數據中心，巨人領航](https://seekingalpha.com/news/4661896-elon-musk-sees-orbital-ai-surpassing-data-centers-as-colossus-leads?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
 - 📉 **[MarketWatch 🧠]** [This is the biggest threat to the AI-powered bull market / 這是人工智慧驅動的牛市的最大威脅](https://www.marketwatch.com/story/this-is-the-biggest-threat-to-the-ai-powered-bull-market-e757ca37?mod=mw_rss_topstories)
 - 📉 **[CNBC Markets 🧠]** [World Bank's Banga: Availability of capital 'not really an issue' as AI demand drives up borrowing costs / 世界銀行的 Banga：資本的可用性「實際上不是問題」，因為 AI 需求推高借貸成本](https://www.cnbc.com/2026/10/27/world-bank-president-ajay-banga.html)
 - 📉 **[CNBC Markets 🧠]** [Women may be at greater risk of AI job losses. Telephone switch operators and PCs show why / 女性可能面臨更高的人工智慧工作損失風險。電話交換操作員和個人電腦顯示了原因](https://www.cnbc.com/2026/10/19/ai-job-losses-women-automation-risk.html)
-
-### 🏦 財報 / 企業 😟 偏空 (8 則)
-- 📈 **[Investing.com 🧠]** [China’s big banks post fastest quarterly profit growth in years as margins stabilise / 中國的大型銀行在利潤穩定的情況下，實現多年來最快的季度利潤增長](https://www.investing.com/news/stock-market-news/chinas-big-banks-post-fastest-quarterly-profit-growth-in-years-as-margins-stabilise-4989783)
-- 📈 **[Seeking Alpha 🧠]** [Valaris Q3 2026 Earnings Preview / Valaris 2026 年第三季財報預覽](https://seekingalpha.com/news/4661584-valaris-q3-2026-earnings-preview?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
-- ➖ **[Seeking Alpha 🧠]** [Vertex Pharmaceuticals Q3 2026 Earnings Preview / Vertex Pharmaceuticals 2026 年第三季財報預覽](https://seekingalpha.com/news/4661554-vertex-pharmaceuticals-q3-2026-earnings-preview?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
-- ➖ **[MarketWatch 🧠]** [Apple’s new earnings era begins at a critical time for Big Tech / 蘋果的新獲利時代在大型科技公司的關鍵時刻開啟](https://www.marketwatch.com/story/apples-new-earnings-era-begins-at-a-critical-time-for-big-tech-2236a44e?mod=mw_rss_topstories)
-- ➖ **[Seeking Alpha 🧠]** [Transocean Q3 2026 Earnings Preview / Transocean 2026 年第三季財報預覽](https://seekingalpha.com/news/4661557-transocean-q3-2026-earnings-preview?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
-- 📉 **[Seeking Alpha 🧠]** [Herbalife Q3 2026 Earnings Preview / 康寶萊 2026 年第三季財報預覽](https://seekingalpha.com/news/4661598-herbalife-q3-2026-earnings-preview?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
-- 📉 **[MarketWatch 🧠]** [This is the biggest threat to the AI-powered bull market / 這是人工智慧驅動的牛市的最大威脅](https://www.marketwatch.com/story/this-is-the-biggest-threat-to-the-ai-powered-bull-market-e757ca37?mod=mw_rss_topstories)
-- 📉 **[Investing.com 🧠]** [Westpac’s full-year profit ticks higher, flags slowing loan demand / 西太平洋銀行全年獲利走高，標誌著貸款需求放緩](https://www.investing.com/news/stock-market-news/australian-lender-westpacs-fullyear-profit-ticks-higher-4989776)
-
-### 🌍 地緣政治 😊 偏多 (6 則)
-- 📈 **[CNBC Markets 🧠]** [The UK cuts energy bills, taxes banks and boosts defense in high-stakes budget / 英國削減能源帳單，對銀行徵稅並在高風險預算中增強國防](https://www.cnbc.com/2026/10/28/uk-autumn-budget-cost-living-defense-ai.html)
-- 📈 **[Investing.com 🧠]** [China’s big banks post fastest quarterly profit growth in years as margins stabilise / 中國的大型銀行在利潤穩定的情況下，實現多年來最快的季度利潤增長](https://www.investing.com/news/stock-market-news/chinas-big-banks-post-fastest-quarterly-profit-growth-in-years-as-margins-stabilise-4989783)
-- 📈 **[Investing.com 🧠]** [China’s BYD extends sales growth streak on strong exports / 中國的比亞迪在強勁出口的推動下延續銷售增長紀錄](https://www.investing.com/news/stock-market-news/chinas-byd-extends-sales-growth-streak-on-strong-exports-4989716)
-- ➖ **[CNBC Markets 🧠]** [Car buyers are demanding lower prices and better tech. Automakers must deliver both / 汽車購買者要求更低的價格和更好的技術。汽車製造商必須同時提供這兩種服務](https://www.cnbc.com/2026/10/20/car-buyers-china-tech-price-europe.html)
-- ➖ **[Investing.com 🧠]** [China’s robot makers have mastered the moves. Now comes the race for brains / 中国的机器人制造商已经掌握了这些动作。現在是大腦比賽](https://www.investing.com/news/stock-market-news/chinas-robot-makers-have-mastered-the-moves-now-comes-the-race-for-brains-4989782)
-- 📉 **[Investing.com 🧠]** [Russia stocks lower at close of trade; MOEX Russia Index unchanged / 俄羅斯股市在交易結束時下跌；MOEX 俄羅斯指數持平](https://www.investing.com/news/stock-market-news/russia-stocks-lower-at-close-of-trade-moex-russia-index-unchanged-4989779)
+- 📉 **[Investing.com 🧠]** [Apple’s new CEO Ternus to face first earnings test as memory costs surge / 記憶體成本飆升，蘋果新任執行長特納斯將面臨首次獲利測試](https://www.investing.com/news/stock-market-news/apples-new-ceo-ternus-to-face-first-earnings-test-as-memory-costs-surge-4989863)
 
 ### 📊 股市整體 😊 偏多 (5 則)
 - 📈 **[CNBC Markets 🧠]** [Third-quarter U.S. GDP increases a better-than-expected 3.4% as September inflation accelerates / 第三季度美國GDP增長超出預期的3.4%，九月份通脹加速](https://www.cnbc.com/2026/10/29/pce-inflation-report-september-2026-.html)
@@ -118,12 +98,19 @@
 - ➖ **[CNBC Markets 🧠]** [Here are five key takeaways from the Fed rate decision and Warsh news conference / 這裡是美聯儲利率決策和Warsh新聞發布會的五個關鍵要點](https://www.cnbc.com/2026/10/28/fed-rate-decision-warsh-takeaways.html)
 - 📉 **[MarketWatch 🧠]** [This is the biggest threat to the AI-powered bull market / 這是人工智慧驅動的牛市的最大威脅](https://www.marketwatch.com/story/this-is-the-biggest-threat-to-the-ai-powered-bull-market-e757ca37?mod=mw_rss_topstories)
 
+### 🌍 地緣政治 😟 偏空 (3 則)
+- 📈 **[CNBC Markets 🧠]** [The UK cuts energy bills, taxes banks and boosts defense in high-stakes budget / 英國削減能源帳單，對銀行徵稅並在高風險預算中增強國防](https://www.cnbc.com/2026/10/28/uk-autumn-budget-cost-living-defense-ai.html)
+- ➖ **[CNBC Markets 🧠]** [Car buyers are demanding lower prices and better tech. Automakers must deliver both / 汽車購買者要求更低的價格和更好的技術。汽車製造商必須同時提供這兩種服務](https://www.cnbc.com/2026/10/20/car-buyers-china-tech-price-europe.html)
+- 📉 **[Seeking Alpha 🧠]** [Tesla, Samsung flag manufacturing risks from Trump's Vietnam tariff push / 特斯拉、三星指出川普推動越南關稅帶來的製造業風險](https://seekingalpha.com/news/4661900-tesla-samsung-flag-manufacturing-risks-from-trumps-vietnam-tariff-push?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
+
+### 🏦 財報 / 企業 😟 偏空 (3 則)
+- ➖ **[MarketWatch 🧠]** [Apple’s new earnings era begins at a critical time for Big Tech / 蘋果的新獲利時代在大型科技公司的關鍵時刻開啟](https://www.marketwatch.com/story/apples-new-earnings-era-begins-at-a-critical-time-for-big-tech-2236a44e?mod=mw_rss_topstories)
+- 📉 **[MarketWatch 🧠]** [This is the biggest threat to the AI-powered bull market / 這是人工智慧驅動的牛市的最大威脅](https://www.marketwatch.com/story/this-is-the-biggest-threat-to-the-ai-powered-bull-market-e757ca37?mod=mw_rss_topstories)
+- 📉 **[Investing.com 🧠]** [Apple’s new CEO Ternus to face first earnings test as memory costs surge / 記憶體成本飆升，蘋果新任執行長特納斯將面臨首次獲利測試](https://www.investing.com/news/stock-market-news/apples-new-ceo-ternus-to-face-first-earnings-test-as-memory-costs-surge-4989863)
+
 ### ⚡ 能源 / 大宗 😟 偏空 (2 則)
 - 📈 **[CNBC Markets 🧠]** [The UK cuts energy bills, taxes banks and boosts defense in high-stakes budget / 英國削減能源帳單，對銀行徵稅並在高風險預算中增強國防](https://www.cnbc.com/2026/10/28/uk-autumn-budget-cost-living-defense-ai.html)
 - 📉 **[Seeking Alpha 🧠]** [Oil prices retreat ahead of U.S. midterms despite renewed Strait of Hormuz attacks / 儘管霍爾木茲海峽再次遭受攻擊，油價在美國中期選舉前回落](https://seekingalpha.com/news/4661898-oil-prices-retreat-ahead-of-u-s-midterms-despite-renewed-strait-of-hormuz-attacks?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
-
-### ₿ 加密貨幣 😟 偏空 (1 則)
-- 📉 **[Investing.com 🧠]** [Binance sees spike in withdrawals as exchange returns online after $6.3 billion heist / 幣安網在 63 億美元被盜後恢復上線，提款量激增](https://www.investing.com/news/stock-market-news/binance-to-resume-withdrawals-after-recovering-bulk-of-6-billion-in-stolen-funds-4989388)
 
 ### 🏠 房地產 😟 偏空 (1 則)
 - 📉 **[CNBC Markets 🧠]** [Housing is flashing warning signs just as the Fed weighs more interest rate hikes / 住房市場發出警告信號，正值美聯儲考慮進一步加息](https://www.cnbc.com/2026/10/20/housing-mortgage-rates-real-estate-federal-reserve.html)
@@ -134,13 +121,13 @@
 
 ### MarketWatch (10 則)
 - 📈 [America is doing better than you think. Your algorithm is just hiding it. / 美國做得比你想像的還要好。你的演算法只是隱藏它。](https://www.marketwatch.com/story/america-is-doing-better-than-you-think-your-algorithm-is-just-hiding-it-7dbdecff?mod=mw_rss_topstories)
+- ➖ [Want to help your adult kids and grandkids? Give them money while you’re still alive. / 想幫助您的成年子女和孫子女嗎？趁你還活著的時候給他們錢。](https://www.marketwatch.com/story/if-you-really-want-to-help-your-adult-kids-and-grandkids-give-them-money-while-youre-still-alive-bef6b056?mod=mw_rss_topstories)
 - ➖ [Apple’s new earnings era begins at a critical time for Big Tech / 蘋果的新獲利時代在大型科技公司的關鍵時刻開啟](https://www.marketwatch.com/story/apples-new-earnings-era-begins-at-a-critical-time-for-big-tech-2236a44e?mod=mw_rss_topstories)
-- ➖ [My wife cried when I found out she had only $80,000 in her 401(k). I have $2.2 million. Am I wrong to be shocked? / 當我發現我妻子在她的401(k)中只有80,000美元時，她哭了。我有220萬美元。我驚訝是錯的嗎？](https://www.marketwatch.com/story/my-wife-has-only-80-000-saved-for-retirement-i-have-2-2-million-am-i-wrong-to-be-shocked-3e27b490?mod=mw_rss_topstories)
 - ➖ [My father has Alzheimer’s and his caregiver is using his debit card for DoorDash. Do I intervene? / 我父親患有阿茲海默症，他的照護者正在使用他的金融卡購買 DoorDash。我幹預嗎？](https://www.marketwatch.com/story/theres-a-lot-of-hurt-between-us-my-fathers-caregiver-is-using-his-debit-card-for-doordash-orders-what-can-i-do-714de7a5?mod=mw_rss_topstories)
 - ➖ [‘He was heartbroken’: My husband’s kids abandoned him when he was dying. Was he right to leave everything to me? / 「他傷心欲絕」：我丈夫的孩子在他臨死時拋棄了他。他把一切都留給我是對的嗎？](https://www.marketwatch.com/story/he-was-heartbroken-my-husbands-kids-never-helped-when-he-was-gravely-ill-was-he-right-to-leave-everything-to-me-1ad0616b?mod=mw_rss_topstories)
 - ➖ [Grand Theft Callout: ‘GTA 6’ fans are missing work on the game’s release day because they ‘don’t want to wait’ anymore / 大盜通報：‘GTA 6’ 的粉絲因為「不想再等」而在遊戲發售日缺勤](https://www.marketwatch.com/story/grand-theft-callout-gta-6-fans-are-missing-work-on-the-games-release-day-because-they-dont-want-to-wait-anymore-5f2fa2e3?mod=mw_rss_topstories)
-- ➖ [My abusive ex-husband promised $20,000 for our kids’ education. Now he refuses to pay. Is he legally obligated? / 我那虐待我的前夫承諾為我們孩子的教育提供2萬美元。現在他拒絕支付。他有法律義務嗎？](https://www.marketwatch.com/story/my-abusive-ex-husband-promised-20-000-for-our-kids-education-now-he-refuses-to-pay-is-he-legally-obligated-325ef50f?mod=mw_rss_topstories)
 - 📉 [This is the biggest threat to the AI-powered bull market / 這是人工智慧驅動的牛市的最大威脅](https://www.marketwatch.com/story/this-is-the-biggest-threat-to-the-ai-powered-bull-market-e757ca37?mod=mw_rss_topstories)
+- 📉 [My wife cried when I found out she had only $80,000 in her 401(k). I have $2.2 million. Am I wrong to be shocked? / 當我發現我妻子在她的401(k)中只有80,000美元時，她哭了。我有220萬美元。我驚訝是錯的嗎？](https://www.marketwatch.com/story/my-wife-has-only-80-000-saved-for-retirement-i-have-2-2-million-am-i-wrong-to-be-shocked-3e27b490?mod=mw_rss_topstories)
 - 📉 [‘Showy jewelry and fancy cars hold no appeal’: We have a 99% chance of outliving our life savings. Why not spend it all? / 「華麗的珠寶和豪華的汽車沒有吸引力」：我們有 99% 的機會花光畢生積蓄。為什麼不花掉所有的錢呢？](https://www.marketwatch.com/story/fancy-cars-hold-no-appeal-my-wife-and-i-have-a-99-chance-of-outliving-our-savings-why-dont-we-spend-it-all-932a2166?mod=mw_rss_topstories)
 - 📉 [Who really wins under Trump’s economy? Coastal liberal elites who hate him. / 川普經濟下誰真正勝出？討厭他的沿海自由派精英。](https://www.marketwatch.com/story/who-really-wins-under-trumps-economy-coastal-liberal-elites-who-hate-him-d74c63cb?mod=mw_rss_topstories)
 
@@ -167,24 +154,24 @@
 - 📉 [Economists: Hot PPI shows Fed's work is not done / 經濟學家：熱的PPI顯示美聯儲的工作尚未完成](https://www.cnbc.com/2026/10/15/pce-ppi-september-fed-reserve-rate-hike.html)
 
 ### Investing.com (10 則)
-- 📈 [China’s big banks post fastest quarterly profit growth in years as margins stabilise / 中國的大型銀行在利潤穩定的情況下，實現多年來最快的季度利潤增長](https://www.investing.com/news/stock-market-news/chinas-big-banks-post-fastest-quarterly-profit-growth-in-years-as-margins-stabilise-4989783)
-- 📈 [After a +193% return: A new list of AI-picks for November is NOW LIVE / 在 +193% 的回報後：11 月的新 AI 選股名單現在已經上線](https://www.investing.com/news/stock-market-news/after-a-193-return-a-new-list-of-aipicks-for-november-is-now-live-4986615)
-- 📈 [China’s BYD extends sales growth streak on strong exports / 中國的比亞迪在強勁出口的推動下延續銷售增長紀錄](https://www.investing.com/news/stock-market-news/chinas-byd-extends-sales-growth-streak-on-strong-exports-4989716)
-- ➖ [China’s robot makers have mastered the moves. Now comes the race for brains / 中国的机器人制造商已经掌握了这些动作。現在是大腦比賽](https://www.investing.com/news/stock-market-news/chinas-robot-makers-have-mastered-the-moves-now-comes-the-race-for-brains-4989782)
-- ➖ [Explainer-How US news organizations will make midterm race calls / 解釋者-美國新聞機構將如何進行中期選舉預測](https://www.investing.com/news/stock-market-news/explainerhow-us-news-organizations-will-make-midterm-race-calls-4989664)
-- 📉 [Binance sees spike in withdrawals as exchange returns online after $6.3 billion heist / 幣安網在 63 億美元被盜後恢復上線，提款量激增](https://www.investing.com/news/stock-market-news/binance-to-resume-withdrawals-after-recovering-bulk-of-6-billion-in-stolen-funds-4989388)
-- 📉 [Westpac’s full-year profit ticks higher, flags slowing loan demand / 西太平洋銀行全年獲利走高，標誌著貸款需求放緩](https://www.investing.com/news/stock-market-news/australian-lender-westpacs-fullyear-profit-ticks-higher-4989776)
-- 📉 [Exclusive-Australian outback data centre pulls timeline after regulator stalls / 獨家-澳大利亞內陸數據中心因監管機構延遲而調整時間表](https://www.investing.com/news/stock-market-news/exclusiveaustralian-outback-data-centre-pulls-timeline-after-regulator-stalls-4989777)
-- 📉 [Russia stocks lower at close of trade; MOEX Russia Index unchanged / 俄羅斯股市在交易結束時下跌；MOEX 俄羅斯指數持平](https://www.investing.com/news/stock-market-news/russia-stocks-lower-at-close-of-trade-moex-russia-index-unchanged-4989779)
-- 📉 [Saudi Arabia stocks lower at close of trade; Tadawul All Share down 0.84% / 沙烏地阿拉伯股市收盤走低； Tadawul All Share 下跌 0.84%](https://www.investing.com/news/stock-market-news/saudi-arabia-stocks-lower-at-close-of-trade-tadawul-all-share-down-084-4989744)
+- 📈 [Xiaomi shares climb as October EV deliveries top 50,000 / 10 月電動車交車量突破 5 萬輛，小米股價攀升](https://www.investing.com/news/stock-market-news/xiaomi-shares-climb-as-october-ev-deliveries-top-50000-4989880)
+- 📈 [Why is Sungrow Power Supply stock surging today? / 今天陽光電源股價為何大漲？](https://www.investing.com/news/stock-market-news/why-is-sungrow-power-supply-stock-surging-today-93CH-4989878)
+- 📈 [Why is Xiaomi stock surging today? / 今天小米股價為何大漲？](https://www.investing.com/news/stock-market-news/why-is-xiaomi-stock-surging-today-93CH-4989876)
+- 📈 [Why is BYD stock rising today? / 今天比亞迪股價為何上漲？](https://www.investing.com/news/stock-market-news/why-is-byd-stock-rising-today-93CH-4989867)
+- 📈 [Why is Contemporary Amperex Technology stock surging today? / 為什麼當代新能源科技股票今天飆漲？](https://www.investing.com/news/stock-market-news/why-is-contemporary-amperex-technology-stock-surging-today-93CH-4989859)
+- ➖ [SK Hynix tests Ichimoku cloud top resistance: Live levels / SK 海力士測試 Ichimoku 雲頂阻力：實時水平](https://www.investing.com/news/stock-market-news/sk-hynix-trapped-in-cloud-resistance-bear-flag-live-levels-93CH-4989796)
+- 📉 [Glencore proposes CEO pay changes to speed takeover payouts- FT / 嘉能可提議調整執行長薪酬以加快支付收購支出 - FT](https://www.investing.com/news/stock-market-news/glencore-proposes-ceo-pay-changes-to-speed-takeover-payouts-ft-93CH-4989879)
+- 📉 [Australian lithium stocks slide as Citi cuts forecasts on weaker battery demand / 花旗下調電池需求疲軟預測，澳洲鋰庫存下滑](https://www.investing.com/news/stock-market-news/australian-lithium-stocks-slide-as-citi-cuts-forecasts-on-weaker-battery-demand-4989875)
+- 📉 [Apple’s new CEO Ternus to face first earnings test as memory costs surge / 記憶體成本飆升，蘋果新任執行長特納斯將面臨首次獲利測試](https://www.investing.com/news/stock-market-news/apples-new-ceo-ternus-to-face-first-earnings-test-as-memory-costs-surge-4989863)
+- 📉 [Nikkei 225 approaches key MA resistance in bearish trend: Live / 日經 225 指數在看跌趨勢中接近關鍵 MA 阻力位：即時](https://www.investing.com/news/stock-market-news/nikkei-225-bear-flag-forms-under-cloud-resistance-live-levels-93CH-4989795)
 
 ### Seeking Alpha (7 則)
-- 📈 [Johnson & Johnson reports 94% success rate in trial of coronary artery device / 強生公司報告冠狀動脈裝置試驗成功率為 94%](https://seekingalpha.com/news/4661897-johnson-and-johnson-reports-94-percent-success-rate-in-trial-of-coronary-artery-device?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
-- 📈 [Valaris Q3 2026 Earnings Preview / Valaris 2026 年第三季財報預覽](https://seekingalpha.com/news/4661584-valaris-q3-2026-earnings-preview?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
-- ➖ [Vertex Pharmaceuticals Q3 2026 Earnings Preview / Vertex Pharmaceuticals 2026 年第三季財報預覽](https://seekingalpha.com/news/4661554-vertex-pharmaceuticals-q3-2026-earnings-preview?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
-- ➖ [Transocean Q3 2026 Earnings Preview / Transocean 2026 年第三季財報預覽](https://seekingalpha.com/news/4661557-transocean-q3-2026-earnings-preview?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
-- 📉 [Herbalife Q3 2026 Earnings Preview / 康寶萊 2026 年第三季財報預覽](https://seekingalpha.com/news/4661598-herbalife-q3-2026-earnings-preview?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
-- 📉 [Elon Musk sees orbital AI surpassing data centers as Colossus leads / 伊隆·馬斯克預見軌道 AI 將超越數據中心，巨人領航](https://seekingalpha.com/news/4661896-elon-musk-sees-orbital-ai-surpassing-data-centers-as-colossus-leads?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
+- 📈 [XPeng October deliveries surge 22% M/M to 50,237 units; overseas volume jumps 166% Y/Y / 小鵬汽車10月交車量較上季成長22%至50,237輛；海外銷量較去年同期成長 166%](https://seekingalpha.com/news/4661904-xpeng-october-deliveries-surge-22-mm-to-50237-units-overseas-volume-jumps-166-yy?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
+- 📈 [NIO October deliveries dip 8.4% M/M to 34,246 units; YTD volumes up 38.5% Y/Y / 蔚來 10 月交付量較上月下降 8.4% 至 34,246 輛；年初至今成交量年增 38.5%](https://seekingalpha.com/news/4661902-nio-october-deliveries-dip-84-mm-to-34246-units-ytd-volumes-up-385-yy?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
+- ➖ [Monday’s Economic Calendar / 週一經濟日曆](https://seekingalpha.com/news/4661899-mondays-economic-calendar?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
+- 📉 [Quant snapshot: Iovance Biotherapeutics and DiamondRock Hospitality Company lead top-rated names as Intact Financial and Fiserv Payments lag / 定量快照：Iovance Biotherapeutics 和 DiamondRock Hospitality Company 領先，但 Intact Financial 和 Fiserv Payments 落後](https://seekingalpha.com/news/4660669-quant-snapshot-iovance-biotherapeutics-and-diamondrock-hospitality-company-lead-top-rated-names-as-intact-financial-and-fiserv-payments-lag?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
+- 📉 [Utz CEO Howard Friedman to depart following take-private; John Lindeman offered post-closing CEO Role / Utz 執行長 Howard Friedman 將在私有化後離職；約翰林德曼 (John Lindeman) 出任交割後執行長一職](https://seekingalpha.com/news/4661911-utz-ceo-howard-friedman-to-depart-following-take-private-john-lindeman-offered-post-closing-ceo-role?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
+- 📉 [Tesla, Samsung flag manufacturing risks from Trump's Vietnam tariff push / 特斯拉、三星指出川普推動越南關稅帶來的製造業風險](https://seekingalpha.com/news/4661900-tesla-samsung-flag-manufacturing-risks-from-trumps-vietnam-tariff-push?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
 - 📉 [Oil prices retreat ahead of U.S. midterms despite renewed Strait of Hormuz attacks / 儘管霍爾木茲海峽再次遭受攻擊，油價在美國中期選舉前回落](https://seekingalpha.com/news/4661898-oil-prices-retreat-ahead-of-u-s-midterms-despite-renewed-strait-of-hormuz-attacks?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
 
 ---
@@ -192,49 +179,50 @@
 
 ---
 
-## 🇹🇼 台股市場討論（106 則，情緒引擎：LLM）
+## 🇹🇼 台股市場討論（108 則，情緒引擎：LLM）
 
 | 主題 | 則數 | 情緒 |
 |------|:----:|:----:|
-| 📊 大盤 / 指數 | 49 | 😟 偏空 |
-| 🤖 半導體 / AI | 27 | 😐 中性 |
-| 🏦 營收 / 財報 | 17 | 😊 偏多 |
-| 💰 法人 / 資金 | 15 | 😟 偏空 |
-| 🌍 地緣 / 政策 | 14 | 😟 偏空 |
-| ⚡ 能源 / 原物料 | 5 | 😐 中性 |
-| 📈 利率 / 匯率 | 2 | 😟 偏空 |
-| 🏠 房地產 / 金融 | 1 | 😐 中性 |
+| 📊 大盤 / 指數 | 52 | 😊 偏多 |
+| 🤖 半導體 / AI | 33 | 😊 偏多 |
+| 🏦 營收 / 財報 | 22 | 😊 偏多 |
+| 🌍 地緣 / 政策 | 12 | 😐 中性 |
+| 💰 法人 / 資金 | 8 | 😟 偏空 |
+| 📈 利率 / 匯率 | 4 | 😐 中性 |
+| ⚡ 能源 / 原物料 | 4 | 😟 偏空 |
+| 🏠 房地產 / 金融 | 2 | 😊 偏多 |
+| 🚢 航運 / 傳產 | 1 | 😊 偏多 |
 
-最常被提到：台積電(2330) 7、聯發科(2454) 5、鴻海(2317) 3、日月光(3711) 2、瑞昱(2379) 1、國巨(2327) 1、英業達(2356) 1、川湖(2059) 1
+最常被提到：聯發科(2454) 15、台積電(2330) 12、鴻海(2317) 9、台達電(2308) 4、國巨(2327) 4、聯電(2303) 2、旺宏(2337) 1、台塑化(6505) 1
 
 ## 今日台股主軸
-1. 美股科技股大幅下跌，對台股造成壓力，市場情緒偏空。
-2. 融資風險上升，可能引發補跌壓力，需關注市場走勢。
-3. 外資持續賣超，台積電等權值股受到影響，需密切觀察。
+1. 記憶體產業前景樂觀，旺宏預測價格將持穩至2030年。
+2. 聯電擴產及技術進步，訂單持續增長。
+3. 穩懋及聯發科的EPS預估上修，顯示市場信心回升。
 
 ## 風險
-- 美股連續下跌，可能導致台股承壓，特別是科技股。
+- 力晶投控提告事件引發市場對於資金流動合法性的擔憂。
 
 ## 機會
-- 部分公司如穩懋因Q3財報佳績及AI題材，顯示出相對抗跌的潛力。
+- AI及半導體相關股票持續受到市場關注，預估EPS上修可能帶動股價上漲。
 
 ## 觀察重點
-- 45000點的支撐位是否能夠守住，將影響後續市場走勢。
+- 需關注聯發科及穩懋的後續表現及市場反應。
 
 ### 情緒最強的標題
 
-- -1.00 [台股拉警報1／週一恐遭空襲！美科技股全面崩跌　台股45000點保衛戰開打](https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E6%8B%89%E8%AD%A6%E5%A0%B11-%E9%80%B1-%E6%81%90%E9%81%AD%E7%A9%BA%E8%A5%B2-%E7%BE%8E%E7%A7%91%E6%8A%80%E8%82%A1%E5%85%A8%E9%9D%A2%E5%B4%A9%E8%B7%8C-%E5%8F%B0%E8%82%A145000%E9%BB%9E%E4%BF%9D%E8%A1%9B%E6%88%B0%E9%96%8B%E6%89%93-233000286.html)（Yahoo奇摩股市）
-- -0.99 [〈台股風向球〉融資恐殺出引爆補跌壓力 台股走勢可能有2種情境](https://news.cnyes.com/news/id/6643193)（鉅亨網・台股）
-- -0.99 [美國科技股上週五重摔，台股今日恐持續承壓](https://tw.stock.yahoo.com/news/%E7%BE%8E%E5%9C%8B%E7%A7%91%E6%8A%80%E8%82%A1%E4%B8%8A%E9%80%B1%E4%BA%94%E9%87%8D%E6%91%94-%E5%8F%B0%E8%82%A1%E4%BB%8A%E6%97%A5%E6%81%90%E6%8C%81%E7%BA%8C%E6%89%BF%E5%A3%93-231340208.html)（Yahoo奇摩股市）
-- -0.98 [美股連挫 台股今臨股匯雙壓](https://tw.news.yahoo.com/%E7%BE%8E%E8%82%A1%E9%80%A3%E6%8C%AB-%E5%8F%B0%E8%82%A1%E4%BB%8A%E8%87%A8%E8%82%A1%E5%8C%AF%E9%9B%99%E5%A3%93-224236740.html)（Yahoo奇摩股市）
-- -0.96 [費半崩跌7.2%、台積電ADR重挫近6%！台股最慘還沒到→還有更大的崩跌在後？](https://news.cnyes.com/news/id/6643502)（鉅亨網・台股）
-- -0.96 [台股拉警報2／45000點守不住怎麼辦？法人揭2大操作區間　別再盲目搶反彈](https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E6%8B%89%E8%AD%A6%E5%A0%B12-45000%E9%BB%9E%E5%AE%88%E4%B8%8D%E4%BD%8F%E6%80%8E%E9%BA%BC%E8%BE%A6-%E6%B3%95%E4%BA%BA%E6%8F%AD2%E5%A4%A7%E6%93%8D%E4%BD%9C%E5%8D%80%E9%96%93-%E5%88%A5%E5%86%8D%E7%9B%B2%E7%9B%AE%E6%90%B6%E5%8F%8D%E5%BD%88-233000908.html)（Yahoo奇摩股市）
-- -0.95 [台股黑五周年慶！威剛、旺宏...記憶體撿或跑？大咖投顧全說了 目標價、毛利率1次看](https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E9%BB%91%E4%BA%94%E5%91%A8%E5%B9%B4%E6%85%B6-%E5%A8%81%E5%89%9B-%E6%97%BA%E5%AE%8F-%E8%A8%98%E6%86%B6%E9%AB%94%E6%92%BF%E6%88%96%E8%B7%91-%E5%A4%A7%E5%92%96%E6%8A%95%E9%A1%A7%E5%85%A8%E8%AA%AA%E4%BA%86-210630570.html)（Yahoo奇摩股市）
-- -0.90 [外資10月殺紅眼！台積電遭提款3859億元　 「面板指標廠」被重砍56.6萬張登頂](https://tw.stock.yahoo.com/news/%E5%A4%96%E8%B3%8710%E6%9C%88%E6%AE%BA%E7%B4%85%E7%9C%BC-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E9%81%AD%E6%8F%90%E6%AC%BE3859%E5%84%84%E5%85%83-%E9%9D%A2%E6%9D%BF%E6%8C%87%E6%A8%99%E5%BB%A0-%E8%A2%AB%E9%87%8D%E7%A0%8D56-6%E8%90%AC%E5%BC%B5%E7%99%BB%E9%A0%82-123000527.html)（Yahoo奇摩股市）
-- -0.90 [台股暴跌1156點金管會喊基本面！PTT笑翻「麵都吃到吐了」他驚曝：其實講完都會噴](https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E6%9A%B4%E8%B7%8C1156%E9%BB%9E%E9%87%91%E7%AE%A1%E6%9C%83%E5%96%8A%E5%9F%BA%E6%9C%AC%E9%9D%A2-ptt%E7%AC%91%E7%BF%BB-%E9%BA%B5%E9%83%BD%E5%90%83%E5%88%B0%E5%90%90%E4%BA%86-%E4%BB%96%E9%A9%9A%E6%9B%9D-%E5%85%B6%E5%AF%A6%E8%AC%9B%E5%AE%8C%E9%83%BD%E6%9C%83%E5%99%B4-061500964.html)（Yahoo奇摩股市）
-- +0.83 [外資狂砍9943億創史上新高！國家隊豪砸4553億救台股　16檔強勢股拚反攻5萬點](https://tw.stock.yahoo.com/news/%E5%A4%96%E8%B3%87%E7%8B%82%E7%A0%8D9943%E5%84%84%E5%89%B5%E5%8F%B2%E4%B8%8A%E6%96%B0%E9%AB%98-%E5%9C%8B%E5%AE%B6%E9%9A%8A%E8%B1%AA%E7%A0%B84553%E5%84%84%E6%95%91%E5%8F%B0%E8%82%A1-16%E6%AA%94%E5%BC%B7%E5%8B%A2%E8%82%A1%E6%8B%9A%E5%8F%8D%E6%94%BB5%E8%90%AC%E9%BB%9E-224700800.html)（Yahoo奇摩股市）
-- -0.83 [投顧：台股本月再攻5萬點](https://tw.news.yahoo.com/%E6%8A%95%E9%A1%A7-%E5%8F%B0%E8%82%A1%E6%9C%AC%E6%9C%88%E5%86%8D%E6%94%BB5%E8%90%AC%E9%BB%9E-223726037.html)（Yahoo奇摩股市）
-- -0.83 [台股5萬點追高慘賠63萬！她玩期貨狂攤平13口 崩潰刪APP：再也不碰了](https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A15%E8%90%AC%E9%BB%9E%E8%BF%BD%E9%AB%98%E6%85%98%E8%B3%A063%E8%90%AC-%E5%A5%B9%E7%8E%A9%E6%9C%9F%E8%B2%A8%E7%8B%82%E6%94%A4%E5%B9%B313%E5%8F%A3-%E5%B4%A9%E6%BD%B0%E5%88%AAapp-%E5%86%8D%E4%B9%9F%E4%B8%8D%E7%A2%B0%E4%BA%86-223655730.html)（Yahoo奇摩股市）
-- -0.80 [複製7月股災 台股難逃補跌](https://tw.news.yahoo.com/%E8%A4%87%E8%A3%BD7%E6%9C%88%E8%82%A1%E7%81%BD-%E5%8F%B0%E8%82%A1%E9%9B%A3%E9%80%83%E8%A3%9C%E8%B7%8C-201000265.html)（Yahoo奇摩股市）
-- -0.80 [台股重挫「50張50張在買」！他曬單2小時1426萬砸這檔　網驚：都能買房了](https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E9%87%8D%E6%8C%AB-50%E5%BC%B550%E5%BC%B5%E5%9C%A8%E8%B2%B7-%E4%BB%96%E6%9B%AC%E5%96%AE2%E5%B0%8F%E6%99%821426%E8%90%AC%E7%A0%B8%E9%80%99%E6%AA%94-%E7%B6%B2%E9%A9%9A-%E9%83%BD%E8%83%BD%E8%B2%B7%E6%88%BF%E4%BA%86-073900114.html)（Yahoo奇摩股市）
-- -0.80 [明天慘了！台股開盤恐承壓　台指期夜盤急殺867點](https://tw.news.yahoo.com/%E6%98%8E%E5%A4%A9%E6%85%98%E4%BA%86-%E5%8F%B0%E8%82%A1%E9%96%8B%E7%9B%A4%E6%81%90%E6%89%BF%E5%A3%93-%E5%8F%B0%E6%8C%87%E6%9C%9F%E5%A4%9C%E7%9B%A4%E6%80%A5%E6%AE%BA867%E9%BB%9E-061318900.html)（Yahoo奇摩股市）
+- +1.00 [旺宏吳敏求：記憶體產業一路旺到2030年 價格不會比現在差](https://news.cnyes.com/news/id/6643764)（鉅亨網・台股）
+- +1.00 [〈焦點股〉泰合化療止吐口溶膜用於新適應症提日本藥證申請 股價直奔漲停](https://news.cnyes.com/news/id/6643742)（鉅亨網・台股）
+- +1.00 [聯電矽光子訂單再傳捷報！新加坡廠擴產44%、400G技術同步推進](https://news.cnyes.com/news/id/6643771)（鉅亨網・台股）
+- +1.00 [鉅亨速報 - Factset 最新調查：穩懋(3105-TW)EPS預估上修至11.7元，預估目標價為675元](https://news.cnyes.com/news/id/6643763)（鉅亨網・台股）
+- +1.00 [鉅亨速報 - Factset 最新調查：穩懋(3105-TW)目標價調升至675元，幅度約3.85%](https://news.cnyes.com/news/id/6643762)（鉅亨網・台股）
+- -1.00 [力晶投控提告違法公開收購股權 籲請政府嚴查鉅額金流合法性](https://news.cnyes.com/news/id/6643717)（鉅亨網・台股）
+- +1.00 [AI泡沫七月底破4萬重演 聯發科.國巨.南亞科等AI 今天要怎麼辦??](https://news.cnyes.com/news/id/6643556)（鉅亨網・台股）
+- +1.00 [鉅亨速報 - Factset 最新調查：聯發科(2454-TW)EPS預估上修至70.87元，預估目標價為5800元](https://news.cnyes.com/news/id/6643516)（鉅亨網・台股）
+- -1.00 [鉅亨速報 - Factset 最新調查：瑞昱(2379-TW)EPS預估上修至32.5元，預估目標價為800元](https://news.cnyes.com/news/id/6643515)（鉅亨網・台股）
+- +1.00 [鉅亨速報 - Factset 最新調查：穩懋(3105-TW)EPS預估上修至11.64元，預估目標價為650元](https://news.cnyes.com/news/id/6643513)（鉅亨網・台股）
+- -0.92 [黃金可能繼續下跌？高盛揭金價跌破4000美元原因](https://news.cnyes.com/news/id/6643647)（鉅亨網・頭條）
+- +0.90 [〈勞動基金績效〉前9月賺2.44兆收益率30%、新制勞退分紅創紀錄 1310萬戶均領13萬元](https://news.cnyes.com/news/id/6643688)（鉅亨網・台股）
+- +0.90 [台積電設廠效應驚人　鳳凰城沙漠變房市熱點](https://tw.news.yahoo.com/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E8%A8%AD%E5%BB%A0%E6%95%88%E6%87%89%E9%A9%9A%E4%BA%BA-%E9%B3%B3%E5%87%B0%E5%9F%8E%E6%B2%99%E6%BC%A0%E8%AE%8A%E6%88%BF%E5%B8%82%E7%86%B1%E9%BB%9E-040843422.html)（Yahoo奇摩股市）
+- +0.89 [AI燒錢最難的是停不下來 五巨頭資本開支估達8000億美元](https://news.cnyes.com/news/id/6643561)（鉅亨網・頭條）
+- -0.89 [PC產業追蹤｜英特爾看淡2027年PC出貨，衰退更深、復甦更晚引發股價重挫28.5%](https://news.cnyes.com/news/id/6643582)（鉅亨網・國際）
