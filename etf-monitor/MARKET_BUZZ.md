@@ -1,5 +1,5 @@
 # 📰 每日市場討論表
-更新時間：2026-11-01 05:34:12 ｜ 共抓取 46 條標題（已去重）
+更新時間：2026-11-02 00:37:55 ｜ 共抓取 47 條標題（已去重）
 
 ---
 
@@ -7,19 +7,19 @@
 
 | 主題 | 熱度 | 則數 | 市場情緒 | 代表標題 |
 |------|:----:|:----:|:--------:|---------|
-| 📈 利率 / Fed | 🔥🔥🔥 | 14 | 😟 偏空 | Want guaranteed income in retirement without an annuity… |
-| 🤖 AI / 科技 | 🔥🔥 | 9 | 😟 偏空 | Medicare used AI to pre-approve patient care, and it im… |
-| 📊 股市整體 | 🔥 | 5 | 😊 偏多 | Third-quarter U.S. GDP increases a better-than-expected… |
-| 🌍 地緣政治 | 🔥 | 4 | 😊 偏多 | The UK cuts energy bills, taxes banks and boosts defens… |
-| ⚡ 能源 / 大宗 | 🔥 | 3 | 😊 偏多 | The UK cuts energy bills, taxes banks and boosts defens… |
-| ₿ 加密貨幣 | · | 2 | 😊 偏多 | Binance to resume withdrawals after recovering bulk of … |
-| 🏠 房地產 | · | 2 | 😟 偏空 | Housing is flashing warning signs just as the Fed weigh… |
-| 🏦 財報 / 企業 | · | 1 | 😊 偏多 | SoftBank-backed OPay shelves IPO plans after regulatory… |
+| 📈 利率 / Fed | 🔥🔥🔥 | 11 | 😟 偏空 | Third-quarter U.S. GDP increases a better-than-expected… |
+| 🤖 AI / 科技 | 🔥🔥🔥 | 9 | 😟 偏空 | This is the biggest threat to the AI-powered bull marke… |
+| 🏦 財報 / 企業 | 🔥🔥🔥 | 8 | 😟 偏空 | This is the biggest threat to the AI-powered bull marke… |
+| 🌍 地緣政治 | 🔥🔥 | 6 | 😊 偏多 | The UK cuts energy bills, taxes banks and boosts defens… |
+| 📊 股市整體 | 🔥🔥 | 5 | 😊 偏多 | This is the biggest threat to the AI-powered bull marke… |
+| ⚡ 能源 / 大宗 | 🔥 | 2 | 😟 偏空 | Oil prices retreat ahead of U.S. midterms despite renew… |
+| ₿ 加密貨幣 | · | 1 | 😟 偏空 | Binance sees spike in withdrawals as exchange returns o… |
+| 🏠 房地產 | · | 1 | 😟 偏空 | Housing is flashing warning signs just as the Fed weigh… |
 
 > **💡 指標定義說明：**
 > * **熱度 (🔥)**：根據當日新聞出現頻率加權計算 (🔥 ≥15%, 🔥🔥 ≥40%, 🔥🔥🔥 ≥70%)。
 > * **則數**：該主題相關的新聞報導總篇數（同一則新聞跨來源已去重）。
-> * **市場情緒**：FinBERT（本地金融模型）（46 則） ＋ FinGPT（FINGPT_MODE=openrouter）；平均得分 >0.05 為偏多，< -0.05 為偏空。
+> * **市場情緒**：FinBERT（本地金融模型）（47 則） ＋ FinGPT（FINGPT_MODE=openrouter）；平均得分 >0.05 為偏多，< -0.05 為偏空。
 > * **評分標記**：🧬 RavenPack ｜ 🧠 FinBERT ｜ 無標記為 VADER。前兩者為金融專用模型，可信度高於通用 NLP。
 
 
@@ -32,20 +32,16 @@
 # 今日市場簡報
 
 ## 今日市場主軸
-1. 美國第三季度GDP增長超出預期，達到3.4%。
-2. 地緣政治因素影響，英國減少能源帳單並增加國防預算。
-3. 加密貨幣市場回暖，Binance恢復提款。
+1. 美國第三季GDP增長超出預期，達3.4%，但市場對未來利率走向仍感到擔憂。
+2. AI及科技股面臨潛在威脅，市場情緒偏向保守。
+3. 地緣政治因素對市場有一定支撐，英國在高風險預算中減少能源費用及增稅銀行。
 
-## 風險
-- 利率上升壓力持續，可能影響市場情緒。
-- 醫療保健領域AI應用引發的服務減少，可能影響相關股票表現。
-
-## 機會
-- 美國經濟增長強勁，可能支撐股市走勢。
-- 英國政策調整有助於穩定能源市場，提升投資信心。
+## 風險／機會
+- **風險**：持續的利率上升及AI市場的潛在威脅可能壓制科技股表現。
+- **機會**：地緣政治穩定及強勁的經濟數據可能為市場提供支撐。
 
 ## 行動建議
-對於VOO及大盤投資人，建議密切關注經濟數據及政策變化，以調整投資策略。
+對於VOO及大盤投資人，建議密切關注經濟數據及利率變化，以調整投資策略。
 
 
 ---
@@ -55,7 +51,7 @@
 | 市場 | 指數 | 狀態 |
 |------|:----:|------|
 | US Stocks (CNN) | **26 / 100** | 😟 恐慌 Fear |
-| Crypto (alternative.me) | **34 / 100** | 😟 恐慌 Fear |
+| Crypto (alternative.me) | **37 / 100** | 😟 恐慌 Fear |
 
 > 0–24 極度恐慌 ／ 25–44 恐慌 ／ 45–55 中性 ／ 56–74 貪婪 ／ 75–100 極度貪婪
 > ⚠️ 兩者衡量不同市場，請勿互相代用。股市判斷請看 CNN 那一列。
@@ -66,16 +62,15 @@
 
 | 排名 | 代號 | 出現則數 |
 |:----:|------|:-------:|
-| 1 | **INTC** | 1 |
+| 1 | **AAPL** | 1 |
+| 2 | **JNJ** | 1 |
 
 ---
 
 ## 🗂️ 今日新聞標題（依主題分類）
 
-### 📈 利率 / Fed 😟 偏空 (14 則)
-- 📈 **[MarketWatch 🧠]** [Want guaranteed income in retirement without an annuity? Try laddering I bonds. / 想要在沒有年金的情況下獲得有保障的退休收入嗎？試試攀爬 I Bond。](https://www.marketwatch.com/story/how-to-use-i-bonds-to-create-guaranteed-inflation-proof-income-in-retirement-50753fea?mod=mw_rss_topstories)
+### 📈 利率 / Fed 😟 偏空 (11 則)
 - 📈 **[CNBC Markets 🧠]** [Third-quarter U.S. GDP increases a better-than-expected 3.4% as September inflation accelerates / 第三季度美國GDP增長超出預期的3.4%，九月份通脹加速](https://www.cnbc.com/2026/10/29/pce-inflation-report-september-2026-.html)
-- ➖ **[MarketWatch 🧠]** [We’re in our 70s. Should we pay off our 2.5% mortgage — or put the money in a high-yield savings account? / 我們已經70多歲了。應該還清2.5%的抵押貸款，還是把錢放在高收益儲蓄賬戶中？](https://www.marketwatch.com/story/we-are-in-our-70s-should-we-pay-off-our-2-5-mortgage-or-build-up-our-savings-5a35e9c1?mod=mw_rss_topstories)
 - ➖ **[CNBC Markets 🧠]** [European Central Bank keeps key interest rate on hold at 2.5% / 歐洲中央銀行將關鍵利率維持在2.5%不變](https://www.cnbc.com/2026/10/29/european-central-bank-interest-rates.html)
 - ➖ **[CNBC Markets 🧠]** [Analysis: Kevin Warsh is keeping Wall Street guessing. It may be his most powerful tool / 分析：凱文·沃什讓華爾街猜測不已。這可能是他最強大的工具](https://www.cnbc.com/2026/10/29/kevin-warsh-fed-october-rate-decision-december-hike.html)
 - ➖ **[CNBC Markets 🧠]** [Here are five key takeaways from the Fed rate decision and Warsh news conference / 這裡是美聯儲利率決策和Warsh新聞發布會的五個關鍵要點](https://www.cnbc.com/2026/10/28/fed-rate-decision-warsh-takeaways.html)
@@ -86,62 +81,68 @@
 - 📉 **[CNBC Markets 🧠]** [Housing is flashing warning signs just as the Fed weighs more interest rate hikes / 住房市場發出警告信號，正值美聯儲考慮進一步加息](https://www.cnbc.com/2026/10/20/housing-mortgage-rates-real-estate-federal-reserve.html)
 - 📉 **[CNBC Markets 🧠]** [U.S. budget deficit swells to almost $2 trillion for fiscal 2026, up 12% in a single year / 美國預算赤字在2026財年膨脹至近2萬億美元，單年增長12%](https://www.cnbc.com/2026/10/16/us-budget-deficit-2026.html)
 - 📉 **[CNBC Markets 🧠]** [Economists: Hot PPI shows Fed's work is not done / 經濟學家：熱的PPI顯示美聯儲的工作尚未完成](https://www.cnbc.com/2026/10/15/pce-ppi-september-fed-reserve-rate-hike.html)
-- 📉 **[Investing.com 🧠]** [Why the sell-off in French bonds is a warning for global governments / 為什麼法國債券的拋售是對全球政府的警告](https://www.investing.com/news/stock-market-news/why-the-selloff-in-french-bonds-is-a-warning-for-global-governments-4989316)
 
 ### 🤖 AI / 科技 😟 偏空 (9 則)
 - 📈 **[CNBC Markets 🧠]** [The UK cuts energy bills, taxes banks and boosts defense in high-stakes budget / 英國削減能源帳單，對銀行徵稅並在高風險預算中增強國防](https://www.cnbc.com/2026/10/28/uk-autumn-budget-cost-living-defense-ai.html)
-- 📈 **[Investing.com 🧠]** [Meta builds humanoid robot with China’s Fourier as home robot push expands: report / 隨著家庭機器人推廣的擴大，Meta 與中國傅立葉公司合作打造人形機器人：報告](https://www.investing.com/news/stock-market-news/meta-builds-humanoid-robot-with-chinas-fourier-as-home-robot-push-expands-report-4989306)
-- 📈 **[Seeking Alpha 🧠]** [Meta built humanoid prototype in robotics push: The Information / Meta 在機器人技術推動方面建立了人形原型：訊息](https://seekingalpha.com/news/4661861-meta-built-humanoid-prototype-robotics-push?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
+- 📈 **[Investing.com 🧠]** [After a +193% return: A new list of AI-picks for November is NOW LIVE / 在 +193% 的回報後：11 月的新 AI 選股名單現在已經上線](https://www.investing.com/news/stock-market-news/after-a-193-return-a-new-list-of-aipicks-for-november-is-now-live-4986615)
+- ➖ **[MarketWatch 🧠]** [Apple’s new earnings era begins at a critical time for Big Tech / 蘋果的新獲利時代在大型科技公司的關鍵時刻開啟](https://www.marketwatch.com/story/apples-new-earnings-era-begins-at-a-critical-time-for-big-tech-2236a44e?mod=mw_rss_topstories)
 - ➖ **[CNBC Markets 🧠]** [Car buyers are demanding lower prices and better tech. Automakers must deliver both / 汽車購買者要求更低的價格和更好的技術。汽車製造商必須同時提供這兩種服務](https://www.cnbc.com/2026/10/20/car-buyers-china-tech-price-europe.html)
-- ➖ **[Investing.com 🧠]** [Meta builds humanoid robot with Chinese startup Fourier, The Information says / The Information 稱，Meta 與中國新創公司 Fourier 合作打造人形機器人](https://www.investing.com/news/stock-market-news/meta-builds-humanoid-robot-with-chinese-startup-fourier-the-information-says-4989297)
-- 📉 **[MarketWatch 🧠]** [Medicare used AI to pre-approve patient care, and it immediately led to a large drop in medical services / 醫療保險使用人工智慧預先批准患者護理，立即導致醫療服務大幅下降](https://www.marketwatch.com/story/medicare-used-ai-to-pre-approve-patient-care-and-it-immediately-led-to-a-large-drop-in-medical-services-dc38a210?mod=mw_rss_topstories)
+- ➖ **[Investing.com 🧠]** [China’s robot makers have mastered the moves. Now comes the race for brains / 中国的机器人制造商已经掌握了这些动作。現在是大腦比賽](https://www.investing.com/news/stock-market-news/chinas-robot-makers-have-mastered-the-moves-now-comes-the-race-for-brains-4989782)
+- 📉 **[Seeking Alpha 🧠]** [Elon Musk sees orbital AI surpassing data centers as Colossus leads / 伊隆·馬斯克預見軌道 AI 將超越數據中心，巨人領航](https://seekingalpha.com/news/4661896-elon-musk-sees-orbital-ai-surpassing-data-centers-as-colossus-leads?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
+- 📉 **[MarketWatch 🧠]** [This is the biggest threat to the AI-powered bull market / 這是人工智慧驅動的牛市的最大威脅](https://www.marketwatch.com/story/this-is-the-biggest-threat-to-the-ai-powered-bull-market-e757ca37?mod=mw_rss_topstories)
 - 📉 **[CNBC Markets 🧠]** [World Bank's Banga: Availability of capital 'not really an issue' as AI demand drives up borrowing costs / 世界銀行的 Banga：資本的可用性「實際上不是問題」，因為 AI 需求推高借貸成本](https://www.cnbc.com/2026/10/27/world-bank-president-ajay-banga.html)
 - 📉 **[CNBC Markets 🧠]** [Women may be at greater risk of AI job losses. Telephone switch operators and PCs show why / 女性可能面臨更高的人工智慧工作損失風險。電話交換操作員和個人電腦顯示了原因](https://www.cnbc.com/2026/10/19/ai-job-losses-women-automation-risk.html)
-- 📉 **[Investing.com 🧠]** [AI investors rush to hedge against potential tech market downturn - WSJ / 人工智慧投資者急於對沖潛在的科技市場低迷 - 華爾街日報](https://www.investing.com/news/stock-market-news/ai-investors-rush-to-hedge-against-potential-tech-market-downturn--wsj-4989371)
+
+### 🏦 財報 / 企業 😟 偏空 (8 則)
+- 📈 **[Investing.com 🧠]** [China’s big banks post fastest quarterly profit growth in years as margins stabilise / 中國的大型銀行在利潤穩定的情況下，實現多年來最快的季度利潤增長](https://www.investing.com/news/stock-market-news/chinas-big-banks-post-fastest-quarterly-profit-growth-in-years-as-margins-stabilise-4989783)
+- 📈 **[Seeking Alpha 🧠]** [Valaris Q3 2026 Earnings Preview / Valaris 2026 年第三季財報預覽](https://seekingalpha.com/news/4661584-valaris-q3-2026-earnings-preview?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
+- ➖ **[Seeking Alpha 🧠]** [Vertex Pharmaceuticals Q3 2026 Earnings Preview / Vertex Pharmaceuticals 2026 年第三季財報預覽](https://seekingalpha.com/news/4661554-vertex-pharmaceuticals-q3-2026-earnings-preview?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
+- ➖ **[MarketWatch 🧠]** [Apple’s new earnings era begins at a critical time for Big Tech / 蘋果的新獲利時代在大型科技公司的關鍵時刻開啟](https://www.marketwatch.com/story/apples-new-earnings-era-begins-at-a-critical-time-for-big-tech-2236a44e?mod=mw_rss_topstories)
+- ➖ **[Seeking Alpha 🧠]** [Transocean Q3 2026 Earnings Preview / Transocean 2026 年第三季財報預覽](https://seekingalpha.com/news/4661557-transocean-q3-2026-earnings-preview?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
+- 📉 **[Seeking Alpha 🧠]** [Herbalife Q3 2026 Earnings Preview / 康寶萊 2026 年第三季財報預覽](https://seekingalpha.com/news/4661598-herbalife-q3-2026-earnings-preview?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
+- 📉 **[MarketWatch 🧠]** [This is the biggest threat to the AI-powered bull market / 這是人工智慧驅動的牛市的最大威脅](https://www.marketwatch.com/story/this-is-the-biggest-threat-to-the-ai-powered-bull-market-e757ca37?mod=mw_rss_topstories)
+- 📉 **[Investing.com 🧠]** [Westpac’s full-year profit ticks higher, flags slowing loan demand / 西太平洋銀行全年獲利走高，標誌著貸款需求放緩](https://www.investing.com/news/stock-market-news/australian-lender-westpacs-fullyear-profit-ticks-higher-4989776)
+
+### 🌍 地緣政治 😊 偏多 (6 則)
+- 📈 **[CNBC Markets 🧠]** [The UK cuts energy bills, taxes banks and boosts defense in high-stakes budget / 英國削減能源帳單，對銀行徵稅並在高風險預算中增強國防](https://www.cnbc.com/2026/10/28/uk-autumn-budget-cost-living-defense-ai.html)
+- 📈 **[Investing.com 🧠]** [China’s big banks post fastest quarterly profit growth in years as margins stabilise / 中國的大型銀行在利潤穩定的情況下，實現多年來最快的季度利潤增長](https://www.investing.com/news/stock-market-news/chinas-big-banks-post-fastest-quarterly-profit-growth-in-years-as-margins-stabilise-4989783)
+- 📈 **[Investing.com 🧠]** [China’s BYD extends sales growth streak on strong exports / 中國的比亞迪在強勁出口的推動下延續銷售增長紀錄](https://www.investing.com/news/stock-market-news/chinas-byd-extends-sales-growth-streak-on-strong-exports-4989716)
+- ➖ **[CNBC Markets 🧠]** [Car buyers are demanding lower prices and better tech. Automakers must deliver both / 汽車購買者要求更低的價格和更好的技術。汽車製造商必須同時提供這兩種服務](https://www.cnbc.com/2026/10/20/car-buyers-china-tech-price-europe.html)
+- ➖ **[Investing.com 🧠]** [China’s robot makers have mastered the moves. Now comes the race for brains / 中国的机器人制造商已经掌握了这些动作。現在是大腦比賽](https://www.investing.com/news/stock-market-news/chinas-robot-makers-have-mastered-the-moves-now-comes-the-race-for-brains-4989782)
+- 📉 **[Investing.com 🧠]** [Russia stocks lower at close of trade; MOEX Russia Index unchanged / 俄羅斯股市在交易結束時下跌；MOEX 俄羅斯指數持平](https://www.investing.com/news/stock-market-news/russia-stocks-lower-at-close-of-trade-moex-russia-index-unchanged-4989779)
 
 ### 📊 股市整體 😊 偏多 (5 則)
 - 📈 **[CNBC Markets 🧠]** [Third-quarter U.S. GDP increases a better-than-expected 3.4% as September inflation accelerates / 第三季度美國GDP增長超出預期的3.4%，九月份通脹加速](https://www.cnbc.com/2026/10/29/pce-inflation-report-september-2026-.html)
 - 📈 **[CNBC Markets 🧠]** [India’s finance minister says market liquidity makes it easier for investors to exit / 印度財政部長表示，市場流動性使投資者更容易退出](https://www.cnbc.com/2026/10/18/india-ai-nifty50-sensex-investors.html)
 - ➖ **[CNBC Markets 🧠]** [European Central Bank keeps key interest rate on hold at 2.5% / 歐洲中央銀行將關鍵利率維持在2.5%不變](https://www.cnbc.com/2026/10/29/european-central-bank-interest-rates.html)
 - ➖ **[CNBC Markets 🧠]** [Here are five key takeaways from the Fed rate decision and Warsh news conference / 這裡是美聯儲利率決策和Warsh新聞發布會的五個關鍵要點](https://www.cnbc.com/2026/10/28/fed-rate-decision-warsh-takeaways.html)
-- 📉 **[Investing.com 🧠]** [AI investors rush to hedge against potential tech market downturn - WSJ / 人工智慧投資者急於對沖潛在的科技市場低迷 - 華爾街日報](https://www.investing.com/news/stock-market-news/ai-investors-rush-to-hedge-against-potential-tech-market-downturn--wsj-4989371)
+- 📉 **[MarketWatch 🧠]** [This is the biggest threat to the AI-powered bull market / 這是人工智慧驅動的牛市的最大威脅](https://www.marketwatch.com/story/this-is-the-biggest-threat-to-the-ai-powered-bull-market-e757ca37?mod=mw_rss_topstories)
 
-### 🌍 地緣政治 😊 偏多 (4 則)
+### ⚡ 能源 / 大宗 😟 偏空 (2 則)
 - 📈 **[CNBC Markets 🧠]** [The UK cuts energy bills, taxes banks and boosts defense in high-stakes budget / 英國削減能源帳單，對銀行徵稅並在高風險預算中增強國防](https://www.cnbc.com/2026/10/28/uk-autumn-budget-cost-living-defense-ai.html)
-- 📈 **[Investing.com 🧠]** [Meta builds humanoid robot with China’s Fourier as home robot push expands: report / 隨著家庭機器人推廣的擴大，Meta 與中國傅立葉公司合作打造人形機器人：報告](https://www.investing.com/news/stock-market-news/meta-builds-humanoid-robot-with-chinas-fourier-as-home-robot-push-expands-report-4989306)
-- ➖ **[CNBC Markets 🧠]** [Car buyers are demanding lower prices and better tech. Automakers must deliver both / 汽車購買者要求更低的價格和更好的技術。汽車製造商必須同時提供這兩種服務](https://www.cnbc.com/2026/10/20/car-buyers-china-tech-price-europe.html)
-- 📉 **[Investing.com 🧠]** [Russia stocks lower at close of trade; MOEX Russia Index unchanged / 俄羅斯股市在交易結束時下跌；MOEX 俄羅斯指數持平](https://www.investing.com/news/stock-market-news/russia-stocks-lower-at-close-of-trade-moex-russia-index-unchanged-4989336)
+- 📉 **[Seeking Alpha 🧠]** [Oil prices retreat ahead of U.S. midterms despite renewed Strait of Hormuz attacks / 儘管霍爾木茲海峽再次遭受攻擊，油價在美國中期選舉前回落](https://seekingalpha.com/news/4661898-oil-prices-retreat-ahead-of-u-s-midterms-despite-renewed-strait-of-hormuz-attacks?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
 
-### ⚡ 能源 / 大宗 😊 偏多 (3 則)
-- 📈 **[CNBC Markets 🧠]** [The UK cuts energy bills, taxes banks and boosts defense in high-stakes budget / 英國削減能源帳單，對銀行徵稅並在高風險預算中增強國防](https://www.cnbc.com/2026/10/28/uk-autumn-budget-cost-living-defense-ai.html)
-- 📈 **[Seeking Alpha 🧠]** [OPEC+ said to have agreed in principle to hold December oil output targets steady / OPEC+據稱原則上同意維持12月石油產量目標不變](https://seekingalpha.com/news/4661863-opec-agrees-hold-december-oil-output-targets-steady?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
-- 📈 **[Seeking Alpha 🧠]** [SA Asks: What's the most attractive oil stock right now? / SA 問：目前最具吸引力的石油股是什麼？](https://seekingalpha.com/news/4661864-sa-asks-whats-the-most-attractive-oil-stock-right-now?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
+### ₿ 加密貨幣 😟 偏空 (1 則)
+- 📉 **[Investing.com 🧠]** [Binance sees spike in withdrawals as exchange returns online after $6.3 billion heist / 幣安網在 63 億美元被盜後恢復上線，提款量激增](https://www.investing.com/news/stock-market-news/binance-to-resume-withdrawals-after-recovering-bulk-of-6-billion-in-stolen-funds-4989388)
 
-### ₿ 加密貨幣 😊 偏多 (2 則)
-- 📈 **[Investing.com 🧠]** [Binance to resume withdrawals after recovering bulk of $6 billion in stolen funds / 幣安追回 60 億美元被盜資金後恢復提款](https://www.investing.com/news/stock-market-news/binance-to-resume-withdrawals-after-recovering-bulk-of-6-billion-in-stolen-funds-4989388)
-- 📈 **[Investing.com 🧠]** [Binance says 90% of stolen assets replenished / 幣安稱 90% 的被盜資產已補充](https://www.investing.com/news/stock-market-news/binance-says-90-of-stolen-assets-replenished-4989287)
-
-### 🏠 房地產 😟 偏空 (2 則)
-- ➖ **[MarketWatch 🧠]** [We’re in our 70s. Should we pay off our 2.5% mortgage — or put the money in a high-yield savings account? / 我們已經70多歲了。應該還清2.5%的抵押貸款，還是把錢放在高收益儲蓄賬戶中？](https://www.marketwatch.com/story/we-are-in-our-70s-should-we-pay-off-our-2-5-mortgage-or-build-up-our-savings-5a35e9c1?mod=mw_rss_topstories)
+### 🏠 房地產 😟 偏空 (1 則)
 - 📉 **[CNBC Markets 🧠]** [Housing is flashing warning signs just as the Fed weighs more interest rate hikes / 住房市場發出警告信號，正值美聯儲考慮進一步加息](https://www.cnbc.com/2026/10/20/housing-mortgage-rates-real-estate-federal-reserve.html)
-
-### 🏦 財報 / 企業 😊 偏多 (1 則)
-- 📈 **[Seeking Alpha 🧠]** [SoftBank-backed OPay shelves IPO plans after regulatory probe / 軟銀支持的 OPay 在監管調查後擱置 IPO 計劃](https://seekingalpha.com/news/4661862-softbank-backed-opay-halts-ipo-after-regulatory-probe?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
 
 ---
 
 ## 📋 所有標題（依來源）
 
-### MarketWatch (9 則)
-- 📈 [Want guaranteed income in retirement without an annuity? Try laddering I bonds. / 想要在沒有年金的情況下獲得有保障的退休收入嗎？試試攀爬 I Bond。](https://www.marketwatch.com/story/how-to-use-i-bonds-to-create-guaranteed-inflation-proof-income-in-retirement-50753fea?mod=mw_rss_topstories)
-- ➖ [My abusive ex-husband promised $20,000 for our kids’ education. Now he refuses to pay. Is he legally obligated? / 我那虐待我的前夫承諾為我們孩子的教育提供2萬美元。現在他拒絕支付。他有法律義務嗎？](https://www.marketwatch.com/story/my-abusive-ex-husband-promised-20-000-for-our-kids-education-now-he-refuses-to-pay-is-he-legally-obligated-325ef50f?mod=mw_rss_topstories)
-- ➖ [This is where most people go wrong in their 30s and 40s / 這是大多數人在30多歲和40多歲的時候犯錯的地方](https://www.marketwatch.com/story/the-house-the-kids-college-and-the-raise-where-people-in-their-30s-and-40s-go-wrong-69ec6c90?mod=mw_rss_topstories)
-- ➖ [We’re in our 70s. Should we pay off our 2.5% mortgage — or put the money in a high-yield savings account? / 我們已經70多歲了。應該還清2.5%的抵押貸款，還是把錢放在高收益儲蓄賬戶中？](https://www.marketwatch.com/story/we-are-in-our-70s-should-we-pay-off-our-2-5-mortgage-or-build-up-our-savings-5a35e9c1?mod=mw_rss_topstories)
+### MarketWatch (10 則)
+- 📈 [America is doing better than you think. Your algorithm is just hiding it. / 美國做得比你想像的還要好。你的演算法只是隱藏它。](https://www.marketwatch.com/story/america-is-doing-better-than-you-think-your-algorithm-is-just-hiding-it-7dbdecff?mod=mw_rss_topstories)
+- ➖ [Apple’s new earnings era begins at a critical time for Big Tech / 蘋果的新獲利時代在大型科技公司的關鍵時刻開啟](https://www.marketwatch.com/story/apples-new-earnings-era-begins-at-a-critical-time-for-big-tech-2236a44e?mod=mw_rss_topstories)
+- ➖ [My wife cried when I found out she had only $80,000 in her 401(k). I have $2.2 million. Am I wrong to be shocked? / 當我發現我妻子在她的401(k)中只有80,000美元時，她哭了。我有220萬美元。我驚訝是錯的嗎？](https://www.marketwatch.com/story/my-wife-has-only-80-000-saved-for-retirement-i-have-2-2-million-am-i-wrong-to-be-shocked-3e27b490?mod=mw_rss_topstories)
+- ➖ [My father has Alzheimer’s and his caregiver is using his debit card for DoorDash. Do I intervene? / 我父親患有阿茲海默症，他的照護者正在使用他的金融卡購買 DoorDash。我幹預嗎？](https://www.marketwatch.com/story/theres-a-lot-of-hurt-between-us-my-fathers-caregiver-is-using-his-debit-card-for-doordash-orders-what-can-i-do-714de7a5?mod=mw_rss_topstories)
 - ➖ [‘He was heartbroken’: My husband’s kids abandoned him when he was dying. Was he right to leave everything to me? / 「他傷心欲絕」：我丈夫的孩子在他臨死時拋棄了他。他把一切都留給我是對的嗎？](https://www.marketwatch.com/story/he-was-heartbroken-my-husbands-kids-never-helped-when-he-was-gravely-ill-was-he-right-to-leave-everything-to-me-1ad0616b?mod=mw_rss_topstories)
+- ➖ [Grand Theft Callout: ‘GTA 6’ fans are missing work on the game’s release day because they ‘don’t want to wait’ anymore / 大盜通報：‘GTA 6’ 的粉絲因為「不想再等」而在遊戲發售日缺勤](https://www.marketwatch.com/story/grand-theft-callout-gta-6-fans-are-missing-work-on-the-games-release-day-because-they-dont-want-to-wait-anymore-5f2fa2e3?mod=mw_rss_topstories)
+- ➖ [My abusive ex-husband promised $20,000 for our kids’ education. Now he refuses to pay. Is he legally obligated? / 我那虐待我的前夫承諾為我們孩子的教育提供2萬美元。現在他拒絕支付。他有法律義務嗎？](https://www.marketwatch.com/story/my-abusive-ex-husband-promised-20-000-for-our-kids-education-now-he-refuses-to-pay-is-he-legally-obligated-325ef50f?mod=mw_rss_topstories)
+- 📉 [This is the biggest threat to the AI-powered bull market / 這是人工智慧驅動的牛市的最大威脅](https://www.marketwatch.com/story/this-is-the-biggest-threat-to-the-ai-powered-bull-market-e757ca37?mod=mw_rss_topstories)
 - 📉 [‘Showy jewelry and fancy cars hold no appeal’: We have a 99% chance of outliving our life savings. Why not spend it all? / 「華麗的珠寶和豪華的汽車沒有吸引力」：我們有 99% 的機會花光畢生積蓄。為什麼不花掉所有的錢呢？](https://www.marketwatch.com/story/fancy-cars-hold-no-appeal-my-wife-and-i-have-a-99-chance-of-outliving-our-savings-why-dont-we-spend-it-all-932a2166?mod=mw_rss_topstories)
-- 📉 [Caregivers are now spending more than $11,000 a year out of pocket—up 60% in five years / 現在，照顧者每年自掏腰包的支出超過 11,000 美元，五年內成長了 60%](https://www.marketwatch.com/story/were-spending-more-than-11-000-a-year-of-our-own-money-caring-for-our-aging-parents-and-loved-ones-8fc5b2dc?mod=mw_rss_topstories)
-- 📉 [Medicare used AI to pre-approve patient care, and it immediately led to a large drop in medical services / 醫療保險使用人工智慧預先批准患者護理，立即導致醫療服務大幅下降](https://www.marketwatch.com/story/medicare-used-ai-to-pre-approve-patient-care-and-it-immediately-led-to-a-large-drop-in-medical-services-dc38a210?mod=mw_rss_topstories)
-- 📉 [80% of workers make this 401(k)  mistake when they retire / 80% 的員工在退休時犯下 401(k) 錯誤](https://www.marketwatch.com/story/whats-the-first-thing-most-people-do-with-their-401-k-after-they-retire-nothing-8a606518?mod=mw_rss_topstories)
+- 📉 [Who really wins under Trump’s economy? Coastal liberal elites who hate him. / 川普經濟下誰真正勝出？討厭他的沿海自由派精英。](https://www.marketwatch.com/story/who-really-wins-under-trumps-economy-coastal-liberal-elites-who-hate-him-d74c63cb?mod=mw_rss_topstories)
 
 ### CNBC Markets (20 則)
 - 📈 [Third-quarter U.S. GDP increases a better-than-expected 3.4% as September inflation accelerates / 第三季度美國GDP增長超出預期的3.4%，九月份通脹加速](https://www.cnbc.com/2026/10/29/pce-inflation-report-september-2026-.html)
@@ -166,75 +167,74 @@
 - 📉 [Economists: Hot PPI shows Fed's work is not done / 經濟學家：熱的PPI顯示美聯儲的工作尚未完成](https://www.cnbc.com/2026/10/15/pce-ppi-september-fed-reserve-rate-hike.html)
 
 ### Investing.com (10 則)
-- 📈 [Binance to resume withdrawals after recovering bulk of $6 billion in stolen funds / 幣安追回 60 億美元被盜資金後恢復提款](https://www.investing.com/news/stock-market-news/binance-to-resume-withdrawals-after-recovering-bulk-of-6-billion-in-stolen-funds-4989388)
-- 📈 [Hanwha signs $269 million shipbuilding contract for US Navy / 韓華與美國海軍簽署價值 2.69 億美元的造船合約](https://www.investing.com/news/stock-market-news/hanwha-signs-269-million-shipbuilding-contract-for-us-navy-4989362)
-- 📈 [Meta builds humanoid robot with China’s Fourier as home robot push expands: report / 隨著家庭機器人推廣的擴大，Meta 與中國傅立葉公司合作打造人形機器人：報告](https://www.investing.com/news/stock-market-news/meta-builds-humanoid-robot-with-chinas-fourier-as-home-robot-push-expands-report-4989306)
-- 📈 [Binance says 90% of stolen assets replenished / 幣安稱 90% 的被盜資產已補充](https://www.investing.com/news/stock-market-news/binance-says-90-of-stolen-assets-replenished-4989287)
-- ➖ [Top takeaways from Bernstein’s annual Global Sportswear survey / 伯恩斯坦年度全球運動服裝調查的主要要點](https://www.investing.com/news/stock-market-news/top-takeaways-from-bernsteins-annual-global-sportswear-survey-4989345)
-- ➖ [Meta builds humanoid robot with Chinese startup Fourier, The Information says / The Information 稱，Meta 與中國新創公司 Fourier 合作打造人形機器人](https://www.investing.com/news/stock-market-news/meta-builds-humanoid-robot-with-chinese-startup-fourier-the-information-says-4989297)
-- 📉 [AI investors rush to hedge against potential tech market downturn - WSJ / 人工智慧投資者急於對沖潛在的科技市場低迷 - 華爾街日報](https://www.investing.com/news/stock-market-news/ai-investors-rush-to-hedge-against-potential-tech-market-downturn--wsj-4989371)
-- 📉 [Judge ends Trump’s attempts to sue Wall Street Journal over Epstein reporting / 法官終止川普因愛潑斯坦報道而起訴《華爾街日報》的企圖](https://www.investing.com/news/stock-market-news/us-judge-dismisses-trumps-lawsuit-against-wall-street-journal-with-prejudice-4989324)
-- 📉 [Russia stocks lower at close of trade; MOEX Russia Index unchanged / 俄羅斯股市在交易結束時下跌；MOEX 俄羅斯指數持平](https://www.investing.com/news/stock-market-news/russia-stocks-lower-at-close-of-trade-moex-russia-index-unchanged-4989336)
-- 📉 [Why the sell-off in French bonds is a warning for global governments / 為什麼法國債券的拋售是對全球政府的警告](https://www.investing.com/news/stock-market-news/why-the-selloff-in-french-bonds-is-a-warning-for-global-governments-4989316)
+- 📈 [China’s big banks post fastest quarterly profit growth in years as margins stabilise / 中國的大型銀行在利潤穩定的情況下，實現多年來最快的季度利潤增長](https://www.investing.com/news/stock-market-news/chinas-big-banks-post-fastest-quarterly-profit-growth-in-years-as-margins-stabilise-4989783)
+- 📈 [After a +193% return: A new list of AI-picks for November is NOW LIVE / 在 +193% 的回報後：11 月的新 AI 選股名單現在已經上線](https://www.investing.com/news/stock-market-news/after-a-193-return-a-new-list-of-aipicks-for-november-is-now-live-4986615)
+- 📈 [China’s BYD extends sales growth streak on strong exports / 中國的比亞迪在強勁出口的推動下延續銷售增長紀錄](https://www.investing.com/news/stock-market-news/chinas-byd-extends-sales-growth-streak-on-strong-exports-4989716)
+- ➖ [China’s robot makers have mastered the moves. Now comes the race for brains / 中国的机器人制造商已经掌握了这些动作。現在是大腦比賽](https://www.investing.com/news/stock-market-news/chinas-robot-makers-have-mastered-the-moves-now-comes-the-race-for-brains-4989782)
+- ➖ [Explainer-How US news organizations will make midterm race calls / 解釋者-美國新聞機構將如何進行中期選舉預測](https://www.investing.com/news/stock-market-news/explainerhow-us-news-organizations-will-make-midterm-race-calls-4989664)
+- 📉 [Binance sees spike in withdrawals as exchange returns online after $6.3 billion heist / 幣安網在 63 億美元被盜後恢復上線，提款量激增](https://www.investing.com/news/stock-market-news/binance-to-resume-withdrawals-after-recovering-bulk-of-6-billion-in-stolen-funds-4989388)
+- 📉 [Westpac’s full-year profit ticks higher, flags slowing loan demand / 西太平洋銀行全年獲利走高，標誌著貸款需求放緩](https://www.investing.com/news/stock-market-news/australian-lender-westpacs-fullyear-profit-ticks-higher-4989776)
+- 📉 [Exclusive-Australian outback data centre pulls timeline after regulator stalls / 獨家-澳大利亞內陸數據中心因監管機構延遲而調整時間表](https://www.investing.com/news/stock-market-news/exclusiveaustralian-outback-data-centre-pulls-timeline-after-regulator-stalls-4989777)
+- 📉 [Russia stocks lower at close of trade; MOEX Russia Index unchanged / 俄羅斯股市在交易結束時下跌；MOEX 俄羅斯指數持平](https://www.investing.com/news/stock-market-news/russia-stocks-lower-at-close-of-trade-moex-russia-index-unchanged-4989779)
+- 📉 [Saudi Arabia stocks lower at close of trade; Tadawul All Share down 0.84% / 沙烏地阿拉伯股市收盤走低； Tadawul All Share 下跌 0.84%](https://www.investing.com/news/stock-market-news/saudi-arabia-stocks-lower-at-close-of-trade-tadawul-all-share-down-084-4989744)
 
 ### Seeking Alpha (7 則)
-- 📈 [OPEC+ said to have agreed in principle to hold December oil output targets steady / OPEC+據稱原則上同意維持12月石油產量目標不變](https://seekingalpha.com/news/4661863-opec-agrees-hold-december-oil-output-targets-steady?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
-- 📈 [SoftBank-backed OPay shelves IPO plans after regulatory probe / 軟銀支持的 OPay 在監管調查後擱置 IPO 計劃](https://seekingalpha.com/news/4661862-softbank-backed-opay-halts-ipo-after-regulatory-probe?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
-- 📈 [SA Asks: What's the most attractive oil stock right now? / SA 問：目前最具吸引力的石油股是什麼？](https://seekingalpha.com/news/4661864-sa-asks-whats-the-most-attractive-oil-stock-right-now?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
-- 📈 [Meta built humanoid prototype in robotics push: The Information / Meta 在機器人技術推動方面建立了人形原型：訊息](https://seekingalpha.com/news/4661861-meta-built-humanoid-prototype-robotics-push?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
-- ➖ [Key deals this week: INTC, EQT, DASH, GEV, and more / 本週主要交易：INTC、EQT、DASH、GEV 等](https://seekingalpha.com/news/4661417-key-deals-this-week-intc-eqt-dash-gev-and-more?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
-- 📉 [Average U.S. pump prices during Trump's term now exceed Biden's / 川普任期內美國平均汽油價格現已超過拜登](https://seekingalpha.com/news/4661802-average-u-s-pump-prices-during-trumps-term-now-exceed-bidens?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
-- 📉 [Utilities sector outperforms in October as Exelon leads the gainers and NRG lags / 10 月公用事業板塊表現優於大盤，Exelon 領漲，NRG 落後](https://seekingalpha.com/news/4661634-utilities-sector-outperforms-in-october-as-exelon-leads-the-gainers-and-nrg-lags?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
+- 📈 [Johnson & Johnson reports 94% success rate in trial of coronary artery device / 強生公司報告冠狀動脈裝置試驗成功率為 94%](https://seekingalpha.com/news/4661897-johnson-and-johnson-reports-94-percent-success-rate-in-trial-of-coronary-artery-device?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
+- 📈 [Valaris Q3 2026 Earnings Preview / Valaris 2026 年第三季財報預覽](https://seekingalpha.com/news/4661584-valaris-q3-2026-earnings-preview?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
+- ➖ [Vertex Pharmaceuticals Q3 2026 Earnings Preview / Vertex Pharmaceuticals 2026 年第三季財報預覽](https://seekingalpha.com/news/4661554-vertex-pharmaceuticals-q3-2026-earnings-preview?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
+- ➖ [Transocean Q3 2026 Earnings Preview / Transocean 2026 年第三季財報預覽](https://seekingalpha.com/news/4661557-transocean-q3-2026-earnings-preview?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
+- 📉 [Herbalife Q3 2026 Earnings Preview / 康寶萊 2026 年第三季財報預覽](https://seekingalpha.com/news/4661598-herbalife-q3-2026-earnings-preview?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
+- 📉 [Elon Musk sees orbital AI surpassing data centers as Colossus leads / 伊隆·馬斯克預見軌道 AI 將超越數據中心，巨人領航](https://seekingalpha.com/news/4661896-elon-musk-sees-orbital-ai-surpassing-data-centers-as-colossus-leads?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
+- 📉 [Oil prices retreat ahead of U.S. midterms despite renewed Strait of Hormuz attacks / 儘管霍爾木茲海峽再次遭受攻擊，油價在美國中期選舉前回落](https://seekingalpha.com/news/4661898-oil-prices-retreat-ahead-of-u-s-midterms-despite-renewed-strait-of-hormuz-attacks?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
 
 ---
 *由 ETF 風險監測系統自動彙整，僅供參考。先看來源，再看結論。*
 
 ---
 
-## 🇹🇼 台股市場討論（92 則，情緒引擎：中文詞典）
+## 🇹🇼 台股市場討論（106 則，情緒引擎：LLM）
 
 | 主題 | 則數 | 情緒 |
 |------|:----:|:----:|
-| 📊 大盤 / 指數 | 43 | 😟 偏空 |
-| 🤖 半導體 / AI | 32 | 😐 中性 |
-| 💰 法人 / 資金 | 19 | 😟 偏空 |
-| 🏦 營收 / 財報 | 11 | 😊 偏多 |
-| 🌍 地緣 / 政策 | 6 | 😐 中性 |
-| 🏠 房地產 / 金融 | 4 | 😟 偏空 |
-| 📈 利率 / 匯率 | 3 | 😊 偏多 |
-| ⚡ 能源 / 原物料 | 3 | 😟 偏空 |
-| 🚢 航運 / 傳產 | 2 | 😊 偏多 |
+| 📊 大盤 / 指數 | 49 | 😟 偏空 |
+| 🤖 半導體 / AI | 27 | 😐 中性 |
+| 🏦 營收 / 財報 | 17 | 😊 偏多 |
+| 💰 法人 / 資金 | 15 | 😟 偏空 |
+| 🌍 地緣 / 政策 | 14 | 😟 偏空 |
+| ⚡ 能源 / 原物料 | 5 | 😐 中性 |
+| 📈 利率 / 匯率 | 2 | 😟 偏空 |
+| 🏠 房地產 / 金融 | 1 | 😐 中性 |
 
-最常被提到：台積電(2330) 8、鴻海(2317) 3、聯發科(2454) 2、金居(8358) 1、聯茂(6213) 1、騰輝電子-KY(6672) 1、台燿(6274) 1、台光電(2383) 1
+最常被提到：台積電(2330) 7、聯發科(2454) 5、鴻海(2317) 3、日月光(3711) 2、瑞昱(2379) 1、國巨(2327) 1、英業達(2356) 1、川湖(2059) 1
 
 ## 今日台股主軸
-1. 台股重挫逾千點，市場情緒偏空，短期觀望情緒濃厚。
-2. 外資對市場持謹慎態度，基本面未見惡化，但仍需警惕情緒面賣壓。
-3. 下周將聚焦選後行情及國安基金的可能介入。
+1. 美股科技股大幅下跌，對台股造成壓力，市場情緒偏空。
+2. 融資風險上升，可能引發補跌壓力，需關注市場走勢。
+3. 外資持續賣超，台積電等權值股受到影響，需密切觀察。
 
 ## 風險
-- 全球AI拋售潮影響科技股，市場恐慌情緒蔓延，短期內可能持續承壓。
+- 美股連續下跌，可能導致台股承壓，特別是科技股。
 
 ## 機會
-- 基本面數據仍顯示穩健，長期投資者可關注未來的市場回穩機會。
+- 部分公司如穩懋因Q3財報佳績及AI題材，顯示出相對抗跌的潛力。
 
 ## 觀察重點
-- 觀察國安基金是否會介入市場以穩定股市情緒。
+- 45000點的支撐位是否能夠守住，將影響後續市場走勢。
 
 ### 情緒最強的標題
 
-- -1.00 [台股重挫逾千點該進場嗎？　外資喊「別擋羊群」但基本面未惡化](https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E9%87%8D%E6%8C%AB%E9%80%BE%E5%8D%83%E9%BB%9E%E8%A9%B2%E9%80%B2%E5%A0%B4%E5%97%8E-%E5%A4%96%E8%B3%87%E5%96%8A-%E5%88%A5%E6%93%8B%E7%BE%8A%E7%BE%A4-%E4%BD%86%E5%9F%BA%E6%9C%AC%E9%9D%A2%E6%9C%AA%E6%83%A1%E5%8C%96-021500091.html)（Yahoo奇摩股市）
-- -0.99 [台股跌破半年線 下周聚焦選後行情](https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E8%B7%8C%E7%A0%B4%E5%8D%8A%E5%B9%B4%E7%B7%9A-%E4%B8%8B%E5%91%A8%E8%81%9A%E7%84%A6%E9%81%B8%E5%BE%8C%E8%A1%8C%E6%83%85-034636396.html)（Yahoo奇摩股市）
-- -0.98 [台股摜破季線及半年線　投信：短線觀望心態濃厚、長期仍審慎樂觀](https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E6%91%9C%E7%A0%B4%E5%AD%A3%E7%B7%9A%E5%8F%8A%E5%8D%8A%E5%B9%B4%E7%B7%9A-%E6%8A%95%E4%BF%A1-%E7%9F%AD%E7%B7%9A%E8%A7%80%E6%9C%9B%E5%BF%83%E6%85%8B%E6%BF%83%E5%8E%9A-%E9%95%B7%E6%9C%9F%E4%BB%8D%E5%AF%A9%E6%85%8E%E6%A8%82%E8%A7%80-230000697.html)（Yahoo奇摩股市）
-- -0.98 [慘遭全球AI拋售潮牽連！台股高點暴跌逾10%　外媒揭背後關鍵因素](https://tw.news.yahoo.com/%E6%85%98%E9%81%AD%E5%85%A8%E7%90%83ai%E6%8B%8B%E5%94%AE%E6%BD%AE%E7%89%BD%E9%80%A3-%E5%8F%B0%E8%82%A1%E9%AB%98%E9%BB%9E%E6%9A%B4%E8%B7%8C%E9%80%BE10-%E5%A4%96%E5%AA%92%E6%8F%AD%E8%83%8C%E5%BE%8C%E9%97%9C%E9%8D%B5%E5%9B%A0%E7%B4%A0-020500755.html)（Yahoo奇摩股市）
-- -0.98 [台股進入回檔區間？外媒示警「別逆勢而行」　專家：是情緒面賣壓](https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E9%80%B2%E5%85%A5%E5%9B%9E%E6%AA%94%E5%8D%80%E9%96%93-%E5%A4%96%E5%AA%92%E7%A4%BA%E8%AD%A6-%E5%88%A5%E9%80%86%E5%8B%A2%E8%80%8C%E8%A1%8C-%E5%B0%88%E5%AE%B6-%E6%98%AF%E6%83%85%E7%B7%92%E9%9D%A2%E8%B3%A3%E5%A3%93-045500880.html)（Yahoo奇摩股市）
-- -0.95 [台股暴跌1156點「國安基金會救？」阮清華表態了　揭進場護盤關鍵](https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E6%9A%B4%E8%B7%8C1156%E9%BB%9E-%E5%9C%8B%E5%AE%89%E5%9F%BA%E9%87%91%E6%9C%83%E6%95%91-%E9%98%AE%E6%B8%85%E8%8F%AF%E8%A1%A8%E6%85%8B%E4%BA%86-%E6%8F%AD%E9%80%B2%E5%A0%B4%E8%AD%B7%E7%9B%A4%E9%97%9C%E9%8D%B5-030500073.html)（Yahoo奇摩股市）
-- -0.95 [費半狂瀉7.2％恐慌蔓延！台股大屠殺還沒完「廣達、緯創高本益比慘臨修正」高風險名單曝光：南亞科、旺宏、貿聯也不太妙？](https://tw.stock.yahoo.com/news/%E8%B2%BB%E5%8D%8A%E7%8B%82%E7%80%897-2-%E6%81%90%E6%85%8C%E8%94%93%E5%BB%B6-%E5%8F%B0%E8%82%A1%E5%A4%A7%E5%B1%A0%E6%AE%BA%E9%82%84%E6%B2%92%E5%AE%8C-%E5%BB%A3%E9%81%94-014029562.html)（Yahoo奇摩股市）
-- -0.95 [台股10月蒸發近9兆！週五狂瀉1156點　「股民人均賠60萬」真相曝光](https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A110%E6%9C%88%E8%92%B8%E7%99%BC%E8%BF%919%E5%85%86-%E9%80%B1%E4%BA%94%E7%8B%82%E7%80%891156%E9%BB%9E-%E8%82%A1%E6%B0%91%E4%BA%BA%E5%9D%87%E8%B3%A060%E8%90%AC-%E7%9C%9F%E7%9B%B8%E6%9B%9D%E5%85%89-013000823.html)（Yahoo奇摩股市）
-- +0.95 [鴻海郭台銘今年股息124億 蟬聯現金股利王](https://tw.news.yahoo.com/%E9%B4%BB%E6%B5%B7%E9%83%AD%E5%8F%B0%E9%8A%98%E4%BB%8A%E5%B9%B4%E8%82%A1%E6%81%AF124%E5%84%84-%E8%9F%AC%E8%81%AF%E7%8F%BE%E9%87%91%E8%82%A1%E5%88%A9%E7%8E%8B-223445782.html)（Yahoo奇摩股市）
-- -0.89 [台股殺千點還有端「基本麵」！金管會搬出4大數據 股民直呼吃不下](https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E6%AE%BA%E5%8D%83%E9%BB%9E%E9%82%84%E6%9C%89%E7%AB%AF-%E5%9F%BA%E6%9C%AC%E9%BA%B5-%E9%87%91%E7%AE%A1%E6%9C%83%E6%90%AC%E5%87%BA4%E5%A4%A7%E6%95%B8%E6%93%9A-%E8%82%A1%E6%B0%91%E7%9B%B4%E5%91%BC%E5%90%83%E4%B8%8D%E4%B8%8B-045214348.html)（Yahoo奇摩股市）
-- -0.83 [台股重挫能抄底了嗎？專家警告別急著接刀](https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E9%87%8D%E6%8C%AB%E8%83%BD%E6%8A%84%E5%BA%95%E4%BA%86%E5%97%8E-%E5%B0%88%E5%AE%B6%E8%AD%A6%E5%91%8A%E5%88%A5%E6%80%A5%E8%91%97%E6%8E%A5%E5%88%80-025323668.html)（Yahoo奇摩股市）
-- -0.83 [台股11月開門恐慘綠！　法人點３族群避風港、11月入市勝率仍高](https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A111%E6%9C%88%E9%96%8B%E9%96%80%E6%81%90%E6%85%98%E7%B6%A0-%E6%B3%95%E4%BA%BA%E9%BB%9E-%E6%97%8F%E7%BE%A4%E9%81%BF%E9%A2%A8%E6%B8%AF-11%E6%9C%88%E5%85%A5%E5%B8%82%E5%8B%9D%E7%8E%87%E4%BB%8D%E9%AB%98-024847642.html)（Yahoo奇摩股市）
-- +0.80 [台股下周抽籤紅包來了！「這檔」新股11/4開放申購　中籤價差上看8.5萬元](https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E4%B8%8B%E5%91%A8%E6%8A%BD%E7%B1%A4%E7%B4%85%E5%8C%85%E4%BE%86%E4%BA%86-%E9%80%99%E6%AA%94-%E6%96%B0%E8%82%A111-4%E9%96%8B%E6%94%BE%E7%94%B3%E8%B3%BC-%E4%B8%AD%E7%B1%A4%E5%83%B9%E5%B7%AE%E4%B8%8A%E7%9C%8B8-084000212.html)（Yahoo奇摩股市）
-- -0.80 [英特爾慘崩近30％！專家點出致命困境：同樣逆風台積電撐得住](https://tw.stock.yahoo.com/news/%E8%8B%B1%E7%89%B9%E7%88%BE%E6%85%98%E5%B4%A9%E8%BF%9130-%E5%B0%88%E5%AE%B6%E9%BB%9E%E5%87%BA%E8%87%B4%E5%91%BD%E5%9B%B0%E5%A2%83-%E5%90%8C%E6%A8%A3%E9%80%86%E9%A2%A8%E5%8F%B0%E7%A9%8D%E9%9B%BB%E6%92%90%E5%BE%97%E4%BD%8F-061630783.html)（Yahoo奇摩股市）
-- +0.76 [〈熱門股〉東捷資訊搭資安題材 逆勢續漲近2成創近1年新高價](https://news.cnyes.com/news/id/6642856)（鉅亨網・台股）
+- -1.00 [台股拉警報1／週一恐遭空襲！美科技股全面崩跌　台股45000點保衛戰開打](https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E6%8B%89%E8%AD%A6%E5%A0%B11-%E9%80%B1-%E6%81%90%E9%81%AD%E7%A9%BA%E8%A5%B2-%E7%BE%8E%E7%A7%91%E6%8A%80%E8%82%A1%E5%85%A8%E9%9D%A2%E5%B4%A9%E8%B7%8C-%E5%8F%B0%E8%82%A145000%E9%BB%9E%E4%BF%9D%E8%A1%9B%E6%88%B0%E9%96%8B%E6%89%93-233000286.html)（Yahoo奇摩股市）
+- -0.99 [〈台股風向球〉融資恐殺出引爆補跌壓力 台股走勢可能有2種情境](https://news.cnyes.com/news/id/6643193)（鉅亨網・台股）
+- -0.99 [美國科技股上週五重摔，台股今日恐持續承壓](https://tw.stock.yahoo.com/news/%E7%BE%8E%E5%9C%8B%E7%A7%91%E6%8A%80%E8%82%A1%E4%B8%8A%E9%80%B1%E4%BA%94%E9%87%8D%E6%91%94-%E5%8F%B0%E8%82%A1%E4%BB%8A%E6%97%A5%E6%81%90%E6%8C%81%E7%BA%8C%E6%89%BF%E5%A3%93-231340208.html)（Yahoo奇摩股市）
+- -0.98 [美股連挫 台股今臨股匯雙壓](https://tw.news.yahoo.com/%E7%BE%8E%E8%82%A1%E9%80%A3%E6%8C%AB-%E5%8F%B0%E8%82%A1%E4%BB%8A%E8%87%A8%E8%82%A1%E5%8C%AF%E9%9B%99%E5%A3%93-224236740.html)（Yahoo奇摩股市）
+- -0.96 [費半崩跌7.2%、台積電ADR重挫近6%！台股最慘還沒到→還有更大的崩跌在後？](https://news.cnyes.com/news/id/6643502)（鉅亨網・台股）
+- -0.96 [台股拉警報2／45000點守不住怎麼辦？法人揭2大操作區間　別再盲目搶反彈](https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E6%8B%89%E8%AD%A6%E5%A0%B12-45000%E9%BB%9E%E5%AE%88%E4%B8%8D%E4%BD%8F%E6%80%8E%E9%BA%BC%E8%BE%A6-%E6%B3%95%E4%BA%BA%E6%8F%AD2%E5%A4%A7%E6%93%8D%E4%BD%9C%E5%8D%80%E9%96%93-%E5%88%A5%E5%86%8D%E7%9B%B2%E7%9B%AE%E6%90%B6%E5%8F%8D%E5%BD%88-233000908.html)（Yahoo奇摩股市）
+- -0.95 [台股黑五周年慶！威剛、旺宏...記憶體撿或跑？大咖投顧全說了 目標價、毛利率1次看](https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E9%BB%91%E4%BA%94%E5%91%A8%E5%B9%B4%E6%85%B6-%E5%A8%81%E5%89%9B-%E6%97%BA%E5%AE%8F-%E8%A8%98%E6%86%B6%E9%AB%94%E6%92%BF%E6%88%96%E8%B7%91-%E5%A4%A7%E5%92%96%E6%8A%95%E9%A1%A7%E5%85%A8%E8%AA%AA%E4%BA%86-210630570.html)（Yahoo奇摩股市）
+- -0.90 [外資10月殺紅眼！台積電遭提款3859億元　 「面板指標廠」被重砍56.6萬張登頂](https://tw.stock.yahoo.com/news/%E5%A4%96%E8%B3%8710%E6%9C%88%E6%AE%BA%E7%B4%85%E7%9C%BC-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E9%81%AD%E6%8F%90%E6%AC%BE3859%E5%84%84%E5%85%83-%E9%9D%A2%E6%9D%BF%E6%8C%87%E6%A8%99%E5%BB%A0-%E8%A2%AB%E9%87%8D%E7%A0%8D56-6%E8%90%AC%E5%BC%B5%E7%99%BB%E9%A0%82-123000527.html)（Yahoo奇摩股市）
+- -0.90 [台股暴跌1156點金管會喊基本面！PTT笑翻「麵都吃到吐了」他驚曝：其實講完都會噴](https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E6%9A%B4%E8%B7%8C1156%E9%BB%9E%E9%87%91%E7%AE%A1%E6%9C%83%E5%96%8A%E5%9F%BA%E6%9C%AC%E9%9D%A2-ptt%E7%AC%91%E7%BF%BB-%E9%BA%B5%E9%83%BD%E5%90%83%E5%88%B0%E5%90%90%E4%BA%86-%E4%BB%96%E9%A9%9A%E6%9B%9D-%E5%85%B6%E5%AF%A6%E8%AC%9B%E5%AE%8C%E9%83%BD%E6%9C%83%E5%99%B4-061500964.html)（Yahoo奇摩股市）
+- +0.83 [外資狂砍9943億創史上新高！國家隊豪砸4553億救台股　16檔強勢股拚反攻5萬點](https://tw.stock.yahoo.com/news/%E5%A4%96%E8%B3%87%E7%8B%82%E7%A0%8D9943%E5%84%84%E5%89%B5%E5%8F%B2%E4%B8%8A%E6%96%B0%E9%AB%98-%E5%9C%8B%E5%AE%B6%E9%9A%8A%E8%B1%AA%E7%A0%B84553%E5%84%84%E6%95%91%E5%8F%B0%E8%82%A1-16%E6%AA%94%E5%BC%B7%E5%8B%A2%E8%82%A1%E6%8B%9A%E5%8F%8D%E6%94%BB5%E8%90%AC%E9%BB%9E-224700800.html)（Yahoo奇摩股市）
+- -0.83 [投顧：台股本月再攻5萬點](https://tw.news.yahoo.com/%E6%8A%95%E9%A1%A7-%E5%8F%B0%E8%82%A1%E6%9C%AC%E6%9C%88%E5%86%8D%E6%94%BB5%E8%90%AC%E9%BB%9E-223726037.html)（Yahoo奇摩股市）
+- -0.83 [台股5萬點追高慘賠63萬！她玩期貨狂攤平13口 崩潰刪APP：再也不碰了](https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A15%E8%90%AC%E9%BB%9E%E8%BF%BD%E9%AB%98%E6%85%98%E8%B3%A063%E8%90%AC-%E5%A5%B9%E7%8E%A9%E6%9C%9F%E8%B2%A8%E7%8B%82%E6%94%A4%E5%B9%B313%E5%8F%A3-%E5%B4%A9%E6%BD%B0%E5%88%AAapp-%E5%86%8D%E4%B9%9F%E4%B8%8D%E7%A2%B0%E4%BA%86-223655730.html)（Yahoo奇摩股市）
+- -0.80 [複製7月股災 台股難逃補跌](https://tw.news.yahoo.com/%E8%A4%87%E8%A3%BD7%E6%9C%88%E8%82%A1%E7%81%BD-%E5%8F%B0%E8%82%A1%E9%9B%A3%E9%80%83%E8%A3%9C%E8%B7%8C-201000265.html)（Yahoo奇摩股市）
+- -0.80 [台股重挫「50張50張在買」！他曬單2小時1426萬砸這檔　網驚：都能買房了](https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E9%87%8D%E6%8C%AB-50%E5%BC%B550%E5%BC%B5%E5%9C%A8%E8%B2%B7-%E4%BB%96%E6%9B%AC%E5%96%AE2%E5%B0%8F%E6%99%821426%E8%90%AC%E7%A0%B8%E9%80%99%E6%AA%94-%E7%B6%B2%E9%A9%9A-%E9%83%BD%E8%83%BD%E8%B2%B7%E6%88%BF%E4%BA%86-073900114.html)（Yahoo奇摩股市）
+- -0.80 [明天慘了！台股開盤恐承壓　台指期夜盤急殺867點](https://tw.news.yahoo.com/%E6%98%8E%E5%A4%A9%E6%85%98%E4%BA%86-%E5%8F%B0%E8%82%A1%E9%96%8B%E7%9B%A4%E6%81%90%E6%89%BF%E5%A3%93-%E5%8F%B0%E6%8C%87%E6%9C%9F%E5%A4%9C%E7%9B%A4%E6%80%A5%E6%AE%BA867%E9%BB%9E-061318900.html)（Yahoo奇摩股市）
