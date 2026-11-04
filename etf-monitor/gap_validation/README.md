@@ -115,6 +115,29 @@ n=1,412）上重估，得到早報試跑那一行的係數：
 試跑期間只觀察，11-11 之後停，除非另有決定。任一特徵當天無法驗證，
 該行留白，絕不用舊數字硬補。
 
+## 自動化（排程更新）
+
+`.github/workflows/gap-validation.yml`：平日每天跑兩次（06:05 與 15:30
+新加坡時間；GitHub cron 用 UTC，寫法見檔案內註解）。每次跑：
+
+1. `append_latest_night.py`：向期交所開放資料端點要最新一天的 TX 盤後列，
+   若日期比序列最後一天新就接上，否則不做事（冪等）。
+2. `fetch_daily.py`：更新 Yahoo 日線。
+3. `validate_gaps.py`、`validate_night.py`：重跑 v1／v2 驗證。
+4. `daily_gap.py`：全資料重估 ADR＋夜盤係數，寫出
+   `data/trial_coefficients.json` 與 `data/latest_gap.json`。
+5. 有變動才提交回 main；沒變動就結束，不產生空提交。
+
+誠實的限制：期交所開放資料端點只給最新一天，而且會落後——2026-11-04
+當天 11:02（新加坡時間）它還顯示 20261103。因此早上那次排程常常
+接不到剛結束的夜盤，`latest_gap.json` 的 `gap_date` 會是上一個已完成
+的夜盤日，不是今天。**`gap_date` 不是今天時，絕不要把它當成今天的
+開盤前預估**；今天開盤前的預估仍由早報在 06:00 用即時來源現算。
+這個排程只保證序列與係數自己往前走，不再需要手動下載期交所檔案；
+它不改本 README 的驗證結果表、不碰日報主程式、不碰任何分數、
+不接台積電 2,300 規則。排程只在預設分支上跑，合併後才啟動；
+合併前可用 workflow_dispatch 手動測試。
+
 ## 如何重跑
 
 需求：Python、pandas、numpy、yfinance（不需要 sklearn，OLS 用 numpy lstsq）。
