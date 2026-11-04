@@ -122,7 +122,12 @@ def metrics(name, dates, pnl_pts):
 
 def main():
     cont = pd.read_csv(os.path.join(W, 'data', 'continuous.csv'), parse_dates=['date'])
-    gap = pd.read_csv(GAP, parse_dates=['Date'])
+    gap = pd.read_csv(GAP)
+    # validate_night.py writes the date as the index (no 'Date' column);
+    # the older verify-workdir file carries 'Date' as a column. Accept both.
+    if 'Date' not in gap.columns:
+        gap = gap.rename(columns={gap.columns[0]: 'Date'})
+    gap['Date'] = pd.to_datetime(gap['Date'])
     train = gap[gap['Date'] <= '2023-12-31']
     A = np.column_stack([np.ones(len(train)), train['TSM_ADR'].values, train['night_ret'].values])
     beta, *_ = np.linalg.lstsq(A, train['TWII_gap'].values, rcond=None)
