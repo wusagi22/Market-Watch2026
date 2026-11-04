@@ -622,24 +622,24 @@
           <div class="card-head"><h3>🌙 外資賣壓預警：${head}</h3><span class="meta">依美股 ${esc(w.us_date)}｜TSM（含盤後）＋台指期夜盤＋美元指數＋前一日外資${w.model === "basic" ? "（備援模型）" : ""}</span></div>
           <div class="tiles">
             <div class="tile"><div class="k">預警等級</div><div class="v"><span class="tone ${w.tone}" style="font-size:1rem">${esc(w.tier)}</span></div>
-              <div class="s">歷史 ${st.n} 天中 ${st.big_sell_n} 天為外資大賣日（${plain(st.big_sell_pct, 0)}%；平常 ${plain(w.base_big_sell_pct, 0)}%）</div></div>
-            <div class="tile"><div class="k">預估外資買賣超</div><div class="v ${tone(w.pred_bn)}">${num(w.pred_bn, 0)} 億</div><div class="s">z ${num(w.pred_z, 2)}（60 日波動 ${plain(w.sd_bn, 0)} 億）</div></div>
+              <div class="s">過去像今天這樣的日子，${st.n} 天裡有 ${st.big_sell_n} 天外資大賣（${plain(st.big_sell_pct, 0)}%，平常 ${plain(w.base_big_sell_pct, 0)}%）</div></div>
+            <div class="tile"><div class="k">預估外資今天買賣超</div><div class="v ${tone(w.pred_bn)}">${num(w.pred_bn, 0)} 億</div><div class="s">z ${num(w.pred_z, 2)}（過去 60 天波動幅度 ${plain(w.sd_bn, 0)} 億）</div></div>
             ${actual}
             <div class="tile"><div class="k">TSM ${w.us_sessions > 1 ? `（${w.us_sessions} 日累計）` : "昨夜"}收盤</div><div class="v ${tone(w.tsm_pct)}">${num(w.tsm_pct, 2, "%")}</div>
               <div class="s">${w.post_pct != null ? `盤後 <b class="${tone(w.post_pct)}">${num(w.post_pct, 2, "%")}</b>（美東 ${esc(w.post_time_et)}）` : "盤後：未納入"}｜美元指數 ${num(w.dxy_pct, 2, "%")}</div></div>
             <div class="tile"><div class="k">台指期夜盤</div><div class="v ${tone(w.night_pct)}">${w.night_pct != null ? num(w.night_pct, 2, "%") : "—"}</div>
               <div class="s">${w.night_close ? `收 ${plain(w.night_close)}（較前一日日盤）` : "夜盤資料尚未更新，用備援模型"}</div></div>
           </div>
-          <p class="hint" style="margin:10px 0 0">Z值說明：Z＝預估外資買賣超（億元）÷ 過去60日外資買賣超標準差（不減均值）。Z為負代表預估賣超，絕對值越大賣壓越大；預估億元＝Z×60日波動（見上方「預估外資買賣超」一格）。等級門檻：Z≤-1.0為高、≤-0.5為中、≤0.3為低、&gt;0.3為低（偏多）。Z不是機率，也不是漲跌幅，只表示預估金額相對於過去60日波動的大小。</p>
+          <p class="hint" style="margin:10px 0 0">白話說明：z 就是把預估金額，拿去跟過去 60 天外資每天買賣的波動幅度相除（直接相除，沒有先扣平均值）。z 是負的代表預估賣超，越負賣壓越大；預估金額＝z × 60 日波動（就是上方「預估外資今天買賣超」那格旁邊的數字）。等級這樣分：-1.0 以下算高、-0.5 以下算中、0.3 以下算低、超過 0.3 算低（偏多）。z 不是機率，也不是漲跌幅。</p>
           <ul style="margin:12px 0 0;padding-left:18px;font-size:.86rem;line-height:1.7">${(w.reads || []).map((r) => `<li>${esc(r)}</li>`).join("")}</ul>
           <div class="grid2" style="margin-top:14px;gap:14px">
             <div><h4 style="margin:0 0 6px;font-size:.9rem">各等級回測（${w.model === "basic" ? "備援模型，2021/10" : "含夜盤，2021/12"}–2026/10，證交所 T86）</h4>
               <div class="table-scroll"><table class="matrix"><thead><tr><th>等級</th><th>天數占比</th><th>外資大賣</th><th>樣本外</th><th>外資平均(億)</th><th>台幣</th></tr></thead><tbody>${tiers}</tbody></table></div>
-              <p class="hint" style="margin:6px 0 0">外資大賣＝當日賣超落在最大 10%。樣本外＝用前四年係數預測最後一年（該年基準 16%）。</p></div>
+              <p class="hint" style="margin:6px 0 0">外資大賣的意思是：當天賣超排進最大的一成。樣本外的意思是：用前四年的係數去預測最後一年（那年基準是 16%）。</p></div>
             <div><h4 style="margin:0 0 6px;font-size:.9rem">近 10 日預警 vs 實際</h4>
               <div class="table-scroll"><table><thead><tr><th>日期</th><th>TSM</th><th>夜盤</th><th>美元指數</th><th>預警</th><th>實際(億)</th></tr></thead><tbody>${hist}</tbody></table></div></div>
           </div>
-          <p class="hint" style="margin:10px 0 0">TSM 盤後消息（如財報）常在美股收盤後才出現，盤後漲跌與收盤漲跌合併計算；近 10 日回放不含當時的盤後價。每天開盤前（06:20 起）更新為當天盤前預警；盤後（14:00 起）更新後改為對照當天實際。統計上的傾向，不是買賣建議。本預警只針對當天；次日以後請勿沿用前一日的級別推股價。</p>
+          <p class="hint" style="margin:10px 0 0">TSM 盤後消息（像財報）常常在美股收盤後才出來，所以盤後漲跌會跟收盤漲跌合在一起算；近 10 日的回放沒有含當時的盤後價。每天開盤前（06:20 起）會更新成當天的盤前預警；盤後（14:00 起）更新後就改成對照當天實際數字。這只是統計上的傾向，不是買賣建議。而且只看當天，明天不能拿今天的等級去推。</p>
         </div></section>`;
       }
 
