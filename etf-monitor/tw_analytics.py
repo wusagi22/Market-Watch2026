@@ -2498,21 +2498,21 @@ def foreign_sell_warning(px: pd.DataFrame, inst_days: list[dict], tsm: pd.Series
     key, lab, tone = _fsw_tier(pz)
     sd_now = float(sd.dropna().iloc[-1]) if mode == "pre_open" else float(sd.loc[t_last])
     stats = FSW_STATS_N if model == "night" else FSW_STATS
-    up = lambda v: "拉高" if v > 0 else "壓低"  # noqa: E731
+    push = lambda v: "往買超方向推" if v > 0 else "往賣超方向推"  # noqa: E731
     reads = [f"TSM {when}（美股至 {u:%m/%d}）收盤 {tc:+.2f}%"
              + (f"，盤後再 {post_pct:+.2f}%（截至美東 {post.get('time_et')}，{post.get('last'):,.2f}）" if use_post else "")
-             + f"：{up(parts['TSM'])}預估 {abs(parts['TSM']):.2f}"]
+             + f"：把預估{push(parts['TSM'])} {abs(parts['TSM']):.2f}"]
     if model == "night":
         nr = night.loc[pd.Timestamp(target)]
-        reads.append(f"台指期夜盤（{nr['contract']}）收 {nr['close']:,.0f}，較前一日日盤 {nt:+.2f}%：{up(parts['夜盤'])}預估 {abs(parts['夜盤']):.2f}")
+        reads.append(f"台指期夜盤（{nr['contract']}）收 {nr['close']:,.0f}，較前一日日盤 {nt:+.2f}%：把預估{push(parts['夜盤'])} {abs(parts['夜盤']):.2f}")
     else:
         reads.append("台指期夜盤資料還沒出來，改用不含夜盤的備援模型（準確度較低）")
     reads += [
-        f"美元指數{when} {dc:+.2f}%：{'美元走強，' if dc > 0 else '美元走弱，'}{up(parts['美元指數'])}預估 {abs(parts['美元指數']):.2f}",
-        f"前一交易日（{prev_day:%m/%d}）外資 {float(f.loc[prev_day]):+,.0f} 張（{float(f_bn.loc[prev_day]):+,.0f} 億，z {zp:+.2f}）：賣超通常延續一天",
+        f"美元指數{when} {dc:+.2f}%：{'美元走強，' if dc > 0 else '美元走弱，'}把預估{push(parts['美元指數'])} {abs(parts['美元指數']):.2f}",
+        f"前一交易日（{prev_day:%m/%d}）外資 {float(f.loc[prev_day]):+,.0f} 張（{float(f_bn.loc[prev_day]):+,.0f} 億，z {zp:+.2f}）：昨天的買賣超通常會延續到今天",
     ]
     st = stats[key]
-    reads.append(f"歷史上落在「{lab}」的 {st['n']} 天中，{st['big_sell_n']} 天（{st['big_sell_pct']:.0f}%）出現外資大賣（平常 {FSW_BASE_BIG_SELL_PCT:.0f}%），"
+    reads.append(f"過去像今天這樣「{lab}」的日子，{st['n']} 天裡有 {st['big_sell_n']} 天（{st['big_sell_pct']:.0f}%）外資大賣，平常是 {FSW_BASE_BIG_SELL_PCT:.0f}%，"
                  f"外資平均 {st['avg_flow_bn']:+.0f} 億、台幣平均{'貶' if st['avg_fx_pct'] > 0 else '升'} {abs(st['avg_fx_pct']):.2f}%")
     out = {
         "mode": mode, "model": model, "target_date": target.strftime("%Y-%m-%d"), "us_date": u.strftime("%Y-%m-%d"),
