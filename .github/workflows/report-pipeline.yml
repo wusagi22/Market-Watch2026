@@ -22,6 +22,8 @@ jobs:
       GIT_COMMITTER_EMAIL: github-actions[bot]@users.noreply.github.com
       DATABASE_URL: ${{ secrets.DATABASE_URL }}
       # FinGPT via OpenRouter（secret 未設時 bridge 會自動退回 VADER）
+      # FinMind (secret unset falls back to no-token mode, lower limit)
+      FINMIND_TOKEN: ${{ secrets.FINMIND_TOKEN }}
       FINGPT_MODE: openrouter
       OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
       FINGPT_SITE_URL: https://new-market-watch2026.pages.dev/
