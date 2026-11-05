@@ -234,7 +234,7 @@ def print_report(results: list[dict], calendar_events: list = None) -> None:
     print(f"\n{separator}\n")
 
 
-def write_readme(results: list[dict], calendar_events: list = None, factors_lines: list = None, reuters_lines: list = None) -> None:
+def write_readme(results: list[dict], calendar_events: list = None, factors_lines: list = None, reuters_lines: list = None, hyperscaler_lines: list = None) -> None:
     """將風險報告寫入 README.md（含市場簡報、五層框架、情緒總覽、影響台股因素動態快照與路透社頭條）"""
     now = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
@@ -304,6 +304,11 @@ def write_readme(results: list[dict], calendar_events: list = None, factors_line
         lines += ["", *reuters_lines, "", "---"]
     else:
         lines += ["", "## 📰 路透社頭條（Reuters，GDELT 檢索）", "本日路透社頭條未能取得（來源失敗），以下留白。", "", "---"]
+
+    # ── 超大雲業者資本支出（有變化時才顯示）──
+    if hyperscaler_lines:
+        lines += ["", *hyperscaler_lines, "", "---"]
+    # 無變化或來源失敗時不留段落（Serena 的規則：有變化時才放進報告）
 
 
     # ── 財經日曆事件列 ──
@@ -604,7 +609,15 @@ def main():
     except Exception as exc:
         print(f"⚠️ 路透社頭條失敗：{exc}")
         reuters_lines = None
-    write_readme(results, calendar_events, factors_lines, reuters_lines)
+    # 超大雲業者資本支出（有變化時才顯示；失敗不影響主報告）
+    hyperscaler_lines = None
+    try:
+        from hyperscaler_capex import build_hyperscaler_lines
+        hyperscaler_lines = build_hyperscaler_lines()
+    except Exception as exc:
+        print(f"⚠️ 雲業者資本支出失敗：{exc}")
+        hyperscaler_lines = None
+    write_readme(results, calendar_events, factors_lines, reuters_lines, hyperscaler_lines)
     write_risk_summary_json(results, watchlist_items)
     write_defense_rotation_json()
     write_core_satellite_json()
