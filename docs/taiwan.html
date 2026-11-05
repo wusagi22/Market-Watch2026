@@ -279,6 +279,12 @@
         <p class="hint" style="margin:10px 0 0">新增後會在下一次更新時抓取資料（每天盤前約 06:15 與盤後約 14:00 自動執行，或按「立即更新資料」約 3 分鐘）。</p>
       </div></section>
 
+      <section class="card"><div class="card-body">
+        <div class="card-head"><h3>🏷️ 台積電綜合標籤</h3><span class="meta" id="cl-meta">收盤後狀態摘要</span></div>
+        <div id="composite-label"><span class="empty">載入中…</span></div>
+        <p class="hint" style="margin:10px 0 0">三票：隔夜（缺口模型預估台積電缺口，|預估| &lt; 0.25% 計 0）＋日內動能 15 分 K＋價格行為趨勢。標籤是收盤後狀態摘要，不是預測，不進 2,300 分批規則。動能與價格行為經驗證沒有獨立預測力。</p>
+      </div></section>
+
       <div id="stocks"></div>
       <div class="card">
         <div class="card-body foot">
@@ -1116,7 +1122,42 @@
         }
       });
 
+      function voteWord(v) { return v > 0 ? "偏多" : v < 0 ? "偏空" : "中性"; }
+      function renderCompositeLabel(data) {
+        const el = $("composite-label");
+        if (!data || !data.labels || !data.labels.length) {
+          el.innerHTML = '<p class="empty">尚未產生綜合標籤。</p>';
+          return;
+        }
+        const items = data.labels.slice(-5).reverse();
+        const latest = data.labels[data.labels.length - 1];
+        const v = latest.votes || {};
+        const d = latest.details || {};
+        const split = Math.min(v.overnight ?? 0, v.momentum ?? 0, v.price_action ?? 0) < 0 &&
+          Math.max(v.overnight ?? 0, v.momentum ?? 0, v.price_action ?? 0) > 0;
+        $("cl-meta").textContent = `${esc(latest.date)} · 收盤後狀態摘要`;
+        el.innerHTML = `<div class="tiles">
+            <div class="tile"><div class="k">綜合標籤</div><div class="v ${tone(latest.total)}">${esc(latest.label)}（${latest.total > 0 ? "+" : ""}${latest.total}）${split ? "（分歧）" : ""}</div><div class="s">隔夜 ${v.overnight ?? "—"}、動能 ${v.momentum ?? "—"}、價格行為 ${v.price_action ?? "—"}</div></div>
+            <div class="tile"><div class="k">隔夜（缺口模型）</div><div class="v ${tone(d.pred_gap_pct)}">${d.pred_gap_pct != null ? num(d.pred_gap_pct, 2, "%") : "—"}</div><div class="s">ADR ${d.adr_pct != null ? num(d.adr_pct, 2, "%") : "—"}｜夜盤 ${d.night_ret_pct != null ? num(d.night_ret_pct, 2, "%") : "—"}</div></div>
+            <div class="tile"><div class="k">日內動能 15 分 K</div><div class="v ${tone(v.momentum)}">${esc(d.momentum_state || voteWord(v.momentum))}</div><div class="s">分數 ${d.momentum_score ?? "—"}｜${esc(d.momentum_bar || "")}</div></div>
+            <div class="tile"><div class="k">價格行為（日線）</div><div class="v ${tone(v.price_action)}">${esc(d.pa_regime || voteWord(v.price_action))}</div><div class="s">趨勢 ${d.pa_trend ?? "—"}</div></div>
+          </div>
+          <h4 style="margin:14px 0 6px;font-size:.9rem">最近標籤</h4>
+          <div class="table-scroll"><table><thead><tr><th>日期</th><th>標籤</th><th>總分</th><th>隔夜</th><th>動能</th><th>價格行為</th></tr></thead><tbody>
+          ${items.map((it) => `<tr><td>${esc(it.date)}</td><td class="${it.total > 0 ? "up" : it.total < 0 ? "down" : ""}">${esc(it.label)}</td><td>${it.total > 0 ? "+" : ""}${it.total}</td><td>${it.votes.overnight ?? "—"}</td><td>${it.votes.momentum ?? "—"}</td><td>${it.votes.price_action ?? "—"}</td></tr>`).join("")}</tbody></table></div>`;
+      }
+      async function loadCompositeLabel() {
+        try {
+          const res = await fetch("/reports/composite-label.json", { cache: "no-store" });
+          if (res.ok) renderCompositeLabel(await res.json());
+          else $("composite-label").innerHTML = '<p class="empty">尚未產生綜合標籤。</p>';
+        } catch {
+          $("composite-label").innerHTML = '<p class="empty">綜合標籤讀取失敗，請重新整理。</p>';
+        }
+      }
+
       async function main() {
+        loadCompositeLabel();
         let report = null;
         try {
           const res = await fetch("/reports/tw-semis.json", { cache: "no-store" });
