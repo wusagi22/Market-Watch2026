@@ -426,7 +426,8 @@ function adrPanel(){
     <div><div class="k">換算台股每股</div><div class="v">${f(a.eq)}</div><div class="s">× 匯率 ${f(a.fx,3)} ÷ ${a.ratio}</div></div>
     <div><div class="k">對台股收盤溢價（${a.tw_date} 收 ${f(a.tw_close)}）</div><div class="v ${cls(a.premium_pct)}">${sg(a.premium_pct)}</div><div class="s">120 日平均 ${sg(a.premium_avg_120d)}｜${rel>=0?"高於":"低於"}平均 ${f(Math.abs(rel))} 個百分點</div></div>
     <div><div class="k">台股開盤參考</div>${a.overnight?`<div class="v">${f(a.open_ref)} <small class="${cls(a.eq_chg_pct)}">${sg(a.eq_chg_pct)}</small></div><div class="s">台股收盤 × ADR 換算漲跌（含匯率）；僅供參考</div>`
-      :`<div class="v mu">—</div><div class="s">${a.symbol} 還沒有台股 ${a.tw_date} 收盤之後的新收盤</div>`}</div>`;
+      :`<div class="v mu">—</div><div class="s">${a.symbol} 還沒有台股 ${a.tw_date} 收盤之後的新收盤</div>`}</div>
+    ${DATA.fetched_at?`<div><div class="k">資料取得</div><div class="v mu">${DATA.fetched_at.replace("T"," ").slice(0,16)}</div><div class="s">台北時間</div></div>`:""}`;
 }
 
 function start(){ pinned=null; adrPanel(); build(); weekButtons(); legend(B.length-1); rows(); playbook(); summary(B.length-1); }
@@ -434,7 +435,7 @@ function start(){ pinned=null; adrPanel(); build(); weekButtons(); legend(B.leng
 function load(id){
   fetch(`/reports/pa-demo-${id}.json`,{cache:"no-store"}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); })
     .then(d=>{ DATA=d; B=d.bars; byT=Object.fromEntries(B.map((b,i)=>[b.t,i]));
-      document.getElementById("title").textContent=`${d.ticker}｜${B[B.length-1].t} 收 ${f(B[B.length-1].c)}`;
+      document.getElementById("title").textContent=`${d.ticker}｜${B[B.length-1].t} 收 ${f(B[B.length-1].c)}${d.fetched_at?` · 資料取得 ${d.fetched_at.replace("T"," ").slice(0,16)}`:""}`;
       document.getElementById("rawjson").href=`/reports/pa-demo-${id}.json`;
       document.title=`${d.name||id} 價格行為 · Market Watch 2026`;
       document.getElementById("datanote").textContent=`資料：Yahoo Finance ${d.ticker} 日 K（未還原），${B[0].t} 至 ${B[B.length-1].t} 共 ${B.length} 根。`;
