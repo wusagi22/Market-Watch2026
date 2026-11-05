@@ -164,8 +164,8 @@ def _clean(o):
     return o
 
 
-def _write(ticker: str, name: str, df: pd.DataFrame, show_from: str, cost: float) -> dict:
-    out = {"ticker": ticker, "name": name, **build(df, show_from, cost)}
+def _write(ticker: str, name: str, df: pd.DataFrame, show_from: str, cost: float, fetched_at: str) -> dict:
+    out = {"ticker": ticker, "name": name, "fetched_at": fetched_at, **build(df, show_from, cost)}
     sid = ticker.split(".")[0]
     try:
         adr = adr_block(sid, df, show_from) if ticker.endswith((".TW", ".TWO")) else None
@@ -177,18 +177,18 @@ def _write(ticker: str, name: str, df: pd.DataFrame, show_from: str, cost: float
     out = _clean(out)
     (OUT / f"pa-demo-{sid}.json").write_text(json.dumps(out, ensure_ascii=False, allow_nan=False), encoding="utf-8")
     last, snap = out["bars"][-1], out["snapshot"]
-    return {"id": sid, "name": name, "ticker": ticker, "date": last["t"], "close": last["c"],
+    return {"id": sid, "name": name, "ticker": ticker, "fetched_at": fetched_at, "date": last["t"], "close": last["c"],
             "regime": snap["regime"], "signals": len(out["signals"]), "pending": len(snap["pending_patterns"])}
 
 
-def _update_index(entries: list[dict]) -> None:
+def _update_index(entries: list[dict], fetched_at: str) -> None:
     p = OUT / "pa-demo-index.json"
     try:
         old = {e["id"]: e for e in json.loads(p.read_text(encoding="utf-8"))["stocks"]}
     except (OSError, ValueError, KeyError):
         old = {}
     old.update({e["id"]: e for e in entries})
-    p.write_text(json.dumps({"updated": pd.Timestamp.now(tz="Asia/Taipei").isoformat(timespec="minutes"),
+    p.write_text(json.dumps({"updated": fetched_at,
                              "stocks": list(old.values())}, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
@@ -207,6 +207,7 @@ def main() -> None:
     ap.add_argument("--cost", type=float, default=0.585)
     a = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
+    fetched_at = pd.Timestamp.now(tz="Asia/Taipei").isoformat(timespec="minutes")  # 本次取數時間（台北時間），寫進每檔 JSON 與索引
     entries, errors = [], []
     jobs = [(a.ticker, a.name or a.ticker)] if a.ticker else watchlist_ids()
     for k, (sym, name) in enumerate(jobs):
@@ -215,7 +216,7 @@ def main() -> None:
         cands = [sym] if "." in sym or not sym[:1].isdigit() else [f"{sym}.TW", f"{sym}.TWO"]   # 上市找不到再試上櫃
         for t in cands:
             try:
-                e = _write(t, name, download(t, a.start), a.show_from, a.cost)
+                e = _write(t, name, download(t, a.start), a.show_from, a.cost, fetched_at)
                 entries.append(e)
                 print(f"{t} {name}：{e['date']} 收 {e['close']}，{e['regime']}，{e['signals']} 筆訊號")
                 break
@@ -225,7 +226,7 @@ def main() -> None:
             errors.append(last_err)
             print("失敗", last_err)
     if entries:
-        _update_index(entries)
+        _update_index(entries, fetched_at)
     if errors:
         print("::warning::部分代號失敗（沿用舊資料）：" + "; ".join(errors))
     if errors and not entries:
