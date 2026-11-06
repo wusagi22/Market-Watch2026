@@ -40,6 +40,7 @@ TWSE_MATERIAL = "https://openapi.twse.com.tw/v1/opendata/t187ap04_L"   # 上市�
 # PTT、Dcard、Mobile01 由 Cloudflare 擋自動存取，不繞過；非凡沒有 RSS；股市爆料同學會為 App 為主、網頁是動態載入，暫不納入。
 
 # AI 供應鏈：龍頭與瓶頸環節（可依需要增減）。鴻海等系統組裝不列入（使用者指定：不看鴻海）。
+# 第四欄 True ＝ 產業供應鏈上定義為瓶頸的公司（結構性分類，不是當天新聞判斷）。
 AI_CHAIN = {
     "2330": ("台積電", ["台積電", "台積"], "晶圓代工・CoWoS", True),
     "3711": ("日月光投控", ["日月光"], "封測", False),
@@ -378,12 +379,13 @@ def brief(items: list[dict], topics: list[dict], stocks: list[dict], chain: list
     other = [it for it in ok if not chain_hits(it) and not any(n in it["title"] for n in ("鴻海",))]
     top = (sorted(chain_items, key=lambda x: abs(x["score"]), reverse=True)[:18]
            + sorted(other, key=lambda x: abs(x["score"]), reverse=True)[:8])
-    chain_line = "；".join(f"{r['name']}（{r['role']}）{r['count']} 則 {r['sentiment']}"
-                          for r in (chain or []) if r["count"])[:600] or "今天沒有 AI 供應鏈公司的新聞"
+    chain_line = "；".join(f"{r['name']}（{r['role']}{'；產業定義的供應鏈瓶頸' if r['bottleneck'] else ''}）{r['count']} 則 {r['sentiment']}"
+                          for r in (chain or []) if r["count"])[:700] or "今天沒有 AI 供應鏈公司的新聞"
     prompt = (
         "根據以下今日台股新聞標題，用繁體中文寫給台股投資人的簡報，重點放在 AI 供應鏈的龍頭與瓶頸環節：\n"
         "## 今日台股主軸（大盤與資金面，2 點內）\n"
-        "## AI 供應鏈：龍頭與瓶頸（只談標題裡有新聞的公司；括號內是該公司所在環節，只是背景，不是新聞內容）\n"
+        "## AI 供應鏈：龍頭與瓶頸（只談標題裡有新聞的公司；先談被產業定義為供應鏈瓶頸的公司，再談其他龍頭。"
+        "括號內的環節與「產業定義的供應鏈瓶頸」是結構性分類，可以當背景寫，但不是今天的新聞內容）\n"
         "## 風險\n## 觀察重點（一句，不要喊單）\n\n"
         "AI 供應鏈新聞熱度：" + chain_line + "\n"
         "主題統計：" + "；".join(f"{t['name']} {t['count']} 則 {t['sentiment']}" for t in topics[:6]) + "\n\n"
@@ -392,7 +394,8 @@ def brief(items: list[dict], topics: list[dict], stocks: list[dict], chain: list
     return _openai_chat([
         {"role": "system", "content": ("你是台股 AI 供應鏈分析師，寫精簡、具體、不誇張的繁體中文簡報，不給買賣建議。"
                                        "不要討論鴻海與一般系統組裝廠；聚焦 AI 供應鏈龍頭與瓶頸環節的公司。"
-                                       "每一句都必須能在標題中找到根據：不要自行補充產能是否吃緊、技術狀況或公司意圖；"
+                                       "「瓶頸」指產業供應鏈上公認的瓶頸環節（結構性），可以點名；"
+                                       "但今天的事實（股價、營收、訂單、產能、擴產等）每一句都必須能在標題中找到根據，不要自行補充或推測公司意圖；"
                                        "標題沒提到的公司就不要寫。")},
         {"role": "user", "content": prompt},
     ], max_tokens=800)
