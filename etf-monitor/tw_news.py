@@ -27,6 +27,51 @@ WINDOW_HOURS = 30
 
 CNYES_CATS = {"tw_stock": "鉅亨網・台股", "headline": "鉅亨網・頭條", "tw_macro": "鉅亨網・總經", "wd_stock": "鉅亨網・國際"}
 YAHOO_RSS = "https://tw.stock.yahoo.com/rss?category=tw-market"
+# 只列標題與連結、不送進 LLM 的來源：
+#   經濟日報（udn）使用條款明文禁止用於 LLM／AI；工商時報、Yahoo 奇摩股市的 robots.txt 封鎖 AI 爬蟲（ClaudeBot、GPTBot 等）。
+#   這些標題只用詞典評分，也不放進 AI 解讀。鉅亨網與證交所 OpenAPI 沒有這類限制。
+EXTRA_RSS = {
+    "經濟日報・證券": "https://money.udn.com/rssfeed/news/1001/5590?ch=money",
+    "工商時報・證券": "https://www.ctee.com.tw/rss_web/livenews/stock",
+}
+NO_LLM_SOURCES = ("經濟日報", "工商時報", "Yahoo")
+TWSE_MATERIAL = "https://openapi.twse.com.tw/v1/opendata/t187ap04_L"   # 上市公司每日重大訊息（證交所 OpenAPI）
+# PTT、Dcard、Mobile01 由 Cloudflare 擋自動存取，不繞過；非凡沒有 RSS；股市爆料同學會為 App 為主、網頁是動態載入，暫不納入。
+
+# AI 供應鏈：龍頭與瓶頸環節（可依需要增減）。鴻海等系統組裝不列入（使用者指定：不看鴻海）。
+AI_CHAIN = {
+    "2330": ("台積電", ["台積電", "台積"], "晶圓代工・CoWoS", True),
+    "3711": ("日月光投控", ["日月光"], "封測", False),
+    "2449": ("京元電子", ["京元電"], "AI 晶片測試", True),
+    "3131": ("弘塑", ["弘塑"], "CoWoS 設備", True),
+    "3583": ("辛耘", ["辛耘"], "CoWoS 設備", True),
+    "6187": ("萬潤", ["萬潤"], "CoWoS 設備", True),
+    "6640": ("均華", ["均華"], "CoWoS 設備", True),
+    "6223": ("旺矽", ["旺矽"], "探針卡", True),
+    "6515": ("穎崴", ["穎崴"], "測試座", True),
+    "3661": ("世芯-KY", ["世芯"], "ASIC", False),
+    "3443": ("創意", ["創意電子", "創意("], "ASIC", False),
+    "2454": ("聯發科", ["聯發科"], "ASIC・IC 設計", False),
+    "5274": ("信驊", ["信驊"], "BMC 龍頭", False),
+    "3037": ("欣興", ["欣興"], "ABF 載板", True),
+    "8046": ("南電", ["南電"], "ABF 載板", True),
+    "3189": ("景碩", ["景碩"], "ABF 載板", True),
+    "2383": ("台光電", ["台光電"], "高階 CCL", True),
+    "6274": ("台燿", ["台燿"], "高階 CCL", True),
+    "2368": ("金像電", ["金像電"], "伺服器 PCB", False),
+    "3017": ("奇鋐", ["奇鋐"], "散熱", True),
+    "3324": ("雙鴻", ["雙鴻"], "散熱", True),
+    "2308": ("台達電", ["台達電"], "電源", True),
+    "2301": ("光寶科", ["光寶"], "電源", False),
+    "3533": ("嘉澤", ["嘉澤"], "連接器", False),
+    "3665": ("貿聯-KY", ["貿聯"], "高速線材", False),
+    "3450": ("聯鈞", ["聯鈞"], "光通訊・CPO", True),
+    "3363": ("上詮", ["上詮"], "光通訊・CPO", True),
+    "4979": ("華星光", ["華星光"], "光通訊・CPO", True),
+    "2345": ("智邦", ["智邦"], "交換器", False),
+    "2059": ("川湖", ["川湖"], "滑軌", False),
+}
+EXCLUDE_CODES = {"2317"}   # 鴻海：不列入熱門個股與 AI 解讀
 
 # Yahoo 的分類偶爾混入社會／娛樂新聞，標題至少要有一個財經詞才收
 FINANCE_HINT = re.compile(
@@ -111,10 +156,58 @@ def fetch_yahoo() -> list[dict]:
     return out
 
 
-def fetch_all(now: datetime | None = None, cnyes=fetch_cnyes, yahoo=fetch_yahoo) -> tuple[list[dict], list[str]]:
+def fetch_rss(name: str, url: str) -> list[dict]:
+    import feedparser
+    r = requests.get(url, headers=UA, timeout=20)
+    r.raise_for_status()
+    out = []
+    for e in feedparser.parse(r.content).entries:
+        title = (e.get("title") or "").strip()
+        if not title:
+            continue
+        pub = None
+        if e.get("published_parsed"):
+            pub = datetime.fromtimestamp(time.mktime(e.published_parsed), timezone.utc).astimezone(TZ_TW)
+        out.append({"title": title, "summary": "", "url": e.get("link", ""), "source": name, "published": pub, "stocks": []})
+    return out
+
+
+def fetch_extra() -> list[dict]:
+    out = []
+    for name, url in EXTRA_RSS.items():
+        out += fetch_rss(name, url)
+    return out
+
+
+def fetch_twse_material() -> list[dict]:
+    """證交所上市公司重大訊息（官方），只留 AI 供應鏈公司。"""
+    r = requests.get(TWSE_MATERIAL, headers=UA, timeout=30)
+    r.raise_for_status()
+    out = []
+    for x in r.json():
+        code = str(x.get("公司代號", "")).strip()
+        if code not in AI_CHAIN:
+            continue
+        subj = re.sub(r"\s+", " ", str(x.get("主旨 ") or x.get("主旨") or "")).strip()
+        d, t = str(x.get("發言日期", "")), str(x.get("發言時間", "")).zfill(6)
+        pub = None
+        if len(d) == 7:
+            try:
+                pub = datetime(int(d[:3]) + 1911, int(d[3:5]), int(d[5:7]), int(t[:2]), int(t[2:4]), tzinfo=TZ_TW)
+            except ValueError:
+                pub = None
+        out.append({"title": f"{AI_CHAIN[code][0]}（{code}）重大訊息：{subj}", "summary": "",
+                    "url": "https://mops.twse.com.tw/mops/#/web/t05sr01_1", "source": "證交所重大訊息",
+                    "published": pub, "stocks": [code]})
+    return out
+
+
+def fetch_all(now: datetime | None = None, cnyes=fetch_cnyes, yahoo=fetch_yahoo, extra=fetch_extra,
+              twse=fetch_twse_material) -> tuple[list[dict], list[str]]:
     now = now or datetime.now(TZ_TW)
     items, errors, seen = [], [], set()
-    jobs = [(name, (lambda c=c: cnyes(c))) for c, name in CNYES_CATS.items()] + [("Yahoo奇摩股市", yahoo)]
+    jobs = ([(name, (lambda c=c: cnyes(c))) for c, name in CNYES_CATS.items()] + [("Yahoo奇摩股市", yahoo)]
+            + [("經濟日報／工商時報", extra), ("證交所重大訊息", twse)])
     for name, fn in jobs:
         try:
             for it in fn():
@@ -124,6 +217,7 @@ def fetch_all(now: datetime | None = None, cnyes=fetch_cnyes, yahoo=fetch_yahoo)
                 if it["published"] and now - it["published"] > timedelta(hours=WINDOW_HOURS):
                     continue
                 seen.add(key)
+                it["llm_ok"] = not it["source"].startswith(NO_LLM_SOURCES)
                 items.append(it)
         except Exception as e:  # noqa: BLE001 — 單一來源失敗不影響其他
             errors.append(f"{name}: {type(e).__name__}: {e}")
@@ -180,8 +274,12 @@ def llm_scores(titles: list[str]) -> list[float] | None:
 
 def score(items: list[dict], llm=llm_scores) -> str:
     """分批請 LLM 評分，每批失敗各自退回詞典。回傳多數標題使用的引擎。"""
-    for start in range(0, len(items), LLM_BATCH):
-        chunk = items[start:start + LLM_BATCH]
+    ok = [it for it in items if it.get("llm_ok", True)]
+    for it in items:
+        if not it.get("llm_ok", True):     # 來源不允許 AI 使用 → 只用詞典
+            it["score"], it["engine"] = lexicon_score(it["title"] + " " + it["summary"]), "lexicon"
+    for start in range(0, len(ok), LLM_BATCH):
+        chunk = ok[start:start + LLM_BATCH]
         scores = llm([it["title"] for it in chunk])
         for i, it in enumerate(chunk):
             if scores:
@@ -226,44 +324,81 @@ def hot_stocks(items: list[dict], names=stock_names) -> list[dict]:
         found |= {STOCK_NAMES[n] for n in STOCK_NAMES if n in it["title"]}
         found |= set(CODE_IN_TITLE.findall(it["title"]))
         c.update(found)
+    for code in EXCLUDE_CODES:
+        c.pop(code, None)
     top = c.most_common(12)
     if any(code not in code_name for code, _ in top):
         code_name = {**names(), **code_name}
     return [{"code": code, "name": code_name.get(code, ""), "count": n} for code, n in top]
 
 
-def brief(items: list[dict], topics: list[dict], stocks: list[dict]) -> str | None:
+def chain_hits(it: dict) -> set[str]:
+    found = {c for c in (it.get("stocks") or []) if c in AI_CHAIN}
+    for code, (_, aliases, _, _) in AI_CHAIN.items():
+        if any(a in it["title"] for a in aliases):
+            found.add(code)
+    return found
+
+
+def ai_chain(items: list[dict]) -> list[dict]:
+    """AI 供應鏈龍頭／瓶頸公司今天的新聞熱度（則數、平均情緒、前三則標題）。"""
+    rows = {}
+    for it in items:
+        for code in chain_hits(it):
+            rows.setdefault(code, []).append(it)
+    out = []
+    for code, its in rows.items():
+        name, _, role, bottleneck = AI_CHAIN[code]
+        avg = sum(x["score"] for x in its) / len(its)
+        top = sorted(its, key=lambda x: abs(x["score"]), reverse=True)[:3]
+        out.append({"code": code, "name": name, "role": role, "bottleneck": bottleneck, "count": len(its), "avgScore": round(avg, 3),
+                    "sentiment": "偏多" if avg > 0.05 else "偏空" if avg < -0.05 else "中性",
+                    "headlines": [{"title": x["title"], "url": x["url"], "source": x["source"], "score": x["score"]} for x in top]})
+    return sorted(out, key=lambda r: (-r["count"], -abs(r["avgScore"])))
+
+
+def brief(items: list[dict], topics: list[dict], stocks: list[dict], chain: list[dict] | None = None) -> str | None:
     try:
         from fingpt_bridge import _openai_chat, fingpt_mode
     except Exception:  # noqa: BLE001
         return None
-    if fingpt_mode() not in ("openai", "openrouter") or not items:
+    ok = [it for it in items if it.get("llm_ok", True)]          # 只用允許 AI 使用的來源
+    if fingpt_mode() not in ("openai", "openrouter") or not ok:
         return None
-    top = sorted(items, key=lambda x: abs(x["score"]), reverse=True)[:20]
+    chain_items = [it for it in ok if chain_hits(it)]
+    other = [it for it in ok if not chain_hits(it) and not any(n in it["title"] for n in ("鴻海",))]
+    top = (sorted(chain_items, key=lambda x: abs(x["score"]), reverse=True)[:18]
+           + sorted(other, key=lambda x: abs(x["score"]), reverse=True)[:8])
+    chain_line = "；".join(f"{r['name']}（{r['role']}{'，瓶頸環節' if r['bottleneck'] else ''}）{r['count']} 則 {r['sentiment']}"
+                          for r in (chain or [])[:10]) or "今天沒有 AI 供應鏈公司的新聞"
     prompt = (
-        "根據以下今日台股新聞標題，用繁體中文寫給台股投資人的簡報：\n"
-        "## 今日台股主軸（3 點內）\n## 風險\n## 機會\n## 觀察重點（一句，不要喊單）\n\n"
-        "主題統計：" + "；".join(f"{t['name']} {t['count']} 則 {t['sentiment']}" for t in topics[:6]) + "\n"
-        "最常被提到：" + "、".join(f"{s['name'] or s['code']}" for s in stocks[:8]) + "\n\n"
+        "根據以下今日台股新聞標題，用繁體中文寫給台股投資人的簡報，重點放在 AI 供應鏈的龍頭與瓶頸環節：\n"
+        "## 今日台股主軸（大盤與資金面，2 點內）\n"
+        "## AI 供應鏈：龍頭與瓶頸（只談有新聞的公司，點名公司與環節，例如 CoWoS、先進封裝、測試、ABF 載板、高階 CCL、散熱、電源、光通訊／CPO）\n"
+        "## 風險\n## 觀察重點（一句，不要喊單）\n\n"
+        "AI 供應鏈新聞熱度：" + chain_line + "\n"
+        "主題統計：" + "；".join(f"{t['name']} {t['count']} 則 {t['sentiment']}" for t in topics[:6]) + "\n\n"
         "標題：\n- " + "\n- ".join(f"{t['title']}（{t['score']:+.2f}）" for t in top)
     )
     return _openai_chat([
-        {"role": "system", "content": "你是台股市場分析師，寫精簡、具體、不誇張的繁體中文簡報，不給買賣建議。"},
+        {"role": "system", "content": ("你是台股 AI 供應鏈分析師，寫精簡、具體、不誇張的繁體中文簡報，不給買賣建議。"
+                                       "不要討論鴻海與一般系統組裝廠；聚焦供應鏈龍頭與產能瓶頸環節。標題裡沒有的事不要寫。")},
         {"role": "user", "content": prompt},
-    ], max_tokens=700)
+    ], max_tokens=800)
 
 
 # ---------------------------------------------------------------- 主流程
 def build(now: datetime | None = None, cnyes=fetch_cnyes, yahoo=fetch_yahoo, llm=llm_scores, brief_fn=brief,
-          names=stock_names) -> dict:
+          names=stock_names, extra=fetch_extra, twse=fetch_twse_material) -> dict:
     now = now or datetime.now(TZ_TW)
-    items, errors = fetch_all(now, cnyes, yahoo)
+    items, errors = fetch_all(now, cnyes, yahoo, extra, twse)
     engine = score(items, llm)
     topics = classify(items)
     stocks = hot_stocks(items, names)
+    chain = ai_chain(items)
     text = None
     try:
-        text = brief_fn(items, topics, stocks)
+        text = brief_fn(items, topics, stocks, chain)
     except Exception as e:  # noqa: BLE001
         errors.append(f"brief: {e}")
     return {
@@ -274,6 +409,8 @@ def build(now: datetime | None = None, cnyes=fetch_cnyes, yahoo=fetch_yahoo, llm
         "sourceCounts": dict(Counter(it["source"] for it in items).most_common()),
         "topTopics": topics,
         "hotStocks": stocks,
+        "aiChain": chain,
+        "noLlmSources": sorted({it["source"] for it in items if not it.get("llm_ok", True)}),
         "brief": text,
         "errors": errors,
         "headlines": sorted([
