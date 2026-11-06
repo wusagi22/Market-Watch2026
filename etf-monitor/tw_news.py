@@ -72,6 +72,9 @@ AI_CHAIN = {
     "2059": ("川湖", ["川湖"], "滑軌", False),
 }
 EXCLUDE_CODES = {"2317"}   # 鴻海：不列入熱門個股與 AI 解讀
+# 例行公告（財報、自結營收、董事會／股東會、取得或處分設備、背書保證、資金貸與…）：只列出、不評情緒、不進 AI 解讀
+ROUTINE_FILING = re.compile(r"財務報告|財報|自結|營收|董事會|股東會|股東常會|取得.{0,12}設備|處分.{0,12}設備|取得.{0,10}使用權|背書|資金貸與|"
+                            r"除權|除息|配息|股利|發言人|代理|異動|更正|補充|說明會|法說|澄清|媒體報導")
 
 # Yahoo 的分類偶爾混入社會／娛樂新聞，標題至少要有一個財經詞才收
 FINANCE_HINT = re.compile(
@@ -198,7 +201,7 @@ def fetch_twse_material() -> list[dict]:
                 pub = None
         out.append({"title": f"{AI_CHAIN[code][0]}（{code}）重大訊息：{subj}", "summary": "",
                     "url": "https://mops.twse.com.tw/mops/#/web/t05sr01_1", "source": "證交所重大訊息",
-                    "published": pub, "stocks": [code]})
+                    "published": pub, "stocks": [code], "routine": bool(ROUTINE_FILING.search(subj))})
     return out
 
 
@@ -274,10 +277,12 @@ def llm_scores(titles: list[str]) -> list[float] | None:
 
 def score(items: list[dict], llm=llm_scores) -> str:
     """分批請 LLM 評分，每批失敗各自退回詞典。回傳多數標題使用的引擎。"""
-    ok = [it for it in items if it.get("llm_ok", True)]
     for it in items:
-        if not it.get("llm_ok", True):     # 來源不允許 AI 使用 → 只用詞典
+        if it.get("routine"):              # 例行公告不評多空
+            it["score"], it["engine"] = 0.0, "filing"
+        elif not it.get("llm_ok", True):     # 來源不允許 AI 使用 → 只用詞典
             it["score"], it["engine"] = lexicon_score(it["title"] + " " + it["summary"]), "lexicon"
+    ok = [it for it in items if it.get("llm_ok", True) and not it.get("routine")]
     for start in range(0, len(ok), LLM_BATCH):
         chunk = ok[start:start + LLM_BATCH]
         scores = llm([it["title"] for it in chunk])
@@ -347,14 +352,17 @@ def ai_chain(items: list[dict]) -> list[dict]:
         for code in chain_hits(it):
             rows.setdefault(code, []).append(it)
     out = []
-    for code, its in rows.items():
+    for code, all_its in rows.items():
         name, _, role, bottleneck = AI_CHAIN[code]
-        avg = sum(x["score"] for x in its) / len(its)
-        top = sorted(its, key=lambda x: abs(x["score"]), reverse=True)[:3]
-        out.append({"code": code, "name": name, "role": role, "bottleneck": bottleneck, "count": len(its), "avgScore": round(avg, 3),
+        its = [x for x in all_its if not x.get("routine")]
+        filings = [x for x in all_its if x.get("routine")]
+        avg = sum(x["score"] for x in its) / len(its) if its else 0.0
+        top = (sorted(its, key=lambda x: abs(x["score"]), reverse=True) + filings)[:3]
+        out.append({"code": code, "name": name, "role": role, "bottleneck": bottleneck, "count": len(its), "filings": len(filings),
+                    "avgScore": round(avg, 3),
                     "sentiment": "偏多" if avg > 0.05 else "偏空" if avg < -0.05 else "中性",
                     "headlines": [{"title": x["title"], "url": x["url"], "source": x["source"], "score": x["score"]} for x in top]})
-    return sorted(out, key=lambda r: (-r["count"], -abs(r["avgScore"])))
+    return sorted(out, key=lambda r: (-r["count"], -r["filings"], -abs(r["avgScore"])))
 
 
 def brief(items: list[dict], topics: list[dict], stocks: list[dict], chain: list[dict] | None = None) -> str | None:
@@ -362,19 +370,19 @@ def brief(items: list[dict], topics: list[dict], stocks: list[dict], chain: list
         from fingpt_bridge import _openai_chat, fingpt_mode
     except Exception:  # noqa: BLE001
         return None
-    ok = [it for it in items if it.get("llm_ok", True)]          # 只用允許 AI 使用的來源
+    ok = [it for it in items if it.get("llm_ok", True) and not it.get("routine")]   # 只用允許 AI 使用的來源，排除例行公告
     if fingpt_mode() not in ("openai", "openrouter") or not ok:
         return None
     chain_items = [it for it in ok if chain_hits(it)]
     other = [it for it in ok if not chain_hits(it) and not any(n in it["title"] for n in ("鴻海",))]
     top = (sorted(chain_items, key=lambda x: abs(x["score"]), reverse=True)[:18]
            + sorted(other, key=lambda x: abs(x["score"]), reverse=True)[:8])
-    chain_line = "；".join(f"{r['name']}（{r['role']}{'，瓶頸環節' if r['bottleneck'] else ''}）{r['count']} 則 {r['sentiment']}"
-                          for r in (chain or [])[:10]) or "今天沒有 AI 供應鏈公司的新聞"
+    chain_line = "；".join(f"{r['name']}（{r['role']}）{r['count']} 則 {r['sentiment']}"
+                          for r in (chain or []) if r["count"])[:600] or "今天沒有 AI 供應鏈公司的新聞"
     prompt = (
         "根據以下今日台股新聞標題，用繁體中文寫給台股投資人的簡報，重點放在 AI 供應鏈的龍頭與瓶頸環節：\n"
         "## 今日台股主軸（大盤與資金面，2 點內）\n"
-        "## AI 供應鏈：龍頭與瓶頸（只談有新聞的公司，點名公司與環節，例如 CoWoS、先進封裝、測試、ABF 載板、高階 CCL、散熱、電源、光通訊／CPO）\n"
+        "## AI 供應鏈：龍頭與瓶頸（只談標題裡有新聞的公司；括號內是該公司所在環節，只是背景，不是新聞內容）\n"
         "## 風險\n## 觀察重點（一句，不要喊單）\n\n"
         "AI 供應鏈新聞熱度：" + chain_line + "\n"
         "主題統計：" + "；".join(f"{t['name']} {t['count']} 則 {t['sentiment']}" for t in topics[:6]) + "\n\n"
@@ -382,7 +390,9 @@ def brief(items: list[dict], topics: list[dict], stocks: list[dict], chain: list
     )
     return _openai_chat([
         {"role": "system", "content": ("你是台股 AI 供應鏈分析師，寫精簡、具體、不誇張的繁體中文簡報，不給買賣建議。"
-                                       "不要討論鴻海與一般系統組裝廠；聚焦供應鏈龍頭與產能瓶頸環節。標題裡沒有的事不要寫。")},
+                                       "不要討論鴻海與一般系統組裝廠；聚焦 AI 供應鏈龍頭與瓶頸環節的公司。"
+                                       "每一句都必須能在標題中找到根據：不要自行補充產能是否吃緊、技術狀況或公司意圖；"
+                                       "標題沒提到的公司就不要寫。")},
         {"role": "user", "content": prompt},
     ], max_tokens=800)
 
