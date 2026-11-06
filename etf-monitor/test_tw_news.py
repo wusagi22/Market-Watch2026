@@ -114,6 +114,21 @@ def test_twse_material_parse(monkeypatch=None):
     assert out[0]["published"].strftime("%Y-%m-%d %H:%M") == "2026-11-05 06:53"
 
 
+def test_routine_filings_not_scored_or_briefed():
+    def twse():
+        return [dict(item("貿聯-KY（3665）重大訊息：公告本公司115年10月份自結合併營收", source="證交所重大訊息", stocks=["3665"]), routine=True),
+                dict(item("穎崴（6515）重大訊息：澄清媒體報導", source="證交所重大訊息", stocks=["6515"]), routine=True)]
+    sent = []
+    tw = tn.build(NOW, cnyes=fake_cnyes, yahoo=lambda: [], llm=lambda t: (sent.extend(t), [0.6] * len(t))[1],
+                  brief_fn=lambda *a: None, names=lambda: {}, extra=lambda: [], twse=twse)
+    assert not any("重大訊息" in t for t in sent)
+    by = {r["code"]: r for r in tw["aiChain"]}
+    assert by["3665"]["count"] == 0 and by["3665"]["filings"] == 1 and by["3665"]["avgScore"] == 0
+    assert all(h["score"] == 0 for h in tw["headlines"] if "重大訊息" in h["title"])
+    assert tn.ROUTINE_FILING.search("公告本公司董事會通過115年第三季合併財務報告")
+    assert not tn.ROUTINE_FILING.search("公告本公司與客戶簽訂重大供貨合約")
+
+
 if __name__ == "__main__":
     for k, f in list(globals().items()):
         if k.startswith("test_"):

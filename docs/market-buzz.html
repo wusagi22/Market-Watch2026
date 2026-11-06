@@ -200,7 +200,7 @@
 
       <section id="chain-section" hidden>
         <h2>AI 供應鏈：龍頭與瓶頸</h2>
-        <p class="lede">今天新聞提到的 AI 供應鏈公司（不含鴻海等系統組裝）。標「瓶頸」的是產能吃緊的環節：CoWoS、測試、ABF 載板、高階 CCL、散熱、電源、光通訊。</p>
+        <p class="lede">今天新聞提到的 AI 供應鏈公司（不含鴻海等系統組裝）。「瓶頸」是這份清單對環節的分類（CoWoS、測試、ABF 載板、高階 CCL、散熱、電源、光通訊），不代表今天的新聞說它缺貨。例行公告（財報、自結營收、董事會、取得設備等）只列出、不評多空。</p>
         <div class="panel"><div id="chain"></div></div>
       </section>
 
@@ -402,7 +402,7 @@
           $("chain").innerHTML = v.aiChain.map((r) => `<div style="padding:10px 0;border-bottom:1px solid var(--line, #e5e7eb)">
             <div style="display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline"><b>${esc(r.name)} ${esc(r.code)}</b>
               <span style="font-size:.8rem;color:#64748b">${esc(r.role)}</span>${r.bottleneck ? `<span style="font-size:.72rem;padding:1px 7px;border-radius:999px;background:#fff7ed;color:#c2410c">瓶頸</span>` : ""}
-              <span style="margin-left:auto;font-size:.8rem;color:${COLOR[cls(r.avgScore)]}">${r.count} 則｜${esc(r.sentiment)} ${r.avgScore.toFixed(2)}</span></div>
+              <span style="margin-left:auto;font-size:.8rem;color:${COLOR[cls(r.avgScore)]}">${r.count ? `${r.count} 則新聞｜${esc(r.sentiment)} ${r.avgScore.toFixed(2)}` : "無新聞"}${r.filings ? `<span style="color:#94a3b8">｜例行公告 ${r.filings}</span>` : ""}</span></div>
             <ul style="margin:4px 0 0;padding-left:18px;font-size:.85rem;line-height:1.6">${r.headlines.map((h) => `<li><a href="${esc(h.url)}" target="_blank" rel="noopener noreferrer">${esc(h.title)}</a> <span style="color:#94a3b8;font-size:.75rem">${esc(h.source)}</span></li>`).join("")}</ul></div>`).join("");
         } else { cs.hidden = true; }
 
