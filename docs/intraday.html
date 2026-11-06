@@ -142,7 +142,7 @@
           ? `<ul class="events">${m.events.map((e) => `<li><time>${esc(e.time)}</time><span class="tone ${e.tone}">${e.tone === "bull" ? "多" : e.tone === "bear" ? "空" : "留意"}</span><span>${esc(e.text)}</span></li>`).join("")}</ul>`
           : '<p class="empty">當日沒有 MACD 交叉、VWAP 或開盤區間的突破／跌破。</p>';
         return `<section class="card"><div class="card-body">
-          <div class="card-head"><h3>${esc(sid)} ${esc(d.name || "")}｜收盤動能</h3><span class="meta">${esc(m.date)} 最後一根 ${esc(m.time)}–13:30</span></div>
+          <div class="card-head"><h3>${esc(sid)} ${esc(d.name || "")}｜收盤動能</h3><span class="meta">${esc(m.date)} ${m.time === "13:15" ? `最後一根 ${esc(m.time)}–13:30` : `盤中，最後一根 ${esc(m.time)} 起（尚未收盤）`}</span></div>
           <div class="hero">
             <span class="px">${plain(m.close, 2)}</span>
             <span class="tone ${m.tone}" style="font-size:.95rem;padding:4px 12px">${esc(m.state)}</span>
@@ -171,13 +171,14 @@
       function edgeCard(e) {
         if (!e || !e.open) return "";
         const o = e.open, c = e.close, st = e.stats || {};
+        const md = `${e.date.slice(5, 7)}/${e.date.slice(8, 10)}`;   // 開收盤 K 只用已收完的交易日，可能和上方收盤動能不是同一天
         const rv = (x) => (typeof x === "number" ? `${x.toFixed(1)} 倍` : "—");
         const box = (title, x, nums) => `<div class="edge"><h4>${esc(title)} <span class="tone ${x.tone}">${esc(x.label)}</span></h4>
           <div class="nums">${nums}</div><ul>${x.reads.map((r) => `<li>${esc(r)}</li>`).join("")}</ul></div>`;
-        const on = box("開盤 15 分 K（09:00–09:15）", o,
+        const on = box(`開盤 15 分 K（${md} 09:00–09:15）`, o,
           `<span>跳空 <b class="${cls(o.gap_pct)}">${num(o.gap_pct, 2, "%")}</b></span><span>K 棒 <b class="${cls(o.chg_pct)}">${num(o.chg_pct, 2, "%")}</b></span>
            <span>量 <b>${plain(o.vol)} 張</b></span><span>相對量 <b>${rv(o.rvol)}</b></span>`);
-        const cn = box("收盤 15 分 K（13:15–13:30）", c,
+        const cn = box(`收盤 15 分 K（${md} 13:15–13:30）`, c,
           `<span>K 棒 <b class="${cls(c.chg_pct)}">${num(c.chg_pct, 2, "%")}</b></span><span>量 <b>${plain(c.vol)} 張</b></span>
            <span>相對量 <b>${rv(c.rvol)}</b></span><span>收在全日 <b>${plain((c.day_pos ?? 0) * 100)}%</b></span>`);
         const g = (st.next_gap_after_close) || {}, rd = (st.rest_of_day_after_open) || {};
