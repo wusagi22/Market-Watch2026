@@ -28,13 +28,14 @@ WINDOW_HOURS = 30
 CNYES_CATS = {"tw_stock": "鉅亨網・台股", "headline": "鉅亨網・頭條", "tw_macro": "鉅亨網・總經", "wd_stock": "鉅亨網・國際"}
 YAHOO_RSS = "https://tw.stock.yahoo.com/rss?category=tw-market"
 # 只列標題與連結、不送進 LLM 的來源：
-#   經濟日報（udn）使用條款明文禁止用於 LLM／AI；工商時報、Yahoo 奇摩股市的 robots.txt 封鎖 AI 爬蟲（ClaudeBot、GPTBot 等）。
+#   經濟日報（udn）使用條款明文禁止用於 LLM／AI；工商時報的 robots.txt 封鎖 AI 爬蟲（ClaudeBot、GPTBot 等）。
 #   這些標題只用詞典評分，也不放進 AI 解讀。鉅亨網與證交所 OpenAPI 沒有這類限制。
+#   Yahoo 奇摩股市的 robots.txt 也封鎖 AI 爬蟲，但使用者指定照舊送 LLM（2026-11-06）。
 EXTRA_RSS = {
     "經濟日報・證券": "https://money.udn.com/rssfeed/news/1001/5590?ch=money",
     "工商時報・證券": "https://www.ctee.com.tw/rss_web/livenews/stock",
 }
-NO_LLM_SOURCES = ("經濟日報", "工商時報", "Yahoo")
+NO_LLM_SOURCES = ("經濟日報", "工商時報")
 TWSE_MATERIAL = "https://openapi.twse.com.tw/v1/opendata/t187ap04_L"   # 上市公司每日重大訊息（證交所 OpenAPI）
 # PTT、Dcard、Mobile01 由 Cloudflare 擋自動存取，不繞過；非凡沒有 RSS；股市爆料同學會為 App 為主、網頁是動態載入，暫不納入。
 
