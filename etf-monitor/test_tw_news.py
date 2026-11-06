@@ -88,9 +88,10 @@ def test_restricted_sources_never_sent_to_llm_and_ai_chain():
     def brief_fn(items, topics, stocks, chain):
         captured["chain"] = chain; return "ok"
     tw = tn.build(NOW, cnyes=fake_cnyes, yahoo=fake_yahoo, llm=llm, brief_fn=brief_fn, names=lambda: {}, extra=extra, twse=twse)
-    assert not any("欣興" in t or "鴻海" in t or "國巨" in t for t in sent)     # 經濟日報、工商時報、Yahoo 不送 LLM
+    assert not any("欣興" in t or "鴻海" in t for t in sent)                    # 經濟日報、工商時報不送 LLM
+    assert any("國巨" in t for t in sent)                                        # Yahoo 照舊送 LLM
     assert any("重大訊息" in t for t in sent)                                    # 證交所可以
-    assert set(tw["noLlmSources"]) == {"經濟日報・證券", "工商時報・證券", "Yahoo奇摩股市"}
+    assert set(tw["noLlmSources"]) == {"經濟日報・證券", "工商時報・證券"}
     by = {r["code"]: r for r in tw["aiChain"]}
     assert "3037" in by and by["3037"]["bottleneck"] and by["3037"]["role"] == "ABF 載板"
     assert "2330" in by and by["2330"]["count"] >= 2
