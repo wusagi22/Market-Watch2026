@@ -134,6 +134,10 @@
         const comps = m.components.map((c) => `<div class="comp"><div class="k"><span>${esc(c.name)}</span>
           <span class="tone ${scoreTone(c.score)}">${c.score > 0 ? "+1 多" : c.score < 0 ? "−1 空" : "0"}</span></div>
           <div class="v">${esc(c.detail)}</div></div>`).join("");
+        const y = m.year_line;
+        const yl = y ? `<div class="comp"><div class="k"><span>年線（日線 240 日均線）</span><span class="tone neutral">參考</span></div>
+          <div class="v">年線 ${plain(y.ma240, 1)}，收盤${y.gap_pct >= 0 ? "高於" : "低於"}年線 <b class="${cls(y.gap_pct)}">${num(y.gap_pct, 2, "%")}</b>${y.slope ? `，年線${y.slope}（20 日 ${num(y.chg_20d_pct, 2, "%")}）` : ""}<br>
+          <span style="color:var(--muted);font-size:.8rem">明日扣抵 ${plain(y.deduct, 1)}（${esc(y.deduct_date.slice(5))}）：收盤${m.close >= y.deduct ? "高於扣抵值，年線續升" : "低於扣抵值，年線下滑"}</span></div></div>` : "";
         const ev = m.events.length
           ? `<ul class="events">${m.events.map((e) => `<li><time>${esc(e.time)}</time><span class="tone ${e.tone}">${e.tone === "bull" ? "多" : e.tone === "bear" ? "空" : "留意"}</span><span>${esc(e.text)}</span></li>`).join("")}</ul>`
           : '<p class="empty">當日沒有 MACD 交叉、VWAP 或開盤區間的突破／跌破。</p>';
@@ -145,7 +149,7 @@
             ${gauge(m.score)}<span class="meta">分數 ${num(m.score)}／±5</span>
             ${m.rvol_note ? `<span class="meta">最後一根 ${esc(m.rvol_note)}</span>` : ""}
           </div>
-          <div class="comps">${comps}</div>
+          <div class="comps">${comps}${yl}</div>
           <div class="card-head" style="margin:16px 0 0"><h3 style="font-size:.92rem">當日轉折（${esc(m.date)}）</h3></div>
           ${ev}
         </div></section>`;
