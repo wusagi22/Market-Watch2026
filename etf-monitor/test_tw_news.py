@@ -26,7 +26,8 @@ def fake_yahoo():
 
 
 def test_build_with_lexicon():
-    tw = tn.build(NOW, cnyes=fake_cnyes, yahoo=fake_yahoo, llm=lambda t: None, brief_fn=lambda *a: None, names=lambda: {})
+    tw = tn.build(NOW, cnyes=fake_cnyes, yahoo=fake_yahoo, llm=lambda t: None, brief_fn=lambda *a: None, names=lambda: {},
+                  extra=lambda: [], twse=lambda: [])
     titles = [h["title"] for h in tw["headlines"]]
     assert len(titles) == 3, titles                       # 去重 + 排除 30 小時前的舊聞
     assert tw["sentimentEngine"] == "lexicon"
@@ -43,7 +44,8 @@ def test_build_with_lexicon():
 def test_llm_scores_used_and_source_failure_isolated():
     def boom():
         raise RuntimeError("down")
-    tw = tn.build(NOW, cnyes=fake_cnyes, yahoo=boom, llm=lambda t: [0.5] * len(t), brief_fn=lambda *a: "## 今日台股主軸", names=lambda: {})
+    tw = tn.build(NOW, cnyes=fake_cnyes, yahoo=boom, llm=lambda t: [0.5] * len(t), brief_fn=lambda *a: "## 今日台股主軸", names=lambda: {},
+                  extra=lambda: [], twse=lambda: [])
     assert tw["sentimentEngine"] == "llm" and all(h["score"] == 0.5 for h in tw["headlines"])
     assert len(tw["errors"]) == 1 and tw["brief"]
 
@@ -72,6 +74,44 @@ def test_lexicon_examples():
     assert tn.lexicon_score("台股大漲創新高") > 0.5
     assert tn.lexicon_score("台股重挫 跌破月線") < -0.5
     assert abs(tn.lexicon_score("台積電法說會今天登場")) < 0.05
+
+
+def test_restricted_sources_never_sent_to_llm_and_ai_chain():
+    def extra():
+        return [item("欣興ABF載板滿載 漲停", source="經濟日報・證券"), item("鴻海營收創新高", source="工商時報・證券")]
+    def twse():
+        return [item("台積電（2330）重大訊息：董事會決議資本預算", source="證交所重大訊息", stocks=["2330"])]
+    sent = []
+    def llm(titles):
+        sent.extend(titles); return [0.4] * len(titles)
+    captured = {}
+    def brief_fn(items, topics, stocks, chain):
+        captured["chain"] = chain; return "ok"
+    tw = tn.build(NOW, cnyes=fake_cnyes, yahoo=fake_yahoo, llm=llm, brief_fn=brief_fn, names=lambda: {}, extra=extra, twse=twse)
+    assert not any("欣興" in t or "鴻海" in t or "國巨" in t for t in sent)     # 經濟日報、工商時報、Yahoo 不送 LLM
+    assert any("重大訊息" in t for t in sent)                                    # 證交所可以
+    assert set(tw["noLlmSources"]) == {"經濟日報・證券", "工商時報・證券", "Yahoo奇摩股市"}
+    by = {r["code"]: r for r in tw["aiChain"]}
+    assert "3037" in by and by["3037"]["bottleneck"] and by["3037"]["role"] == "ABF 載板"
+    assert "2330" in by and by["2330"]["count"] >= 2
+    assert "2317" not in {x["code"] for x in tw["hotStocks"]} and "2317" not in by    # 不看鴻海
+    assert captured["chain"] == tw["aiChain"]
+
+
+def test_twse_material_parse(monkeypatch=None):
+    class R:
+        def raise_for_status(self): pass
+        def json(self):
+            return [{"公司代號": "3711", "公司名稱": "日月光投控", "主旨 ": "代子公司公告\r\n取得設備", "發言日期": "1151105", "發言時間": "65311"},
+                    {"公司代號": "7827", "公司名稱": "漢康-KY創", "主旨 ": "新藥", "發言日期": "1151105", "發言時間": "65311"}]
+    orig = tn.requests.get
+    tn.requests.get = lambda *a, **k: R()
+    try:
+        out = tn.fetch_twse_material()
+    finally:
+        tn.requests.get = orig
+    assert len(out) == 1 and out[0]["stocks"] == ["3711"] and "代子公司公告 取得設備" in out[0]["title"]
+    assert out[0]["published"].strftime("%Y-%m-%d %H:%M") == "2026-11-05 06:53"
 
 
 if __name__ == "__main__":
