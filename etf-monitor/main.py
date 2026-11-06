@@ -101,7 +101,8 @@ def fetch_economic_calendar() -> list:
 
 def fetch_prices(symbol: str, days: int) -> pd.DataFrame:
     """透過 yfinance 抓取調整後收盤價與成交量"""
-    end   = datetime.date.today()
+    # yfinance 的 end 是不含當天（exclusive）；end 取明天，才能含進最新已收盤的那一天
+    end   = datetime.date.today() + datetime.timedelta(days=1)
     start = end - datetime.timedelta(days=days)
     ticker = yf.Ticker(symbol)
     df = ticker.history(start=str(start), end=str(end))
