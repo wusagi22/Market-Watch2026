@@ -198,6 +198,12 @@
         <div class="panel"><div class="brief" id="brief"></div><div class="engine" id="engine"></div></div>
       </section>
 
+      <section id="chain-section" hidden>
+        <h2>AI 供應鏈：龍頭與瓶頸</h2>
+        <p class="lede">今天新聞提到的 AI 供應鏈公司（不含鴻海等系統組裝）。標「瓶頸」的是產能吃緊的環節：CoWoS、測試、ABF 載板、高階 CCL、散熱、電源、光通訊。</p>
+        <div class="panel"><div id="chain"></div></div>
+      </section>
+
       <section>
         <h2>討論主題</h2>
         <p class="lede">點選主題可以只看該主題的新聞。</p>
@@ -324,7 +330,7 @@
       function view(m) {
         if (m === "tw") {
           const t = DATA.taiwan || {};
-          return { updatedAt: t.updatedAt, headlineCount: t.headlineCount, sourceCounts: t.sourceCounts || {}, headlines: t.headlines || [],
+          return { aiChain: t.aiChain || [], noLlm: t.noLlmSources || [], updatedAt: t.updatedAt, headlineCount: t.headlineCount, sourceCounts: t.sourceCounts || {}, headlines: t.headlines || [],
             topTopics: t.topTopics || [], brief: t.brief, briefEngine: "LLM", tickers: (t.hotStocks || []).map((x) => ({ label: x.name ? `${x.name} ${x.code}` : x.code, count: x.count })),
             engines: { [t.sentimentEngine || "lexicon"]: t.headlineCount || 0 }, moods: null };
         }
@@ -352,7 +358,7 @@
             mood(v.moods[1], true, "衡量加密貨幣市場，和美股是不同的指標。");
           requestAnimationFrame(() => document.querySelectorAll(".needle").forEach((n) => { n.style.left = `${n.dataset.left}%`; }));
         } else {
-          $("moods").innerHTML = `<div class="tw-note" style="grid-column:1/-1">台股沒有公認的恐慌貪婪指數，下方「情緒光譜」就是今天台股新聞的整體溫度。來源：鉅亨網、Yahoo 奇摩股市（財經M平方擋自動存取，無法納入）。</div>`;
+          $("moods").innerHTML = `<div class="tw-note" style="grid-column:1/-1">台股沒有公認的恐慌貪婪指數，下方「情緒光譜」就是今天台股新聞的整體溫度。來源：鉅亨網、Yahoo 奇摩股市、經濟日報、工商時報、證交所重大訊息。PTT、Dcard、Mobile01、財經M平方擋自動存取，無法納入。</div>`;
         }
 
         // 光譜
@@ -384,10 +390,21 @@
         // AI 解讀
         if (v.brief) {
           $("brief").innerHTML = renderBrief(v.brief);
-          $("engine").textContent = `由 ${v.briefEngine} 依今日標題生成，僅供參考，不是投資建議。`;
+          $("engine").textContent = `由 ${v.briefEngine} 依今日標題生成，僅供參考，不是投資建議。` + (market === "tw" && v.noLlm && v.noLlm.length ? `（${v.noLlm.join("、")} 不允許 AI 使用，只列在新聞清單、不納入解讀）` : "");
         } else {
           $("brief").innerHTML = `<p>${esc(v.briefHint || "今天沒有產生 AI 解讀。")}</p>`; $("engine").textContent = "";
         }
+
+        // AI 供應鏈（只有台股）
+        const cs = $("chain-section");
+        if (market === "tw" && v.aiChain && v.aiChain.length) {
+          cs.hidden = false;
+          $("chain").innerHTML = v.aiChain.map((r) => `<div style="padding:10px 0;border-bottom:1px solid var(--line, #e5e7eb)">
+            <div style="display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline"><b>${esc(r.name)} ${esc(r.code)}</b>
+              <span style="font-size:.8rem;color:#64748b">${esc(r.role)}</span>${r.bottleneck ? `<span style="font-size:.72rem;padding:1px 7px;border-radius:999px;background:#fff7ed;color:#c2410c">瓶頸</span>` : ""}
+              <span style="margin-left:auto;font-size:.8rem;color:${COLOR[cls(r.avgScore)]}">${r.count} 則｜${esc(r.sentiment)} ${r.avgScore.toFixed(2)}</span></div>
+            <ul style="margin:4px 0 0;padding-left:18px;font-size:.85rem;line-height:1.6">${r.headlines.map((h) => `<li><a href="${esc(h.url)}" target="_blank" rel="noopener noreferrer">${esc(h.title)}</a> <span style="color:#94a3b8;font-size:.75rem">${esc(h.source)}</span></li>`).join("")}</ul></div>`).join("");
+        } else { cs.hidden = true; }
 
         // 主題
         const maxC = Math.max(1, ...v.topTopics.map((t) => t.count));
