@@ -493,6 +493,20 @@ def test_overnight_gap_pre_open_and_settled():
     assert ta.overnight_gap(None, {"taiex": df}) == {}
 
 
+def test_momentum15_year_line():
+    flat = [[100, 100.5, 99.5, 100]] * 4
+    bars, daily5 = _m15_days(flat + [[100, 101, 102, 103, 104, 105]])
+    assert ta.momentum15(bars, daily5)["year_line"] is None          # 不足 240 日
+    idx = pd.bdate_range(end=daily5.index[-1], periods=300)
+    closes = np.linspace(50, 104, 300); closes[-1] = 105.0
+    daily = pd.DataFrame({"open": closes, "high": closes, "low": closes, "close": closes, "volume": 1e6}, index=idx)
+    y = ta.momentum15(bars, daily)["year_line"]
+    exp = closes[-240:].mean()
+    assert abs(y["ma240"] - round(exp, 2)) < 0.01 and y["slope"] == "上揚"
+    assert y["deduct"] == round(closes[-240], 2) and y["gap_pct"] > 0
+    assert abs(y["next_ma_if_flat"] - (exp + (105 - closes[-240]) / 240)) < 0.01
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

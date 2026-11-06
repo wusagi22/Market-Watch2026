@@ -2048,6 +2048,25 @@ def _rsi_series(close: pd.Series, n: int = 14) -> pd.Series:
     return (100 - 100 / (1 + rs)).fillna(100.0)
 
 
+def _year_line(daily: pd.DataFrame | None, day, close_now: float) -> dict | None:
+    """年線 ＝ 日線 240 日收盤均線（只當參考，不計入動能分數）。用到當天為止的日收盤。"""
+    if daily is None or daily.empty or "close" not in daily:
+        return None
+    c = daily["close"].astype(float)
+    c = c[c.index <= pd.Timestamp(day)].dropna()
+    if len(c) < 240:
+        return None
+    ma = float(c.iloc[-240:].mean())
+    ma_prev20 = float(c.iloc[-260:-20].mean()) if len(c) >= 260 else None
+    deduct = float(c.iloc[-240])                 # 明天會被移出 240 日的那一天收盤
+    px_ = float(close_now)
+    return {"ma240": round(ma, 2), "gap_pct": round((px_ / ma - 1) * 100, 2),
+            "slope": None if ma_prev20 is None else ("上揚" if ma >= ma_prev20 else "下彎"),
+            "chg_20d_pct": None if ma_prev20 is None else round((ma / ma_prev20 - 1) * 100, 2),
+            "deduct": round(deduct, 2), "deduct_date": c.index[-240].strftime("%Y-%m-%d"),
+            "next_ma_if_flat": round(ma + (px_ - deduct) / 240, 2)}
+
+
 def momentum15(bars5: pd.DataFrame, daily: pd.DataFrame | None = None) -> dict:
     if bars5 is None or bars5.empty:
         return {}
@@ -2169,6 +2188,7 @@ def momentum15(bars5: pd.DataFrame, daily: pd.DataFrame | None = None) -> dict:
         "source": "Yahoo Finance 5 分 K 合成 15 分 K（最後一根含 13:30 收盤集合競價）",
         "close": r(px), "score": total, "state": label, "tone": tone,
         "components": [{"key": k, "name": names[k], "score": v, "detail": detail[k]} for k, v in sc.items()],
+        "year_line": _year_line(daily, last_day, px),
         "rvol": r(rv_last), "rvol_note": None if pd.isna(rv_last) else
             ("放量" if rv_last >= 1.5 else "量縮" if rv_last <= 0.6 else "量能正常") + f"（同時段 10 日均量的 {rv_last:.1f} 倍）",
         "events": events, "days": days[::-1], "bars": series,
