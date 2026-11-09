@@ -31,6 +31,7 @@ import pandas as pd
 import requests
 
 import tw_analytics as ta
+from price_volume_analysis import analyze_price_volume
 
 API_URL = "https://api.finmindtrade.com/api/v4/data"
 TZ_TW = timezone(timedelta(hours=8))
@@ -270,6 +271,10 @@ def fmt(v, suffix=""):
 def to_markdown(report: dict) -> str:
     out = [f"## 台股半導體監控（{report['generated_at_tw'][:10]}）",
            f"資料基準日（各股最後收盤日最大值）：{report.get('data_as_of') or 'N/A'}；產生時間：{report['generated_at_tw']}（台北）", ""]
+    tpv = report.get("taiex_price_volume") or {}
+    if tpv:
+        out.append(f"加權指數價量四象限（{tpv['date']}，狀態摘要）：{tpv['detail']} — {tpv['interpretation']}（2026-11-09 驗證：無擇時價值）")
+        out.append("")
     for sid, d in report["stocks"].items():
         p, i, mg, rv = d.get("price", {}), d.get("institutional", {}), d.get("margin", {}), d.get("revenue", {})
         out.append(f"### {sid} {d['name']}")
@@ -277,6 +282,9 @@ def to_markdown(report: dict) -> str:
             out.append(f"_{d['profile'].get('industryType', '')}｜{d['profile']['description']}_")
         if p:
             out.append(f"- 收盤 {p['close']:,}（日 {fmt(p['chg_1d_pct'], '%')}｜5日 {fmt(p['chg_5d_pct'], '%')}｜20日 {fmt(p['chg_20d_pct'], '%')}）")
+        pv = d.get("price_volume") or {}
+        if pv:
+            out.append(f"- 價量四象限（{pv['date']}，狀態摘要）：{pv['detail']} — {pv['interpretation']}（2026-11-09 驗證：無擇時價值）")
         if i:
             L = i["latest"]
             out.append(f"- 法人（{i['date']}，張）：外資 {L['foreign']:+,}｜投信 {L['trust']:+,}｜自營 {L['dealer']:+,}｜合計 {L['total']:+,}")
@@ -324,13 +332,26 @@ def fetch_yahoo_close(symbol: str, period: str = "6y"):
 
 
 def fetch_yahoo_ohlc(symbol: str, period: str = "2y"):
-    """日線開盤／收盤（例如 ^TWII；實測與證交所加權指數開收盤一致）。"""
+    """日線開盤／收盤／成交量（例如 ^TWII；實測與證交所加權指數開收盤一致）。
+    volume 一併回傳，供加權指數價量四象限使用；overnight_gap 只取 open/close，不受影響。"""
     import yfinance as yf
     df = yf.download(symbol, period=period, progress=False, auto_adjust=False)
     if hasattr(df.columns, "levels"):
         df.columns = df.columns.get_level_values(0)
     df.index = df.index.tz_localize(None) if getattr(df.index, "tz", None) else df.index
-    return df.rename(columns=str.lower)[["open", "close"]].dropna()
+    return df.rename(columns=str.lower)[["open", "close", "volume"]].dropna()
+
+
+def price_volume(px: pd.DataFrame) -> dict:
+    """日 K 價量四象限（狀態摘要，非訊號）。直接呼叫 price_volume_analysis 模組，
+    邏輯不在此處重寫。px 為日線 DataFrame（小寫 close/volume 欄位、日期索引）。
+    資料不足（<20 根）或欄位不符時回 {}，前端不顯示。
+    驗證狀態（2026-11-09）：台積電 1,358 天、加權 1,357 天，無擇時價值。"""
+    res = analyze_price_volume(pd.DataFrame({"Close": px["close"], "Volume": px["volume"]}))
+    if res.get("status") != "ok":
+        return {}
+    res["date"] = str(px.index[-1].date())
+    return res
 
 
 def tsm_postmarket(symbol: str = "TSM") -> dict | None:
@@ -590,6 +611,7 @@ def run(stock_ids: list[str], token: str | None, today: date | None = None, fetc
         d["signals"] = signals(d["institutional"], d["margin"], d["revenue"])
 
         px = ta.price_frame(price_rows)
+        d["price_volume"] = safe(f"{sid}/price_volume", lambda: price_volume(px), {}) if not px.empty else {}
         d["kline"] = safe(f"{sid}/kline", lambda: ta.kline_sets(px), {}) if not px.empty else {}
         d["indicators"] = safe(f"{sid}/indicators", lambda: ta.indicators(px), {}) if not px.empty else {}
         d["chips"] = safe(f"{sid}/chips", lambda: ta.cost_distribution(px), {}) if not px.empty else {}
@@ -686,11 +708,14 @@ def run(stock_ids: list[str], token: str | None, today: date | None = None, fetc
             px2330 = px
     # 隔夜費半 → 開盤跳空（加權指數＋台積電）；只在正式執行時抓 Yahoo（測試注入假 yahoo 時略過）
     overnight = {}
+    taiex_price_volume = {}
     if yahoo is fetch_yahoo_close:
         sox_s = safe("overnight/sox", lambda: fetch_yahoo_close_filled("^SOX"), None)
         twii = safe("overnight/twii", lambda: fetch_yahoo_ohlc("^TWII"), None)
         frames = {"taiex": twii, "2330": px2330[["open", "close"]] if px2330 is not None else None}
         overnight = safe("overnight", lambda: ta.overnight_gap(sox_s, frames), {}) if sox_s is not None else {}
+        # 加權指數日 K 價量四象限（狀態摘要；^TWII 量為 Yahoo 指數成交量）
+        taiex_price_volume = safe("overnight/taiex_pv", lambda: price_volume(twii), {}) if twii is not None and not twii.empty else {}
     price_dates = [s.get("price", {}).get("date") for s in stocks.values() if s.get("price", {}).get("date")]
     return {
         "generated_at_tw": datetime.now(TZ_TW).isoformat(timespec="seconds"),
@@ -700,6 +725,7 @@ def run(stock_ids: list[str], token: str | None, today: date | None = None, fetc
         "stocks": stocks,
         "market": market,
         "overnight": overnight,
+        "taiex_price_volume": taiex_price_volume,
         "errors": errors,
     }
 
