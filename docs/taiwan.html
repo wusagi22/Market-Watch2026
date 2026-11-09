@@ -610,6 +610,21 @@
         </div></section>`;
       }
 
+      function priceVolumeCard(pv, title, srcNote) {
+        if (!pv || pv.status !== "ok") return "";
+        const toneLabel = TONE_LABEL[pv.tone] || (pv.tone === "warn" ? "留意" : pv.tone || "");
+        return `<section class="card"><div class="card-body">
+          <div class="card-head"><h3>📊 ${esc(title || "日 K 價量四象限")}</h3><span class="meta">${esc(pv.date || "")} · 狀態摘要</span></div>
+          <div class="tiles">
+            <div class="tile"><div class="k">象限 · 位置</div><div class="v" style="font-size:1rem">${esc(pv.detail || "")}</div>
+              <div class="s">當日 ${num(pv.priceChangePct, 2, "%")}｜量為 20 日均量 ${plain(pv.volumeVsAvg20, 2, " 倍")}</div></div>
+            <div class="tile"><div class="k">模組解讀</div><div class="v" style="font-size:.95rem"><span class="tone ${esc(pv.tone || "neutral")}">${esc(toneLabel)}</span></div>
+              <div class="s">${esc(pv.interpretation || "")}</div></div>
+          </div>
+          <p class="hint" style="margin:12px 0 0">價量四象限是當日收盤的狀態描述，不是交易訊號。2026-11-09 驗證（台積電 1,358 天、加權 1,357 天）：無擇時價值。${esc(pv.note || "")}${srcNote ? ` ${esc(srcNote)}` : ""}均量交叉：${esc(pv.volMaCross || "—")}｜連續高於 5 均量 ${pv.daysAboveVolMa5 ?? "—"} 天。</p>
+        </div></section>`;
+      }
+
       function fswCard(w) {
         if (!w || !w.tier) return "";
         const pre = w.mode === "pre_open";
@@ -1029,7 +1044,7 @@
       }
 
       function renderStock(sid, d) {
-        return `${heroCard(sid, d)}${fswCard(d.foreign_warning)}${quoteCard(d.quote)}${analysisCard(d.analysis)}${compareCard(d.compare)}${turnoverFutoptCard(d.turnover, d.futopt, d.structure)}${longSwingCard(d.long_swing)}${macdRsiCard(d.macd_rsi)}${klineCard(sid)}${intradayCard(sid, d.intraday)}
+        return `${heroCard(sid, d)}${fswCard(d.foreign_warning)}${quoteCard(d.quote)}${priceVolumeCard(d.price_volume)}${analysisCard(d.analysis)}${compareCard(d.compare)}${turnoverFutoptCard(d.turnover, d.futopt, d.structure)}${longSwingCard(d.long_swing)}${macdRsiCard(d.macd_rsi)}${klineCard(sid)}${intradayCard(sid, d.intraday)}
           <div class="grid2">${indicatorCard(d.indicators)}${chipsCard(d.chips)}</div>
           <div class="grid2">${flowsCard(sid, d.flows)}${instCard(d.institutional)}</div>
           <div class="grid2">${marginCard(d.margin)}${shortCard(d)}</div>
@@ -1173,7 +1188,7 @@
         const entries = Object.entries(report.stocks);
         $("page-meta").textContent = `追蹤 ${entries.length} 檔 · 更新 ${report.updatedAt || report.generated_at_tw || "—"}` +
           (report.errors && report.errors.length ? ` · ⚠️ ${report.errors.length} 個資料來源抓取失敗` : "");
-        $("stocks").innerHTML = overnightCard(report.overnight) + marketCard(report.market) + entries.map(([sid, d]) => renderStock(sid, d)).join("");
+        $("stocks").innerHTML = overnightCard(report.overnight) + priceVolumeCard(report.taiex_price_volume, "加權指數 · 日 K 價量四象限", "加權量為 Yahoo ^TWII 指數成交量。") + marketCard(report.market) + entries.map(([sid, d]) => renderStock(sid, d)).join("");
         entries.forEach(([sid, d]) => afterRender(sid, d));
       }
       main();
