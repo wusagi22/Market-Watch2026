@@ -32,6 +32,7 @@ import requests
 
 import tw_analytics as ta
 from price_volume_analysis import analyze_price_volume
+from tw_breadth import fetch_market_breadth
 
 API_URL = "https://api.finmindtrade.com/api/v4/data"
 TZ_TW = timezone(timedelta(hours=8))
@@ -274,6 +275,10 @@ def to_markdown(report: dict) -> str:
     tpv = report.get("taiex_price_volume") or {}
     if tpv:
         out.append(f"加權指數價量四象限（{tpv['date']}，狀態摘要）：{tpv['detail']} — {tpv['interpretation']}（2026-11-09 驗證：無擇時價值）")
+        out.append("")
+    mb = report.get("market_breadth") or {}
+    if mb:
+        out.append(f"大盤寬度（{mb['date']}，狀態摘要）：上漲 {mb['up']:,} 家／下跌 {mb['down']:,} 家，上漲占比 {mb['up_share']:.1%} — {mb['interpretation']}（2026-11-09 驗證：1,417 個交易日，無擇時價值）")
         out.append("")
     for sid, d in report["stocks"].items():
         p, i, mg, rv = d.get("price", {}), d.get("institutional", {}), d.get("margin", {}), d.get("revenue", {})
@@ -709,6 +714,7 @@ def run(stock_ids: list[str], token: str | None, today: date | None = None, fetc
     # 隔夜費半 → 開盤跳空（加權指數＋台積電）；只在正式執行時抓 Yahoo（測試注入假 yahoo 時略過）
     overnight = {}
     taiex_price_volume = {}
+    market_breadth = {}
     if yahoo is fetch_yahoo_close:
         sox_s = safe("overnight/sox", lambda: fetch_yahoo_close_filled("^SOX"), None)
         twii = safe("overnight/twii", lambda: fetch_yahoo_ohlc("^TWII"), None)
@@ -716,6 +722,8 @@ def run(stock_ids: list[str], token: str | None, today: date | None = None, fetc
         overnight = safe("overnight", lambda: ta.overnight_gap(sox_s, frames), {}) if sox_s is not None else {}
         # 加權指數日 K 價量四象限（狀態摘要；^TWII 量為 Yahoo 指數成交量）
         taiex_price_volume = safe("overnight/taiex_pv", lambda: price_volume(twii), {}) if twii is not None and not twii.empty else {}
+        # 大盤寬度（狀態摘要；TWSE MI_INDEX 官方，股票口徑）
+        market_breadth = safe("market_breadth", lambda: fetch_market_breadth(today), {})
     price_dates = [s.get("price", {}).get("date") for s in stocks.values() if s.get("price", {}).get("date")]
     return {
         "generated_at_tw": datetime.now(TZ_TW).isoformat(timespec="seconds"),
@@ -726,6 +734,7 @@ def run(stock_ids: list[str], token: str | None, today: date | None = None, fetc
         "market": market,
         "overnight": overnight,
         "taiex_price_volume": taiex_price_volume,
+        "market_breadth": market_breadth,
         "errors": errors,
     }
 
