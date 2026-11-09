@@ -625,6 +625,20 @@
         </div></section>`;
       }
 
+      function breadthCard(mb) {
+        if (!mb || mb.status !== "ok") return "";
+        return `<section class="card"><div class="card-body">
+          <div class="card-head"><h3>📈 大盤寬度 · 漲跌家數</h3><span class="meta">${esc(mb.date || "")} · 狀態摘要</span></div>
+          <div class="tiles">
+            <div class="tile"><div class="k">上漲家數占比</div><div class="v" style="font-size:1rem">${plain(mb.up_share * 100, 1, "%")}</div>
+              <div class="s">上漲 ${plain(mb.up, 0)} 家｜下跌 ${plain(mb.down, 0)} 家｜持平 ${plain(mb.flat, 0)} 家</div></div>
+            <div class="tile"><div class="k">解讀</div><div class="v" style="font-size:.95rem">${esc(mb.interpretation || "")}</div>
+              <div class="s">淨漲跌家數 ${num(mb.ad_diff, 0)}｜漲跌比 ${mb.ad_ratio ?? "—"}</div></div>
+          </div>
+          <p class="hint" style="margin:12px 0 0">漲跌家數是當日收盤的狀態描述，不是交易訊號。2026-11-09 驗證（1,417 個交易日）：無擇時價值。資料：證交所 MI_INDEX（股票口徑）。</p>
+        </div></section>`;
+      }
+
       function fswCard(w) {
         if (!w || !w.tier) return "";
         const pre = w.mode === "pre_open";
@@ -1188,7 +1202,7 @@
         const entries = Object.entries(report.stocks);
         $("page-meta").textContent = `追蹤 ${entries.length} 檔 · 更新 ${report.updatedAt || report.generated_at_tw || "—"}` +
           (report.errors && report.errors.length ? ` · ⚠️ ${report.errors.length} 個資料來源抓取失敗` : "");
-        $("stocks").innerHTML = overnightCard(report.overnight) + priceVolumeCard(report.taiex_price_volume, "加權指數 · 日 K 價量四象限", "加權量為 Yahoo ^TWII 指數成交量。") + marketCard(report.market) + entries.map(([sid, d]) => renderStock(sid, d)).join("");
+        $("stocks").innerHTML = overnightCard(report.overnight) + priceVolumeCard(report.taiex_price_volume, "加權指數 · 日 K 價量四象限", "加權量為 Yahoo ^TWII 指數成交量。") + breadthCard(report.market_breadth) + marketCard(report.market) + entries.map(([sid, d]) => renderStock(sid, d)).join("");
         entries.forEach(([sid, d]) => afterRender(sid, d));
       }
       main();
