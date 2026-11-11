@@ -1202,7 +1202,7 @@
         const entries = Object.entries(report.stocks);
         $("page-meta").textContent = `追蹤 ${entries.length} 檔 · 更新 ${report.updatedAt || report.generated_at_tw || "—"}` +
           (report.errors && report.errors.length ? ` · ⚠️ ${report.errors.length} 個資料來源抓取失敗` : "");
-        $("stocks").innerHTML = overnightCard(report.overnight) + priceVolumeCard(report.taiex_price_volume, "加權指數 · 日 K 價量四象限", "加權量為 Yahoo ^TWII 指數成交量。") + breadthCard(report.market_breadth) + marketCard(report.market) + entries.map(([sid, d]) => renderStock(sid, d)).join("");
+        $("stocks").innerHTML = overnightCard(report.overnight) + priceVolumeCard(report.taiex_price_volume, "加權指數 · 日 K 價量四象限", "加權量為證交所 FMTQIK 官方成交金額。") + breadthCard(report.market_breadth) + marketCard(report.market) + entries.map(([sid, d]) => renderStock(sid, d)).join("");
         entries.forEach(([sid, d]) => afterRender(sid, d));
       }
       main();
@@ -1222,3 +1222,4 @@
     </footer>
   </body>
 </html>
+
