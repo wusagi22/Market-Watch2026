@@ -338,7 +338,8 @@ def fetch_yahoo_close(symbol: str, period: str = "6y"):
 
 def fetch_yahoo_ohlc(symbol: str, period: str = "2y"):
     """日線開盤／收盤／成交量（例如 ^TWII；實測與證交所加權指數開收盤一致）。
-    volume 一併回傳，供加權指數價量四象限使用；overnight_gap 只取 open/close，不受影響。"""
+    volume 一併回傳；overnight_gap 只取 open/close，不受影響。
+    注意：加權四象限的量不再用此欄（改用 TWSE FMTQIK 成交金額，見 price_volume_taiex）。"""
     import yfinance as yf
     df = yf.download(symbol, period=period, progress=False, auto_adjust=False)
     if hasattr(df.columns, "levels"):
@@ -356,6 +357,55 @@ def price_volume(px: pd.DataFrame) -> dict:
     if res.get("status") != "ok":
         return {}
     res["date"] = str(px.index[-1].date())
+    return res
+
+
+def fetch_twse_fmtqik_turnover(months: int = 6) -> pd.DataFrame:
+    """證交所 FMTQIK 每日市場成交資訊：成交金額（大盤看金額，個股才看張數）。
+    回傳日期索引 DataFrame，欄位 turnover（元）／close（加權指數收盤）。
+    2026-11-11 改用：加權四象限的量原取 Yahoo ^TWII 日線 Volume，Yahoo 在當日
+    收盤數據寫入前先填 0，2026-11-10 管線 14:35 跑時量仍為 0，量比誤顯示 0.00 倍，
+    且 0 恆滿足量縮判定（< 均量×0.95），象限也被迫判成價漲量縮。"""
+    today = date.today()
+    frames = []
+    y, m = today.year, today.month
+    for _ in range(months):
+        url = ("https://www.twse.com.tw/exchangeReport/FMTQIK"
+               f"?response=json&date={y}{m:02d}01")
+        r = requests.get(url, timeout=30, headers={"User-Agent": "Mozilla/5.0"})
+        r.raise_for_status()
+        j = r.json()
+        if j.get("stat") != "OK":
+            raise RuntimeError(f"FMTQIK {y}-{m:02d}: stat={j.get('stat')}")
+        rows = []
+        for d in j.get("data") or []:
+            roc = d[0].split("/")
+            rows.append({
+                "date": pd.Timestamp(int(roc[0]) + 1911, int(roc[1]), int(roc[2])),
+                "turnover": float(d[2].replace(",", "")),
+                "close": float(d[4].replace(",", "")),
+            })
+        if rows:
+            frames.append(pd.DataFrame(rows).set_index("date"))
+        m -= 1
+        if m == 0:
+            m, y = 12, y - 1
+        time.sleep(0.5)
+    if not frames:
+        raise RuntimeError("FMTQIK: 無資料")
+    df = pd.concat(frames).sort_index()
+    return df[~df.index.duplicated(keep="last")]
+
+
+def price_volume_taiex(twii: pd.DataFrame) -> dict:
+    """加權指數日 K 價量四象限：收盤價取 Yahoo ^TWII（與證交所開收盤一致），
+    量取 TWSE FMTQIK 官方成交金額。兩序列按日期對齊取交集；若 FMTQIK 當日尚未
+    公布，卡片日期退為最近兩者皆有的交易日（卡片自帶日期，不會靜默落後）。"""
+    fmt = fetch_twse_fmtqik_turnover()
+    px = pd.DataFrame({"close": twii["close"], "volume": fmt["turnover"]}).dropna()
+    res = price_volume(px)
+    if res:
+        res["volume_source"] = "TWSE FMTQIK 成交金額"
     return res
 
 
@@ -720,8 +770,8 @@ def run(stock_ids: list[str], token: str | None, today: date | None = None, fetc
         twii = safe("overnight/twii", lambda: fetch_yahoo_ohlc("^TWII"), None)
         frames = {"taiex": twii, "2330": px2330[["open", "close"]] if px2330 is not None else None}
         overnight = safe("overnight", lambda: ta.overnight_gap(sox_s, frames), {}) if sox_s is not None else {}
-        # 加權指數日 K 價量四象限（狀態摘要；^TWII 量為 Yahoo 指數成交量）
-        taiex_price_volume = safe("overnight/taiex_pv", lambda: price_volume(twii), {}) if twii is not None and not twii.empty else {}
+        # 加權指數日 K 價量四象限（狀態摘要；量為 TWSE FMTQIK 官方成交金額）
+        taiex_price_volume = safe("overnight/taiex_pv", lambda: price_volume_taiex(twii), {}) if twii is not None and not twii.empty else {}
         # 大盤寬度（狀態摘要；TWSE MI_INDEX 官方，股票口徑）
         market_breadth = safe("market_breadth", lambda: fetch_market_breadth(today), {})
     price_dates = [s.get("price", {}).get("date") for s in stocks.values() if s.get("price", {}).get("date")]
@@ -777,3 +827,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+
