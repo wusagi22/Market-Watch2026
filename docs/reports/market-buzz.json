@@ -1,11 +1,11 @@
 {
   "version": 4,
-  "updatedAt": "2026-11-13 06:07:11",
-  "headlineCount": 67,
+  "updatedAt": "2026-11-13 07:02:59",
+  "headlineCount": 69,
   "fingpt": {
     "engine": "openrouter",
     "available": true,
-    "brief": "# 今日市場簡報\n\n## 市場主軸\n1. 整體市場情緒偏向恐懼，Fear & Greed 指數為 40。\n2. AI 和科技股持續承壓，特別是 NVDA 和 GOOGL。\n3. 財報季節帶來部分企業的正面消息，但整體市場反應仍然疲弱。\n\n## 風險\n- **市場風險**：隨著美國利率上升，投資者對未來經濟增長的擔憂加劇，可能影響股市表現。\n- **科技股風險**：AI 相關股票如 NVDA 面臨領導危機，可能影響市場信心。\n\n## 機會\n- **財報機會**：部分企業如 MSFT 和 AAPL 在財報中表現良好，可能吸引資金流入。\n- **市場調整機會**：若市場進一步回調，長期投資者可考慮進場。\n\n## 行動建議\n對於 VOO 和大盤投資人，建議密切關注財報結果，並評估市場情緒變化以調整策略。",
+    "brief": "# 今日市場簡報\n\n## 今日市場主軸\n1. 市場情緒偏向恐懼，Fear&Greed指數為40。\n2. AI及科技股持續承壓，特別是Nvidia的影響擴散至其他科技股。\n3. 財報季節中，部分企業表現仍顯示出增長潛力，提供一定支撐。\n\n## 風險／機會\n- **風險**: 利率上升預期加劇，可能影響市場流動性及企業獲利。\n- **機會**: 財報表現強勁的企業可能吸引資金流入，特別是在科技領域。\n\n## 行動建議\n對於VOO及大盤投資人，建議密切關注財報季的表現，並評估市場情緒變化。",
     "hint": null
   },
   "bigdata": {
@@ -17,17 +17,18 @@
   "gdelt": {
     "enabled": true,
     "timespan": "24h",
-    "headlines": 0
+    "headlines": 2
   },
   "sentimentEngines": {
-    "finbert": 67
+    "finbert": 69
   },
   "sourceCounts": {
     "CNBC Markets": 20,
     "Benzinga": 20,
     "MarketWatch": 10,
     "Investing.com": 10,
-    "Seeking Alpha": 7
+    "Seeking Alpha": 7,
+    "GDELT": 2
   },
   "fearGreed": {
     "value": 40,
@@ -50,15 +51,15 @@
     },
     {
       "name": "🤖 AI / 科技",
-      "count": 19,
+      "count": 20,
       "sentiment": "😟 偏空",
-      "avgScore": -0.068
+      "avgScore": -0.164
     },
     {
       "name": "🏦 財報 / 企業",
       "count": 14,
       "sentiment": "😊 偏多",
-      "avgScore": 0.246
+      "avgScore": 0.144
     },
     {
       "name": "📈 利率 / Fed",
@@ -67,28 +68,34 @@
       "avgScore": -0.389
     },
     {
+      "name": "🌍 地緣政治",
+      "count": 5,
+      "sentiment": "😟 偏空",
+      "avgScore": -0.52
+    },
+    {
       "name": "₿ 加密貨幣",
       "count": 4,
       "sentiment": "😟 偏空",
       "avgScore": -0.753
     },
     {
-      "name": "🌍 地緣政治",
-      "count": 3,
-      "sentiment": "😟 偏空",
-      "avgScore": -0.367
-    },
-    {
       "name": "⚡ 能源 / 大宗",
       "count": 1,
       "sentiment": "😟 偏空",
       "avgScore": -0.55
+    },
+    {
+      "name": "🏠 房地產",
+      "count": 1,
+      "sentiment": "😐 中性",
+      "avgScore": 0.003
     }
   ],
   "hotTickers": [
     {
       "symbol": "NVDA",
-      "count": 6
+      "count": 8
     },
     {
       "symbol": "GOOGL",
@@ -116,10 +123,6 @@
     },
     {
       "symbol": "AAPL",
-      "count": 1
-    },
-    {
-      "symbol": "SSNLF",
       "count": 1
     }
   ],
@@ -190,6 +193,19 @@
       ]
     },
     {
+      "title": "China AI stocks tumble as Nvidia fallout fuels fears of tighter U.S. chip curbs",
+      "titleZh": "中國人工智慧股票下跌，因Nvidia的影響引發對美國芯片限制加嚴的擔憂",
+      "source": "Investing.com",
+      "publisher": "",
+      "url": "https://www.investing.com/news/stock-market-news/china-ai-stocks-tumble-as-nvidia-fallout-fuels-fears-of-tighter-us-chip-curbs-5024205",
+      "score": -0.948,
+      "engine": "finbert",
+      "topics": [
+        "🤖 AI / 科技",
+        "🌍 地緣政治"
+      ]
+    },
+    {
       "title": "Why is Terumo stock sliding today?",
       "titleZh": "為什麼Terumo股票今天下滑？",
       "source": "Investing.com",
@@ -211,6 +227,18 @@
         "📊 股市整體",
         "🤖 AI / 科技",
         "📈 利率 / Fed"
+      ]
+    },
+    {
+      "title": "Spire boosts dividend by 4.8% to $0.865 a share",
+      "titleZh": "Spire將股息提高4.8%，至每股0.865美元",
+      "source": "Seeking Alpha",
+      "publisher": "",
+      "url": "https://seekingalpha.com/news/4672128-spire-boosts-dividend-by-48-to-0865-a-share?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
+      "score": 0.923,
+      "engine": "finbert",
+      "topics": [
+        "🏦 財報 / 企業"
       ]
     },
     {
@@ -240,6 +268,16 @@
       ]
     },
     {
+      "title": "Taiwan stocks higher at close of trade; Taiwan Weighted up 1.55%",
+      "titleZh": "台灣股市在交易結束時上漲；台灣加權指數上漲1.55%",
+      "source": "Investing.com",
+      "publisher": "",
+      "url": "https://www.investing.com/news/stock-market-news/taiwan-stocks-higher-at-close-of-trade-taiwan-weighted-up-155-5024189",
+      "score": 0.919,
+      "engine": "finbert",
+      "topics": []
+    },
+    {
       "title": "Wall Street Takes the Chainsaw to Nvidia Targets: One Bank Slashes $465 to $186",
       "titleZh": "華爾街對Nvidia目標進行大幅調整：一家銀行將目標從465美元下調至186美元",
       "source": "Benzinga",
@@ -250,30 +288,6 @@
       "topics": [
         "📊 股市整體",
         "🤖 AI / 科技"
-      ]
-    },
-    {
-      "title": "Northland Power GAAP EPS of $0.71, revenue of $564.64M beats by $173.59M; reaffirms FY2026 outlook",
-      "titleZh": "Northland Power GAAP每股收益為0.71美元，收入為5.6464億美元，超出預期1.7359億美元；重申2026財年展望",
-      "source": "Seeking Alpha",
-      "publisher": "",
-      "url": "https://seekingalpha.com/news/4672116-northland-power-gaap-eps-of-071-revenue-of-56464m-beats-by-17359m-reaffirms-fy2026-outlook?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
-      "score": 0.885,
-      "engine": "finbert",
-      "topics": [
-        "🏦 財報 / 企業"
-      ]
-    },
-    {
-      "title": "G Mining Ventures Non-GAAP EPS of $0.32, revenue of $172.73M misses by $11M; updates FY outlook",
-      "titleZh": "G Mining Ventures非GAAP每股收益為0.32美元，收入為1.7273億美元，低於預期1100萬美元；更新財年展望",
-      "source": "Seeking Alpha",
-      "publisher": "",
-      "url": "https://seekingalpha.com/news/4672118-g-mining-ventures-non-gaap-eps-of-032-revenue-of-17273m-misses-by-11m-updates-fy-outlook?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
-      "score": 0.846,
-      "engine": "finbert",
-      "topics": [
-        "🏦 財報 / 企業"
       ]
     },
     {
@@ -301,18 +315,6 @@
       ]
     },
     {
-      "title": "Knightscope outlines plan to convert approximately $27M in awards into revenue as K7 manufacturing begins for Q4 2026 deployments",
-      "titleZh": "Knightscope概述計劃，將約2700萬美元的獎勵轉換為收入，因為K7製造將於2026年第四季度開始部署",
-      "source": "Seeking Alpha",
-      "publisher": "",
-      "url": "https://seekingalpha.com/news/4672119-knightscope-outlines-plan-to-convert-approximately-27m-in-awards-into-revenue-as-k7?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
-      "score": 0.704,
-      "engine": "finbert",
-      "topics": [
-        "🏦 財報 / 企業"
-      ]
-    },
-    {
       "title": "Jindal Power signs $470 mln loan for Botswana power project - report",
       "titleZh": "Jindal Power簽署4.7億美元的博茨瓦納電力項目貸款 - 報導",
       "source": "Investing.com",
@@ -321,6 +323,19 @@
       "score": 0.649,
       "engine": "finbert",
       "topics": []
+    },
+    {
+      "title": "China’s access to some Nvidia chips in doubt as curbs gain traction in US Congress",
+      "titleZh": "隨著限制在美國國會獲得支持，中國對某些Nvidia芯片的獲取變得不確定",
+      "source": "Investing.com",
+      "publisher": "",
+      "url": "https://www.investing.com/news/stock-market-news/speaker-johnson-says-congress-developing-consensus-on-limiting-chip-exports-to-china-5022288",
+      "score": -0.551,
+      "engine": "finbert",
+      "topics": [
+        "🤖 AI / 科技",
+        "🌍 地緣政治"
+      ]
     },
     {
       "title": "‘The thought of living to 100 terrifies me’: Is Social Security a giant Ponzi scheme?",
@@ -714,6 +729,16 @@
       ]
     },
     {
+      "title": "Lineage expects cash runway into Q2 2028 while adding HUNT1 Phase Ib/IIa Huntington’s program",
+      "titleZh": "Lineage預計現金流可持續到2028年第二季度，同時新增HUNT1 I期/II期亨廷頓病計劃",
+      "source": "Seeking Alpha",
+      "publisher": "",
+      "url": "https://seekingalpha.com/news/4672127-lineage-expects-cash-runway-into-q2-2028-while-adding-hunt1-phase-ib-iia-huntington-s-program?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
+      "score": 0.371,
+      "engine": "finbert",
+      "topics": []
+    },
+    {
       "title": "Microsoft says still attempting to fix major outage hitting Teams, Outlook",
       "titleZh": "微軟表示仍在努力修復影響Teams和Outlook的重大故障",
       "source": "Investing.com",
@@ -726,46 +751,22 @@
       ]
     },
     {
-      "title": "Samsung in talks to acquire data center cooling maker Modine - report",
-      "titleZh": "三星正在洽談收購數據中心冷卻製造商Modine - 報導",
-      "source": "Seeking Alpha",
-      "publisher": "",
-      "url": "https://seekingalpha.com/news/4672104-samsung-in-talks-to-acquire-data-center-cooling-maker-modine---report?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
-      "score": 0.244,
-      "engine": "finbert",
-      "topics": [
-        "🤖 AI / 科技"
-      ]
-    },
-    {
-      "title": "Singapore says US offered limited help in its probe of AI chip deals",
-      "titleZh": "新加坡表示美國在其對AI晶片交易的調查中提供了有限的幫助",
-      "source": "Investing.com",
-      "publisher": "",
-      "url": "https://www.investing.com/news/stock-market-news/singapore-says-us-offered-limited-help-in-its-probe-of-ai-chip-deals-5024032",
-      "score": 0.166,
-      "engine": "finbert",
-      "topics": [
-        "🤖 AI / 科技"
-      ]
-    },
-    {
-      "title": "Why is Samsonite stock surging today?",
-      "titleZh": "為什麼Samsonite股票今天飆升？",
-      "source": "Investing.com",
-      "publisher": "",
-      "url": "https://www.investing.com/news/stock-market-news/why-is-samsonite-stock-surging-today-93CH-5024039",
-      "score": -0.098,
-      "engine": "finbert",
-      "topics": []
-    },
-    {
       "title": "Why is Amada stock surging today?",
       "titleZh": "為什麼Amada股票今天飆升？",
       "source": "Investing.com",
       "publisher": "",
       "url": "https://www.investing.com/news/stock-market-news/why-is-amada-stock-surging-today-93CH-5024066",
       "score": -0.097,
+      "engine": "finbert",
+      "topics": []
+    },
+    {
+      "title": "Snail outlines three additional ASA DLCs planned for 2027 while advancing Noiz digital warehouse",
+      "titleZh": "Snail概述計劃於2027年推出的三個額外ASA DLC，同時推進Noiz數位倉庫",
+      "source": "Seeking Alpha",
+      "publisher": "",
+      "url": "https://seekingalpha.com/news/4672131-snail-outlines-three-additional-asa-dlcs-planned-for-2027-while-advancing-noiz-digital?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
+      "score": 0.084,
       "engine": "finbert",
       "topics": []
     },
@@ -780,49 +781,51 @@
       "topics": []
     },
     {
-      "title": "Telecom Argentina reports Q3 results",
-      "titleZh": "阿根廷電信報告第三季度業績",
-      "source": "Seeking Alpha",
-      "publisher": "",
-      "url": "https://seekingalpha.com/news/4672114-telecom-argentina-reports-q3-results?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
-      "score": -0.046,
-      "engine": "finbert",
-      "topics": [
-        "🏦 財報 / 企業"
-      ]
-    },
-    {
-      "title": "Keurig Dr Pepper prices 57.97M common share offering at $34.50",
-      "titleZh": "Keurig Dr Pepper以34.50美元的價格定價5797萬股普通股發行",
-      "source": "Seeking Alpha",
-      "publisher": "",
-      "url": "https://seekingalpha.com/news/4672107-keurig-dr-pepper-prices-5797m-common-share-offering-at-3450?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
-      "score": 0.016,
-      "engine": "finbert",
-      "topics": []
-    },
-    {
-      "title": "Companhia Paranaense de Energia - COPEL reports Q3 results",
-      "titleZh": "巴拉那能源公司 - COPEL報告第三季度業績",
-      "source": "Seeking Alpha",
-      "publisher": "",
-      "url": "https://seekingalpha.com/news/4672117-companhia-paranaense-de-energia---copel-reports-q3-results?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
-      "score": -0.011,
-      "engine": "finbert",
-      "topics": [
-        "🏦 財報 / 企業"
-      ]
-    },
-    {
-      "title": "Asia stocks steady as chipmakers rebound after Nvidia leadership shock",
-      "titleZh": "亞洲股市穩定，晶片製造商在Nvidia領導震盪後反彈",
-      "source": "Investing.com",
-      "publisher": "",
-      "url": "https://www.investing.com/news/stock-market-news/asia-stocks-steady-as-chipmakers-rebound-after-nvidia-leadership-shock-5024055",
-      "score": -0.01,
+      "title": "Who could replace the departed Jensen Huang as Nvidia CEO ?",
+      "titleZh": "誰能取代離職的Jensen Huang成為Nvidia的CEO？",
+      "source": "GDELT",
+      "publisher": "theguardian.com",
+      "url": "https://www.theguardian.com/technology/2026/nov/12/jensen-huang-nvidia-ceo-replacement",
+      "score": -0.051,
       "engine": "finbert",
       "topics": [
         "🤖 AI / 科技"
+      ]
+    },
+    {
+      "title": "The rise of  housefishing  - when does using AI go from enhancing to misleading ?",
+      "titleZh": "房屋釣魚的興起 - 使用人工智慧何時從增強變為誤導？",
+      "source": "GDELT",
+      "publisher": "bbc.co.uk",
+      "url": "https://www.bbc.co.uk/news/articles/cm62y0wrnz9zo",
+      "score": -0.037,
+      "engine": "finbert",
+      "topics": [
+        "🤖 AI / 科技"
+      ]
+    },
+    {
+      "title": "KeyCorp declares $0.205 dividend",
+      "titleZh": "KeyCorp宣佈每股派息0.205美元",
+      "source": "Seeking Alpha",
+      "publisher": "",
+      "url": "https://seekingalpha.com/news/4672126-keycorp-declares-0205-dividend?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
+      "score": 0.022,
+      "engine": "finbert",
+      "topics": [
+        "🏦 財報 / 企業"
+      ]
+    },
+    {
+      "title": "KeyCorp Deposit Shs Repr Non-Cum Perp Pfd Registered Shs Series E declares $0.3828 dividend",
+      "titleZh": "KeyCorp存款股份代表非累積永久優先股註冊股份E系列宣佈每股派息0.3828美元",
+      "source": "Seeking Alpha",
+      "publisher": "",
+      "url": "https://seekingalpha.com/news/4672125-keycorp-deposit-shs-repr-non-cum-perp-pfd-registered-shs-series-e-declares-03828-dividend?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
+      "score": 0.007,
+      "engine": "finbert",
+      "topics": [
+        "🏦 財報 / 企業"
       ]
     },
     {
@@ -832,6 +835,31 @@
       "publisher": "",
       "url": "https://www.investing.com/news/stock-market-news/vvardis-prices-ipo-at-18-per-share-on-nyse-under-ticker-vvvv-432SI-5024151",
       "score": 0.005,
+      "engine": "finbert",
+      "topics": [
+        "🏦 財報 / 企業"
+      ]
+    },
+    {
+      "title": "Federal Agricultural Mortgage declares $1.60 dividend",
+      "titleZh": "聯邦農業抵押貸款公司宣佈每股派息1.60美元",
+      "source": "Seeking Alpha",
+      "publisher": "",
+      "url": "https://seekingalpha.com/news/4672130-federal-agricultural-mortgage-declares-160-dividend?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
+      "score": 0.003,
+      "engine": "finbert",
+      "topics": [
+        "🏦 財報 / 企業",
+        "🏠 房地產"
+      ]
+    },
+    {
+      "title": "State Street Corporation DEP SHS PFD G declares $0.3381 dividend",
+      "titleZh": "State Street Corporation DEP SHS PFD G宣佈每股派息0.3381美元",
+      "source": "Seeking Alpha",
+      "publisher": "",
+      "url": "https://seekingalpha.com/news/4672129-state-street-corporation-dep-shs-pfd-g-declares-03381-dividend?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
+      "score": 0.003,
       "engine": "finbert",
       "topics": [
         "🏦 財報 / 企業"
@@ -915,95 +943,95 @@
     }
   ],
   "taiwan": {
-    "updatedAt": "2026-11-13 14:06:41",
-    "headlineCount": 164,
-    "sentimentEngine": "lexicon",
+    "updatedAt": "2026-11-13 15:02:29",
+    "headlineCount": 157,
+    "sentimentEngine": "llm",
     "engineCounts": {
-      "llm": 67,
-      "lexicon": 85,
+      "llm": 113,
+      "lexicon": 32,
       "filing": 12
     },
     "sourceCounts": {
-      "Yahoo奇摩股市": 48,
+      "Yahoo奇摩股市": 47,
       "鉅亨網・台股": 30,
       "鉅亨網・頭條": 21,
-      "經濟日報・證券": 20,
+      "經濟日報・證券": 17,
       "證交所重大訊息": 16,
       "工商時報・證券": 15,
-      "鉅亨網・國際": 13,
+      "鉅亨網・國際": 10,
       "鉅亨網・總經": 1
     },
     "topTopics": [
       {
         "name": "🤖 半導體 / AI",
-        "count": 66,
-        "avgScore": 0.37,
+        "count": 64,
+        "avgScore": 0.154,
         "sentiment": "😊 偏多"
       },
       {
         "name": "📊 大盤 / 指數",
-        "count": 54,
-        "avgScore": 0.502,
+        "count": 55,
+        "avgScore": 0.527,
         "sentiment": "😊 偏多"
       },
       {
         "name": "🏦 營收 / 財報",
-        "count": 34,
-        "avgScore": 0.198,
+        "count": 33,
+        "avgScore": 0.212,
         "sentiment": "😊 偏多"
       },
       {
         "name": "💰 法人 / 資金",
-        "count": 13,
-        "avgScore": 0.059,
-        "sentiment": "😊 偏多"
+        "count": 17,
+        "avgScore": -0.011,
+        "sentiment": "😐 中性"
+      },
+      {
+        "name": "🌍 地緣 / 政策",
+        "count": 8,
+        "avgScore": -0.212,
+        "sentiment": "😟 偏空"
       },
       {
         "name": "📈 利率 / 匯率",
         "count": 7,
-        "avgScore": 0.183,
+        "avgScore": 0.226,
         "sentiment": "😊 偏多"
       },
       {
-        "name": "🌍 地緣 / 政策",
-        "count": 6,
-        "avgScore": 0.0,
-        "sentiment": "😐 中性"
+        "name": "🚢 航運 / 傳產",
+        "count": 3,
+        "avgScore": -0.321,
+        "sentiment": "😟 偏空"
       },
       {
         "name": "⚡ 能源 / 原物料",
         "count": 2,
-        "avgScore": -0.432,
-        "sentiment": "😟 偏空"
-      },
-      {
-        "name": "🚢 航運 / 傳產",
-        "count": 2,
-        "avgScore": -0.432,
+        "avgScore": -0.482,
         "sentiment": "😟 偏空"
       },
       {
         "name": "🏠 房地產 / 金融",
         "count": 1,
-        "avgScore": 0.0,
-        "sentiment": "😐 中性"
+        "avgScore": 0.4,
+        "sentiment": "😊 偏多"
       }
     ],
     "hotStocks": [
       {
         "code": "2454",
         "name": "聯發科",
-        "count": 22
+        "count": 14
       },
       {
         "code": "2330",
         "name": "台積電",
-        "count": 15
+        "count": 11
       },
       {
         "code": "3443",
         "name": "創意",
-        "count": 13
+        "count": 10
       },
       {
         "code": "3711",
@@ -1013,7 +1041,7 @@
       {
         "code": "3661",
         "name": "世芯",
-        "count": 8
+        "count": 6
       },
       {
         "code": "2345",
@@ -1026,28 +1054,28 @@
         "count": 4
       },
       {
+        "code": "2382",
+        "name": "廣達",
+        "count": 3
+      },
+      {
         "code": "3450",
         "name": "聯鈞",
         "count": 3
       },
       {
-        "code": "6689",
-        "name": "伊雲谷",
-        "count": 2
-      },
-      {
-        "code": "7765",
-        "name": "中華資安",
-        "count": 2
-      },
-      {
-        "code": "2382",
-        "name": "廣達",
-        "count": 2
-      },
-      {
         "code": "3105",
         "name": "穩懋",
+        "count": 2
+      },
+      {
+        "code": "2615",
+        "name": "萬海",
+        "count": 2
+      },
+      {
+        "code": "3231",
+        "name": "緯創",
         "count": 2
       }
     ],
@@ -1057,26 +1085,26 @@
         "name": "聯發科",
         "role": "ASIC・IC 設計",
         "bottleneck": false,
-        "count": 22,
+        "count": 14,
         "filings": 0,
-        "avgScore": 0.794,
+        "avgScore": 0.634,
         "sentiment": "偏多",
         "headlines": [
           {
-            "title": "台股重返44K　台積電漲45元、聯發科漲停",
-            "url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E9%87%8D%E8%BF%9444k-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E6%BC%B245%E5%85%83-%E8%81%AF%E7%99%BC%E7%A7%91%E6%BC%B2%E5%81%9C-023347558.html",
+            "title": "台股收盤／聯發科、創意領軍強彈！台股上漲583點　資安股勁揚穩盤",
+            "url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E6%94%B6%E7%9B%A4-%E8%81%AF%E7%99%BC%E7%A7%91-%E5%89%B5%E6%84%8F%E9%A0%98%E8%BB%8D%E5%BC%B7%E5%BD%88-%E5%8F%B0%E8%82%A1%E4%B8%8A%E6%BC%B2583%E9%BB%9E-%E8%B3%87%E5%AE%89%E8%82%A1%E5%8B%81%E6%8F%9A%E7%A9%A9%E7%9B%A4-054800780.html",
             "source": "Yahoo奇摩股市",
             "score": 1.0
           },
           {
-            "title": "輝達摔跤、ASIC股「撿到槍」 聯發科開盤一字鎖漲停、這檔有望攻9,000元關卡",
-            "url": "https://tw.news.yahoo.com/%E8%BC%9D%E9%81%94%E6%91%94%E8%B7%A4-asic%E8%82%A1-%E6%92%BF%E5%88%B0%E6%A7%8D-%E8%81%AF%E7%99%BC%E7%A7%91%E9%96%8B%E7%9B%A4-%E5%AD%97%E9%8E%96%E6%BC%B2%E5%81%9C-021300386.html",
+            "title": "「後黃仁勳時代」引爆ASIC行情！聯發科開盤秒鎖漲停　創意、世芯-KY也跟著亮燈",
+            "url": "https://tw.stock.yahoo.com/news/%E5%BE%8C%E9%BB%83%E4%BB%81%E5%8B%B3%E6%99%82%E4%BB%A3-%E5%BC%95%E7%88%86asic%E8%A1%8C%E6%83%85-%E8%81%AF%E7%99%BC%E7%A7%91%E9%96%8B%E7%9B%A4%E7%A7%92%E9%8E%96%E6%BC%B2%E5%81%9C-%E5%89%B5%E6%84%8F-%E4%B8%96%E8%8A%AF-051000367.html",
             "source": "Yahoo奇摩股市",
             "score": 1.0
           },
           {
-            "title": "台股開盤》不甩黃仁勳請辭 早盤狂飆逾千點 聯發科亮燈漲停",
-            "url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E9%96%8B%E7%9B%A4-%E4%B8%8D%E7%94%A9%E9%BB%83%E4%BB%81%E5%8B%B3%E8%AB%8B%E8%BE%AD-%E6%97%A9%E7%9B%A4%E7%8B%82%E9%A3%86%E9%80%BE%E5%8D%83%E9%BB%9E-%E8%81%AF%E7%99%BC%E7%A7%91%E4%BA%AE%E7%87%88%E6%BC%B2%E5%81%9C-015613474.html",
+            "title": "ASIC自研晶片趨勢升溫，聯發科領軍攻漲停成台股新指標",
+            "url": "https://tw.stock.yahoo.com/news/asic%E8%87%AA%E7%A0%94%E6%99%B6%E7%89%87%E8%B6%A8%E5%8B%A2%E5%8D%87%E6%BA%AB-%E8%81%AF%E7%99%BC%E7%A7%91%E9%A0%98%E8%BB%8D%E6%94%BB%E6%BC%B2%E5%81%9C%E6%88%90%E5%8F%B0%E8%82%A1%E6%96%B0%E6%8C%87%E6%A8%99-034000300.html",
             "source": "Yahoo奇摩股市",
             "score": 1.0
           }
@@ -1087,58 +1115,28 @@
         "name": "台積電",
         "role": "晶圓代工・CoWoS",
         "bottleneck": true,
-        "count": 15,
+        "count": 11,
         "filings": 0,
-        "avgScore": 0.457,
+        "avgScore": 0.436,
         "sentiment": "偏多",
         "headlines": [
           {
-            "title": "台股重返44K　台積電漲45元、聯發科漲停",
-            "url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E9%87%8D%E8%BF%9444k-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E6%BC%B245%E5%85%83-%E8%81%AF%E7%99%BC%E7%A7%91%E6%BC%B2%E5%81%9C-023347558.html",
+            "title": "台股不甩輝達風波！終場漲583點收43675點　台積電小漲10元、ASIC三雄掀漲停攻勢",
+            "url": "https://tw.news.yahoo.com/%E9%BB%83%E5%A4%A9%E9%B5%9D-%E5%88%A9%E7%A9%BA%E5%87%BA%E7%9B%A1-%E5%8F%B0%E8%82%A1%E9%96%8B%E9%AB%98%E6%BC%B2%E9%80%BE%E5%8D%83%E9%BB%9E-%E8%A1%9D%E7%A0%B444k%E5%A4%A7%E9%97%9C-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E6%BC%B245%E5%85%83%E8%87%B32385%E5%85%83-011649489.html",
             "source": "Yahoo奇摩股市",
             "score": 1.0
           },
           {
-            "title": "後黃仁勳時代ASIC大爆發？AI晶片戰局誰輸誰贏　台積電都是最大贏家",
-            "url": "https://tw.news.yahoo.com/%E5%BE%8C%E9%BB%83%E4%BB%81%E5%8B%B3%E6%99%82%E4%BB%A3asic%E5%A4%A7%E7%88%86%E7%99%BC-ai%E6%99%B6%E7%89%87%E6%88%B0%E5%B1%80%E8%AA%B0%E8%BC%B8%E8%AA%B0%E8%B4%8F-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E9%83%BD%E6%98%AF%E6%9C%80%E5%A4%A7%E8%B4%8F%E5%AE%B6-022600957.html",
+            "title": "黃仁勳突請辭！台積電不跌反漲衝2390元　3檔AI晶片股同步亮燈",
+            "url": "https://tw.stock.yahoo.com/news/%E9%BB%83%E4%BB%81%E5%8B%B3%E7%AA%81%E8%AB%8B%E8%BE%AD-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E4%B8%8D%E8%B7%8C%E5%8F%8D%E6%BC%B2%E8%A1%9D2390%E5%85%83-3%E6%AA%94ai%E6%99%B6%E7%89%87%E8%82%A1%E5%90%8C%E6%AD%A5%E4%BA%AE%E7%87%88-042500731.html",
             "source": "Yahoo奇摩股市",
             "score": 1.0
           },
           {
-            "title": "未能守住44K！台股收漲583點　台積電漲10元",
-            "url": "https://tw.news.yahoo.com/%E6%9C%AA%E8%83%BD%E5%AE%88%E4%BD%8F44k-%E5%8F%B0%E8%82%A1%E6%94%B6%E6%BC%B2583%E9%BB%9E-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E6%BC%B210%E5%85%83-055339905.html",
+            "title": "無懼黃仁勳請辭利空！台股開高收紅漲583點　台積電漲10元、聯發科大漲7.01%重返4000元",
+            "url": "https://tw.stock.yahoo.com/news/%E7%84%A1%E6%87%BC%E9%BB%83%E4%BB%81%E5%8B%B3%E8%AB%8B%E8%BE%AD%E5%88%A9%E7%A9%BA-%E5%8F%B0%E8%82%A1%E9%96%8B%E9%AB%98%E6%94%B6%E7%B4%85%E6%BC%B2583%E9%BB%9E-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E6%BC%B210%E5%85%83-%E8%81%AF%E7%99%BC%E7%A7%91%E5%A4%A7%E6%BC%B27-01-055000031.html",
             "source": "Yahoo奇摩股市",
-            "score": 0.922
-          }
-        ]
-      },
-      {
-        "code": "3661",
-        "name": "世芯-KY",
-        "role": "ASIC",
-        "bottleneck": false,
-        "count": 8,
-        "filings": 0,
-        "avgScore": 0.709,
-        "sentiment": "偏多",
-        "headlines": [
-          {
-            "title": "輝達換帥變局／黃仁勳下台誰受惠？台股ASIC三雄亮燈漲停　創意、世芯-KY、聯發科強攻",
-            "url": "https://tw.news.yahoo.com/%E8%BC%9D%E9%81%94%E6%8F%9B%E5%B8%A5%E8%AE%8A%E5%B1%80-%E9%BB%83%E4%BB%81%E5%8B%B3%E4%B8%8B%E5%8F%B0%E8%AA%B0%E5%8F%97%E6%83%A0-%E5%8F%B0%E8%82%A1asic%E4%B8%89%E9%9B%84%E4%BA%AE%E7%87%88%E6%BC%B2%E5%81%9C-%E5%89%B5%E6%84%8F-%E4%B8%96%E8%8A%AF-015200987.html",
-            "source": "Yahoo奇摩股市",
-            "score": 1.0
-          },
-          {
-            "title": "黃仁勳請辭！聯發科、創意、世芯-KY齊亮燈漲停　達人：成長利益恐轉向IC設計",
-            "url": "https://tw.stock.yahoo.com/news/%E9%BB%83%E4%BB%81%E5%8B%B3%E8%AB%8B%E8%BE%AD-%E8%81%AF%E7%99%BC%E7%A7%91-%E5%89%B5%E6%84%8F-%E4%B8%96%E8%8A%AF-ky%E9%BD%8A%E4%BA%AE%E7%87%88%E6%BC%B2%E5%81%9C-054000494.html",
-            "source": "Yahoo奇摩股市",
-            "score": 0.984
-          },
-          {
-            "title": "「後黃仁勳時代」引爆ASIC行情！聯發科開盤秒鎖漲停　創意、世芯-KY也跟著亮燈",
-            "url": "https://tw.stock.yahoo.com/news/%E5%BE%8C%E9%BB%83%E4%BB%81%E5%8B%B3%E6%99%82%E4%BB%A3-%E5%BC%95%E7%88%86asic%E8%A1%8C%E6%83%85-%E8%81%AF%E7%99%BC%E7%A7%91%E9%96%8B%E7%9B%A4%E7%A7%92%E9%8E%96%E6%BC%B2%E5%81%9C-%E5%89%B5%E6%84%8F-%E4%B8%96%E8%8A%AF-051000367.html",
-            "source": "Yahoo奇摩股市",
-            "score": 0.976
+            "score": 0.7
           }
         ]
       },
@@ -1149,19 +1147,49 @@
         "bottleneck": false,
         "count": 7,
         "filings": 1,
-        "avgScore": 0.371,
+        "avgScore": 0.271,
         "sentiment": "偏多",
         "headlines": [
           {
             "title": "日月光高雄路竹廠一期啟用、二期動土 千億布局擴大先進封裝量能",
             "url": "https://news.cnyes.com/news/id/6661623",
             "source": "鉅亨網・台股",
-            "score": 1.0
+            "score": 0.7
+          },
+          {
+            "title": "〈台股盤後〉聯發科領軍ASIC族群點火 終場漲583點收43675點未能站回月線",
+            "url": "https://news.cnyes.com/news/id/6661624",
+            "source": "鉅亨網・台股",
+            "score": 0.6
           },
           {
             "title": "日月光投控擴大導入智慧感測 加碼採購5000套Ainos系統助攻先進封裝",
             "url": "https://news.cnyes.com/news/id/6661518",
             "source": "鉅亨網・台股",
+            "score": 0.6
+          }
+        ]
+      },
+      {
+        "code": "3661",
+        "name": "世芯-KY",
+        "role": "ASIC",
+        "bottleneck": false,
+        "count": 6,
+        "filings": 0,
+        "avgScore": 0.383,
+        "sentiment": "偏多",
+        "headlines": [
+          {
+            "title": "「後黃仁勳時代」引爆ASIC行情！聯發科開盤秒鎖漲停　創意、世芯-KY也跟著亮燈",
+            "url": "https://tw.stock.yahoo.com/news/%E5%BE%8C%E9%BB%83%E4%BB%81%E5%8B%B3%E6%99%82%E4%BB%A3-%E5%BC%95%E7%88%86asic%E8%A1%8C%E6%83%85-%E8%81%AF%E7%99%BC%E7%A7%91%E9%96%8B%E7%9B%A4%E7%A7%92%E9%8E%96%E6%BC%B2%E5%81%9C-%E5%89%B5%E6%84%8F-%E4%B8%96%E8%8A%AF-051000367.html",
+            "source": "Yahoo奇摩股市",
+            "score": 1.0
+          },
+          {
+            "title": "「後黃仁勳時代」引爆ASIC商機！聯發科重返4000元、創意、世芯都漲停　AI股「這檔」同伊雲谷漲逾7%",
+            "url": "https://tw.stock.yahoo.com/news/%E5%BE%8C%E9%BB%83%E4%BB%81%E5%8B%B3%E6%99%82%E4%BB%A3-%E5%BC%95%E7%88%86asic%E5%95%86%E6%A9%9F-%E8%81%AF%E7%99%BC%E7%A7%91%E9%87%8D%E8%BF%944000%E5%85%83-%E5%89%B5%E6%84%8F-%E4%B8%96%E8%8A%AF%E9%83%BD%E6%BC%B2%E5%81%9C-031000663.html",
+            "source": "Yahoo奇摩股市",
             "score": 1.0
           },
           {
@@ -1179,34 +1207,52 @@
         "bottleneck": false,
         "count": 3,
         "filings": 1,
-        "avgScore": -0.1,
-        "sentiment": "偏空",
+        "avgScore": 0.033,
+        "sentiment": "中性",
         "headlines": [
+          {
+            "title": "台股千金股洗牌　創意超車川湖登上股后",
+            "url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E5%8D%83%E9%87%91%E8%82%A1%E6%B4%97%E7%89%8C-%E5%89%B5%E6%84%8F%E8%B6%85%E8%BB%8A%E5%B7%9D%E6%B9%96%E7%99%BB%E4%B8%8A%E8%82%A1%E5%90%8E-031955853.html",
+            "source": "Yahoo奇摩股市",
+            "score": 0.5
+          },
           {
             "title": "鉅亨速報 - Factset 最新調查：川湖(2059-TW)EPS預估下修至330.1元，預估目標價為14000元",
             "url": "https://news.cnyes.com/news/id/6661571",
             "source": "鉅亨網・台股",
-            "score": -0.3
+            "score": -0.2
           },
           {
             "title": "鉅亨速報 - Factset 最新調查：川湖(2059-TW)目標價調降至14000元，幅度約6.67%",
             "url": "https://news.cnyes.com/news/id/6661564",
             "source": "鉅亨網・台股",
-            "score": -0.3
-          },
-          {
-            "title": "台股千金股洗牌　創意超車川湖登上股后",
-            "url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E5%8D%83%E9%87%91%E8%82%A1%E6%B4%97%E7%89%8C-%E5%89%B5%E6%84%8F%E8%B6%85%E8%BB%8A%E5%B7%9D%E6%B9%96%E7%99%BB%E4%B8%8A%E8%82%A1%E5%90%8E-031955853.html",
-            "source": "Yahoo奇摩股市",
-            "score": 0.3
+            "score": -0.2
           }
         ]
       },
       {
-        "code": "3443",
-        "name": "創意",
-        "role": "ASIC",
+        "code": "3665",
+        "name": "貿聯-KY",
+        "role": "高速線材",
         "bottleneck": false,
+        "count": 1,
+        "filings": 0,
+        "avgScore": 0.885,
+        "sentiment": "偏多",
+        "headlines": [
+          {
+            "title": "貿聯財報／第3季創新高、EPS 21.93元 前三季 EPS 超越去年全年",
+            "url": "https://money.udn.com/money/story/5710/9876851",
+            "source": "經濟日報・證券",
+            "score": 0.885
+          }
+        ]
+      },
+      {
+        "code": "2308",
+        "name": "台達電",
+        "role": "電源",
+        "bottleneck": true,
         "count": 1,
         "filings": 0,
         "avgScore": 0.6,
@@ -1221,10 +1267,10 @@
         ]
       },
       {
-        "code": "2308",
-        "name": "台達電",
-        "role": "電源",
-        "bottleneck": true,
+        "code": "3443",
+        "name": "創意",
+        "role": "ASIC",
+        "bottleneck": false,
         "count": 1,
         "filings": 0,
         "avgScore": 0.6,
@@ -1357,61 +1403,9 @@
       "工商時報・證券",
       "經濟日報・證券"
     ],
-    "brief": "# 今日台股簡報\n\n## 今日台股主軸\n1. 台股重返44K，集中市場加權指數上漲583點，漲幅2.04%。\n2. 資金面偏多，法人看好ASIC族群，聯發科、創意、世芯-KY等股強勢漲停。\n\n## AI 供應鏈：龍頭與瓶頸\n### 瓶頸環節\n- **台積電**（晶圓代工；產業定義的供應鏈瓶頸）：隨著AI需求上升，台積電被視為供應鏈關鍵，持續吸引市場關注。\n- **台達電**（電源；產業定義的供應鏈瓶頸）：在AI應用中，電源管理至關重要，台達電的角色不可或缺。\n- **京元電子**（AI晶片測試；產業定義的供應鏈瓶頸）：隨著AI晶片需求增加，測試環節的能力成為關鍵。\n\n### 龍頭公司\n- **聯發科**（ASIC・IC設計）：在「後黃仁勳時代」中，聯發科的ASIC產品受到市場熱捧，股價漲停，成為台股新指標。\n- **世芯-KY**（ASIC）：隨著ASIC需求上升，世芯-KY也跟隨漲停，顯示市場對其前景的樂觀。\n- **創意**（ASIC）：與聯發科及世芯-KY一同漲停，顯示ASIC市場的強勁需求。\n\n## 風險\n- ASIC市場競爭加劇，可能影響各公司獲利能力及市場份額。\n\n## 觀察重點\n持續關注ASIC市場動態及主要廠商的產能擴張計畫。",
+    "brief": "# 今日台股簡報\n\n## 今日台股主軸\n1. 台股終場上漲583點，收43675點，資金面偏多。\n2. 台積電小漲10元，ASIC三雄表現強勁，帶動市場情緒。\n\n## AI 供應鏈：龍頭與瓶頸\n### 瓶頸環節\n- **台積電（晶圓代工）**：產業定義的供應鏈瓶頸，今日股價小漲10元，顯示市場對其穩定性的信心。\n- **台達電（電源）**：同樣為產業瓶頸，今日新聞提及其在供應鏈中的重要性，雖然股價表現中性。\n\n### 龍頭公司\n- **聯發科（ASIC・IC設計）**：今日股價大漲，開盤即鎖漲停，成為市場焦點，顯示其在ASIC市場的領導地位。\n- **創意（ASIC）**：與聯發科同步漲停，顯示出強勁的市場需求。\n- **世芯-KY（ASIC）**：今日也亮燈漲停，顯示其在ASIC供應鏈中的重要性。\n\n## 風險\n- 市場對於黃仁勳的請辭反應不一，可能影響投資者信心，需持續觀察相關公司的後續表現。\n\n## 觀察重點\n- 觀察ASIC市場的持續熱度及相關公司的訂單情況。",
     "errors": [],
     "headlines": [
-      {
-        "title": "日月光高雄路竹廠一期啟用、二期動土 千億布局擴大先進封裝量能",
-        "titleZh": "",
-        "source": "鉅亨網・台股",
-        "publisher": "",
-        "url": "https://news.cnyes.com/news/id/6661623",
-        "score": 1.0,
-        "engine": "llm",
-        "topics": [
-          "🤖 半導體 / AI"
-        ],
-        "published": "11-13 14:00"
-      },
-      {
-        "title": "〈焦點股〉SpaceX星艦試飛在即 穩懋亮燈漲停板領PA三雄齊揚",
-        "titleZh": "",
-        "source": "鉅亨網・台股",
-        "publisher": "",
-        "url": "https://news.cnyes.com/news/id/6661602",
-        "score": 1.0,
-        "engine": "llm",
-        "topics": [
-          "📊 大盤 / 指數"
-        ],
-        "published": "11-13 13:13"
-      },
-      {
-        "title": "日月光投控擴大導入智慧感測 加碼採購5000套Ainos系統助攻先進封裝",
-        "titleZh": "",
-        "source": "鉅亨網・台股",
-        "publisher": "",
-        "url": "https://news.cnyes.com/news/id/6661518",
-        "score": 1.0,
-        "engine": "llm",
-        "topics": [
-          "🤖 半導體 / AI"
-        ],
-        "published": "11-13 11:50"
-      },
-      {
-        "title": "盤中速報 - 集中市場加權指數上漲880.47點至43972.34點，漲幅2.04%",
-        "titleZh": "",
-        "source": "鉅亨網・台股",
-        "publisher": "",
-        "url": "https://news.cnyes.com/news/id/6661523",
-        "score": 1.0,
-        "engine": "llm",
-        "topics": [
-          "📊 大盤 / 指數"
-        ],
-        "published": "11-13 11:41"
-      },
       {
         "title": "盤中速報 - 櫃買市場加權指數上漲9.13點至344.86點，漲幅2.72%",
         "titleZh": "",
@@ -1478,188 +1472,19 @@
         "published": "11-13 11:38"
       },
       {
-        "title": "台股重返44K　台積電漲45元、聯發科漲停",
-        "titleZh": "",
-        "source": "Yahoo奇摩股市",
-        "publisher": "",
-        "url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E9%87%8D%E8%BF%9444k-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E6%BC%B245%E5%85%83-%E8%81%AF%E7%99%BC%E7%A7%91%E6%BC%B2%E5%81%9C-023347558.html",
-        "score": 1.0,
-        "engine": "llm",
-        "topics": [
-          "🤖 半導體 / AI",
-          "📊 大盤 / 指數"
-        ],
-        "published": "11-13 10:33"
-      },
-      {
-        "title": "後黃仁勳時代ASIC大爆發？AI晶片戰局誰輸誰贏　台積電都是最大贏家",
-        "titleZh": "",
-        "source": "Yahoo奇摩股市",
-        "publisher": "",
-        "url": "https://tw.news.yahoo.com/%E5%BE%8C%E9%BB%83%E4%BB%81%E5%8B%B3%E6%99%82%E4%BB%A3asic%E5%A4%A7%E7%88%86%E7%99%BC-ai%E6%99%B6%E7%89%87%E6%88%B0%E5%B1%80%E8%AA%B0%E8%BC%B8%E8%AA%B0%E8%B4%8F-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E9%83%BD%E6%98%AF%E6%9C%80%E5%A4%A7%E8%B4%8F%E5%AE%B6-022600957.html",
-        "score": 1.0,
-        "engine": "llm",
-        "topics": [
-          "🤖 半導體 / AI"
-        ],
-        "published": "11-13 10:26"
-      },
-      {
-        "title": "輝達摔跤、ASIC股「撿到槍」 聯發科開盤一字鎖漲停、這檔有望攻9,000元關卡",
-        "titleZh": "",
-        "source": "Yahoo奇摩股市",
-        "publisher": "",
-        "url": "https://tw.news.yahoo.com/%E8%BC%9D%E9%81%94%E6%91%94%E8%B7%A4-asic%E8%82%A1-%E6%92%BF%E5%88%B0%E6%A7%8D-%E8%81%AF%E7%99%BC%E7%A7%91%E9%96%8B%E7%9B%A4-%E5%AD%97%E9%8E%96%E6%BC%B2%E5%81%9C-021300386.html",
-        "score": 1.0,
-        "engine": "llm",
-        "topics": [
-          "🤖 半導體 / AI"
-        ],
-        "published": "11-13 10:13"
-      },
-      {
-        "title": "分析｜黃仁勳震撼去職！郭明錤點名Google TPU成大贏家　台股ASIC族群掀漲停潮",
-        "titleZh": "",
-        "source": "Yahoo奇摩股市",
-        "publisher": "",
-        "url": "https://tw.stock.yahoo.com/news/%E5%88%86%E6%9E%90-%E9%BB%83%E4%BB%81%E5%8B%B3%E9%9C%87%E6%92%BC%E5%8E%BB%E8%81%B7-%E9%83%AD%E6%98%8E%E9%8C%A4%E9%BB%9E%E5%90%8Dgoogle-tpu%E6%88%90%E5%A4%A7%E8%B4%8F%E5%AE%B6-%E5%8F%B0%E8%82%A1asic%E6%97%8F%E7%BE%A4%E6%8E%80%E6%BC%B2%E5%81%9C%E6%BD%AE-021100337.html",
-        "score": 1.0,
-        "engine": "llm",
-        "topics": [
-          "🤖 半導體 / AI",
-          "📊 大盤 / 指數"
-        ],
-        "published": "11-13 10:11"
-      },
-      {
-        "title": "黃仁勳爆出局震撼AI圈！台股反彈千點　郭哲榮喊AI產業不因此止步：這波行情還沒完",
-        "titleZh": "",
-        "source": "Yahoo奇摩股市",
-        "publisher": "",
-        "url": "https://tw.stock.yahoo.com/news/%E9%BB%83%E4%BB%81%E5%8B%B3%E7%88%86%E5%87%BA%E5%B1%80%E9%9C%87%E6%92%BCai%E5%9C%88-%E5%8F%B0%E8%82%A1%E5%8F%8D%E5%BD%88%E5%8D%83%E9%BB%9E-%E9%83%AD%E5%93%B2%E6%A6%AE%E5%96%8Aai%E7%94%A2%E6%A5%AD%E4%B8%8D%E5%9B%A0%E6%AD%A4%E6%AD%A2%E6%AD%A5-%E9%80%99%E6%B3%A2%E8%A1%8C%E6%83%85%E9%82%84%E6%B2%92%E5%AE%8C-020000227.html",
-        "score": 1.0,
-        "engine": "llm",
-        "topics": [
-          "🤖 半導體 / AI",
-          "📊 大盤 / 指數"
-        ],
-        "published": "11-13 10:00"
-      },
-      {
-        "title": "台股開盤》不甩黃仁勳請辭 早盤狂飆逾千點 聯發科亮燈漲停",
-        "titleZh": "",
-        "source": "Yahoo奇摩股市",
-        "publisher": "",
-        "url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E9%96%8B%E7%9B%A4-%E4%B8%8D%E7%94%A9%E9%BB%83%E4%BB%81%E5%8B%B3%E8%AB%8B%E8%BE%AD-%E6%97%A9%E7%9B%A4%E7%8B%82%E9%A3%86%E9%80%BE%E5%8D%83%E9%BB%9E-%E8%81%AF%E7%99%BC%E7%A7%91%E4%BA%AE%E7%87%88%E6%BC%B2%E5%81%9C-015613474.html",
-        "score": 1.0,
-        "engine": "llm",
-        "topics": [
-          "📊 大盤 / 指數"
-        ],
-        "published": "11-13 09:56"
-      },
-      {
-        "title": "黃仁勳辭任後風波平息？聯發科亮燈漲停帶動ASIC大軍 台股開盤上漲千點",
-        "titleZh": "",
-        "source": "Yahoo奇摩股市",
-        "publisher": "",
-        "url": "https://tw.news.yahoo.com/%E9%BB%83%E4%BB%81%E5%8B%B3%E8%BE%AD%E4%BB%BB%E5%BE%8C%E9%A2%A8%E6%B3%A2%E5%B9%B3%E6%81%AF-%E8%81%AF%E7%99%BC%E7%A7%91%E4%BA%AE%E7%87%88%E6%BC%B2%E5%81%9C%E5%B8%B6%E5%8B%95asic%E5%A4%A7%E8%BB%8D-%E5%8F%B0%E8%82%A1%E9%96%8B%E7%9B%A4%E4%B8%8A%E6%BC%B2%E5%8D%83%E9%BB%9E-015400849.html",
-        "score": 1.0,
-        "engine": "llm",
-        "topics": [
-          "🤖 半導體 / AI",
-          "📊 大盤 / 指數"
-        ],
-        "published": "11-13 09:54"
-      },
-      {
-        "title": "輝達換帥變局／黃仁勳下台誰受惠？台股ASIC三雄亮燈漲停　創意、世芯-KY、聯發科強攻",
-        "titleZh": "",
-        "source": "Yahoo奇摩股市",
-        "publisher": "",
-        "url": "https://tw.news.yahoo.com/%E8%BC%9D%E9%81%94%E6%8F%9B%E5%B8%A5%E8%AE%8A%E5%B1%80-%E9%BB%83%E4%BB%81%E5%8B%B3%E4%B8%8B%E5%8F%B0%E8%AA%B0%E5%8F%97%E6%83%A0-%E5%8F%B0%E8%82%A1asic%E4%B8%89%E9%9B%84%E4%BA%AE%E7%87%88%E6%BC%B2%E5%81%9C-%E5%89%B5%E6%84%8F-%E4%B8%96%E8%8A%AF-015200987.html",
-        "score": 1.0,
-        "engine": "llm",
-        "topics": [
-          "🤖 半導體 / AI",
-          "📊 大盤 / 指數"
-        ],
-        "published": "11-13 09:52"
-      },
-      {
-        "title": "黃仁勳辭輝達執行長　聯發科等ASIC族群齊登漲停",
-        "titleZh": "",
-        "source": "Yahoo奇摩股市",
-        "publisher": "",
-        "url": "https://tw.stock.yahoo.com/news/%E9%BB%83%E4%BB%81%E5%8B%B3%E8%BE%AD%E8%BC%9D%E9%81%94%E5%9F%B7%E8%A1%8C%E9%95%B7-%E8%81%AF%E7%99%BC%E7%A7%91%E7%AD%89asic%E6%97%8F%E7%BE%A4%E9%BD%8A%E7%99%BB%E6%BC%B2%E5%81%9C-015038105.html",
-        "score": 1.0,
-        "engine": "llm",
-        "topics": [
-          "🤖 半導體 / AI"
-        ],
-        "published": "11-13 09:50"
-      },
-      {
-        "title": "86檔「黃仁勳概念股」一片紅！創意聯發科5檔飆漲停 分析師：不確定性降溫",
-        "titleZh": "",
-        "source": "Yahoo奇摩股市",
-        "publisher": "",
-        "url": "https://tw.stock.yahoo.com/news/86%E6%AA%94%E3%80%8C%E9%BB%83%E4%BB%81%E5%8B%B3%E6%A6%82%E5%BF%B5%E8%82%A1%E3%80%8D%E4%B8%80%E7%89%87%E7%B4%85%EF%BC%81%E5%89%B5%E6%84%8F%E8%81%AF%E7%99%BC%E7%A7%915%E6%AA%94%E9%A3%86%E6%BC%B2%E5%81%9C-%E5%88%86%E6%9E%90%E5%B8%AB%EF%BC%9A%E4%B8%8D%E7%A2%BA%E5%AE%9A%E6%80%A7%E9%99%8D%E6%BA%AB-014832138.html",
-        "score": 1.0,
-        "engine": "llm",
-        "topics": [],
-        "published": "11-13 09:48"
-      },
-      {
-        "title": "從瀕臨退市到股價飆漲！蘇姿丰獲封雅虎財經「年度CEO」：她如何帶領AMD逆襲？",
-        "titleZh": "",
-        "source": "鉅亨網・頭條",
-        "publisher": "",
-        "url": "https://news.cnyes.com/news/id/6661578",
-        "score": 0.989,
-        "engine": "lexicon",
-        "topics": [],
-        "published": "11-13 13:00"
-      },
-      {
-        "title": "黃仁勳請辭！聯發科、創意、世芯-KY齊亮燈漲停　達人：成長利益恐轉向IC設計",
-        "titleZh": "",
-        "source": "Yahoo奇摩股市",
-        "publisher": "",
-        "url": "https://tw.stock.yahoo.com/news/%E9%BB%83%E4%BB%81%E5%8B%B3%E8%AB%8B%E8%BE%AD-%E8%81%AF%E7%99%BC%E7%A7%91-%E5%89%B5%E6%84%8F-%E4%B8%96%E8%8A%AF-ky%E9%BD%8A%E4%BA%AE%E7%87%88%E6%BC%B2%E5%81%9C-054000494.html",
-        "score": 0.984,
-        "engine": "lexicon",
-        "topics": [
-          "🤖 半導體 / AI"
-        ],
-        "published": "11-13 13:40"
-      },
-      {
-        "title": "「後黃仁勳時代」引爆ASIC行情！聯發科開盤秒鎖漲停　創意、世芯-KY也跟著亮燈",
-        "titleZh": "",
-        "source": "Yahoo奇摩股市",
-        "publisher": "",
-        "url": "https://tw.stock.yahoo.com/news/%E5%BE%8C%E9%BB%83%E4%BB%81%E5%8B%B3%E6%99%82%E4%BB%A3-%E5%BC%95%E7%88%86asic%E8%A1%8C%E6%83%85-%E8%81%AF%E7%99%BC%E7%A7%91%E9%96%8B%E7%9B%A4%E7%A7%92%E9%8E%96%E6%BC%B2%E5%81%9C-%E5%89%B5%E6%84%8F-%E4%B8%96%E8%8A%AF-051000367.html",
-        "score": 0.976,
-        "engine": "lexicon",
-        "topics": [
-          "🤖 半導體 / AI"
-        ],
-        "published": "11-13 13:10"
-      },
-      {
-        "title": "黃仁勳下台！法人看好ASIC迎商機 聯發科、創意、世芯-KY強勢漲停",
+        "title": "德宏(5475)第三季毛利率飆至46.25%創新高！玻纖布漲價推升獲利，10月單月每股賺1.04元",
         "titleZh": "",
         "source": "鉅亨網・台股",
         "publisher": "",
-        "url": "https://news.cnyes.com/news/id/6661491",
-        "score": 0.947,
-        "engine": "lexicon",
+        "url": "https://news.cnyes.com/news/id/6661510",
+        "score": 1.0,
+        "engine": "llm",
         "topics": [
-          "🤖 半導體 / AI",
-          "💰 法人 / 資金"
+          "📊 大盤 / 指數",
+          "🏦 營收 / 財報",
+          "📈 利率 / 匯率"
         ],
-        "published": "11-13 11:16"
+        "published": "11-13 11:30"
       },
       {
         "title": "中環前三季純益年增1.5倍EPS2.17元 Q4旺季展望樂觀",
@@ -1667,39 +1492,171 @@
         "source": "鉅亨網・台股",
         "publisher": "",
         "url": "https://news.cnyes.com/news/id/6661495",
-        "score": 0.922,
-        "engine": "lexicon",
+        "score": 1.0,
+        "engine": "llm",
         "topics": [
           "🏦 營收 / 財報"
         ],
         "published": "11-13 11:19"
       },
       {
-        "title": "〈財報〉Cerebras Q3營收優預期、宣布與微軟合作 盤後飆漲18%",
-        "titleZh": "",
-        "source": "鉅亨網・頭條",
-        "publisher": "",
-        "url": "https://news.cnyes.com/news/id/6661470",
-        "score": 0.922,
-        "engine": "lexicon",
-        "topics": [
-          "🏦 營收 / 財報"
-        ],
-        "published": "11-13 11:01"
-      },
-      {
-        "title": "未能守住44K！台股收漲583點　台積電漲10元",
+        "title": "台股不甩輝達風波！終場漲583點收43675點　台積電小漲10元、ASIC三雄掀漲停攻勢",
         "titleZh": "",
         "source": "Yahoo奇摩股市",
         "publisher": "",
-        "url": "https://tw.news.yahoo.com/%E6%9C%AA%E8%83%BD%E5%AE%88%E4%BD%8F44k-%E5%8F%B0%E8%82%A1%E6%94%B6%E6%BC%B2583%E9%BB%9E-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E6%BC%B210%E5%85%83-055339905.html",
-        "score": 0.922,
-        "engine": "lexicon",
+        "url": "https://tw.news.yahoo.com/%E9%BB%83%E5%A4%A9%E9%B5%9D-%E5%88%A9%E7%A9%BA%E5%87%BA%E7%9B%A1-%E5%8F%B0%E8%82%A1%E9%96%8B%E9%AB%98%E6%BC%B2%E9%80%BE%E5%8D%83%E9%BB%9E-%E8%A1%9D%E7%A0%B444k%E5%A4%A7%E9%97%9C-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E6%BC%B245%E5%85%83%E8%87%B32385%E5%85%83-011649489.html",
+        "score": 1.0,
+        "engine": "llm",
         "topics": [
           "🤖 半導體 / AI",
           "📊 大盤 / 指數"
         ],
-        "published": "11-13 13:53"
+        "published": "11-13 13:48"
+      },
+      {
+        "title": "台股收盤／聯發科、創意領軍強彈！台股上漲583點　資安股勁揚穩盤",
+        "titleZh": "",
+        "source": "Yahoo奇摩股市",
+        "publisher": "",
+        "url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E6%94%B6%E7%9B%A4-%E8%81%AF%E7%99%BC%E7%A7%91-%E5%89%B5%E6%84%8F%E9%A0%98%E8%BB%8D%E5%BC%B7%E5%BD%88-%E5%8F%B0%E8%82%A1%E4%B8%8A%E6%BC%B2583%E9%BB%9E-%E8%B3%87%E5%AE%89%E8%82%A1%E5%8B%81%E6%8F%9A%E7%A9%A9%E7%9B%A4-054800780.html",
+        "score": 1.0,
+        "engine": "llm",
+        "topics": [
+          "📊 大盤 / 指數"
+        ],
+        "published": "11-13 13:48"
+      },
+      {
+        "title": "台股漲583.25點",
+        "titleZh": "",
+        "source": "Yahoo奇摩股市",
+        "publisher": "",
+        "url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E6%BC%B2583-25%E9%BB%9E-054443854.html",
+        "score": 1.0,
+        "engine": "llm",
+        "topics": [
+          "📊 大盤 / 指數"
+        ],
+        "published": "11-13 13:44"
+      },
+      {
+        "title": "「後黃仁勳時代」引爆ASIC行情！聯發科開盤秒鎖漲停　創意、世芯-KY也跟著亮燈",
+        "titleZh": "",
+        "source": "Yahoo奇摩股市",
+        "publisher": "",
+        "url": "https://tw.stock.yahoo.com/news/%E5%BE%8C%E9%BB%83%E4%BB%81%E5%8B%B3%E6%99%82%E4%BB%A3-%E5%BC%95%E7%88%86asic%E8%A1%8C%E6%83%85-%E8%81%AF%E7%99%BC%E7%A7%91%E9%96%8B%E7%9B%A4%E7%A7%92%E9%8E%96%E6%BC%B2%E5%81%9C-%E5%89%B5%E6%84%8F-%E4%B8%96%E8%8A%AF-051000367.html",
+        "score": 1.0,
+        "engine": "llm",
+        "topics": [
+          "🤖 半導體 / AI"
+        ],
+        "published": "11-13 13:10"
+      },
+      {
+        "title": "黃仁勳突請辭！台積電不跌反漲衝2390元　3檔AI晶片股同步亮燈",
+        "titleZh": "",
+        "source": "Yahoo奇摩股市",
+        "publisher": "",
+        "url": "https://tw.stock.yahoo.com/news/%E9%BB%83%E4%BB%81%E5%8B%B3%E7%AA%81%E8%AB%8B%E8%BE%AD-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E4%B8%8D%E8%B7%8C%E5%8F%8D%E6%BC%B2%E8%A1%9D2390%E5%85%83-3%E6%AA%94ai%E6%99%B6%E7%89%87%E8%82%A1%E5%90%8C%E6%AD%A5%E4%BA%AE%E7%87%88-042500731.html",
+        "score": 1.0,
+        "engine": "llm",
+        "topics": [
+          "🤖 半導體 / AI"
+        ],
+        "published": "11-13 12:25"
+      },
+      {
+        "title": "ASIC自研晶片趨勢升溫，聯發科領軍攻漲停成台股新指標",
+        "titleZh": "",
+        "source": "Yahoo奇摩股市",
+        "publisher": "",
+        "url": "https://tw.stock.yahoo.com/news/asic%E8%87%AA%E7%A0%94%E6%99%B6%E7%89%87%E8%B6%A8%E5%8B%A2%E5%8D%87%E6%BA%AB-%E8%81%AF%E7%99%BC%E7%A7%91%E9%A0%98%E8%BB%8D%E6%94%BB%E6%BC%B2%E5%81%9C%E6%88%90%E5%8F%B0%E8%82%A1%E6%96%B0%E6%8C%87%E6%A8%99-034000300.html",
+        "score": 1.0,
+        "engine": "llm",
+        "topics": [
+          "🤖 半導體 / AI",
+          "📊 大盤 / 指數"
+        ],
+        "published": "11-13 11:40"
+      },
+      {
+        "title": "黃仁勳請辭成台股轉機？昨天跌千點、今飆千點、下週財報大考驗",
+        "titleZh": "",
+        "source": "Yahoo奇摩股市",
+        "publisher": "",
+        "url": "https://tw.news.yahoo.com/%E9%BB%83%E4%BB%81%E5%8B%B3%E8%AB%8B%E8%BE%AD%E6%88%90%E5%8F%B0%E8%82%A1%E8%BD%89%E6%A9%9F-%E6%98%A8%E5%A4%A9%E8%B7%8C%E5%8D%83%E9%BB%9E-%E4%BB%8A%E9%A3%86%E5%8D%83%E9%BB%9E-%E4%B8%8B%E9%80%B1%E8%B2%A1%E5%A0%B1%E5%A4%A7%E8%80%83%E9%A9%97-032729675.html",
+        "score": 1.0,
+        "engine": "llm",
+        "topics": [
+          "📊 大盤 / 指數",
+          "🏦 營收 / 財報"
+        ],
+        "published": "11-13 11:27"
+      },
+      {
+        "title": "「後黃仁勳時代」引爆ASIC商機！聯發科重返4000元、創意、世芯都漲停　AI股「這檔」同伊雲谷漲逾7%",
+        "titleZh": "",
+        "source": "Yahoo奇摩股市",
+        "publisher": "",
+        "url": "https://tw.stock.yahoo.com/news/%E5%BE%8C%E9%BB%83%E4%BB%81%E5%8B%B3%E6%99%82%E4%BB%A3-%E5%BC%95%E7%88%86asic%E5%95%86%E6%A9%9F-%E8%81%AF%E7%99%BC%E7%A7%91%E9%87%8D%E8%BF%944000%E5%85%83-%E5%89%B5%E6%84%8F-%E4%B8%96%E8%8A%AF%E9%83%BD%E6%BC%B2%E5%81%9C-031000663.html",
+        "score": 1.0,
+        "engine": "llm",
+        "topics": [
+          "🤖 半導體 / AI"
+        ],
+        "published": "11-13 11:10"
+      },
+      {
+        "title": "【台股盤中】電金傳齊揚　台股強漲近1400點收復12日跌點",
+        "titleZh": "",
+        "source": "Yahoo奇摩股市",
+        "publisher": "",
+        "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E7%9B%A4%E4%B8%AD-%E9%9B%BB%E9%87%91%E5%82%B3%E9%BD%8A%E6%8F%9A-%E5%8F%B0%E8%82%A1%E5%BC%B7%E6%BC%B2%E8%BF%911400%E9%BB%9E%E6%94%B6%E5%BE%A912%E6%97%A5%E8%B7%8C%E9%BB%9E-030115039.html",
+        "score": 1.0,
+        "engine": "llm",
+        "topics": [
+          "📊 大盤 / 指數"
+        ],
+        "published": "11-13 11:01"
+      },
+      {
+        "title": "電金傳齊揚　台股強漲近1400點收復12日跌點",
+        "titleZh": "",
+        "source": "Yahoo奇摩股市",
+        "publisher": "",
+        "url": "https://tw.news.yahoo.com/%E9%9B%BB%E9%87%91%E5%82%B3%E9%BD%8A%E6%8F%9A-%E5%8F%B0%E8%82%A1%E5%BC%B7%E6%BC%B2%E8%BF%911400%E9%BB%9E%E6%94%B6%E5%BE%A912%E6%97%A5%E8%B7%8C%E9%BB%9E-025959309.html",
+        "score": 1.0,
+        "engine": "llm",
+        "topics": [
+          "📊 大盤 / 指數"
+        ],
+        "published": "11-13 10:59"
+      },
+      {
+        "title": "黃仁勳閃辭！ ASIC撿槍成贏家 聯發科、創意噴漲停",
+        "titleZh": "",
+        "source": "Yahoo奇摩股市",
+        "publisher": "",
+        "url": "https://tw.stock.yahoo.com/news/%E9%BB%83%E4%BB%81%E5%8B%B3%E9%96%83%E8%BE%AD-asic%E6%92%BF%E6%A7%8D%E6%88%90%E8%B4%8F%E5%AE%B6-%E8%81%AF%E7%99%BC%E7%A7%91-%E5%89%B5%E6%84%8F%E5%99%B4%E6%BC%B2%E5%81%9C-024100795.html",
+        "score": 1.0,
+        "engine": "llm",
+        "topics": [
+          "🤖 半導體 / AI"
+        ],
+        "published": "11-13 10:41"
+      },
+      {
+        "title": "黃仁勳辭職資金大搬風！聯發科被搶買飆漲停  3千多張排隊等買",
+        "titleZh": "",
+        "source": "Yahoo奇摩股市",
+        "publisher": "",
+        "url": "https://tw.stock.yahoo.com/news/%E9%BB%83%E4%BB%81%E5%8B%B3%E8%BE%AD%E8%81%B7%E8%B3%87%E9%87%91%E5%A4%A7%E6%90%AC%E9%A2%A8%EF%BC%81%E8%81%AF%E7%99%BC%E7%A7%91%E8%A2%AB%E6%90%B6%E8%B2%B7%E9%A3%86%E6%BC%B2%E5%81%9C-3%E5%8D%83%E5%A4%9A%E5%BC%B5%E6%8E%92%E9%9A%8A%E7%AD%89%E8%B2%B7-024632378.html",
+        "score": 1.0,
+        "engine": "llm",
+        "topics": [
+          "💰 法人 / 資金"
+        ],
+        "published": "11-13 10:40"
       },
       {
         "title": "博智股價漲停 看好 AI 伺服器 IPC 明年大成長",
@@ -1715,142 +1672,36 @@
         "published": "11-13 11:33"
       },
       {
-        "title": "ASIC自研晶片趨勢升溫，聯發科領軍攻漲停成台股新指標",
-        "titleZh": "",
-        "source": "Yahoo奇摩股市",
-        "publisher": "",
-        "url": "https://tw.stock.yahoo.com/news/asic%E8%87%AA%E7%A0%94%E6%99%B6%E7%89%87%E8%B6%A8%E5%8B%A2%E5%8D%87%E6%BA%AB-%E8%81%AF%E7%99%BC%E7%A7%91%E9%A0%98%E8%BB%8D%E6%94%BB%E6%BC%B2%E5%81%9C%E6%88%90%E5%8F%B0%E8%82%A1%E6%96%B0%E6%8C%87%E6%A8%99-034000300.html",
-        "score": 0.9,
-        "engine": "llm",
-        "topics": [
-          "🤖 半導體 / AI",
-          "📊 大盤 / 指數"
-        ],
-        "published": "11-13 11:40"
-      },
-      {
-        "title": "「後黃仁勳時代」引爆ASIC商機！聯發科重返4000元、創意、世芯都漲停　AI股「這檔」同伊雲谷漲逾7%",
-        "titleZh": "",
-        "source": "Yahoo奇摩股市",
-        "publisher": "",
-        "url": "https://tw.stock.yahoo.com/news/%E5%BE%8C%E9%BB%83%E4%BB%81%E5%8B%B3%E6%99%82%E4%BB%A3-%E5%BC%95%E7%88%86asic%E5%95%86%E6%A9%9F-%E8%81%AF%E7%99%BC%E7%A7%91%E9%87%8D%E8%BF%944000%E5%85%83-%E5%89%B5%E6%84%8F-%E4%B8%96%E8%8A%AF%E9%83%BD%E6%BC%B2%E5%81%9C-031000663.html",
-        "score": 0.9,
-        "engine": "llm",
-        "topics": [
-          "🤖 半導體 / AI"
-        ],
-        "published": "11-13 11:10"
-      },
-      {
-        "title": "黃仁勳閃辭！ ASIC撿槍成贏家 聯發科、創意噴漲停",
-        "titleZh": "",
-        "source": "Yahoo奇摩股市",
-        "publisher": "",
-        "url": "https://tw.stock.yahoo.com/news/%E9%BB%83%E4%BB%81%E5%8B%B3%E9%96%83%E8%BE%AD-asic%E6%92%BF%E6%A7%8D%E6%88%90%E8%B4%8F%E5%AE%B6-%E8%81%AF%E7%99%BC%E7%A7%91-%E5%89%B5%E6%84%8F%E5%99%B4%E6%BC%B2%E5%81%9C-024100795.html",
-        "score": 0.9,
-        "engine": "llm",
-        "topics": [
-          "🤖 半導體 / AI"
-        ],
-        "published": "11-13 10:41"
-      },
-      {
-        "title": "黃仁勳請辭波及記憶體股 美光、SK海力士走低 分析師示警先進記憶體需求",
-        "titleZh": "",
-        "source": "鉅亨網・頭條",
-        "publisher": "",
-        "url": "https://news.cnyes.com/news/id/6661113",
-        "score": -0.885,
-        "engine": "lexicon",
-        "topics": [
-          "🤖 半導體 / AI"
-        ],
-        "published": "11-13 13:21"
-      },
-      {
-        "title": "台股收盤／聯發科、創意領軍強彈！台股上漲583點　資安股勁揚穩盤",
-        "titleZh": "",
-        "source": "Yahoo奇摩股市",
-        "publisher": "",
-        "url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E6%94%B6%E7%9B%A4-%E8%81%AF%E7%99%BC%E7%A7%91-%E5%89%B5%E6%84%8F%E9%A0%98%E8%BB%8D%E5%BC%B7%E5%BD%88-%E5%8F%B0%E8%82%A1%E4%B8%8A%E6%BC%B2583%E9%BB%9E-%E8%B3%87%E5%AE%89%E8%82%A1%E5%8B%81%E6%8F%9A%E7%A9%A9%E7%9B%A4-054800780.html",
-        "score": 0.885,
-        "engine": "lexicon",
-        "topics": [
-          "📊 大盤 / 指數"
-        ],
-        "published": "11-13 13:48"
-      },
-      {
-        "title": "〈焦點股〉資安需求有望形成專門軟體市場 資服股多檔飆漲",
-        "titleZh": "",
-        "source": "鉅亨網・頭條",
-        "publisher": "",
-        "url": "https://news.cnyes.com/news/id/6661481",
-        "score": 0.834,
-        "engine": "lexicon",
-        "topics": [
-          "📊 大盤 / 指數"
-        ],
-        "published": "11-13 10:53"
-      },
-      {
-        "title": "股后換人當！創意跳空漲停逼近天價 AI ASIC 三大專案成長動能曝光",
-        "titleZh": "",
-        "source": "經濟日報・證券",
-        "publisher": "",
-        "url": "https://money.udn.com/money/story/5710/9876245",
-        "score": 0.834,
-        "engine": "lexicon",
-        "topics": [
-          "🤖 半導體 / AI"
-        ],
-        "published": "11-13 11:01"
-      },
-      {
-        "title": "聯發科跳空鎖漲停！台股強彈逾1,200點 收復44,000點大關",
-        "titleZh": "",
-        "source": "經濟日報・證券",
-        "publisher": "",
-        "url": "https://money.udn.com/money/story/5607/9876014",
-        "score": 0.834,
-        "engine": "lexicon",
-        "topics": [
-          "📊 大盤 / 指數"
-        ],
-        "published": "11-13 09:21"
-      },
-      {
         "title": "台灣寵物經濟規模直逼千億！毛孩數「超車」0-14歲兒童52萬 職缺爆增24%",
         "titleZh": "",
         "source": "鉅亨網・台股",
         "publisher": "",
         "url": "https://news.cnyes.com/news/id/6661615",
-        "score": 0.8,
+        "score": 0.9,
         "engine": "llm",
         "topics": [],
         "published": "11-13 13:39"
       },
       {
-        "title": "成衣龍頭儒鴻(1476)毛利率站回31% 新品漲價、新客戶接單帶動獲利改善",
+        "title": "盤中速報 - 集中市場加權指數上漲880.47點至43972.34點，漲幅2.04%",
         "titleZh": "",
         "source": "鉅亨網・台股",
         "publisher": "",
-        "url": "https://news.cnyes.com/news/id/6661508",
-        "score": 0.8,
+        "url": "https://news.cnyes.com/news/id/6661523",
+        "score": 0.9,
         "engine": "llm",
         "topics": [
-          "🏦 營收 / 財報",
-          "📈 利率 / 匯率"
+          "📊 大盤 / 指數"
         ],
-        "published": "11-13 11:30"
+        "published": "11-13 11:41"
       },
       {
-        "title": "無視輝達醜聞！台積電高喊先進製程需求「永無止境」湧369億成交額稱冠　「這檔」砸115億擴廠獲大摩加碼、415元目標價",
+        "title": "輝達本周重挫逾11%沒拖垮美股！超微飆逾30% 三大類股逆勢走強",
         "titleZh": "",
-        "source": "Yahoo奇摩股市",
+        "source": "鉅亨網・頭條",
         "publisher": "",
-        "url": "https://tw.stock.yahoo.com/news/%E7%84%A1%E8%A6%96%E8%BC%9D%E9%81%94%E9%86%9C%E8%81%9E-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E9%AB%98%E5%96%8A%E5%85%88%E9%80%B2%E8%A3%BD%E7%A8%8B%E9%9C%80%E6%B1%82-%E6%B0%B8%E7%84%A1%E6%AD%A2%E5%A2%83-%E6%B9%A7369%E5%84%84%E6%88%90%E4%BA%A4%E9%A1%8D%E7%A8%B1%E5%86%A0-%E9%80%99%E6%AA%94-040000592.html",
-        "score": 0.8,
+        "url": "https://news.cnyes.com/news/id/6661182",
+        "score": -0.9,
         "engine": "llm",
         "topics": [
           "🤖 半導體 / AI"
@@ -1858,173 +1709,232 @@
         "published": "11-13 12:00"
       },
       {
-        "title": "台股才反彈又暴跌1165點！外資僅賣6.85億　葉育碩揭「多軍互打」內幕",
+        "title": "【台股盤後】週線終止連4黑　單週大漲3973.48點",
         "titleZh": "",
         "source": "Yahoo奇摩股市",
         "publisher": "",
-        "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E6%89%8D%E5%8F%8D%E5%BD%88%E5%8F%88%E6%9A%B4%E8%B7%8C1165%E9%BB%9E-%E5%A4%96%E8%B3%87%E5%83%85%E8%B3%A36-85%E5%84%84-%E8%91%89%E8%82%B2%E7%A2%A9%E6%8F%AD-%E5%A4%9A%E8%BB%8D%E4%BA%92%E6%89%93-035000301.html",
-        "score": -0.8,
-        "engine": "llm",
-        "topics": [
-          "💰 法人 / 資金",
-          "📊 大盤 / 指數"
-        ],
-        "published": "11-13 11:50"
-      },
-      {
-        "title": "【台股盤中】電金傳齊揚　台股強漲近1400點收復12日跌點",
-        "titleZh": "",
-        "source": "Yahoo奇摩股市",
-        "publisher": "",
-        "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E7%9B%A4%E4%B8%AD-%E9%9B%BB%E9%87%91%E5%82%B3%E9%BD%8A%E6%8F%9A-%E5%8F%B0%E8%82%A1%E5%BC%B7%E6%BC%B2%E8%BF%911400%E9%BB%9E%E6%94%B6%E5%BE%A912%E6%97%A5%E8%B7%8C%E9%BB%9E-030115039.html",
-        "score": 0.8,
+        "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E7%9B%A4%E5%BE%8C-%E9%80%B1%E7%B7%9A%E7%B5%82%E6%AD%A2%E9%80%A34%E9%BB%91-%E5%96%AE%E9%80%B1%E5%A4%A7%E6%BC%B23973-48%E9%BB%9E-060328127.html",
+        "score": 0.9,
         "engine": "llm",
         "topics": [
           "📊 大盤 / 指數"
         ],
-        "published": "11-13 11:01"
+        "published": "11-13 14:03"
       },
       {
-        "title": "電金傳齊揚　台股強漲近1400點收復12日跌點",
+        "title": "台股週線終止連4黑　單週大漲3973點",
         "titleZh": "",
         "source": "Yahoo奇摩股市",
         "publisher": "",
-        "url": "https://tw.news.yahoo.com/%E9%9B%BB%E9%87%91%E5%82%B3%E9%BD%8A%E6%8F%9A-%E5%8F%B0%E8%82%A1%E5%BC%B7%E6%BC%B2%E8%BF%911400%E9%BB%9E%E6%94%B6%E5%BE%A912%E6%97%A5%E8%B7%8C%E9%BB%9E-025959309.html",
-        "score": 0.8,
+        "url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E9%80%B1%E7%B7%9A%E7%B5%82%E6%AD%A2%E9%80%A34%E9%BB%91-%E5%96%AE%E9%80%B1%E5%A4%A7%E6%BC%B23973%E9%BB%9E-060256270.html",
+        "score": 0.9,
         "engine": "llm",
         "topics": [
           "📊 大盤 / 指數"
         ],
-        "published": "11-13 10:59"
+        "published": "11-13 14:02"
       },
       {
-        "title": "黃仁勳辭職資金大搬風！聯發科被搶買飆漲停  3千多張排隊等買",
+        "title": "貿聯財報／第3季創新高、EPS 21.93元 前三季 EPS 超越去年全年",
         "titleZh": "",
-        "source": "Yahoo奇摩股市",
+        "source": "經濟日報・證券",
         "publisher": "",
-        "url": "https://tw.stock.yahoo.com/news/%E9%BB%83%E4%BB%81%E5%8B%B3%E8%BE%AD%E8%81%B7%E8%B3%87%E9%87%91%E5%A4%A7%E6%90%AC%E9%A2%A8%EF%BC%81%E8%81%AF%E7%99%BC%E7%A7%91%E8%A2%AB%E6%90%B6%E8%B2%B7%E9%A3%86%E6%BC%B2%E5%81%9C-3%E5%8D%83%E5%A4%9A%E5%BC%B5%E6%8E%92%E9%9A%8A%E7%AD%89%E8%B2%B7-024632378.html",
-        "score": 0.8,
-        "engine": "llm",
-        "topics": [
-          "💰 法人 / 資金"
-        ],
-        "published": "11-13 10:40"
-      },
-      {
-        "title": "白銀跌深是重大利多？高盛：尚未確認觸底 三大信號顯示多空力量正重新平衡",
-        "titleZh": "",
-        "source": "鉅亨網・頭條",
-        "publisher": "",
-        "url": "https://news.cnyes.com/news/id/6661591",
-        "score": 0.762,
-        "engine": "lexicon",
-        "topics": [],
-        "published": "11-13 14:00"
-      },
-      {
-        "title": "黃仁勳卸任傳聘頂尖律所 同時留下三大疑問",
-        "titleZh": "",
-        "source": "鉅亨網・頭條",
-        "publisher": "",
-        "url": "https://news.cnyes.com/news/id/6661109",
-        "score": -0.762,
-        "engine": "lexicon",
-        "topics": [],
-        "published": "11-13 13:40"
-      },
-      {
-        "title": "〈房產〉今年來住宅拆除執照件數年減逾2成 全年住宅拆除件數恐創史上新低",
-        "titleZh": "",
-        "source": "鉅亨網・頭條",
-        "publisher": "",
-        "url": "https://news.cnyes.com/news/id/6661475",
-        "score": -0.762,
-        "engine": "lexicon",
-        "topics": [],
-        "published": "11-13 10:42"
-      },
-      {
-        "title": "新加坡電信上修全年獲利展望資料中心與企業服務帶動成長",
-        "titleZh": "",
-        "source": "鉅亨網・國際",
-        "publisher": "",
-        "url": "https://news.cnyes.com/news/id/6661423",
-        "score": 0.762,
+        "url": "https://money.udn.com/money/story/5710/9876851",
+        "score": 0.885,
         "engine": "lexicon",
         "topics": [
+          "📊 大盤 / 指數",
           "🏦 營收 / 財報"
         ],
-        "published": "11-13 10:00"
+        "published": "11-13 14:29"
       },
       {
-        "title": "德宏(5475)第三季毛利率飆至46.25%創新高！玻纖布漲價推升獲利，10月單月每股賺1.04元",
+        "title": "經部亞灣25家新創發表AI應用 攜手微軟Google助攻南台灣產業轉型",
         "titleZh": "",
         "source": "鉅亨網・台股",
         "publisher": "",
-        "url": "https://news.cnyes.com/news/id/6661510",
-        "score": 0.7,
+        "url": "https://news.cnyes.com/news/id/6650132",
+        "score": 0.8,
         "engine": "llm",
         "topics": [
-          "📊 大盤 / 指數",
-          "🏦 營收 / 財報",
-          "📈 利率 / 匯率"
+          "🤖 半導體 / AI"
         ],
-        "published": "11-13 11:30"
+        "published": "11-13 14:38"
       },
       {
-        "title": "黃仁勳突請辭！台積電不跌反漲衝2390元　3檔AI晶片股同步亮燈",
+        "title": "跌時加碼！輝達開盤暴跌逾14% 散戶半小時買盤超正常40倍　單日淨買入破1.1億美元創九年新高",
+        "titleZh": "",
+        "source": "鉅亨網・頭條",
+        "publisher": "",
+        "url": "https://news.cnyes.com/news/id/6661622",
+        "score": -0.8,
+        "engine": "llm",
+        "topics": [
+          "🤖 半導體 / AI",
+          "📊 大盤 / 指數"
+        ],
+        "published": "11-13 15:00"
+      },
+      {
+        "title": "〈分析〉黃仁勳閃電辭職 陸媒揣測輝達恐挨天價罰單、面臨拆分危機",
+        "titleZh": "",
+        "source": "鉅亨網・頭條",
+        "publisher": "",
+        "url": "https://news.cnyes.com/news/id/6661503",
+        "score": -0.8,
+        "engine": "llm",
+        "topics": [
+          "🤖 半導體 / AI"
+        ],
+        "published": "11-13 12:10"
+      },
+      {
+        "title": "ASIC軍團點火！聯發科、創意噴漲停 台股收漲583點",
         "titleZh": "",
         "source": "Yahoo奇摩股市",
         "publisher": "",
-        "url": "https://tw.stock.yahoo.com/news/%E9%BB%83%E4%BB%81%E5%8B%B3%E7%AA%81%E8%AB%8B%E8%BE%AD-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E4%B8%8D%E8%B7%8C%E5%8F%8D%E6%BC%B2%E8%A1%9D2390%E5%85%83-3%E6%AA%94ai%E6%99%B6%E7%89%87%E8%82%A1%E5%90%8C%E6%AD%A5%E4%BA%AE%E7%87%88-042500731.html",
+        "url": "https://tw.stock.yahoo.com/news/asic%E8%BB%8D%E5%9C%98%E9%BB%9E%E7%81%AB-%E8%81%AF%E7%99%BC%E7%A7%91-%E5%89%B5%E6%84%8F%E5%99%B4%E6%BC%B2%E5%81%9C-%E5%8F%B0%E8%82%A1%E6%94%B6%E6%BC%B2583%E9%BB%9E-061300903.html",
+        "score": 0.8,
+        "engine": "llm",
+        "topics": [
+          "🤖 半導體 / AI",
+          "📊 大盤 / 指數"
+        ],
+        "published": "11-13 14:13"
+      },
+      {
+        "title": "台股盤中震盪955點　收43675.12點上漲583.25點",
+        "titleZh": "",
+        "source": "Yahoo奇摩股市",
+        "publisher": "",
+        "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E7%9B%A4%E4%B8%AD%E9%9C%87%E7%9B%AA955%E9%BB%9E-%E6%94%B643675-12%E9%BB%9E%E4%B8%8A%E6%BC%B2583-25%E9%BB%9E-054304975.html",
+        "score": 0.8,
+        "engine": "llm",
+        "topics": [
+          "📊 大盤 / 指數"
+        ],
+        "published": "11-13 13:43"
+      },
+      {
+        "title": "黃仁勳去職風波未擴大　台股強彈新台幣震盪翻揚",
+        "titleZh": "",
+        "source": "Yahoo奇摩股市",
+        "publisher": "",
+        "url": "https://tw.stock.yahoo.com/news/%E9%BB%83%E4%BB%81%E5%8B%B3%E5%8E%BB%E8%81%B7%E9%A2%A8%E6%B3%A2%E6%9C%AA%E6%93%B4%E5%A4%A7-%E5%8F%B0%E8%82%A1%E5%BC%B7%E5%BD%88%E6%96%B0%E5%8F%B0%E5%B9%A3%E9%9C%87%E7%9B%AA%E7%BF%BB%E6%8F%9A-032920441.html",
+        "score": 0.8,
+        "engine": "llm",
+        "topics": [
+          "📊 大盤 / 指數",
+          "📈 利率 / 匯率"
+        ],
+        "published": "11-13 11:29"
+      },
+      {
+        "title": "日月光高雄路竹廠一期啟用、二期動土 千億布局擴大先進封裝量能",
+        "titleZh": "",
+        "source": "鉅亨網・台股",
+        "publisher": "",
+        "url": "https://news.cnyes.com/news/id/6661623",
         "score": 0.7,
         "engine": "llm",
         "topics": [
           "🤖 半導體 / AI"
         ],
-        "published": "11-13 12:25"
+        "published": "11-13 14:00"
       },
       {
-        "title": "黃仁勳請辭成台股轉機？昨天跌千點、今飆千點、下週財報大考驗",
+        "title": "〈焦點股〉SpaceX星艦試飛在即 穩懋亮燈漲停板領PA三雄齊揚",
         "titleZh": "",
-        "source": "Yahoo奇摩股市",
+        "source": "鉅亨網・台股",
         "publisher": "",
-        "url": "https://tw.news.yahoo.com/%E9%BB%83%E4%BB%81%E5%8B%B3%E8%AB%8B%E8%BE%AD%E6%88%90%E5%8F%B0%E8%82%A1%E8%BD%89%E6%A9%9F-%E6%98%A8%E5%A4%A9%E8%B7%8C%E5%8D%83%E9%BB%9E-%E4%BB%8A%E9%A3%86%E5%8D%83%E9%BB%9E-%E4%B8%8B%E9%80%B1%E8%B2%A1%E5%A0%B1%E5%A4%A7%E8%80%83%E9%A9%97-032729675.html",
+        "url": "https://news.cnyes.com/news/id/6661602",
         "score": 0.7,
         "engine": "llm",
         "topics": [
-          "📊 大盤 / 指數",
-          "🏦 營收 / 財報"
+          "📊 大盤 / 指數"
         ],
-        "published": "11-13 11:27"
+        "published": "11-13 13:13"
       },
       {
-        "title": "台股震盪、企業獲利卻創高！AI三雄營收飆破紀錄 00961掌握科技金融雙引擎",
+        "title": "輝達5000億美元AI融資計畫傳數月掛蛋！ 客戶要求提高擔保 黃仁勳離開後前景添變數",
+        "titleZh": "",
+        "source": "鉅亨網・頭條",
+        "publisher": "",
+        "url": "https://news.cnyes.com/news/id/6661172",
+        "score": -0.7,
+        "engine": "llm",
+        "topics": [
+          "🤖 半導體 / AI",
+          "💰 法人 / 資金"
+        ],
+        "published": "11-13 14:34"
+      },
+      {
+        "title": "搶下美企近九成開源AI支出還不夠 中國模型不想只賣API了",
+        "titleZh": "",
+        "source": "鉅亨網・頭條",
+        "publisher": "",
+        "url": "https://news.cnyes.com/news/id/6661237",
+        "score": -0.7,
+        "engine": "llm",
+        "topics": [
+          "🤖 半導體 / AI",
+          "🌍 地緣 / 政策"
+        ],
+        "published": "11-13 13:10"
+      },
+      {
+        "title": "黃仁勳離任恐波及Anthropic上市 輝達百億美元投資成焦點",
+        "titleZh": "",
+        "source": "鉅亨網・頭條",
+        "publisher": "",
+        "url": "https://news.cnyes.com/news/id/6661236",
+        "score": -0.7,
+        "engine": "llm",
+        "topics": [
+          "🤖 半導體 / AI",
+          "📊 大盤 / 指數"
+        ],
+        "published": "11-13 11:57"
+      },
+      {
+        "title": "馬斯克帝國大整合！彭博：特斯拉與SpaceX合併談判取得進展 最快12月宣布",
+        "titleZh": "",
+        "source": "鉅亨網・國際",
+        "publisher": "",
+        "url": "https://news.cnyes.com/news/id/6661402",
+        "score": 0.7,
+        "engine": "llm",
+        "topics": [],
+        "published": "11-13 10:40"
+      },
+      {
+        "title": "無懼黃仁勳請辭利空！台股開高收紅漲583點　台積電漲10元、聯發科大漲7.01%重返4000元",
         "titleZh": "",
         "source": "Yahoo奇摩股市",
         "publisher": "",
-        "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E9%9C%87%E7%9B%AA-%E4%BC%81%E6%A5%AD%E7%8D%B2%E5%88%A9%E5%8D%BB%E5%89%B5%E9%AB%98-ai%E4%B8%89%E9%9B%84%E7%87%9F%E6%94%B6%E9%A3%86%E7%A0%B4%E7%B4%80%E9%8C%84-00961%E6%8E%8C%E6%8F%A1%E7%A7%91%E6%8A%80%E9%87%91%E8%9E%8D%E9%9B%99%E5%BC%95%E6%93%8E-025300620.html",
+        "url": "https://tw.stock.yahoo.com/news/%E7%84%A1%E6%87%BC%E9%BB%83%E4%BB%81%E5%8B%B3%E8%AB%8B%E8%BE%AD%E5%88%A9%E7%A9%BA-%E5%8F%B0%E8%82%A1%E9%96%8B%E9%AB%98%E6%94%B6%E7%B4%85%E6%BC%B2583%E9%BB%9E-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E6%BC%B210%E5%85%83-%E8%81%AF%E7%99%BC%E7%A7%91%E5%A4%A7%E6%BC%B27-01-055000031.html",
         "score": 0.7,
         "engine": "llm",
         "topics": [
           "🤖 半導體 / AI",
-          "📊 大盤 / 指數",
-          "🏦 營收 / 財報"
+          "📊 大盤 / 指數"
         ],
-        "published": "11-13 10:53"
+        "published": "11-13 13:50"
       },
       {
-        "title": "台股漲583.25點",
+        "title": "輝達換帥變局／輝達跌、台積電漲！AI熱錢大搬家　分析師點名4檔股票有肉吃",
         "titleZh": "",
         "source": "Yahoo奇摩股市",
         "publisher": "",
-        "url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E6%BC%B2583-25%E9%BB%9E-054443854.html",
-        "score": 0.664,
-        "engine": "lexicon",
+        "url": "https://tw.news.yahoo.com/%E8%BC%9D%E9%81%94%E6%8F%9B%E5%B8%A5%E8%AE%8A%E5%B1%80-%E8%BC%9D%E9%81%94%E8%B7%8C-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E6%BC%B2-ai%E7%86%B1%E9%8C%A2%E5%A4%A7%E6%90%AC%E5%AE%B6-%E5%88%86%E6%9E%90%E5%B8%AB%E9%BB%9E%E5%90%8D4%E6%AA%94%E8%82%A1%E7%A5%A8%E6%9C%89%E8%82%89%E5%90%83-044600444.html",
+        "score": 0.7,
+        "engine": "llm",
         "topics": [
+          "🤖 半導體 / AI",
           "📊 大盤 / 指數"
         ],
-        "published": "11-13 13:44"
+        "published": "11-13 12:46"
       },
       {
         "title": "都是運價惹得禍？大成鋼第3季毛利率下滑 爆量大跌",
@@ -2052,19 +1962,6 @@
         "engine": "lexicon",
         "topics": [],
         "published": "11-13 11:34"
-      },
-      {
-        "title": "黃仁勳利空出盡？台股跌一天就反彈 但金融股走強、中信金創新高",
-        "titleZh": "",
-        "source": "經濟日報・證券",
-        "publisher": "",
-        "url": "https://money.udn.com/money/story/5607/9876341",
-        "score": 0.664,
-        "engine": "lexicon",
-        "topics": [
-          "📊 大盤 / 指數"
-        ],
-        "published": "11-13 11:29"
       },
       {
         "title": "資安事件頻傳！資服股買盤湧入 華經、驊宏資等逾10檔漲停",
@@ -2104,19 +2001,6 @@
         "published": "11-13 19:40"
       },
       {
-        "title": "《半導體》黃仁勳辭職嚇不倒！聯發科、創意、世芯鎖漲停",
-        "titleZh": "",
-        "source": "工商時報・證券",
-        "publisher": "",
-        "url": "https://www.ctee.com.tw/news/20261113700964-430201",
-        "score": 0.664,
-        "engine": "lexicon",
-        "topics": [
-          "🤖 半導體 / AI"
-        ],
-        "published": "11-13 19:23"
-      },
-      {
         "title": "〈台股盤後〉聯發科領軍ASIC族群點火 終場漲583點收43675點未能站回月線",
         "titleZh": "",
         "source": "鉅亨網・台股",
@@ -2131,119 +2015,156 @@
         "published": "11-13 13:59"
       },
       {
-        "title": "鉅亨速報 - Factset 最新調查：華碩(2357-TW)EPS預估上修至82.77元，預估目標價為1100元",
+        "title": "日月光投控擴大導入智慧感測 加碼採購5000套Ainos系統助攻先進封裝",
         "titleZh": "",
         "source": "鉅亨網・台股",
         "publisher": "",
-        "url": "https://news.cnyes.com/news/id/6661567",
+        "url": "https://news.cnyes.com/news/id/6661518",
+        "score": 0.6,
+        "engine": "llm",
+        "topics": [
+          "🤖 半導體 / AI"
+        ],
+        "published": "11-13 11:50"
+      },
+      {
+        "title": "成衣龍頭儒鴻(1476)毛利率站回31% 新品漲價、新客戶接單帶動獲利改善",
+        "titleZh": "",
+        "source": "鉅亨網・台股",
+        "publisher": "",
+        "url": "https://news.cnyes.com/news/id/6661508",
+        "score": 0.6,
+        "engine": "llm",
+        "topics": [
+          "🏦 營收 / 財報",
+          "📈 利率 / 匯率"
+        ],
+        "published": "11-13 11:30"
+      },
+      {
+        "title": "民主黨展開輝達調查：質疑黃仁勳與川普的晶片交易與2600萬美元政治捐款",
+        "titleZh": "",
+        "source": "鉅亨網・頭條",
+        "publisher": "",
+        "url": "https://news.cnyes.com/news/id/6661645",
+        "score": -0.6,
+        "engine": "llm",
+        "topics": [
+          "🤖 半導體 / AI",
+          "🌍 地緣 / 政策"
+        ],
+        "published": "11-13 14:50"
+      },
+      {
+        "title": "黃仁勳請辭波及記憶體股 美光、SK海力士走低 分析師示警先進記憶體需求",
+        "titleZh": "",
+        "source": "鉅亨網・頭條",
+        "publisher": "",
+        "url": "https://news.cnyes.com/news/id/6661113",
+        "score": -0.6,
+        "engine": "llm",
+        "topics": [
+          "🤖 半導體 / AI"
+        ],
+        "published": "11-13 13:21"
+      },
+      {
+        "title": "〈財報〉Cerebras Q3營收優預期、宣布與微軟合作 盤後飆漲18%",
+        "titleZh": "",
+        "source": "鉅亨網・國際",
+        "publisher": "",
+        "url": "https://news.cnyes.com/news/id/6661470",
         "score": 0.6,
         "engine": "llm",
         "topics": [
           "🏦 營收 / 財報"
         ],
-        "published": "11-13 12:10"
+        "published": "11-13 11:01"
       },
       {
-        "title": "鉅亨速報 - Factset 最新調查：環球晶(6488-TW)目標價調升至920元，幅度約6.36%",
-        "titleZh": "",
-        "source": "鉅亨網・台股",
-        "publisher": "",
-        "url": "https://news.cnyes.com/news/id/6661561",
-        "score": 0.6,
-        "engine": "llm",
-        "topics": [],
-        "published": "11-13 12:10"
-      },
-      {
-        "title": "輝達換帥變局／輝達跌、台積電漲！AI熱錢大搬家　分析師點名4檔股票有肉吃",
+        "title": "台股千點攻勢收斂仍漲逾500點，ASIC三強扮多頭焦點，豐達科見轉強",
         "titleZh": "",
         "source": "Yahoo奇摩股市",
         "publisher": "",
-        "url": "https://tw.news.yahoo.com/%E8%BC%9D%E9%81%94%E6%8F%9B%E5%B8%A5%E8%AE%8A%E5%B1%80-%E8%BC%9D%E9%81%94%E8%B7%8C-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E6%BC%B2-ai%E7%86%B1%E9%8C%A2%E5%A4%A7%E6%90%AC%E5%AE%B6-%E5%88%86%E6%9E%90%E5%B8%AB%E9%BB%9E%E5%90%8D4%E6%AA%94%E8%82%A1%E7%A5%A8%E6%9C%89%E8%82%89%E5%90%83-044600444.html",
+        "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E5%8D%83%E9%BB%9E%E6%94%BB%E5%8B%A2%E6%94%B6%E6%96%82%E4%BB%8D%E6%BC%B2%E9%80%BE500%E9%BB%9E-asic%E4%B8%89%E5%BC%B7%E6%89%AE%E5%A4%9A%E9%A0%AD%E7%84%A6%E9%BB%9E-%E8%B1%90%E9%81%94%E7%A7%91%E8%A6%8B%E8%BD%89%E5%BC%B7-062512473.html",
         "score": 0.6,
         "engine": "llm",
         "topics": [
           "🤖 半導體 / AI",
           "📊 大盤 / 指數"
         ],
-        "published": "11-13 12:46"
+        "published": "11-13 14:25"
       },
       {
-        "title": "曾莞婷賠慘了！台股大跌損失千萬　揭驚人資產配置",
+        "title": "黃仁勳請辭衝擊輝達跌逾4% 台股逆勢大漲583點！盤中一度衝破44K",
         "titleZh": "",
         "source": "Yahoo奇摩股市",
         "publisher": "",
-        "url": "https://tw.news.yahoo.com/%E6%9B%BE%E8%8E%9E%E5%A9%B7%E8%B3%A0%E6%85%98%E4%BA%86-%E5%8F%B0%E8%82%A1%E5%A4%A7%E8%B7%8C%E6%90%8D%E5%A4%B1%E5%8D%83%E8%90%AC-%E6%8F%AD%E9%A9%9A%E4%BA%BA%E8%B3%87%E7%94%A2%E9%85%8D%E7%BD%AE-035100879.html",
+        "url": "https://tw.news.yahoo.com/%E9%BB%83%E4%BB%81%E5%8B%B3%E8%AB%8B%E8%BE%AD%E8%A1%9D%E6%93%8A%E8%BC%9D%E9%81%94%E8%B7%8C%E9%80%BE4-%E5%8F%B0%E8%82%A1%E9%80%86%E5%8B%A2%E5%A4%A7%E6%BC%B2583%E9%BB%9E-%E7%9B%A4%E4%B8%AD-%E5%BA%A6%E8%A1%9D%E7%A0%B444k-055123375.html",
+        "score": 0.6,
+        "engine": "llm",
+        "topics": [
+          "🤖 半導體 / AI",
+          "📊 大盤 / 指數"
+        ],
+        "published": "11-13 13:51"
+      },
+      {
+        "title": "台股漲勢砍半收盤漲583點！黃仁勳閃辭ASIC撿槍 創意登上股后",
+        "titleZh": "",
+        "source": "Yahoo奇摩股市",
+        "publisher": "",
+        "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E6%BC%B2%E5%8B%A2%E7%A0%8D%E5%8D%8A%E6%94%B6%E7%9B%A4%E6%BC%B2583%E9%BB%9E-%E9%BB%83%E4%BB%81%E5%8B%B3%E9%96%83%E8%BE%ADasic%E6%92%BF%E6%A7%8D-%E5%89%B5%E6%84%8F%E7%99%BB%E4%B8%8A%E8%82%A1%E5%90%8E-054234183.html",
+        "score": 0.6,
+        "engine": "llm",
+        "topics": [
+          "🤖 半導體 / AI",
+          "📊 大盤 / 指數"
+        ],
+        "published": "11-13 13:42"
+      },
+      {
+        "title": "黃仁勳卸任引AI黑天鵝疑慮 ​​台股逆勢飆漲千點攻4萬4",
+        "titleZh": "",
+        "source": "Yahoo奇摩股市",
+        "publisher": "",
+        "url": "https://tw.news.yahoo.com/%E9%BB%83%E4%BB%81%E5%8B%B3%E5%8D%B8%E4%BB%BB%E5%BC%95ai%E9%BB%91%E5%A4%A9%E9%B5%9D%E7%96%91%E6%85%AE-%E5%8F%B0%E8%82%A1%E9%80%86%E5%8B%A2%E9%A3%86%E6%BC%B2%E5%8D%83%E9%BB%9E%E6%94%BB4%E8%90%AC4-043500664.html",
+        "score": 0.6,
+        "engine": "llm",
+        "topics": [
+          "🤖 半導體 / AI",
+          "📊 大盤 / 指數"
+        ],
+        "published": "11-13 12:35"
+      },
+      {
+        "title": "台股才反彈又暴跌1165點！外資僅賣6.85億　葉育碩揭「多軍互打」內幕",
+        "titleZh": "",
+        "source": "Yahoo奇摩股市",
+        "publisher": "",
+        "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E6%89%8D%E5%8F%8D%E5%BD%88%E5%8F%88%E6%9A%B4%E8%B7%8C1165%E9%BB%9E-%E5%A4%96%E8%B3%87%E5%83%85%E8%B3%A36-85%E5%84%84-%E8%91%89%E8%82%B2%E7%A2%A9%E6%8F%AD-%E5%A4%9A%E8%BB%8D%E4%BA%92%E6%89%93-035000301.html",
         "score": -0.6,
         "engine": "llm",
         "topics": [
+          "💰 法人 / 資金",
           "📊 大盤 / 指數"
         ],
-        "published": "11-13 11:51"
+        "published": "11-13 11:50"
       },
       {
-        "title": "黃仁勳去職風波未擴大　台股強彈新台幣震盪翻揚",
+        "title": "台股反彈1200點！阮慕驊曝AI資金下一站　散熱、PCB還有3族群被點名",
         "titleZh": "",
         "source": "Yahoo奇摩股市",
         "publisher": "",
-        "url": "https://tw.stock.yahoo.com/news/%E9%BB%83%E4%BB%81%E5%8B%B3%E5%8E%BB%E8%81%B7%E9%A2%A8%E6%B3%A2%E6%9C%AA%E6%93%B4%E5%A4%A7-%E5%8F%B0%E8%82%A1%E5%BC%B7%E5%BD%88%E6%96%B0%E5%8F%B0%E5%B9%A3%E9%9C%87%E7%9B%AA%E7%BF%BB%E6%8F%9A-032920441.html",
+        "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E5%8F%8D%E5%BD%881200%E9%BB%9E-%E9%98%AE%E6%85%95%E9%A9%8A%E6%9B%9Dai%E8%B3%87%E9%87%91%E4%B8%8B-%E7%AB%99-%E6%95%A3%E7%86%B1-pcb%E9%82%84%E6%9C%893%E6%97%8F%E7%BE%A4%E8%A2%AB%E9%BB%9E%E5%90%8D-025000969.html",
         "score": 0.6,
         "engine": "llm",
         "topics": [
-          "📊 大盤 / 指數",
-          "📈 利率 / 匯率"
-        ],
-        "published": "11-13 11:29"
-      },
-      {
-        "title": "黃仁勳下台！台股漲千點　分析師看台鏈隱憂",
-        "titleZh": "",
-        "source": "Yahoo奇摩股市",
-        "publisher": "",
-        "url": "https://tw.news.yahoo.com/%E9%BB%83%E4%BB%81%E5%8B%B3%E4%B8%8B%E5%8F%B0-%E5%8F%B0%E8%82%A1%E6%BC%B2%E5%8D%83%E9%BB%9E-%E5%88%86%E6%9E%90%E5%B8%AB%E7%9C%8B%E5%8F%B0%E9%8F%88%E9%9A%B1%E6%86%82-023721049.html",
-        "score": 0.6,
-        "engine": "llm",
-        "topics": [
+          "🤖 半導體 / AI",
+          "💰 法人 / 資金",
           "📊 大盤 / 指數"
         ],
-        "published": "11-13 10:37"
-      },
-      {
-        "title": "「像床邊放了噴射發動機」 美居民強烈抗議AI資料中心噪音與廢氣侵擾",
-        "titleZh": "",
-        "source": "鉅亨網・頭條",
-        "publisher": "",
-        "url": "https://news.cnyes.com/news/id/6661599",
-        "score": 0.537,
-        "engine": "lexicon",
-        "topics": [
-          "🤖 半導體 / AI"
-        ],
-        "published": "11-13 13:50"
-      },
-      {
-        "title": "〈分析〉黃仁勳閃電辭職 陸媒揣測輝達恐挨天價罰單、面臨拆分危機",
-        "titleZh": "",
-        "source": "鉅亨網・頭條",
-        "publisher": "",
-        "url": "https://news.cnyes.com/news/id/6661503",
-        "score": -0.537,
-        "engine": "lexicon",
-        "topics": [
-          "🤖 半導體 / AI"
-        ],
-        "published": "11-13 12:10"
-      },
-      {
-        "title": "日本國防採購傳低於預期部分飛彈、軍機訂購量恐減半",
-        "titleZh": "",
-        "source": "鉅亨網・國際",
-        "publisher": "",
-        "url": "https://news.cnyes.com/news/id/6661628",
-        "score": -0.537,
-        "engine": "lexicon",
-        "topics": [],
-        "published": "11-13 14:00"
+        "published": "11-13 10:50"
       },
       {
         "title": "《光電股》元太Q3毛利率承壓、全年展望再下修 法人目標價分歧",
@@ -2290,17 +2211,227 @@
         "published": "11-13 19:40"
       },
       {
-        "title": "鉅亨速報 - Factset 最新調查：穩懋(3105-TW)EPS預估上修至11.77元，預估目標價為700元",
+        "title": "不只0050與高股息！從10大熱門ETF排行，一次看懂最新存股風向與績效表現",
         "titleZh": "",
         "source": "鉅亨網・台股",
         "publisher": "",
-        "url": "https://news.cnyes.com/news/id/6661570",
+        "url": "https://news.cnyes.com/news/id/6661647",
+        "score": 0.5,
+        "engine": "llm",
+        "topics": [
+          "💰 法人 / 資金"
+        ],
+        "published": "11-13 14:33"
+      },
+      {
+        "title": "鉅亨速報 - Factset 最新調查：華碩(2357-TW)EPS預估上修至82.77元，預估目標價為1100元",
+        "titleZh": "",
+        "source": "鉅亨網・台股",
+        "publisher": "",
+        "url": "https://news.cnyes.com/news/id/6661567",
         "score": 0.5,
         "engine": "llm",
         "topics": [
           "🏦 營收 / 財報"
         ],
         "published": "11-13 12:10"
+      },
+      {
+        "title": "黃仁勳下台！法人看好ASIC迎商機 聯發科、創意、世芯-KY強勢漲停",
+        "titleZh": "",
+        "source": "鉅亨網・台股",
+        "publisher": "",
+        "url": "https://news.cnyes.com/news/id/6661491",
+        "score": -0.5,
+        "engine": "llm",
+        "topics": [
+          "🤖 半導體 / AI",
+          "💰 法人 / 資金"
+        ],
+        "published": "11-13 11:16"
+      },
+      {
+        "title": "艾克曼稱Anthropic「本世紀最驚人商業故事」卻不打算買進",
+        "titleZh": "",
+        "source": "鉅亨網・頭條",
+        "publisher": "",
+        "url": "https://news.cnyes.com/news/id/6661138",
+        "score": -0.5,
+        "engine": "llm",
+        "topics": [],
+        "published": "11-13 13:30"
+      },
+      {
+        "title": "電動車、火箭與衛星整合？特斯拉、SpaceX傳最快下月宣布合併",
+        "titleZh": "",
+        "source": "鉅亨網・頭條",
+        "publisher": "",
+        "url": "https://news.cnyes.com/news/id/6661502",
+        "score": 0.5,
+        "engine": "llm",
+        "topics": [],
+        "published": "11-13 11:40"
+      },
+      {
+        "title": "施振榮任APEC代表 賴清德期許達成三大主張打造可靠AI供應鏈",
+        "titleZh": "",
+        "source": "鉅亨網・總經",
+        "publisher": "",
+        "url": "https://news.cnyes.com/news/id/6660695",
+        "score": 0.5,
+        "engine": "llm",
+        "topics": [
+          "🤖 半導體 / AI"
+        ],
+        "published": "11-12 18:26"
+      },
+      {
+        "title": "黃仁勳遭撤換波及Anthropic！輝達百億美元投資承諾恐重估 IPO面臨考驗",
+        "titleZh": "",
+        "source": "鉅亨網・國際",
+        "publisher": "",
+        "url": "https://news.cnyes.com/news/id/6661188",
+        "score": -0.5,
+        "engine": "llm",
+        "topics": [
+          "🤖 半導體 / AI"
+        ],
+        "published": "11-13 10:10"
+      },
+      {
+        "title": "黃仁勳請辭不影響台股　下週挑戰4萬6000點",
+        "titleZh": "",
+        "source": "Yahoo奇摩股市",
+        "publisher": "",
+        "url": "https://tw.news.yahoo.com/%E9%BB%83%E4%BB%81%E5%8B%B3%E8%AB%8B%E8%BE%AD%E4%B8%8D%E5%BD%B1%E9%9F%BF%E5%8F%B0%E8%82%A1-%E4%B8%8B%E9%80%B1%E6%8C%91%E6%88%B04%E8%90%AC6000%E9%BB%9E-062928764.html",
+        "score": 0.5,
+        "engine": "llm",
+        "topics": [
+          "📊 大盤 / 指數"
+        ],
+        "published": "11-13 14:29"
+      },
+      {
+        "title": "未能守住44K！台股收漲583點　台積電漲10元",
+        "titleZh": "",
+        "source": "Yahoo奇摩股市",
+        "publisher": "",
+        "url": "https://tw.news.yahoo.com/%E6%9C%AA%E8%83%BD%E5%AE%88%E4%BD%8F44k-%E5%8F%B0%E8%82%A1%E6%94%B6%E6%BC%B2583%E9%BB%9E-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E6%BC%B210%E5%85%83-055339905.html",
+        "score": 0.5,
+        "engine": "llm",
+        "topics": [
+          "🤖 半導體 / AI",
+          "📊 大盤 / 指數"
+        ],
+        "published": "11-13 13:53"
+      },
+      {
+        "title": "【台股期指】11月台股期指漲706點",
+        "titleZh": "",
+        "source": "Yahoo奇摩股市",
+        "publisher": "",
+        "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E6%9C%9F%E6%8C%87-11%E6%9C%88%E5%8F%B0%E8%82%A1%E6%9C%9F%E6%8C%87%E6%BC%B2706%E9%BB%9E-055213076.html",
+        "score": 0.5,
+        "engine": "llm",
+        "topics": [
+          "📊 大盤 / 指數"
+        ],
+        "published": "11-13 13:52"
+      },
+      {
+        "title": "11月台股期指漲706點",
+        "titleZh": "",
+        "source": "Yahoo奇摩股市",
+        "publisher": "",
+        "url": "https://tw.news.yahoo.com/11%E6%9C%88%E5%8F%B0%E8%82%A1%E6%9C%9F%E6%8C%87%E6%BC%B2706%E9%BB%9E-055145386.html",
+        "score": 0.5,
+        "engine": "llm",
+        "topics": [
+          "📊 大盤 / 指數"
+        ],
+        "published": "11-13 13:51"
+      },
+      {
+        "title": "黃仁勳請辭！聯發科、創意、世芯-KY齊亮燈漲停　達人：成長利益恐轉向IC設計",
+        "titleZh": "",
+        "source": "Yahoo奇摩股市",
+        "publisher": "",
+        "url": "https://tw.stock.yahoo.com/news/%E9%BB%83%E4%BB%81%E5%8B%B3%E8%AB%8B%E8%BE%AD-%E8%81%AF%E7%99%BC%E7%A7%91-%E5%89%B5%E6%84%8F-%E4%B8%96%E8%8A%AF-ky%E9%BD%8A%E4%BA%AE%E7%87%88%E6%BC%B2%E5%81%9C-054000494.html",
+        "score": 0.5,
+        "engine": "llm",
+        "topics": [
+          "🤖 半導體 / AI"
+        ],
+        "published": "11-13 13:40"
+      },
+      {
+        "title": "黃仁勳閃辭台股仍走高！全訊漲2.67%、力智、台半漲逾4%　功率半導體「這檔」前三季EPS 45.03元卻跌2%",
+        "titleZh": "",
+        "source": "Yahoo奇摩股市",
+        "publisher": "",
+        "url": "https://tw.stock.yahoo.com/news/%E9%BB%83%E4%BB%81%E5%8B%B3%E9%96%83%E8%BE%AD%E5%8F%B0%E8%82%A1%E4%BB%8D%E8%B5%B0%E9%AB%98-%E5%85%A8%E8%A8%8A%E6%BC%B22-67-%E5%8A%9B%E6%99%BA-%E5%8F%B0%E5%8D%8A%E6%BC%B2%E9%80%BE4-045000017.html",
+        "score": 0.5,
+        "engine": "llm",
+        "topics": [
+          "🤖 半導體 / AI",
+          "📊 大盤 / 指數",
+          "🏦 營收 / 財報"
+        ],
+        "published": "11-13 12:50"
+      },
+      {
+        "title": "「演藝圈富婆」被台股血洗蒸發千萬！曾莞婷坐擁6房產：一直補到沒子彈",
+        "titleZh": "",
+        "source": "Yahoo奇摩股市",
+        "publisher": "",
+        "url": "https://tw.news.yahoo.com/%E6%BC%94%E8%97%9D%E5%9C%88%E5%AF%8C%E5%A9%86-%E8%A2%AB%E5%8F%B0%E8%82%A1%E8%A1%80%E6%B4%97%E8%92%B8%E7%99%BC%E5%8D%83%E8%90%AC-%E6%9B%BE%E8%8E%9E%E5%A9%B7%E5%9D%90%E6%93%816%E6%88%BF%E7%94%A2-%E7%9B%B4%E8%A3%9C%E5%88%B0%E6%B2%92%E5%AD%90%E5%BD%88-043641479.html",
+        "score": -0.5,
+        "engine": "llm",
+        "topics": [
+          "📊 大盤 / 指數"
+        ],
+        "published": "11-13 12:36"
+      },
+      {
+        "title": "曾莞婷賠慘了！台股大跌損失千萬　揭驚人資產配置",
+        "titleZh": "",
+        "source": "Yahoo奇摩股市",
+        "publisher": "",
+        "url": "https://tw.news.yahoo.com/%E6%9B%BE%E8%8E%9E%E5%A9%B7%E8%B3%A0%E6%85%98%E4%BA%86-%E5%8F%B0%E8%82%A1%E5%A4%A7%E8%B7%8C%E6%90%8D%E5%A4%B1%E5%8D%83%E8%90%AC-%E6%8F%AD%E9%A9%9A%E4%BA%BA%E8%B3%87%E7%94%A2%E9%85%8D%E7%BD%AE-035100879.html",
+        "score": 0.5,
+        "engine": "llm",
+        "topics": [
+          "📊 大盤 / 指數"
+        ],
+        "published": "11-13 11:51"
+      },
+      {
+        "title": "台股千金股洗牌　創意超車川湖登上股后",
+        "titleZh": "",
+        "source": "Yahoo奇摩股市",
+        "publisher": "",
+        "url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E5%8D%83%E9%87%91%E8%82%A1%E6%B4%97%E7%89%8C-%E5%89%B5%E6%84%8F%E8%B6%85%E8%BB%8A%E5%B7%9D%E6%B9%96%E7%99%BB%E4%B8%8A%E8%82%A1%E5%90%8E-031955853.html",
+        "score": 0.5,
+        "engine": "llm",
+        "topics": [
+          "📊 大盤 / 指數"
+        ],
+        "published": "11-13 11:19"
+      },
+      {
+        "title": "台股震盪、企業獲利卻創高！AI三雄營收飆破紀錄 00961掌握科技金融雙引擎",
+        "titleZh": "",
+        "source": "Yahoo奇摩股市",
+        "publisher": "",
+        "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E9%9C%87%E7%9B%AA-%E4%BC%81%E6%A5%AD%E7%8D%B2%E5%88%A9%E5%8D%BB%E5%89%B5%E9%AB%98-ai%E4%B8%89%E9%9B%84%E7%87%9F%E6%94%B6%E9%A3%86%E7%A0%B4%E7%B4%80%E9%8C%84-00961%E6%8E%8C%E6%8F%A1%E7%A7%91%E6%8A%80%E9%87%91%E8%9E%8D%E9%9B%99%E5%BC%95%E6%93%8E-025300620.html",
+        "score": 0.5,
+        "engine": "llm",
+        "topics": [
+          "🤖 半導體 / AI",
+          "📊 大盤 / 指數",
+          "🏦 營收 / 財報"
+        ],
+        "published": "11-13 10:53"
       },
       {
         "title": "鉅亨速報 - Factset 最新調查：緯創(3231-TW)EPS預估上修至18.38元，預估目標價為283元",
@@ -2308,98 +2439,7 @@
         "source": "鉅亨網・台股",
         "publisher": "",
         "url": "https://news.cnyes.com/news/id/6661569",
-        "score": 0.5,
-        "engine": "llm",
-        "topics": [
-          "🏦 營收 / 財報"
-        ],
-        "published": "11-13 12:10"
-      },
-      {
-        "title": "鉅亨速報 - Factset 最新調查：穩懋(3105-TW)目標價調升至700元，幅度約3.7%",
-        "titleZh": "",
-        "source": "鉅亨網・台股",
-        "publisher": "",
-        "url": "https://news.cnyes.com/news/id/6661563",
-        "score": 0.5,
-        "engine": "llm",
-        "topics": [],
-        "published": "11-13 12:10"
-      },
-      {
-        "title": "台股止跌反彈 台幣早盤震盪小升3分",
-        "titleZh": "",
-        "source": "Yahoo奇摩股市",
-        "publisher": "",
-        "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E6%AD%A2%E8%B7%8C%E5%8F%8D%E5%BD%88-%E5%8F%B0%E5%B9%A3%E6%97%A9%E7%9B%A4%E9%9C%87%E7%9B%AA%E5%B0%8F%E5%8D%873%E5%88%86-044800564.html",
-        "score": 0.5,
-        "engine": "llm",
-        "topics": [
-          "📊 大盤 / 指數"
-        ],
-        "published": "11-13 12:48"
-      },
-      {
-        "title": "台股血洗「曾菲特」也失靈！44歲曾莞婷擁6間房卻蒸發千萬　哀號：補到沒子彈",
-        "titleZh": "",
-        "source": "Yahoo奇摩股市",
-        "publisher": "",
-        "url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E8%A1%80%E6%B4%97-%E6%9B%BE%E8%8F%B2%E7%89%B9-%E4%B9%9F%E5%A4%B1%E9%9D%88-44%E6%AD%B2%E6%9B%BE%E8%8E%9E%E5%A9%B7%E6%93%816%E9%96%93%E6%88%BF%E5%8D%BB%E8%92%B8%E7%99%BC%E5%8D%83%E8%90%AC-%E5%93%80%E8%99%9F-040400472.html",
-        "score": -0.5,
-        "engine": "llm",
-        "topics": [
-          "📊 大盤 / 指數"
-        ],
-        "published": "11-13 12:04"
-      },
-      {
-        "title": "【Hot台股】黃仁勳辭任...聯發科直鎖漲停？網笑「發哥忘了有跟NV合作」 分析師：先以短線為主",
-        "titleZh": "",
-        "source": "Yahoo奇摩股市",
-        "publisher": "",
-        "url": "https://tw.stock.yahoo.com/news/%E3%80%90hot%E5%8F%B0%E8%82%A1%E3%80%91%E9%BB%83%E4%BB%81%E5%8B%B3%E8%BE%AD%E4%BB%BB%E8%81%AF%E7%99%BC%E7%A7%91%E7%9B%B4%E9%8E%96%E6%BC%B2%E5%81%9C%EF%BC%9F%E7%B6%B2%E7%AC%91%E3%80%8C%E7%99%BC%E5%93%A5%E5%BF%98%E4%BA%86%E6%9C%89%E8%B7%9Fnv%E5%90%88%E4%BD%9C%E3%80%8D-%E5%88%86%E6%9E%90%E5%B8%AB%EF%BC%9A%E5%85%88%E4%BB%A5%E7%9F%AD%E7%B7%9A%E7%82%BA%E4%B8%BB-034350282.html",
-        "score": 0.5,
-        "engine": "llm",
-        "topics": [
-          "📊 大盤 / 指數"
-        ],
-        "published": "11-13 11:43"
-      },
-      {
-        "title": "專家看盤》黃仁勳去留衝擊美AI股 台股資金轉進哪些族群？",
-        "titleZh": "",
-        "source": "Yahoo奇摩股市",
-        "publisher": "",
-        "url": "https://tw.news.yahoo.com/%E5%B0%88%E5%AE%B6%E7%9C%8B%E7%9B%A4-%E9%BB%83%E4%BB%81%E5%8B%B3%E5%8E%BB%E7%95%99%E8%A1%9D%E6%93%8A%E7%BE%8Eai%E8%82%A1-%E5%8F%B0%E8%82%A1%E8%B3%87%E9%87%91%E8%BD%89%E9%80%B2%E5%93%AA%E4%BA%9B%E6%97%8F%E7%BE%A4-021119339.html",
-        "score": 0.5,
-        "engine": "llm",
-        "topics": [
-          "🤖 半導體 / AI",
-          "💰 法人 / 資金",
-          "📊 大盤 / 指數"
-        ],
-        "published": "11-13 10:11"
-      },
-      {
-        "title": "黃仁勳宣布請辭！美專家曝：不會影響台積電　預告輝達將面臨新挑戰",
-        "titleZh": "",
-        "source": "Yahoo奇摩股市",
-        "publisher": "",
-        "url": "https://tw.stock.yahoo.com/news/%E9%BB%83%E4%BB%81%E5%8B%B3%E5%AE%A3%E5%B8%83%E8%AB%8B%E8%BE%AD-%E7%BE%8E%E5%B0%88%E5%AE%B6%E6%9B%9D-%E4%B8%8D%E6%9C%83%E5%BD%B1%E9%9F%BF%E5%8F%B0%E7%A9%8D%E9%9B%BB-%E9%A0%90%E5%91%8A%E8%BC%9D%E9%81%94%E5%B0%87%E9%9D%A2%E8%87%A8%E6%96%B0%E6%8C%91%E6%88%B0-020500312.html",
-        "score": 0.5,
-        "engine": "llm",
-        "topics": [
-          "🤖 半導體 / AI"
-        ],
-        "published": "11-13 10:05"
-      },
-      {
-        "title": "鉅亨速報 - Factset 最新調查：世芯-KY(3661-TW)EPS預估下修至128.4元，預估目標價為5888元",
-        "titleZh": "",
-        "source": "鉅亨網・台股",
-        "publisher": "",
-        "url": "https://news.cnyes.com/news/id/6661568",
-        "score": -0.4,
+        "score": 0.4,
         "engine": "llm",
         "topics": [
           "🏦 營收 / 財報"
@@ -2420,132 +2460,39 @@
         "published": "11-13 12:10"
       },
       {
-        "title": "鉅亨速報 - Factset 最新調查：和碩(4938-TW)目標價調降至94.5元，幅度約3.08%",
+        "title": "鉅亨速報 - Factset 最新調查：環球晶(6488-TW)目標價調升至920元，幅度約6.36%",
         "titleZh": "",
         "source": "鉅亨網・台股",
         "publisher": "",
-        "url": "https://news.cnyes.com/news/id/6661562",
+        "url": "https://news.cnyes.com/news/id/6661561",
         "score": 0.4,
         "engine": "llm",
         "topics": [],
         "published": "11-13 12:10"
       },
       {
-        "title": "「演藝圈富婆」被台股血洗蒸發千萬！曾莞婷坐擁6房產：一直補到沒子彈",
+        "title": "黃仁勳閃辭震撼輝達！傳數百員工聯名盼老闆回歸「他值得第二次機會」",
         "titleZh": "",
-        "source": "Yahoo奇摩股市",
+        "source": "鉅亨網・頭條",
         "publisher": "",
-        "url": "https://tw.news.yahoo.com/%E6%BC%94%E8%97%9D%E5%9C%88%E5%AF%8C%E5%A9%86-%E8%A2%AB%E5%8F%B0%E8%82%A1%E8%A1%80%E6%B4%97%E8%92%B8%E7%99%BC%E5%8D%83%E8%90%AC-%E6%9B%BE%E8%8E%9E%E5%A9%B7%E5%9D%90%E6%93%816%E6%88%BF%E7%94%A2-%E7%9B%B4%E8%A3%9C%E5%88%B0%E6%B2%92%E5%AD%90%E5%BD%88-043641479.html",
+        "url": "https://news.cnyes.com/news/id/6661620",
         "score": -0.4,
         "engine": "llm",
         "topics": [
-          "📊 大盤 / 指數"
-        ],
-        "published": "11-13 12:36"
-      },
-      {
-        "title": "「黃天鵝」利空出盡？台股漲逾千點後收斂　午盤震盪44K關卡、台積電漲25元",
-        "titleZh": "",
-        "source": "Yahoo奇摩股市",
-        "publisher": "",
-        "url": "https://tw.news.yahoo.com/%E9%BB%83%E5%A4%A9%E9%B5%9D-%E5%88%A9%E7%A9%BA%E5%87%BA%E7%9B%A1-%E5%8F%B0%E8%82%A1%E9%96%8B%E9%AB%98%E6%BC%B2%E9%80%BE%E5%8D%83%E9%BB%9E-%E8%A1%9D%E7%A0%B444k%E5%A4%A7%E9%97%9C-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E6%BC%B245%E5%85%83%E8%87%B32385%E5%85%83-011649489.html",
-        "score": 0.4,
-        "engine": "llm",
-        "topics": [
-          "🤖 半導體 / AI",
-          "📊 大盤 / 指數"
-        ],
-        "published": "11-13 11:38"
-      },
-      {
-        "title": "台股反彈1200點！阮慕驊曝AI資金下一站　散熱、PCB還有3族群被點名",
-        "titleZh": "",
-        "source": "Yahoo奇摩股市",
-        "publisher": "",
-        "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E5%8F%8D%E5%BD%881200%E9%BB%9E-%E9%98%AE%E6%85%95%E9%A9%8A%E6%9B%9Dai%E8%B3%87%E9%87%91%E4%B8%8B-%E7%AB%99-%E6%95%A3%E7%86%B1-pcb%E9%82%84%E6%9C%893%E6%97%8F%E7%BE%A4%E8%A2%AB%E9%BB%9E%E5%90%8D-025000969.html",
-        "score": 0.4,
-        "engine": "llm",
-        "topics": [
-          "🤖 半導體 / AI",
-          "💰 法人 / 資金",
-          "📊 大盤 / 指數"
-        ],
-        "published": "11-13 10:50"
-      },
-      {
-        "title": "和碩(4938)看2027年伺服器數倍成長廠房與人力不足、擴產先行",
-        "titleZh": "",
-        "source": "鉅亨網・台股",
-        "publisher": "",
-        "url": "https://news.cnyes.com/news/id/6661489",
-        "score": 0.38,
-        "engine": "lexicon",
-        "topics": [
           "🤖 半導體 / AI"
         ],
-        "published": "11-13 11:00"
+        "published": "11-13 14:10"
       },
       {
-        "title": "艾克曼稱Anthropic「本世紀最驚人商業故事」卻不打算買進",
+        "title": "從瀕臨退市到股價飆漲！蘇姿丰獲封雅虎財經「年度CEO」：她如何帶領AMD逆襲？",
         "titleZh": "",
         "source": "鉅亨網・頭條",
         "publisher": "",
-        "url": "https://news.cnyes.com/news/id/6661138",
-        "score": 0.38,
-        "engine": "lexicon",
+        "url": "https://news.cnyes.com/news/id/6661578",
+        "score": 0.4,
+        "engine": "llm",
         "topics": [],
-        "published": "11-13 13:30"
-      },
-      {
-        "title": "搶下美企近九成開源AI支出還不夠 中國模型不想只賣API了",
-        "titleZh": "",
-        "source": "鉅亨網・頭條",
-        "publisher": "",
-        "url": "https://news.cnyes.com/news/id/6661237",
-        "score": 0.38,
-        "engine": "lexicon",
-        "topics": [
-          "🤖 半導體 / AI",
-          "🌍 地緣 / 政策"
-        ],
-        "published": "11-13 13:10"
-      },
-      {
-        "title": "輝達本周重挫逾11%沒拖垮美股！超微飆逾30% 三大類股逆勢走強",
-        "titleZh": "",
-        "source": "鉅亨網・頭條",
-        "publisher": "",
-        "url": "https://news.cnyes.com/news/id/6661182",
-        "score": 0.38,
-        "engine": "lexicon",
-        "topics": [
-          "🤖 半導體 / AI"
-        ],
-        "published": "11-13 12:00"
-      },
-      {
-        "title": "特斯拉與SpaceX合併有利比特幣？先別高興得太早",
-        "titleZh": "",
-        "source": "鉅亨網・頭條",
-        "publisher": "",
-        "url": "https://news.cnyes.com/news/id/6661150",
-        "score": -0.38,
-        "engine": "lexicon",
-        "topics": [],
-        "published": "11-13 11:30"
-      },
-      {
-        "title": "〈焦點股〉美時第三季轉虧 臉綠跌逾半根停板",
-        "titleZh": "",
-        "source": "鉅亨網・頭條",
-        "publisher": "",
-        "url": "https://news.cnyes.com/news/id/6661480",
-        "score": -0.38,
-        "engine": "lexicon",
-        "topics": [
-          "📊 大盤 / 指數"
-        ],
-        "published": "11-13 10:48"
+        "published": "11-13 13:00"
       },
       {
         "title": "輝達黃仁勳辭職衝擊中國AI股 光模組雙雄重挫、中國國產晶片逆勢上漲",
@@ -2553,8 +2500,8 @@
         "source": "鉅亨網・國際",
         "publisher": "",
         "url": "https://news.cnyes.com/news/id/6661611",
-        "score": -0.38,
-        "engine": "lexicon",
+        "score": -0.4,
+        "engine": "llm",
         "topics": [
           "🤖 半導體 / AI",
           "🌍 地緣 / 政策"
@@ -2562,59 +2509,99 @@
         "published": "11-13 13:30"
       },
       {
-        "title": "美股期貨小漲0.2% 輝達人事風波衝擊收斂、美債殖利率續攀",
-        "titleZh": "",
-        "source": "鉅亨網・國際",
-        "publisher": "",
-        "url": "https://news.cnyes.com/news/id/6661506",
-        "score": 0.38,
-        "engine": "lexicon",
-        "topics": [
-          "🤖 半導體 / AI",
-          "📈 利率 / 匯率"
-        ],
-        "published": "11-13 11:30"
-      },
-      {
-        "title": "亞股早盤／韓股漲2.35%、日經升1.4%AI投資前景仍受關注",
-        "titleZh": "",
-        "source": "鉅亨網・國際",
-        "publisher": "",
-        "url": "https://news.cnyes.com/news/id/6661469",
-        "score": 0.38,
-        "engine": "lexicon",
-        "topics": [
-          "🤖 半導體 / AI"
-        ],
-        "published": "11-13 10:30"
-      },
-      {
-        "title": "華爾街看好輝達財務長出任臨時CEO 但公司前景仍蒙上陰影",
-        "titleZh": "",
-        "source": "鉅亨網・國際",
-        "publisher": "",
-        "url": "https://news.cnyes.com/news/id/6661139",
-        "score": 0.38,
-        "engine": "lexicon",
-        "topics": [
-          "🤖 半導體 / AI"
-        ],
-        "published": "11-13 10:30"
-      },
-      {
-        "title": "黃仁勳閃辭台股仍走高！全訊漲2.67%、力智、台半漲逾4%　功率半導體「這檔」前三季EPS 45.03元卻跌2%",
+        "title": "單日賣超 3025 億、全年賣破 2 兆，外資賣超雙紀錄，卻把台股賣到漲逾四成？",
         "titleZh": "",
         "source": "Yahoo奇摩股市",
         "publisher": "",
-        "url": "https://tw.stock.yahoo.com/news/%E9%BB%83%E4%BB%81%E5%8B%B3%E9%96%83%E8%BE%AD%E5%8F%B0%E8%82%A1%E4%BB%8D%E8%B5%B0%E9%AB%98-%E5%85%A8%E8%A8%8A%E6%BC%B22-67-%E5%8A%9B%E6%99%BA-%E5%8F%B0%E5%8D%8A%E6%BC%B2%E9%80%BE4-045000017.html",
+        "url": "https://tw.stock.yahoo.com/news/%E5%96%AE%E6%97%A5%E8%B3%A3%E8%B6%85-3025-%E5%84%84-%E5%85%A8%E5%B9%B4%E8%B3%A3%E7%A0%B4-2-063523739.html",
+        "score": 0.4,
+        "engine": "llm",
+        "topics": [
+          "💰 法人 / 資金",
+          "📊 大盤 / 指數"
+        ],
+        "published": "11-13 14:35"
+      },
+      {
+        "title": "高雄房市新引擎！R17世運站都更案動土 打造台積電最強後勤",
+        "titleZh": "",
+        "source": "Yahoo奇摩股市",
+        "publisher": "",
+        "url": "https://tw.news.yahoo.com/%E9%AB%98%E9%9B%84%E6%88%BF%E5%B8%82%E6%96%B0%E5%BC%95%E6%93%8E-r17%E4%B8%96%E9%81%8B%E7%AB%99%E9%83%BD%E6%9B%B4%E6%A1%88%E5%8B%95%E5%9C%9F-%E6%89%93%E9%80%A0%E5%8F%B0%E7%A9%8D%E9%9B%BB%E6%9C%80%E5%BC%B7%E5%BE%8C%E5%8B%A4-061628830.html",
+        "score": 0.4,
+        "engine": "llm",
+        "topics": [
+          "🤖 半導體 / AI",
+          "🏠 房地產 / 金融"
+        ],
+        "published": "11-13 14:16"
+      },
+      {
+        "title": "利空出盡變開高走低？台股早盤狂飆近1400點後拉回　終場仍大漲583點",
+        "titleZh": "",
+        "source": "Yahoo奇摩股市",
+        "publisher": "",
+        "url": "https://tw.stock.yahoo.com/news/%E5%88%A9%E7%A9%BA%E5%87%BA%E7%9B%A1%E8%AE%8A%E9%96%8B%E9%AB%98%E8%B5%B0%E4%BD%8E-%E5%8F%B0%E8%82%A1%E6%97%A9%E7%9B%A4%E7%8B%82%E9%A3%86%E8%BF%911400%E9%BB%9E%E5%BE%8C%E6%8B%89%E5%9B%9E-%E7%B5%82%E5%A0%B4%E4%BB%8D%E5%A4%A7%E6%BC%B2583%E9%BB%9E-054724221.html",
+        "score": 0.4,
+        "engine": "llm",
+        "topics": [
+          "📊 大盤 / 指數"
+        ],
+        "published": "11-13 13:47"
+      },
+      {
+        "title": "黃仁勳請辭發酵？台股衝44K又得而復失　「瑤池金母」漲3%轟23.4萬　00406A上揚飆近45萬張",
+        "titleZh": "",
+        "source": "Yahoo奇摩股市",
+        "publisher": "",
+        "url": "https://tw.stock.yahoo.com/news/%E9%BB%83%E4%BB%81%E5%8B%B3%E8%AB%8B%E8%BE%AD%E7%99%BC%E9%85%B5-%E5%8F%B0%E8%82%A1%E8%A1%9D44k%E5%8F%88%E5%BE%97%E8%80%8C%E5%BE%A9%E5%A4%B1-%E7%91%A4%E6%B1%A0%E9%87%91%E6%AF%8D-%E6%BC%B23-%E8%BD%9F23-041000276.html",
+        "score": 0.4,
+        "engine": "llm",
+        "topics": [
+          "📊 大盤 / 指數"
+        ],
+        "published": "11-13 12:10"
+      },
+      {
+        "title": "【Hot台股】黃仁勳辭任...聯發科直鎖漲停？網笑「發哥忘了有跟NV合作」 分析師：先以短線為主",
+        "titleZh": "",
+        "source": "Yahoo奇摩股市",
+        "publisher": "",
+        "url": "https://tw.stock.yahoo.com/news/%E3%80%90hot%E5%8F%B0%E8%82%A1%E3%80%91%E9%BB%83%E4%BB%81%E5%8B%B3%E8%BE%AD%E4%BB%BB%E8%81%AF%E7%99%BC%E7%A7%91%E7%9B%B4%E9%8E%96%E6%BC%B2%E5%81%9C%EF%BC%9F%E7%B6%B2%E7%AC%91%E3%80%8C%E7%99%BC%E5%93%A5%E5%BF%98%E4%BA%86%E6%9C%89%E8%B7%9Fnv%E5%90%88%E4%BD%9C%E3%80%8D-%E5%88%86%E6%9E%90%E5%B8%AB%EF%BC%9A%E5%85%88%E4%BB%A5%E7%9F%AD%E7%B7%9A%E7%82%BA%E4%B8%BB-034350282.html",
+        "score": 0.4,
+        "engine": "llm",
+        "topics": [
+          "📊 大盤 / 指數"
+        ],
+        "published": "11-13 11:43"
+      },
+      {
+        "title": "殖利率衝5％關卡引爆買盤 大華銀投信看好美債、投等債長線布局",
+        "titleZh": "",
+        "source": "經濟日報・證券",
+        "publisher": "",
+        "url": "https://money.udn.com/money/story/5607/9876767",
+        "score": 0.38,
+        "engine": "lexicon",
+        "topics": [
+          "💰 法人 / 資金",
+          "📈 利率 / 匯率"
+        ],
+        "published": "11-13 14:05"
+      },
+      {
+        "title": "中華化財報／前三季 EPS 0.99 半導體占比升溫 獲利倍數成長",
+        "titleZh": "",
+        "source": "經濟日報・證券",
+        "publisher": "",
+        "url": "https://money.udn.com/money/story/5710/9876762",
         "score": 0.38,
         "engine": "lexicon",
         "topics": [
           "🤖 半導體 / AI",
-          "📊 大盤 / 指數",
           "🏦 營收 / 財報"
         ],
-        "published": "11-13 12:50"
+        "published": "11-13 14:01"
       },
       {
         "title": "多頭力抗黑天鵝！台股漲583點收43,675點 聯發科領軍 ASIC 強攻",
@@ -2644,24 +2631,52 @@
         "published": "11-13 12:57"
       },
       {
-        "title": "電金傳齊揚 台股強漲近1,400點收復昨日跌點",
+        "title": "老黃斷尾 壓力釋放！台股漲583點 44K得而復失 IC設計、資服強強滾",
         "titleZh": "",
         "source": "工商時報・證券",
         "publisher": "",
-        "url": "https://www.ctee.com.tw/news/20261113700771-430201",
+        "url": "https://www.ctee.com.tw/news/20261113701077-430201",
         "score": 0.38,
         "engine": "lexicon",
         "topics": [
+          "🤖 半導體 / AI",
           "📊 大盤 / 指數"
         ],
-        "published": "11-13 19:16"
+        "published": "11-13 22:04"
       },
       {
-        "title": "鉅亨速報 - Factset 最新調查：川湖(2059-TW)EPS預估下修至330.1元，預估目標價為14000元",
+        "title": "萬海陳柏廷罕露臉喊：油價回不去 海運已是「有序競爭」",
         "titleZh": "",
         "source": "鉅亨網・台股",
         "publisher": "",
-        "url": "https://news.cnyes.com/news/id/6661571",
+        "url": "https://news.cnyes.com/news/id/6661616",
+        "score": -0.3,
+        "engine": "llm",
+        "topics": [
+          "⚡ 能源 / 原物料",
+          "🚢 航運 / 傳產"
+        ],
+        "published": "11-13 13:41"
+      },
+      {
+        "title": "鉅亨速報 - Factset 最新調查：穩懋(3105-TW)EPS預估上修至11.77元，預估目標價為700元",
+        "titleZh": "",
+        "source": "鉅亨網・台股",
+        "publisher": "",
+        "url": "https://news.cnyes.com/news/id/6661570",
+        "score": 0.3,
+        "engine": "llm",
+        "topics": [
+          "🏦 營收 / 財報"
+        ],
+        "published": "11-13 12:10"
+      },
+      {
+        "title": "鉅亨速報 - Factset 最新調查：世芯-KY(3661-TW)EPS預估下修至128.4元，預估目標價為5888元",
+        "titleZh": "",
+        "source": "鉅亨網・台股",
+        "publisher": "",
+        "url": "https://news.cnyes.com/news/id/6661568",
         "score": -0.3,
         "engine": "llm",
         "topics": [
@@ -2670,41 +2685,87 @@
         "published": "11-13 12:10"
       },
       {
-        "title": "鉅亨速報 - Factset 最新調查：環球晶(6488-TW)EPS預估下修至18.23元，預估目標價為920元",
+        "title": "鉅亨速報 - Factset 最新調查：穩懋(3105-TW)目標價調升至700元，幅度約3.7%",
         "titleZh": "",
         "source": "鉅亨網・台股",
         "publisher": "",
-        "url": "https://news.cnyes.com/news/id/6661565",
-        "score": -0.3,
-        "engine": "llm",
-        "topics": [
-          "🏦 營收 / 財報"
-        ],
-        "published": "11-13 12:10"
-      },
-      {
-        "title": "鉅亨速報 - Factset 最新調查：川湖(2059-TW)目標價調降至14000元，幅度約6.67%",
-        "titleZh": "",
-        "source": "鉅亨網・台股",
-        "publisher": "",
-        "url": "https://news.cnyes.com/news/id/6661564",
-        "score": -0.3,
+        "url": "https://news.cnyes.com/news/id/6661563",
+        "score": 0.3,
         "engine": "llm",
         "topics": [],
         "published": "11-13 12:10"
       },
       {
-        "title": "台股千金股洗牌　創意超車川湖登上股后",
+        "title": "〈房產〉日勝生高雄R17世運站A5公辦都更案今動土 投資逾 88.5億元",
+        "titleZh": "",
+        "source": "鉅亨網・台股",
+        "publisher": "",
+        "url": "https://news.cnyes.com/news/id/6661498",
+        "score": 0.3,
+        "engine": "llm",
+        "topics": [],
+        "published": "11-13 11:22"
+      },
+      {
+        "title": "白銀跌深是重大利多？高盛：尚未確認觸底 三大信號顯示多空力量正重新平衡",
+        "titleZh": "",
+        "source": "鉅亨網・頭條",
+        "publisher": "",
+        "url": "https://news.cnyes.com/news/id/6661591",
+        "score": -0.3,
+        "engine": "llm",
+        "topics": [],
+        "published": "11-13 14:00"
+      },
+      {
+        "title": "日本國防採購傳低於預期部分飛彈、軍機訂購量恐減半",
+        "titleZh": "",
+        "source": "鉅亨網・國際",
+        "publisher": "",
+        "url": "https://news.cnyes.com/news/id/6661628",
+        "score": -0.3,
+        "engine": "llm",
+        "topics": [],
+        "published": "11-13 14:00"
+      },
+      {
+        "title": "亞股早盤／韓股漲2.35%、日經升1.4%AI投資前景仍受關注",
+        "titleZh": "",
+        "source": "鉅亨網・國際",
+        "publisher": "",
+        "url": "https://news.cnyes.com/news/id/6661469",
+        "score": 0.3,
+        "engine": "llm",
+        "topics": [
+          "🤖 半導體 / AI"
+        ],
+        "published": "11-13 10:30"
+      },
+      {
+        "title": "台股止跌反彈 台幣早盤震盪小升3分",
         "titleZh": "",
         "source": "Yahoo奇摩股市",
         "publisher": "",
-        "url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E5%8D%83%E9%87%91%E8%82%A1%E6%B4%97%E7%89%8C-%E5%89%B5%E6%84%8F%E8%B6%85%E8%BB%8A%E5%B7%9D%E6%B9%96%E7%99%BB%E4%B8%8A%E8%82%A1%E5%90%8E-031955853.html",
+        "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E6%AD%A2%E8%B7%8C%E5%8F%8D%E5%BD%88-%E5%8F%B0%E5%B9%A3%E6%97%A9%E7%9B%A4%E9%9C%87%E7%9B%AA%E5%B0%8F%E5%8D%873%E5%88%86-044800564.html",
         "score": 0.3,
         "engine": "llm",
         "topics": [
           "📊 大盤 / 指數"
         ],
-        "published": "11-13 11:19"
+        "published": "11-13 12:48"
+      },
+      {
+        "title": "台股血洗「曾菲特」也失靈！44歲曾莞婷擁6間房卻蒸發千萬　哀號：補到沒子彈",
+        "titleZh": "",
+        "source": "Yahoo奇摩股市",
+        "publisher": "",
+        "url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E8%A1%80%E6%B4%97-%E6%9B%BE%E8%8F%B2%E7%89%B9-%E4%B9%9F%E5%A4%B1%E9%9D%88-44%E6%AD%B2%E6%9B%BE%E8%8E%9E%E5%A9%B7%E6%93%816%E9%96%93%E6%88%BF%E5%8D%BB%E8%92%B8%E7%99%BC%E5%8D%83%E8%90%AC-%E5%93%80%E8%99%9F-040400472.html",
+        "score": -0.3,
+        "engine": "llm",
+        "topics": [
+          "📊 大盤 / 指數"
+        ],
+        "published": "11-13 12:04"
       },
       {
         "title": "黃仁勳下台效應！業界憂全球AI業產值大縮水 美專家：不影響台積電",
@@ -2720,18 +2781,119 @@
         "published": "11-13 10:43"
       },
       {
-        "title": "萬海陳柏廷罕露臉喊：油價回不去 海運已是「有序競爭」",
+        "title": "鉅亨速報 - Factset 最新調查：川湖(2059-TW)EPS預估下修至330.1元，預估目標價為14000元",
         "titleZh": "",
         "source": "鉅亨網・台股",
         "publisher": "",
-        "url": "https://news.cnyes.com/news/id/6661616",
+        "url": "https://news.cnyes.com/news/id/6661571",
         "score": -0.2,
         "engine": "llm",
         "topics": [
-          "⚡ 能源 / 原物料",
-          "🚢 航運 / 傳產"
+          "🏦 營收 / 財報"
         ],
-        "published": "11-13 13:41"
+        "published": "11-13 12:10"
+      },
+      {
+        "title": "鉅亨速報 - Factset 最新調查：環球晶(6488-TW)EPS預估下修至18.23元，預估目標價為920元",
+        "titleZh": "",
+        "source": "鉅亨網・台股",
+        "publisher": "",
+        "url": "https://news.cnyes.com/news/id/6661565",
+        "score": -0.2,
+        "engine": "llm",
+        "topics": [
+          "🏦 營收 / 財報"
+        ],
+        "published": "11-13 12:10"
+      },
+      {
+        "title": "鉅亨速報 - Factset 最新調查：川湖(2059-TW)目標價調降至14000元，幅度約6.67%",
+        "titleZh": "",
+        "source": "鉅亨網・台股",
+        "publisher": "",
+        "url": "https://news.cnyes.com/news/id/6661564",
+        "score": -0.2,
+        "engine": "llm",
+        "topics": [],
+        "published": "11-13 12:10"
+      },
+      {
+        "title": "算力超級周期邁入分層時代 長鑫科技展示全場景記憶體新局",
+        "titleZh": "",
+        "source": "鉅亨網・頭條",
+        "publisher": "",
+        "url": "https://news.cnyes.com/news/id/6661597",
+        "score": 0.2,
+        "engine": "llm",
+        "topics": [
+          "🤖 半導體 / AI"
+        ],
+        "published": "11-13 14:20"
+      },
+      {
+        "title": "「像床邊放了噴射發動機」 美居民強烈抗議AI資料中心噪音與廢氣侵擾",
+        "titleZh": "",
+        "source": "鉅亨網・頭條",
+        "publisher": "",
+        "url": "https://news.cnyes.com/news/id/6661599",
+        "score": -0.2,
+        "engine": "llm",
+        "topics": [
+          "🤖 半導體 / AI"
+        ],
+        "published": "11-13 13:50"
+      },
+      {
+        "title": "特斯拉與SpaceX合併有利比特幣？先別高興得太早",
+        "titleZh": "",
+        "source": "鉅亨網・頭條",
+        "publisher": "",
+        "url": "https://news.cnyes.com/news/id/6661150",
+        "score": 0.2,
+        "engine": "llm",
+        "topics": [],
+        "published": "11-13 11:30"
+      },
+      {
+        "title": "華爾街看好輝達財務長出任臨時CEO 但公司前景仍蒙上陰影",
+        "titleZh": "",
+        "source": "鉅亨網・國際",
+        "publisher": "",
+        "url": "https://news.cnyes.com/news/id/6661139",
+        "score": -0.2,
+        "engine": "llm",
+        "topics": [
+          "🤖 半導體 / AI"
+        ],
+        "published": "11-13 10:30"
+      },
+      {
+        "title": "鴻海、廣達、和碩…同為AI伺服器代工它卻重挫 法人上修獲利不調目標價：風險在資料中心",
+        "titleZh": "",
+        "source": "Yahoo奇摩股市",
+        "publisher": "",
+        "url": "https://tw.stock.yahoo.com/news/%E9%B4%BB%E6%B5%B7-%E5%BB%A3%E9%81%94-%E5%92%8C%E7%A2%A9-%E5%90%8C%E7%82%BAai%E4%BC%BA%E6%9C%8D%E5%99%A8%E4%BB%A3%E5%B7%A5%E5%AE%83%E5%8D%BB%E9%87%8D%E6%8C%AB-%E6%B3%95%E4%BA%BA%E4%B8%8A%E4%BF%AE%E7%8D%B2%E5%88%A9%E4%B8%8D%E8%AA%BF%E7%9B%AE%E6%A8%99%E5%83%B9-040145250.html",
+        "score": -0.2,
+        "engine": "llm",
+        "topics": [
+          "🤖 半導體 / AI",
+          "💰 法人 / 資金",
+          "🏦 營收 / 財報"
+        ],
+        "published": "11-13 12:01"
+      },
+      {
+        "title": "無視輝達醜聞！台積電高喊先進製程需求「永無止境」湧369億成交額稱冠　「這檔」砸115億擴廠獲大摩加碼、415元目標價",
+        "titleZh": "",
+        "source": "Yahoo奇摩股市",
+        "publisher": "",
+        "url": "https://tw.stock.yahoo.com/news/%E7%84%A1%E8%A6%96%E8%BC%9D%E9%81%94%E9%86%9C%E8%81%9E-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E9%AB%98%E5%96%8A%E5%85%88%E9%80%B2%E8%A3%BD%E7%A8%8B%E9%9C%80%E6%B1%82-%E6%B0%B8%E7%84%A1%E6%AD%A2%E5%A2%83-%E6%B9%A7369%E5%84%84%E6%88%90%E4%BA%A4%E9%A1%8D%E7%A8%B1%E5%86%A0-%E9%80%99%E6%AA%94-040000592.html",
+        "score": 0.2,
+        "engine": "llm",
+        "topics": [
+          "🤖 半導體 / AI"
+        ],
+        "published": "11-13 12:00"
       },
       {
         "title": "台積電搶進3D DRAM？華邦電焦佑鈞直言機率低：恐與3大記憶體廠競爭",
@@ -2739,7 +2901,7 @@
         "source": "Yahoo奇摩股市",
         "publisher": "",
         "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E6%90%B6%E9%80%B23d-dram%EF%BC%9F%E8%8F%AF%E9%82%A6%E9%9B%BB%E7%84%A6%E4%BD%91%E9%88%9E%E7%9B%B4%E8%A8%80%E6%A9%9F%E7%8E%87%E4%BD%8E%EF%BC%9A%E6%81%90%E8%88%873%E5%A4%A7%E8%A8%98%E6%86%B6%E9%AB%94%E5%BB%A0%E7%AB%B6%E7%88%AD-031227088.html",
-        "score": -0.2,
+        "score": 0.2,
         "engine": "llm",
         "topics": [
           "🤖 半導體 / AI"
@@ -2747,96 +2909,76 @@
         "published": "11-13 11:12"
       },
       {
-        "title": "黃仁勳下台，台積電會失去什麼？台灣AI供應鏈最怕的不是訂單消失！",
+        "title": "台積電（2330）重大訊息：台積公司針對員工個資遭未經授權存取事件說明",
         "titleZh": "",
-        "source": "Yahoo奇摩股市",
+        "source": "證交所重大訊息",
         "publisher": "",
-        "url": "https://tw.news.yahoo.com/%E9%BB%83%E4%BB%81%E5%8B%B3%E4%B8%8B%E5%8F%B0-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E6%9C%83%E5%A4%B1%E5%8E%BB%E4%BB%80%E9%BA%BC-%E5%8F%B0%E7%81%A3ai%E4%BE%9B%E6%87%89%E9%8F%88%E6%9C%80%E6%80%95%E7%9A%84%E4%B8%8D%E6%98%AF%E8%A8%82%E5%96%AE%E6%B6%88%E5%A4%B1-021800000.html",
+        "url": "https://mops.twse.com.tw/mops/#/web/t05sr01_1",
         "score": -0.2,
         "engine": "llm",
         "topics": [
           "🤖 半導體 / AI"
         ],
-        "published": "11-13 10:18"
+        "published": "11-12 21:01"
       },
       {
-        "title": "無懼黃仁勳請辭利空！台股開高收紅漲583點　台積電漲10元、聯發科大漲7.01%重返4000元",
+        "title": "鉅亨速報 - Factset 最新調查：和碩(4938-TW)目標價調降至94.5元，幅度約3.08%",
         "titleZh": "",
-        "source": "Yahoo奇摩股市",
+        "source": "鉅亨網・台股",
         "publisher": "",
-        "url": "https://tw.stock.yahoo.com/news/%E7%84%A1%E6%87%BC%E9%BB%83%E4%BB%81%E5%8B%B3%E8%AB%8B%E8%BE%AD%E5%88%A9%E7%A9%BA-%E5%8F%B0%E8%82%A1%E9%96%8B%E9%AB%98%E6%94%B6%E7%B4%85%E6%BC%B2583%E9%BB%9E-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E6%BC%B210%E5%85%83-%E8%81%AF%E7%99%BC%E7%A7%91%E5%A4%A7%E6%BC%B27-01-055000031.html",
-        "score": 0.197,
-        "engine": "lexicon",
-        "topics": [
-          "🤖 半導體 / AI",
-          "📊 大盤 / 指數"
-        ],
-        "published": "11-13 13:50"
+        "url": "https://news.cnyes.com/news/id/6661562",
+        "score": -0.1,
+        "engine": "llm",
+        "topics": [],
+        "published": "11-13 12:10"
       },
       {
-        "title": "台股盤中震盪955點　收43675.12點上漲583.25點",
+        "title": "黃仁勳卸任傳聘頂尖律所 同時留下三大疑問",
         "titleZh": "",
-        "source": "Yahoo奇摩股市",
+        "source": "鉅亨網・頭條",
         "publisher": "",
-        "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E7%9B%A4%E4%B8%AD%E9%9C%87%E7%9B%AA955%E9%BB%9E-%E6%94%B643675-12%E9%BB%9E%E4%B8%8A%E6%BC%B2583-25%E9%BB%9E-054304975.html",
-        "score": 0.197,
-        "engine": "lexicon",
-        "topics": [
-          "📊 大盤 / 指數"
-        ],
-        "published": "11-13 13:43"
+        "url": "https://news.cnyes.com/news/id/6661109",
+        "score": -0.1,
+        "engine": "llm",
+        "topics": [],
+        "published": "11-13 13:40"
       },
       {
-        "title": "台股漲勢砍半收盤漲583點！黃仁勳閃辭ASIC撿槍 創意登上股后",
+        "title": "Alphabet債券首進港元星元市場 近40億美元等值超額認購",
         "titleZh": "",
-        "source": "Yahoo奇摩股市",
+        "source": "鉅亨網・頭條",
         "publisher": "",
-        "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E6%BC%B2%E5%8B%A2%E7%A0%8D%E5%8D%8A%E6%94%B6%E7%9B%A4%E6%BC%B2583%E9%BB%9E-%E9%BB%83%E4%BB%81%E5%8B%B3%E9%96%83%E8%BE%ADasic%E6%92%BF%E6%A7%8D-%E5%89%B5%E6%84%8F%E7%99%BB%E4%B8%8A%E8%82%A1%E5%90%8E-054234183.html",
-        "score": 0.197,
-        "engine": "lexicon",
-        "topics": [
-          "🤖 半導體 / AI",
-          "📊 大盤 / 指數"
-        ],
-        "published": "11-13 13:42"
+        "url": "https://news.cnyes.com/news/id/6661529",
+        "score": 0.1,
+        "engine": "llm",
+        "topics": [],
+        "published": "11-13 12:20"
       },
       {
-        "title": "黃仁勳請辭發酵？台股衝44K又得而復失　「瑤池金母」漲3%轟23.4萬　00406A上揚飆近45萬張",
+        "title": "迎接美股延長交易Citadel Securities擴大亞太團隊與辦公據點",
         "titleZh": "",
-        "source": "Yahoo奇摩股市",
+        "source": "鉅亨網・國際",
         "publisher": "",
-        "url": "https://tw.stock.yahoo.com/news/%E9%BB%83%E4%BB%81%E5%8B%B3%E8%AB%8B%E8%BE%AD%E7%99%BC%E9%85%B5-%E5%8F%B0%E8%82%A1%E8%A1%9D44k%E5%8F%88%E5%BE%97%E8%80%8C%E5%BE%A9%E5%A4%B1-%E7%91%A4%E6%B1%A0%E9%87%91%E6%AF%8D-%E6%BC%B23-%E8%BD%9F23-041000276.html",
+        "url": "https://news.cnyes.com/news/id/6661627",
         "score": 0.1,
         "engine": "llm",
         "topics": [
           "📊 大盤 / 指數"
         ],
-        "published": "11-13 12:10"
+        "published": "11-13 14:00"
       },
       {
-        "title": "〈房產〉日勝生高雄R17世運站A5公辦都更案今動土 投資逾 88.5億元",
+        "title": "曾莞婷「千萬身家」一夕蒸發？台股「補到沒子彈」　本人揭驚人戰況",
         "titleZh": "",
-        "source": "鉅亨網・台股",
+        "source": "Yahoo奇摩股市",
         "publisher": "",
-        "url": "https://news.cnyes.com/news/id/6661498",
-        "score": 0.0,
-        "engine": "lexicon",
-        "topics": [],
-        "published": "11-13 11:22"
-      },
-      {
-        "title": "德宏(5475)第三季毛利率升至46.25%單月每股賺1.04元",
-        "titleZh": "",
-        "source": "鉅亨網・台股",
-        "publisher": "",
-        "url": "https://news.cnyes.com/news/id/6661488",
-        "score": 0.0,
-        "engine": "lexicon",
+        "url": "https://tw.news.yahoo.com/%E6%9B%BE%E8%8E%9E%E5%A9%B7-%E5%8D%83%E8%90%AC%E8%BA%AB%E5%AE%B6-%E5%A4%95%E8%92%B8%E7%99%BC-%E5%8F%B0%E8%82%A1-%E8%A3%9C%E5%88%B0%E6%B2%92%E5%AD%90%E5%BD%88-055517754.html",
+        "score": -0.1,
+        "engine": "llm",
         "topics": [
-          "🏦 營收 / 財報",
-          "📈 利率 / 匯率"
+          "📊 大盤 / 指數"
         ],
-        "published": "11-13 11:00"
+        "published": "11-13 13:55"
       },
       {
         "title": "全球佔比近八成！微短劇成網路流量新戰場：中國市場規模破140億美元 京東上線「追劇福利社」搶灘",
@@ -2845,7 +2987,7 @@
         "publisher": "",
         "url": "https://news.cnyes.com/news/id/6661358",
         "score": 0.0,
-        "engine": "lexicon",
+        "engine": "llm",
         "topics": [
           "🌍 地緣 / 政策"
         ],
@@ -2858,48 +3000,12 @@
         "publisher": "",
         "url": "https://news.cnyes.com/news/id/6661530",
         "score": 0.0,
-        "engine": "lexicon",
+        "engine": "llm",
         "topics": [
           "🤖 半導體 / AI",
           "🌍 地緣 / 政策"
         ],
         "published": "11-13 12:40"
-      },
-      {
-        "title": "Alphabet債券首進港元星元市場 近40億美元等值超額認購",
-        "titleZh": "",
-        "source": "鉅亨網・頭條",
-        "publisher": "",
-        "url": "https://news.cnyes.com/news/id/6661529",
-        "score": 0.0,
-        "engine": "lexicon",
-        "topics": [],
-        "published": "11-13 12:20"
-      },
-      {
-        "title": "黃仁勳離任恐波及Anthropic上市 輝達百億美元投資成焦點",
-        "titleZh": "",
-        "source": "鉅亨網・頭條",
-        "publisher": "",
-        "url": "https://news.cnyes.com/news/id/6661236",
-        "score": 0.0,
-        "engine": "lexicon",
-        "topics": [
-          "🤖 半導體 / AI",
-          "📊 大盤 / 指數"
-        ],
-        "published": "11-13 11:57"
-      },
-      {
-        "title": "電動車、火箭與衛星整合？特斯拉、SpaceX傳最快下月宣布合併",
-        "titleZh": "",
-        "source": "鉅亨網・頭條",
-        "publisher": "",
-        "url": "https://news.cnyes.com/news/id/6661502",
-        "score": 0.0,
-        "engine": "lexicon",
-        "topics": [],
-        "published": "11-13 11:40"
       },
       {
         "title": "直到最後一刻仍力挺留任！川普親曝黃仁勳辭職後來電：他正經歷地獄般煎熬  最愧對妻子與家庭",
@@ -2908,52 +3014,11 @@
         "publisher": "",
         "url": "https://news.cnyes.com/news/id/6661482",
         "score": 0.0,
-        "engine": "lexicon",
+        "engine": "llm",
         "topics": [
           "🌍 地緣 / 政策"
         ],
         "published": "11-13 11:30"
-      },
-      {
-        "title": "黃仁勳閃辭AI失寵？野村挺台鏈：點名這些產業免驚 待17日財報定多空",
-        "titleZh": "",
-        "source": "鉅亨網・頭條",
-        "publisher": "",
-        "url": "https://news.cnyes.com/news/id/6661473",
-        "score": 0.0,
-        "engine": "lexicon",
-        "topics": [
-          "🤖 半導體 / AI",
-          "📊 大盤 / 指數",
-          "🏦 營收 / 財報"
-        ],
-        "published": "11-13 10:53"
-      },
-      {
-        "title": "施振榮任APEC代表 賴清德期許達成三大主張打造可靠AI供應鏈",
-        "titleZh": "",
-        "source": "鉅亨網・總經",
-        "publisher": "",
-        "url": "https://news.cnyes.com/news/id/6660695",
-        "score": 0.0,
-        "engine": "lexicon",
-        "topics": [
-          "🤖 半導體 / AI"
-        ],
-        "published": "11-12 18:26"
-      },
-      {
-        "title": "迎接美股延長交易Citadel Securities擴大亞太團隊與辦公據點",
-        "titleZh": "",
-        "source": "鉅亨網・國際",
-        "publisher": "",
-        "url": "https://news.cnyes.com/news/id/6661627",
-        "score": 0.0,
-        "engine": "lexicon",
-        "topics": [
-          "📊 大盤 / 指數"
-        ],
-        "published": "11-13 14:00"
       },
       {
         "title": "美國棉花關稅優惠鎖定亞洲四國 品牌採購也可能跟著改變",
@@ -2962,84 +3027,25 @@
         "publisher": "",
         "url": "https://news.cnyes.com/news/id/6661507",
         "score": 0.0,
-        "engine": "lexicon",
+        "engine": "llm",
         "topics": [
           "🌍 地緣 / 政策"
         ],
         "published": "11-13 11:30"
       },
       {
-        "title": "馬斯克帝國大整合！彭博：特斯拉與SpaceX合併談判取得進展 最快12月宣布",
+        "title": "美股期貨小漲0.2% 輝達人事風波衝擊收斂、美債殖利率續攀",
         "titleZh": "",
         "source": "鉅亨網・國際",
         "publisher": "",
-        "url": "https://news.cnyes.com/news/id/6661402",
+        "url": "https://news.cnyes.com/news/id/6661506",
         "score": 0.0,
-        "engine": "lexicon",
-        "topics": [],
-        "published": "11-13 10:40"
-      },
-      {
-        "title": "黃仁勳遭撤換波及Anthropic！輝達百億美元投資承諾恐重估 IPO面臨考驗",
-        "titleZh": "",
-        "source": "鉅亨網・國際",
-        "publisher": "",
-        "url": "https://news.cnyes.com/news/id/6661188",
-        "score": 0.0,
-        "engine": "lexicon",
-        "topics": [
-          "🤖 半導體 / AI"
-        ],
-        "published": "11-13 10:10"
-      },
-      {
-        "title": "Xos儲能Power Hub投入量產盼2027年電力業務超越電動卡車",
-        "titleZh": "",
-        "source": "鉅亨網・國際",
-        "publisher": "",
-        "url": "https://news.cnyes.com/news/id/6661425",
-        "score": 0.0,
-        "engine": "lexicon",
-        "topics": [],
-        "published": "11-13 10:00"
-      },
-      {
-        "title": "5G設備交付延後AmpliTech估全年營收至少2,800萬美元、明年停給全年財測",
-        "titleZh": "",
-        "source": "鉅亨網・國際",
-        "publisher": "",
-        "url": "https://news.cnyes.com/news/id/6661424",
-        "score": 0.0,
-        "engine": "lexicon",
-        "topics": [
-          "🏦 營收 / 財報"
-        ],
-        "published": "11-13 10:00"
-      },
-      {
-        "title": "從大權在握到放棄一切：知情人士曝黃仁勳CEO最後時光　頻吐「隨便吧」、「我不在乎」等字眼",
-        "titleZh": "",
-        "source": "鉅亨網・國際",
-        "publisher": "",
-        "url": "https://news.cnyes.com/news/id/6661366",
-        "score": 0.0,
-        "engine": "lexicon",
-        "topics": [],
-        "published": "11-13 09:40"
-      },
-      {
-        "title": "黃仁勳請辭衝擊輝達跌逾4% 台股逆勢大漲583點！盤中一度衝破44K",
-        "titleZh": "",
-        "source": "Yahoo奇摩股市",
-        "publisher": "",
-        "url": "https://tw.news.yahoo.com/%E9%BB%83%E4%BB%81%E5%8B%B3%E8%AB%8B%E8%BE%AD%E8%A1%9D%E6%93%8A%E8%BC%9D%E9%81%94%E8%B7%8C%E9%80%BE4-%E5%8F%B0%E8%82%A1%E9%80%86%E5%8B%A2%E5%A4%A7%E6%BC%B2583%E9%BB%9E-%E7%9B%A4%E4%B8%AD-%E5%BA%A6%E8%A1%9D%E7%A0%B444k-055123375.html",
-        "score": 0.0,
-        "engine": "lexicon",
+        "engine": "llm",
         "topics": [
           "🤖 半導體 / AI",
-          "📊 大盤 / 指數"
+          "📈 利率 / 匯率"
         ],
-        "published": "11-13 13:51"
+        "published": "11-13 11:30"
       },
       {
         "title": "關注11月17日輝達財報 野村投信：台灣供應鏈核心地位難取代",
@@ -3166,43 +3172,46 @@
         "published": "11-13 12:09"
       },
       {
-        "title": "美時財報／前三季 EPS 4.18元 第3季意外轉虧 業外表現拖累獲利",
+        "title": "《其他電》倚強科Q3獲利雙升 攜前3季齊登次高",
         "titleZh": "",
-        "source": "經濟日報・證券",
+        "source": "工商時報・證券",
         "publisher": "",
-        "url": "https://money.udn.com/money/story/5710/9876079",
+        "url": "https://www.ctee.com.tw/news/20261113701183-430201",
         "score": 0.0,
         "engine": "lexicon",
         "topics": [
           "🏦 營收 / 財報"
         ],
-        "published": "11-13 09:58"
+        "published": "11-13 21:48"
       },
       {
-        "title": "晉弘財報／第3季轉盈、單季 EPS 0.26元 布局手術機器人明年商機",
+        "title": "《航運股》萬海董座：股利政策隨獲利情況進行相對調整",
         "titleZh": "",
-        "source": "經濟日報・證券",
+        "source": "工商時報・證券",
         "publisher": "",
-        "url": "https://money.udn.com/money/story/5710/9876071",
+        "url": "https://www.ctee.com.tw/news/20261113701121-430201",
         "score": 0.0,
         "engine": "lexicon",
         "topics": [
-          "🏦 營收 / 財報"
+          "🏦 營收 / 財報",
+          "🌍 地緣 / 政策",
+          "🚢 航運 / 傳產"
         ],
-        "published": "11-13 09:55"
+        "published": "11-13 21:14"
       },
       {
-        "title": "金色三麥財報／前三季每股純益4.64元 穩健推進品牌投資布局",
+        "title": "《其他股》台數科前三季EPS4.13元 寬頻、5G專網雙引擎點火",
         "titleZh": "",
-        "source": "經濟日報・證券",
+        "source": "工商時報・證券",
         "publisher": "",
-        "url": "https://money.udn.com/money/story/11074/9876047",
+        "url": "https://www.ctee.com.tw/news/20261113701099-430201",
         "score": 0.0,
         "engine": "lexicon",
         "topics": [
+          "📊 大盤 / 指數",
           "🏦 營收 / 財報"
         ],
-        "published": "11-13 09:37"
+        "published": "11-13 21:04"
       },
       {
         "title": "《熱門族群》輝達變天誰是贏家？法人亮牌ASIC三雄",
@@ -3270,30 +3279,6 @@
           "🤖 半導體 / AI"
         ],
         "published": "11-13 19:26"
-      },
-      {
-        "title": "《營建股》日勝生插旗高雄世運站都更啟動 4年打造科技複合聚落",
-        "titleZh": "",
-        "source": "工商時報・證券",
-        "publisher": "",
-        "url": "https://www.ctee.com.tw/news/20261113700965-430201",
-        "score": 0.0,
-        "engine": "lexicon",
-        "topics": [
-          "🏠 房地產 / 金融"
-        ],
-        "published": "11-13 19:24"
-      },
-      {
-        "title": "《數雲端》美而快第三季單季轉盈 每股盈餘1.53元",
-        "titleZh": "",
-        "source": "工商時報・證券",
-        "publisher": "",
-        "url": "https://www.ctee.com.tw/news/20261113700941-430201",
-        "score": 0.0,
-        "engine": "lexicon",
-        "topics": [],
-        "published": "11-13 19:01"
       },
       {
         "title": "川湖（2059）重大訊息：公告本公司董事會通過115年第3季合併財務報告",
@@ -3465,19 +3450,6 @@
         "engine": "filing",
         "topics": [],
         "published": "11-12 19:11"
-      },
-      {
-        "title": "台積電（2330）重大訊息：台積公司針對員工個資遭未經授權存取事件說明",
-        "titleZh": "",
-        "source": "證交所重大訊息",
-        "publisher": "",
-        "url": "https://mops.twse.com.tw/mops/#/web/t05sr01_1",
-        "score": 0.0,
-        "engine": "llm",
-        "topics": [
-          "🤖 半導體 / AI"
-        ],
-        "published": "11-12 21:01"
       }
     ]
   }
