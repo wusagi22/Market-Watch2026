@@ -14,11 +14,17 @@ def item(title, hours_ago=1, source="鉅亨網・台股", stocks=None):
 def fake_cnyes(cat):
     if cat == "tw_stock":
         return [item("台股再創新高收48353點 台積電衝上2510元", stocks=["2330"]),
+                item("台股再創新高收48353點　台積電衝上2510元", stocks=["2330"]),  # 全形空白的重複
                 item("外資大賣超 記憶體族群重挫"),
                 item("舊聞：三天前的新聞", hours_ago=72)]
-    if cat == "headline":
-        return [item("台股再創新高收48353點　台積電衝上2510元", source="鉅亨網・頭條")]   # 全形空白的重複
+    if cat == "tw_macro":
+        return [item("央行利率決策牽動台股資金", source="鉅亨網・總經")]
     return []
+
+
+def test_cnyes_categories_are_tw_only():
+    # 台股分頁只抓台股＋總經：頭條／國際股以美股新聞為主，已移除（美股新聞在美國市場分頁）
+    assert set(tn.CNYES_CATS) == {"tw_stock", "tw_macro"}
 
 
 def fake_yahoo():
@@ -26,10 +32,17 @@ def fake_yahoo():
 
 
 def test_build_with_lexicon():
-    tw = tn.build(NOW, cnyes=fake_cnyes, yahoo=fake_yahoo, llm=lambda t: None, brief_fn=lambda *a: None, names=lambda: {},
+    called = []
+
+    def recording_cnyes(cat):
+        called.append(cat)
+        return fake_cnyes(cat)
+
+    tw = tn.build(NOW, cnyes=recording_cnyes, yahoo=fake_yahoo, llm=lambda t: None, brief_fn=lambda *a: None, names=lambda: {},
                   extra=lambda: [], twse=lambda: [])
     titles = [h["title"] for h in tw["headlines"]]
-    assert len(titles) == 3, titles                       # 去重 + 排除 30 小時前的舊聞
+    assert called == ["tw_stock", "tw_macro"], called  # 不再叫頭條／國際股
+    assert len(titles) == 4, titles                       # 去重 + 排除 30 小時前的舊聞
     assert tw["sentimentEngine"] == "lexicon"
     sc = lambda prefix: next(h["score"] for h in tw["headlines"] if h["title"].startswith(prefix))  # noqa: E731
     assert sc("台股再創新高") > 0 and sc("外資大賣超") < 0 and sc("國巨") > 0
@@ -128,6 +141,33 @@ def test_routine_filings_not_scored_or_briefed():
     assert all(h["score"] == 0 for h in tw["headlines"] if "重大訊息" in h["title"])
     assert tn.ROUTINE_FILING.search("公告本公司董事會通過115年第三季合併財務報告")
     assert not tn.ROUTINE_FILING.search("公告本公司與客戶簽訂重大供貨合約")
+
+
+def test_llm_raising_falls_back_to_lexicon():
+    # 評分函式拋錯（例如 API 超時／限流）不能拖垮整段台股新聞：改用詞典，標題照常回傳
+    def boom(titles):
+        raise RuntimeError("openrouter timeout")
+
+    tw = tn.build(NOW, cnyes=fake_cnyes, yahoo=fake_yahoo, llm=boom, brief_fn=lambda *a: None, names=lambda: {},
+                  extra=lambda: [], twse=lambda: [])
+    assert tw["sentimentEngine"] == "lexicon"
+    assert len(tw["headlines"]) == 4
+    assert tw["errors"] == []
+
+
+def test_llm_scores_returns_none_when_api_raises():
+    # llm_scores 的文件承諾「任何失敗都回 None」：連 _openai_chat 拋錯也要守住
+    import sys
+    import types
+
+    bridge = types.ModuleType("fingpt_bridge")
+    bridge.fingpt_mode = lambda: "openrouter"
+    bridge._openai_chat = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("429 rate limited"))
+    sys.modules["fingpt_bridge"] = bridge
+    try:
+        assert tn.llm_scores(["台股上漲", "外資賣超"]) is None
+    finally:
+        del sys.modules["fingpt_bridge"]
 
 
 if __name__ == "__main__":
