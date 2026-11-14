@@ -122,11 +122,25 @@ def _agg_chain(day_payloads: list[tuple[str, dict]]) -> list[dict]:
     return sorted(out, key=lambda x: (-x["count"], x["code"]))[:8]
 
 
-def _key_headlines(day_payloads: list[tuple[str, dict]], positive: bool) -> list[dict]:
-    """情緒最強的標題：同標題去重（留 |score| 最大者），正／負各取 5 則。"""
+def _agg_us_tickers(day_payloads: list[tuple[str, dict]]) -> list[dict]:
+    """美股最常提到的代號：按 symbol 加總，取前 8 名。"""
+    agg: dict[str, dict] = {}
+    for _d, p in day_payloads:
+        for t in p.get("hotTickers") or []:
+            sym = t.get("symbol")
+            if not sym:
+                continue
+            a = agg.setdefault(sym, {"symbol": sym, "count": 0})
+            a["count"] += int(t.get("count") or 0)
+    return sorted(agg.values(), key=lambda x: (-x["count"], x["symbol"]))[:8]
+
+
+def _key_headlines(day_payloads: list[tuple[str, dict]], positive: bool, where: str = "tw") -> list[dict]:
+    """情緒最強的標題：同標題去重（留 |score| 最大者），正／負各取 5 則。where: tw 台股 / us 美股。"""
     seen: dict[str, dict] = {}
     for d, p in day_payloads:
-        for h in ((p.get("taiwan") or {}).get("headlines") or []):
+        heads = ((p.get("taiwan") or {}).get("headlines") or []) if where == "tw" else (p.get("headlines") or [])
+        for h in heads:
             title = (h.get("title") or "").strip()
             if not title:
                 continue
@@ -170,13 +184,17 @@ def build_weekly_summary(day_payloads: list[tuple[str, dict]],
             "twNeu": sum(x["tw"]["neu"] for x in days),
             "twBear": sum(x["tw"]["bear"] for x in days),
             "twAvg": round(tw_wsum / tw_total, 2) if tw_total else None,
+            "usCount": sum(x["us"]["count"] for x in days),
         },
         "topTopicsTw": _agg_topics(day_payloads, "tw"),
         "topTopicsUs": _agg_topics(day_payloads, "us")[:5],
         "hotStocks": _agg_stocks(day_payloads),
+        "hotTickersUs": _agg_us_tickers(day_payloads),
         "aiChain": _agg_chain(day_payloads),
         "keyPositive": _key_headlines(day_payloads, positive=True),
         "keyNegative": _key_headlines(day_payloads, positive=False),
+        "keyPositiveUs": _key_headlines(day_payloads, positive=True, where="us"),
+        "keyNegativeUs": _key_headlines(day_payloads, positive=False, where="us"),
         "fearGreedPath": fg_path,
     }
 

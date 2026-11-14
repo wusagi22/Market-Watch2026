@@ -10,13 +10,19 @@ def tw_headline(title, score, source="鉅亨網・台股"):
             "score": score, "topics": []}
 
 
+def us_headline(title, score, source="Benzinga"):
+    return {"title": title, "titleZh": "", "url": "https://example.com/us",
+            "source": source, "publisher": "", "score": score, "engine": "finbert", "topics": []}
+
+
 def payload(tw_titles_scores, tw_topics=None, hot=None, chain=None,
-            us_topics=None, fear=None, us_count=10):
+            us_topics=None, fear=None, us_count=10, us_headlines=None, us_tickers=None):
     return {
         "headlineCount": us_count,
         "fearGreed": {"value": fear} if fear is not None else {},
         "topTopics": us_topics or [],
-        "headlines": [],
+        "headlines": [us_headline(t, s) for t, s in (us_headlines or [])],
+        "hotTickers": us_tickers or [],
         "taiwan": {
             "headlineCount": len(tw_titles_scores),
             "headlines": [tw_headline(t, s) for t, s in tw_titles_scores],
@@ -51,13 +57,17 @@ def test_build_weekly_summary_aggregates_and_dedups():
                   hot=[{"name": "台積電", "code": "2330", "count": 5}],
                   chain=[{"name": "台積電", "code": "2330", "role": "晶圓代工", "bottleneck": True,
                           "count": 4, "avgScore": 0.3}],
-                  us_topics=[{"name": "AI", "count": 7, "avgScore": -0.1}], fear=39)
+                  us_topics=[{"name": "AI", "count": 7, "avgScore": -0.1}], fear=39,
+                  us_headlines=[("NVDA sinks on CEO exit", -0.8), ("AMD jumps 5%", 0.7)],
+                  us_tickers=[{"symbol": "NVDA", "count": 7}, {"symbol": "AMD", "count": 4}])
     fri = payload([("台積電創新高", 0.5), ("記憶體續強", 0.3)],  # 同標題去重，留 |score| 大者
                   tw_topics=[{"name": "📊 大盤 / 指數", "count": 6, "avgScore": -0.1}],
                   hot=[{"name": "台積電", "code": "2330", "count": 3}],
                   chain=[{"name": "台積電", "code": "2330", "role": "晶圓代工", "bottleneck": True,
                           "count": 2, "avgScore": 0.1}],
-                  us_topics=[{"name": "AI", "count": 5, "avgScore": 0.2}], fear=42)
+                  us_topics=[{"name": "AI", "count": 5, "avgScore": 0.2}], fear=42,
+                  us_headlines=[("NVDA sinks on CEO exit", -0.6), ("Bitcoin crashes", -0.9)],
+                  us_tickers=[{"symbol": "NVDA", "count": 3}, {"symbol": "BTC", "count": 2}])
     s = wn.build_weekly_summary([("2026-11-09", mon), ("2026-11-13", fri)])
     assert s is not None
     assert s["weekStart"] == "2026-11-09" and s["weekEnd"] == "2026-11-13"
@@ -74,6 +84,12 @@ def test_build_weekly_summary_aggregates_and_dedups():
     assert s["fearGreedPath"] == [{"date": "2026-11-09", "value": 39},
                                   {"date": "2026-11-13", "value": 42}]
     assert s["topTopicsUs"][0]["count"] == 12
+    # 美股卡片用的欄位：總則數、最常提到的代號、正／負最強標題（同標題去重）
+    assert s["totals"]["usCount"] == 20
+    assert s["hotTickersUs"][0] == {"symbol": "NVDA", "count": 10}
+    assert [h["title"] for h in s["keyPositiveUs"]] == ["AMD jumps 5%"]
+    assert [h["title"] for h in s["keyNegativeUs"]] == ["Bitcoin crashes", "NVDA sinks on CEO exit"]
+    assert s["keyNegativeUs"][1]["score"] == -0.8  # 去重留 |score| 大者（週一 -0.8 勝週五 -0.6）
 
 
 def test_build_weekly_summary_needs_two_tw_days():
