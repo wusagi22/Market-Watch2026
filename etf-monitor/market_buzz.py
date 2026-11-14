@@ -63,6 +63,8 @@ JSON_OUTS = [
     BASE_DIR / "data" / "market-buzz.json",
     REPO_DIR / "docs" / "reports" / "market-buzz.json",
 ]
+REPORTS_DIR = REPO_DIR / "docs" / "reports"  # 新聞情緒存檔（dated JSON/MD、索引、週摘要）
+ARCHIVE_KEEP_DAYS = 90  # 日期選擇只保留最近 90 天；更舊的仍在 git 歷史裡
 
 USER_AGENT = (
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
@@ -1345,6 +1347,59 @@ def print_buzz_summary(
 
 
 # ============================================================
+# 新聞情緒存檔（日期選擇＋週末本週摘要）
+#   每次跑完：market-buzz-YYYY-MM-DD.json/.md 備份＋索引重建（最近 90 天）。
+#   台北時間週六／週日：再讀本週一～五的備份，寫 weekly-news-summary.json。
+#   失敗不影響今日報告（呼叫端 try/except）。檔案都在 docs/reports/，
+#   report-pipeline.yml 的 `git add docs/reports/` 會自動把它們 commit 上去。
+# ============================================================
+def taipei_now() -> datetime.datetime:
+    return datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8)))
+
+
+def archive_market_buzz() -> None:
+    reports = REPORTS_DIR
+    reports.mkdir(parents=True, exist_ok=True)
+    today = taipei_now().date()
+    day = today.isoformat()
+    src_json = reports / "market-buzz.json"
+    if src_json.exists():
+        (reports / f"market-buzz-{day}.json").write_text(
+            src_json.read_text(encoding="utf-8"), encoding="utf-8")
+    if MD_OUT.exists():
+        (reports / f"market-buzz-{day}.md").write_text(
+            MD_OUT.read_text(encoding="utf-8"), encoding="utf-8")
+    # 索引：掃描目錄自癒；只留最近 90 天
+    pat = re.compile(r"^market-buzz-(\d{4}-\d{2}-\d{2})\.(json|md)$")
+    dates = sorted({m.group(1) for f in reports.iterdir() if (m := pat.match(f.name))})
+    cutoff = (today - datetime.timedelta(days=ARCHIVE_KEEP_DAYS)).isoformat()
+    for d in [d for d in dates if d < cutoff]:
+        for ext in ("json", "md"):
+            old = reports / f"market-buzz-{d}.{ext}"
+            if old.exists():
+                old.unlink()
+    dates = [d for d in dates if d >= cutoff]
+    index = {"latest": dates[-1] if dates else day, "dates": dates,
+             "updatedAt": taipei_now().strftime("%Y-%m-%d %H:%M:%S")}
+    (reports / "market-buzz-index.json").write_text(
+        json.dumps(index, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"🗄️ 新聞存檔：{day}（共 {len(dates)} 天）")
+    if today.weekday() in (5, 6):  # 週六／週日才做本週摘要
+        try:
+            from weekly_news import build_from_reports_dir, week_monday_friday
+            monday, friday = week_monday_friday(today)
+            summary = build_from_reports_dir(reports, monday, friday)
+            if summary is None:
+                print("📅 本週摘要：存檔不足 2 天，略過")
+            else:
+                (reports / "weekly-news-summary.json").write_text(
+                    json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+                print(f"📅 本週摘要：{summary['weekLabel']}（{len(summary['days'])} 天）")
+        except Exception as exc:  # noqa: BLE001
+            print(f"⚠️ 本週摘要失敗（不影響今日報告）：{exc}")
+
+
+# ============================================================
 # 主程式
 # ============================================================
 def run_market_buzz() -> None:
@@ -1390,6 +1445,12 @@ def run_market_buzz() -> None:
 
     write_market_buzz_json(topics, fear_greed, fear_greed_crypto, hot_tickers,
                            headlines, len(headlines), fingpt_brief=brief, taiwan=taiwan)
+
+    # 新聞情緒存檔：每日 dated 備份＋索引；週末加做本週摘要
+    try:
+        archive_market_buzz()
+    except Exception as exc:  # noqa: BLE001
+        print(f"⚠️ 新聞存檔失敗（不影響今日報告）：{exc}")
 
 
 if __name__ == "__main__":
