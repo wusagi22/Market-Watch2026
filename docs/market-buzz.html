@@ -118,6 +118,7 @@
       .filters select, .filters input { font: inherit; font-size: .88rem; padding: 7px 10px; border: 1px solid var(--line);
         border-radius: 8px; background: #fff; color: var(--ink); }
       .filters input { flex: 1 1 200px; min-width: 0; }
+      .filters input[type="date"] { flex: 0 1 auto; }
       .active-topic { font-size: .84rem; color: var(--accent); }
       .active-topic button { border: 0; background: none; color: inherit; text-decoration: underline; cursor: pointer; font: inherit; }
       .count-line { font-size: .82rem; color: var(--muted); margin: 0 0 6px; }
@@ -180,6 +181,12 @@
         <p id="meta" style="margin-top:12px">讀取中…</p>
       </header>
 
+      <section id="weekly-section" hidden>
+        <h2>📅 本週新聞摘要</h2>
+        <p class="lede" id="weekly-label"></p>
+        <div class="panel"><div id="weekly-body"></div></div>
+      </section>
+
       <div class="moods" id="moods"></div>
 
       <section>
@@ -228,6 +235,7 @@
             <button type="button" data-v="bull" aria-pressed="false">正面</button>
           </div>
           <select id="source" aria-label="來源"><option value="">所有來源</option></select>
+          <label id="day-wrap" style="display:inline-flex;align-items:center;gap:6px;font-size:.88rem;color:var(--muted)">日期 <input id="day" type="date" aria-label="日期" /></label>
           <input id="q" type="search" placeholder="搜尋標題（中英文皆可）" aria-label="搜尋標題" />
         </div>
         <p class="active-topic" id="active-topic" hidden></p>
@@ -324,7 +332,7 @@
         if (state.topic) $("news-section").scrollIntoView({ behavior: "smooth", block: "start" });
       }
 
-      let DATA = null, market = "us";
+      let DATA = null, market = "us", INDEX = null, currentDay = null;
       const ENGINE_NAME = { finbert: "FinBERT（金融專用模型）", bigdata: "RavenPack", vader: "VADER", llm: "LLM", lexicon: "中文財經詞典" };
 
       function view(m) {
@@ -342,6 +350,7 @@
 
       function render() {
         const v = view(market);
+        const mdUrl = currentDay ? `/reports/market-buzz-${currentDay}.md` : "/reports/market-buzz.md";
         document.querySelectorAll(".market-tabs button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.m === market)));
         all = (v.headlines || []).map((h, i) => ({ ...h, _i: i, topics: h.topics || [] }));
         state = { tone: "all", source: "", q: "", topic: "", shown: 25 };
@@ -429,18 +438,72 @@
         const eng = Object.entries(v.engines).map(([k, c]) => `${ENGINE_NAME[k] || k} ${c} 則`).join("、");
         $("method").innerHTML = `<p>情緒分數介於 −1 到 +1，由 ${esc(eng || "情緒模型")} 計算；高於 +0.05 視為正面，低於 −0.05 視為負面。` +
           (market === "us" ? "英文標題的中文為機器翻譯。" : "台股標題以 LLM 批次評分，LLM 不可用時改用中文財經詞典。") + `</p>
-          <p>來源：${sources.map(([s2, c]) => `${esc(s2)} ${c} 則`).join("、") || "—"}。<a href="/reports/market-buzz.md" target="_blank" rel="noopener noreferrer">原始 Markdown 報告</a></p>`;
+          <p>來源：${sources.map(([s2, c]) => `${esc(s2)} ${c} 則`).join("、") || "—"}。<a href="${mdUrl}" target="_blank" rel="noopener noreferrer">原始 Markdown 報告</a></p>`;
+      }
+
+      // 讀取指定日期的存檔；失敗時保留畫面上的資料、只提示並把選項還原
+      async function loadDay(day) {
+        const path = day ? `/reports/market-buzz-${day}.json` : "/reports/market-buzz.json";
+        try {
+          const r = await fetch(path, { cache: "no-store" });
+          if (!r.ok) throw new Error(`HTTP ${r.status}`);
+          DATA = await r.json();
+          currentDay = day;
+          return true;
+        } catch (e) {
+          if (DATA) {
+            $("meta").textContent = `該日沒有存檔（假日或當天管線未跑），請選其他日期（${e.message}）。`;
+            $("day").value = currentDay || "";
+            return false;
+          }
+          $("meta").textContent = `讀不到市場情緒資料（${e.message}）。請在 GitHub Actions 執行 Daily ETF Risk Brief。`;
+          return false;
+        }
+      }
+
+      // 週末才顯示的本週新聞摘要（週一～週五彙整）
+      async function loadWeekly() {
+        const today = new Date();           // 讀者本地時間的星期
+        if (today.getDay() !== 0 && today.getDay() !== 6) return;
+        try {
+          const r = await fetch("/reports/weekly-news-summary.json", { cache: "no-store" });
+          if (!r.ok) throw new Error(`HTTP ${r.status}`);
+          const w = await r.json();
+          const ageDays = (Date.now() - new Date(`${w.weekEnd}T23:59:59`).getTime()) / 86400000;
+          if (ageDays > 10 || !w.days?.length) return;
+          $("weekly-label").textContent = `${w.weekLabel}（${w.days.length} 天，台股 ${w.totals.twCount} 則）`;
+          const dayRows = w.days.map((d) => `<p>${esc(d.date)}：台股 ${d.tw.count} 則（多 ${d.tw.bull}／中 ${d.tw.neu}／空 ${d.tw.bear}，均分 ${d.tw.avg ?? "—"}）｜美股 ${d.us.count} 則${d.us.fearGreed != null ? `，Fear & Greed ${d.us.fearGreed}` : ""}</p>`).join("");
+          const topicList = (ts) => ts.map((t) => `<li>${esc(t.name)}（${t.count} 則，${t.avgScore > TH ? "偏多" : t.avgScore < -TH ? "偏空" : "中性"}）</li>`).join("");
+          const headList = (hs) => hs.map((h) => `<li><a href="${esc(h.url)}" target="_blank" rel="noopener noreferrer">${esc(h.title)}</a>（${esc(h.source)} ${esc(h.date)}，${h.score > 0 ? "+" : ""}${h.score}）</li>`).join("");
+          $("weekly-body").innerHTML =
+            `<p>本週台股新聞共 ${w.totals.twCount} 則：偏多 ${w.totals.twBull}／中性 ${w.totals.twNeu}／偏空 ${w.totals.twBear}，平均情緒 ${w.totals.twAvg ?? "—"}。</p>`
+            + dayRows
+            + (w.topTopicsTw?.length ? `<h3>台股熱門主題</h3><ul>${topicList(w.topTopicsTw)}</ul>` : "")
+            + (w.hotStocks?.length ? `<h3>最常提到的股票</h3><ul>${w.hotStocks.map((s) => `<li>${esc(s.name)}（${esc(s.code)}，${s.count} 則）</li>`).join("")}</ul>` : "")
+            + (w.keyPositive?.length ? `<h3>本週最正向</h3><ul>${headList(w.keyPositive)}</ul>` : "")
+            + (w.keyNegative?.length ? `<h3>本週最負向</h3><ul>${headList(w.keyNegative)}</ul>` : "");
+          $("weekly-section").hidden = false;
+        } catch (e) { /* 沒摘要就不顯示，不影響主畫面 */ }
       }
 
       async function main() {
+        // 存檔索引（決定日期選擇的範圍）；讀不到就隱藏日期欄位、用最新報告
         try {
-          const r = await fetch("/reports/market-buzz.json", { cache: "no-store" });
-          if (!r.ok) throw new Error(`HTTP ${r.status}`);
-          DATA = await r.json();
+          const ir = await fetch("/reports/market-buzz-index.json", { cache: "no-store" });
+          if (!ir.ok) throw new Error(`HTTP ${ir.status}`);
+          INDEX = await ir.json();
+          const day = $("day");
+          if (INDEX.dates?.length) {
+            day.min = INDEX.dates[0];
+            day.max = INDEX.dates[INDEX.dates.length - 1];
+            day.value = INDEX.latest || INDEX.dates[INDEX.dates.length - 1];
+          } else {
+            $("day-wrap").hidden = true;
+          }
         } catch (e) {
-          $("meta").textContent = `讀不到市場情緒資料（${e.message}）。請在 GitHub Actions 執行 Daily ETF Risk Brief。`;
-          return;
+          $("day-wrap").hidden = true;
         }
+        if (!(await loadDay(INDEX?.latest || null))) return;
         market = location.hash === "#tw" ? "tw" : "us";
         $("seg").addEventListener("click", (e) => {
           const b = e.target.closest("button"); if (!b) return;
@@ -452,10 +515,14 @@
         $("q").addEventListener("input", (e) => { state.q = e.target.value.trim(); state.shown = 25; renderNews(); });
         $("more").addEventListener("click", () => { state.shown += 25; renderNews(); });
         $("active-topic").addEventListener("click", (e) => { if (e.target.id === "clear-topic") setTopic(state.topic); });
+        $("day").addEventListener("change", async (e) => {
+          if (await loadDay(e.target.value || null)) render();
+        });
         document.querySelector(".market-tabs").addEventListener("click", (e) => {
           const b = e.target.closest("button[data-m]"); if (!b || b.dataset.m === market) return;
           market = b.dataset.m; history.replaceState(null, "", market === "tw" ? "#tw" : "#us"); render();
         });
+        loadWeekly();
         render();
       }
       main();
