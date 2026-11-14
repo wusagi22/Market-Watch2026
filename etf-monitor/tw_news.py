@@ -3,7 +3,9 @@
 tw_news.py — 台股每日市場討論（給「今天市場在擔心什麼」頁的台灣市場分頁）
 
 來源（皆已實測可從 GitHub Actions 存取）：
-  - 鉅亨網 API：台股新聞、頭條、國際股、總經
+  - 鉅亨網 API：台股新聞、總經
+    （頭條／國際股兩個分類已移除：內容以美股新聞為主，美股新聞已在「美國市場」分頁，
+     留在台股分頁會讓美台新聞混在一起）
   - Yahoo 奇摩股市 RSS：台股盤勢
   （財經M平方有 Cloudflare 驗證頁，自動化程式無法存取，不納入）
 
@@ -25,7 +27,7 @@ TZ_TW = timezone(timedelta(hours=8))
 UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/537.36 Chrome/126 Safari/537.36"}
 WINDOW_HOURS = 30
 
-CNYES_CATS = {"tw_stock": "鉅亨網・台股", "headline": "鉅亨網・頭條", "tw_macro": "鉅亨網・總經", "wd_stock": "鉅亨網・國際"}
+CNYES_CATS = {"tw_stock": "鉅亨網・台股", "tw_macro": "鉅亨網・總經"}
 YAHOO_RSS = "https://tw.stock.yahoo.com/rss?category=tw-market"
 # 只列標題與連結、不送進 LLM 的來源：
 #   經濟日報（udn）使用條款明文禁止用於 LLM／AI；工商時報的 robots.txt 封鎖 AI 爬蟲（ClaudeBot、GPTBot 等）。
@@ -251,16 +253,24 @@ def llm_scores(titles: list[str]) -> list[float] | None:
         from fingpt_bridge import _openai_chat, fingpt_mode
     except Exception:  # noqa: BLE001
         return None
-    if fingpt_mode() not in ("openai", "openrouter"):
+    try:
+        mode = fingpt_mode()
+    except Exception:  # noqa: BLE001 — 模式判斷失敗也改用詞典
+        return None
+    if mode not in ("openai", "openrouter"):
         return None
     numbered = "\n".join(f"{i + 1}. {t}" for i, t in enumerate(titles))
-    content = _openai_chat([
+    try:
+        content = _openai_chat([
         {"role": "system", "content": (
             "你是台股財經新聞情緒分析師。對每則標題，判斷它對台灣股市或相關個股的影響，"
             "給一個 -1 到 1 的分數（-1 很負面、0 中性、1 很正面）。"
             "只輸出 JSON 陣列，長度必須等於標題數，例如 [0.4,-0.2,0]。")},
         {"role": "user", "content": numbered},
     ], max_tokens=12 * len(titles) + 20)
+    except Exception as e:  # noqa: BLE001 — API 超時／限流／5xx 都改用詞典，不拖垮整段台股新聞
+        print(f"⚠️ LLM 評分失敗，改用詞典：{type(e).__name__}: {e}")
+        return None
     if not content:
         return None
     m = re.search(r"\[[\s\S]*\]", content)
@@ -287,7 +297,10 @@ def score(items: list[dict], llm=llm_scores) -> str:
     ok = [it for it in items if it.get("llm_ok", True) and not it.get("routine")]
     for start in range(0, len(ok), LLM_BATCH):
         chunk = ok[start:start + LLM_BATCH]
-        scores = llm([it["title"] for it in chunk])
+        try:
+            scores = llm([it["title"] for it in chunk])
+        except Exception:  # noqa: BLE001 — 評分函式拋錯也改用詞典，不拖垮整段
+            scores = None
         for i, it in enumerate(chunk):
             if scores:
                 it["score"], it["engine"] = round(scores[i], 3), "llm"
