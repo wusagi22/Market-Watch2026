@@ -332,7 +332,7 @@
         if (state.topic) $("news-section").scrollIntoView({ behavior: "smooth", block: "start" });
       }
 
-      let DATA = null, market = "us", INDEX = null, currentDay = null;
+      let DATA = null, market = "us", INDEX = null, currentDay = null, WEEKLY = null;
       const ENGINE_NAME = { finbert: "FinBERT（金融專用模型）", bigdata: "RavenPack", vader: "VADER", llm: "LLM", lexicon: "中文財經詞典" };
 
       function view(m) {
@@ -439,6 +439,7 @@
         $("method").innerHTML = `<p>情緒分數介於 −1 到 +1，由 ${esc(eng || "情緒模型")} 計算；高於 +0.05 視為正面，低於 −0.05 視為負面。` +
           (market === "us" ? "英文標題的中文為機器翻譯。" : "台股標題以 LLM 批次評分，LLM 不可用時改用中文財經詞典。") + `</p>
           <p>來源：${sources.map(([s2, c]) => `${esc(s2)} ${c} 則`).join("、") || "—"}。<a href="${mdUrl}" target="_blank" rel="noopener noreferrer">原始 Markdown 報告</a></p>`;
+        renderWeekly();
       }
 
       // 讀取指定日期的存檔；失敗時保留畫面上的資料、只提示並把選項還原
@@ -461,20 +462,30 @@
         }
       }
 
-      // 週末才顯示的本週新聞摘要（週一～週五彙整）
-      async function loadWeekly() {
-        const today = new Date();           // 讀者本地時間的星期
-        if (today.getDay() !== 0 && today.getDay() !== 6) return;
-        try {
-          const r = await fetch("/reports/weekly-news-summary.json", { cache: "no-store" });
-          if (!r.ok) throw new Error(`HTTP ${r.status}`);
-          const w = await r.json();
-          const ageDays = (Date.now() - new Date(`${w.weekEnd}T23:59:59`).getTime()) / 86400000;
-          if (ageDays > 10 || !w.days?.length) return;
+      // 週末才顯示的本週新聞摘要（週一～週五彙整）：內容依目前分頁而定，
+      // 台股分頁看台股版、美國分頁看美股版，不再兩邊都顯示台股數字
+      function renderWeekly() {
+        const sec = $("weekly-section");
+        const w = WEEKLY;
+        if (!w || !w.days?.length) { sec.hidden = true; return; }
+        const ageDays = (Date.now() - new Date(`${w.weekEnd}T23:59:59`).getTime()) / 86400000;
+        if (ageDays > 10) { sec.hidden = true; return; }
+        const topicList = (ts) => ts.map((t) => `<li>${esc(t.name)}（${t.count} 則，${t.avgScore > TH ? "偏多" : t.avgScore < -TH ? "偏空" : "中性"}）</li>`).join("");
+        const headList = (hs) => hs.map((h) => `<li><a href="${esc(h.url)}" target="_blank" rel="noopener noreferrer">${esc(h.title)}</a>（${esc(h.source)} ${esc(h.date)}，${h.score > 0 ? "+" : ""}${h.score}）</li>`).join("");
+        if (market === "us") {
+          const fg = w.fearGreedPath?.length ? `，Fear & Greed ${w.fearGreedPath[0].value}→${w.fearGreedPath[w.fearGreedPath.length - 1].value}` : "";
+          $("weekly-label").textContent = `${w.weekLabel}（${w.days.length} 天，美股 ${w.totals.usCount} 則）`;
+          const dayRows = w.days.map((d) => `<p>${esc(d.date)}：美股 ${d.us.count} 則${d.us.fearGreed != null ? `，Fear & Greed ${d.us.fearGreed}` : ""}</p>`).join("");
+          $("weekly-body").innerHTML =
+            `<p>本週美股新聞共 ${w.totals.usCount} 則${fg}。</p>`
+            + dayRows
+            + (w.topTopicsUs?.length ? `<h3>美股熱門主題</h3><ul>${topicList(w.topTopicsUs)}</ul>` : "")
+            + (w.hotTickersUs?.length ? `<h3>最常提到的代號</h3><ul>${w.hotTickersUs.map((t) => `<li>${esc(t.symbol)}（${t.count} 則）</li>`).join("")}</ul>` : "")
+            + (w.keyPositiveUs?.length ? `<h3>本週最正向</h3><ul>${headList(w.keyPositiveUs)}</ul>` : "")
+            + (w.keyNegativeUs?.length ? `<h3>本週最負向</h3><ul>${headList(w.keyNegativeUs)}</ul>` : "");
+        } else {
           $("weekly-label").textContent = `${w.weekLabel}（${w.days.length} 天，台股 ${w.totals.twCount} 則）`;
           const dayRows = w.days.map((d) => `<p>${esc(d.date)}：台股 ${d.tw.count} 則（多 ${d.tw.bull}／中 ${d.tw.neu}／空 ${d.tw.bear}，均分 ${d.tw.avg ?? "—"}）｜美股 ${d.us.count} 則${d.us.fearGreed != null ? `，Fear & Greed ${d.us.fearGreed}` : ""}</p>`).join("");
-          const topicList = (ts) => ts.map((t) => `<li>${esc(t.name)}（${t.count} 則，${t.avgScore > TH ? "偏多" : t.avgScore < -TH ? "偏空" : "中性"}）</li>`).join("");
-          const headList = (hs) => hs.map((h) => `<li><a href="${esc(h.url)}" target="_blank" rel="noopener noreferrer">${esc(h.title)}</a>（${esc(h.source)} ${esc(h.date)}，${h.score > 0 ? "+" : ""}${h.score}）</li>`).join("");
           $("weekly-body").innerHTML =
             `<p>本週台股新聞共 ${w.totals.twCount} 則：偏多 ${w.totals.twBull}／中性 ${w.totals.twNeu}／偏空 ${w.totals.twBear}，平均情緒 ${w.totals.twAvg ?? "—"}。</p>`
             + dayRows
@@ -482,7 +493,18 @@
             + (w.hotStocks?.length ? `<h3>最常提到的股票</h3><ul>${w.hotStocks.map((s) => `<li>${esc(s.name)}（${esc(s.code)}，${s.count} 則）</li>`).join("")}</ul>` : "")
             + (w.keyPositive?.length ? `<h3>本週最正向</h3><ul>${headList(w.keyPositive)}</ul>` : "")
             + (w.keyNegative?.length ? `<h3>本週最負向</h3><ul>${headList(w.keyNegative)}</ul>` : "");
-          $("weekly-section").hidden = false;
+        }
+        sec.hidden = false;
+      }
+
+      async function loadWeekly() {
+        const today = new Date();           // 讀者本地時間的星期
+        if (today.getDay() !== 0 && today.getDay() !== 6) return;
+        try {
+          const r = await fetch("/reports/weekly-news-summary.json", { cache: "no-store" });
+          if (!r.ok) throw new Error(`HTTP ${r.status}`);
+          WEEKLY = await r.json();
+          renderWeekly();
         } catch (e) { /* 沒摘要就不顯示，不影響主畫面 */ }
       }
 
