@@ -145,6 +145,14 @@
         font-size: .95rem; color: var(--muted); cursor: pointer; }
       .market-tabs button[aria-selected="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(29,36,51,.18); }
       .tw-note { background: var(--card); border: 1px dashed var(--line); border-radius: 14px; padding: 16px 20px; color: var(--muted); font-size: .88rem; }
+
+      /* ---------- 本週大事件 ---------- */
+      .events-day h3 { font-size: .95rem; margin: 16px 0 4px; }
+      .events-day:first-child h3 { margin-top: 0; }
+      .events-day ul { margin: 0; padding-left: 1.2em; }
+      .events-day li { margin: 8px 0; font-size: .92rem; }
+      .events-day .ev-time { font-weight: 700; font-variant-numeric: tabular-nums; }
+      .events-day .ev-watch { display: block; color: var(--muted); font-size: .85rem; margin-top: 1px; }
       .h-time { font-variant-numeric: tabular-nums; }
       footer.method { margin-top: 40px; font-size: .8rem; color: var(--muted); max-width: 80ch; }
       footer.method p { margin: 0 0 6px; }
@@ -185,6 +193,12 @@
         <h2>📅 本週新聞摘要</h2>
         <p class="lede" id="weekly-label"></p>
         <div class="panel"><div id="weekly-body"></div></div>
+      </section>
+
+      <section id="events-section" hidden>
+        <h2>📅 本週大事件</h2>
+        <p class="lede" id="events-label"></p>
+        <div class="panel"><div id="events-body"></div></div>
       </section>
 
       <div class="moods" id="moods"></div>
@@ -332,7 +346,7 @@
         if (state.topic) $("news-section").scrollIntoView({ behavior: "smooth", block: "start" });
       }
 
-      let DATA = null, market = "us", INDEX = null, currentDay = null, WEEKLY = null;
+      let DATA = null, market = "us", INDEX = null, currentDay = null, WEEKLY = null, EVENTS = null;
       const ENGINE_NAME = { finbert: "FinBERT（金融專用模型）", bigdata: "RavenPack", vader: "VADER", llm: "LLM", lexicon: "中文財經詞典" };
 
       function view(m) {
@@ -440,6 +454,7 @@
           (market === "us" ? "英文標題的中文為機器翻譯。" : "台股標題以 LLM 批次評分，LLM 不可用時改用中文財經詞典。") + `</p>
           <p>來源：${sources.map(([s2, c]) => `${esc(s2)} ${c} 則`).join("、") || "—"}。<a href="${mdUrl}" target="_blank" rel="noopener noreferrer">原始 Markdown 報告</a></p>`;
         renderWeekly();
+        renderEvents();
       }
 
       // 讀取指定日期的存檔；失敗時保留畫面上的資料、只提示並把選項還原
@@ -508,6 +523,55 @@
         } catch (e) { /* 沒摘要就不顯示，不影響主畫面 */ }
       }
 
+      // 本週大事件：內容依目前分頁而定（美國分頁看美股版、台灣分頁看台股版）。
+      // 失效保護：JSON 缺失、或 week_start 不是本週或下週的週一（台北時間），就整張卡片隱藏，
+      // 絕不把舊週的大事件當成本週的顯示（與路透備援「寧缺勿舊」同一原則）。
+      // 允許「下週」是為了週日預覽：檔案在週末產生，下週一才開始，週日就要能看到。
+      function taipeiToday() {
+        return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Taipei", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+      }
+      function mondayOfWeek(isoDate) {
+        const d = new Date(`${isoDate}T12:00:00`);
+        d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+        return d.toISOString().slice(0, 10);
+      }
+      function weekStartIsCurrent(weekStart) {
+        const thisMon = mondayOfWeek(taipeiToday());
+        const diffDays = (new Date(`${weekStart}T12:00:00`) - new Date(`${thisMon}T12:00:00`)) / 86400000;
+        return diffDays === 0 || diffDays === 7;
+      }
+      function renderEvents() {
+        const sec = $("events-section");
+        const ev = EVENTS;
+        if (!ev || !ev.week_start || !weekStartIsCurrent(ev.week_start)) { sec.hidden = true; return; }
+        const list = market === "us" ? (ev.us || []) : (ev.tw || []);
+        if (!list.length) { sec.hidden = true; return; }
+        const WD = ["日", "一", "二", "三", "四", "五", "六"];
+        const dayOf = (iso) => WD[new Date(`${iso}T12:00:00`).getDay()];
+        const fmtTime = (e) => {
+          const sgt = e.time_sgt || "時間未公布";
+          if (market === "tw" || !e.time_et) return sgt;
+          if (sgt === e.time_et) return sgt;   // 「盤前」「全日」兩邊一樣，只寫一次
+          return `${sgt} SGT（${e.time_et} ET）`;
+        };
+        const byDay = {};
+        list.forEach((e) => { (byDay[e.date] = byDay[e.date] || []).push(e); });
+        $("events-label").textContent = `${ev.week}（${market === "us" ? `美股 ${list.length} 項` : `台股 ${list.length} 項`}）`;
+        $("events-body").innerHTML = Object.keys(byDay).sort().map((d) =>
+          `<div class="events-day"><h3>${d.slice(5).replace("-", "/")}（${dayOf(d)}）</h3><ul>${byDay[d].map((e) =>
+            `<li><span class="ev-time">${esc(fmtTime(e))}</span>　${esc(e.title)}<span class="ev-watch">${esc(e.watch)}</span></li>`).join("")}</ul></div>`).join("");
+        sec.hidden = false;
+      }
+
+      async function loadEvents() {
+        try {
+          const r = await fetch("/reports/weekly-events.json", { cache: "no-store" });
+          if (!r.ok) throw new Error(`HTTP ${r.status}`);
+          EVENTS = await r.json();
+          renderEvents();
+        } catch (e) { /* 沒大事件就不顯示，不影響主畫面 */ }
+      }
+
       async function main() {
         // 存檔索引（決定日期選擇的範圍）；讀不到就隱藏日期欄位、用最新報告
         try {
@@ -545,6 +609,7 @@
           market = b.dataset.m; history.replaceState(null, "", market === "tw" ? "#tw" : "#us"); render();
         });
         loadWeekly();
+        loadEvents();
         render();
       }
       main();
