@@ -1,5 +1,5 @@
 # 📰 每日市場討論表
-更新時間：2026-11-15 00:29:09 ｜ 共抓取 67 條標題（已去重）
+更新時間：2026-11-15 00:37:38 ｜ 共抓取 67 條標題（已去重）
 
 ---
 
@@ -32,16 +32,16 @@
 # 今日市場簡報
 
 ## 今日市場主軸
-1. 市場情緒偏向恐懼，Fear & Greed 指數為 39。
-2. 科技股表現疲弱，特別是 NVDA 和 AMD 受到負面消息影響。
-3. 利率上升預期持續，Fed 官員強調漸進加息的必要性。
+1. 市場情緒偏向恐懼，Fear&Greed指數為39。
+2. 整體股市及科技股表現疲弱，特別是AI相關企業。
+3. 財報季節中，企業表現未達預期，影響投資者信心。
 
 ## 風險／機會
-- **風險**：地緣政治不穩定及加息政策可能進一步壓制市場情緒。
-- **機會**：長期看好 AI 及科技領域的潛在增長，特別是對於具備強大執行力的企業。
+- **風險**：利率上升的預期持續，可能對市場造成壓力，特別是高估值科技股。
+- **機會**：若市場能夠消化利率上升的影響，長期投資者可能在低點獲得優質資產。
 
 ## 行動建議
-對於 VOO 和大盤投資人，建議密切關注市場情緒變化，適時調整投資策略。
+對於VOO及大盤投資者，建議密切關注市場情緒變化，適時調整持倉策略。
 
 
 ---
@@ -97,12 +97,12 @@
 - 📈 **[CNBC Markets 🧠]** [UK economy expands 0.7% in third quarter as AI provides 'extra engine of growth' / 英國經濟在第三季度增長0.7%，因為AI提供了「額外的增長引擎」](https://www.cnbc.com/2026/11/12/uk-gdp-third-quarter-2026.html)
 - 📈 **[Benzinga 🧠]** [QUICK SPARK: Broadcom Scores Historic Win Over Nvidia as AVGO-NVDA Gap Explodes / 快速火花：Broadcom 在 AVGO-NVDA 差距擴大中獲得對 Nvidia 的歷史性勝利](https://www.benzinga.com/markets/equities/26/11/63264147/broadcom-stock-beating-nvidia-record-week-jensen-huang)
 - ➖ **[Seeking Alpha 🧠]** [Prominent NVIDIA investors call for board to contemplate Huang's return / 知名NVIDIA投資者呼籲董事會考慮黃仁勳的回歸](https://seekingalpha.com/news/4672775-prominent-nvidia-investors-call-for-board-contemplate-huang-return?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)
-- ➖ **[Benzinga 🧠]** [How Did Dell Servers With Restricted NVIDIA Chips End Up in China? / 配備受限 NVIDIA 晶片的戴爾伺服器如何最終進入中國？](https://www.benzinga.com/trading-ideas/movers/26/11/63259145/how-did-dell-servers-with-restricted-nvidia-chips-end-up-in-china)
 - 📉 **[CNBC Markets 🧠]** [AI risks are the biggest threat to the financial system, Fed survey finds / 聯準會調查發現人工智慧風險是金融體系的最大威脅](https://www.cnbc.com/2026/11/13/ai-risks-financial-system-federal-reserve.html)
 - 📉 **[CNBC Markets 🧠]** [Bessent blames Lutnick’s Commerce as he slams Nvidia chip ‘leakage’ to China / 貝森特抨擊英偉達晶片「洩漏」到中國，指責盧特尼克的商務部](https://www.cnbc.com/2026/11/13/us-inflation-outlook-federal-reserve-rate-hike.html)
 - 📉 **[CNBC Markets 🧠]** [Analysis: Nvidia’s leadership crisis tests the chipmaker’s role as the ‘central bank of AI’ / 分析：Nvidia的領導危機考驗著這家晶片製造商作為「AI中央銀行」的角色](https://www.cnbc.com/2026/11/11/nvidia-jensen-huang-ai-financial-system-risk.html)
 - 📉 **[Benzinga 🧠]** [Nvidia Loses Its Founder, AMD and Broadcom Take the Crown: This Week on Wall Street / Nvidia 失去創辦人，AMD 和 Broadcom 奪得桂冠：本週華爾街](https://www.benzinga.com/markets/market-summary/26/11/63269563/this-week-on-wall-street-nvidia-huang-amd-broadcom-fed-hike)
 - 📉 **[Benzinga 🧠]** [AMD Sinks 10.5% as Chip Rally Unwinds, Nasdaq 100 Falls 1.7%: Stock Market Today / 隨著晶片反彈結束，AMD 下跌 10.5%，納斯達克 100 指數下跌 1.7%：今日股市](https://www.benzinga.com/markets/equities/26/11/63259862/stock-market-today-amd-nvidia-chip-selloff-cisco-modine-november-13)
+- 📉 **[Benzinga 🧠]** [How Did Dell Servers With Restricted NVIDIA Chips End Up in China? / 配備受限 NVIDIA 晶片的戴爾伺服器如何最終進入中國？](https://www.benzinga.com/trading-ideas/movers/26/11/63259145/how-did-dell-servers-with-restricted-nvidia-chips-end-up-in-china)
 - 📉 **[Benzinga 🧠]** [Huang Is Out of the Game: Now 20% of Nvidia's Asian Revenue Could Be at Risk / 黃仁勳出局：英偉達亞洲 20% 收入可能面臨風險](https://www.benzinga.com/markets/equities/26/11/63253669/huang-out-nvidia-asian-revenue-china-risk-megaspeed)
 - 📉 **[Investing.com 🧠]** [Musk says Nvidia will lose ’critical’ deals without Jensen Huang / 馬斯克表示，若沒有黃仁勳，Nvidia將失去“關鍵”交易](https://www.investing.com/news/stock-market-news/musk-says-nvidia-will-lose-critical-deals-without-jensen-huang-5027369)
 - 📉 **[Investing.com 🧠]** [Italy fines Meta €805 million over access to Android users’ photos / 意大利對Meta處以8.05億歐元罰款，因其訪問Android用戶的照片](https://www.investing.com/news/stock-market-news/italy-fines-meta-805-million-over-access-to-android-users-photos-5027370)
@@ -134,10 +134,10 @@
 
 ### 🌍 地緣政治 😟 偏空 (7 則)
 - ➖ **[CNBC Markets 🧠]** [China's goods surplus tops $1 trillion for a second year amid calls for Beijing to rebalance trade / 呼籲北京重新平衡貿易，中國商品順差連續第二年突破1兆美元](https://www.cnbc.com/2026/11/10/china-trade-october-exports-imports-surplus-.html)
-- ➖ **[Benzinga 🧠]** [How Did Dell Servers With Restricted NVIDIA Chips End Up in China? / 配備受限 NVIDIA 晶片的戴爾伺服器如何最終進入中國？](https://www.benzinga.com/trading-ideas/movers/26/11/63259145/how-did-dell-servers-with-restricted-nvidia-chips-end-up-in-china)
 - 📉 **[CNBC Markets 🧠]** [Bessent blames Lutnick’s Commerce as he slams Nvidia chip ‘leakage’ to China / 貝森特抨擊英偉達晶片「洩漏」到中國，指責盧特尼克的商務部](https://www.cnbc.com/2026/11/13/us-inflation-outlook-federal-reserve-rate-hike.html)
 - 📉 **[CNBC Markets 🧠]** [China wholesale inflation hits highest in more than four years as consumer measure slows / 隨著消費者指標放緩，中國批發通膨創四年多來新高](https://www.cnbc.com/2026/11/09/china-wholesale-inflation-rises-consumer.html)
 - 📉 **[CNBC Markets 🧠]** [Bank of England hikes interest rate for the first time since Iran war, warns inflation will near 5% / 英國央行自伊朗戰爭以來首次升息，警告通膨將接近5%](https://www.cnbc.com/2026/11/05/interest-rates-inflation-uk.html)
+- 📉 **[Benzinga 🧠]** [How Did Dell Servers With Restricted NVIDIA Chips End Up in China? / 配備受限 NVIDIA 晶片的戴爾伺服器如何最終進入中國？](https://www.benzinga.com/trading-ideas/movers/26/11/63259145/how-did-dell-servers-with-restricted-nvidia-chips-end-up-in-china)
 - 📉 **[Benzinga 🧠]** [Huang Is Out of the Game: Now 20% of Nvidia's Asian Revenue Could Be at Risk / 黃仁勳出局：英偉達亞洲 20% 收入可能面臨風險](https://www.benzinga.com/markets/equities/26/11/63253669/huang-out-nvidia-asian-revenue-china-risk-megaspeed)
 - 📉 **[Investing.com 🧠]** [Russia stocks lower at close of trade; MOEX Russia Index unchanged / 俄羅斯股市在交易結束時下跌；MOEX 俄羅斯指數持平](https://www.investing.com/news/stock-market-news/russia-stocks-lower-at-close-of-trade-moex-russia-index-unchanged-5027517)
 
@@ -202,12 +202,12 @@
 - 📈 [Cerebras Stock Jumps on Q3 Cloud Revenue Up 265%, Raised Outlook (CORRECTED) / Cerebras 股價上漲，第三季雲端營收成長 265%，上調展望（已更正）](https://www.benzinga.com/markets/earnings/26/11/63224006/cerebras-stock-jumps-on-q3-cloud-revenue-up-265-despite-missed-guidance)
 - 📈 [Klarna Hires Robinhood Executive As CFO / Klarna 聘請 Robinhood 高層擔任財務長](https://www.benzinga.com/trading-ideas/movers/26/11/63260476/klarna-hires-robinhood-executive-as-cfo)
 - 📈 [Bitcoin to $1 Million by 2030? 'Almost Certainly Not,' Industry Bigwig Says / 到 2030 年，比特幣將達到 100 萬美元？業界大佬表示“幾乎肯定不會”](https://www.benzinga.com/crypto/cryptocurrency/26/11/63252482/bitcoin-to-1-million-by-2030-almost-certainly-not-industry-bigwig-says)
-- ➖ [How Did Dell Servers With Restricted NVIDIA Chips End Up in China? / 配備受限 NVIDIA 晶片的戴爾伺服器如何最終進入中國？](https://www.benzinga.com/trading-ideas/movers/26/11/63259145/how-did-dell-servers-with-restricted-nvidia-chips-end-up-in-china)
 - 📉 [Nvidia Loses Its Founder, AMD and Broadcom Take the Crown: This Week on Wall Street / Nvidia 失去創辦人，AMD 和 Broadcom 奪得桂冠：本週華爾街](https://www.benzinga.com/markets/market-summary/26/11/63269563/this-week-on-wall-street-nvidia-huang-amd-broadcom-fed-hike)
 - 📉 [Will Bitcoin Finish a Second Straight Year Down for the First Time Ever? / 比特幣會否首次連續第二年下跌？](https://www.benzinga.com/crypto/cryptocurrency/26/11/63268179/will-bitcoin-finish-a-second-straight-year-down-for-the-first-time-ever)
 - 📉 [AMD Bulls Make a Killing With 2X ETFs, But Friday’s 20% Rout Delivers a Reality Check / AMD 多頭透過 2 倍 ETF 賺得盆滿缽滿，但週五 20% 的暴跌帶來了現實檢驗](https://www.benzinga.com/etfs/specialty-etfs/26/11/63260317/amd-bulls-make-a-killing-with-2x-etfs-but-fridays-20-rout-delivers-a-reality-check)
 - 📉 [AMD Sinks 10.5% as Chip Rally Unwinds, Nasdaq 100 Falls 1.7%: Stock Market Today / 隨著晶片反彈結束，AMD 下跌 10.5%，納斯達克 100 指數下跌 1.7%：今日股市](https://www.benzinga.com/markets/equities/26/11/63259862/stock-market-today-amd-nvidia-chip-selloff-cisco-modine-november-13)
 - 📉 [Deal Dispatch: Morgan Stanley Buys Vinyl Equity, Fox Completes Roku Acquisition, Children's Place Files for Chapter 11 / 交易快訊：摩根士丹利購買 Vinyl 股權、Fox 完成 Roku 收購、Children's Place 申請破產法第 11 章](https://www.benzinga.com/m-a/26/11/63259645/deal-dispatch-morgan-stanley-buys-vinyl-equity-fox-completes-roku-acquisition-childrens-place-files-for-chapter-11)
+- 📉 [How Did Dell Servers With Restricted NVIDIA Chips End Up in China? / 配備受限 NVIDIA 晶片的戴爾伺服器如何最終進入中國？](https://www.benzinga.com/trading-ideas/movers/26/11/63259145/how-did-dell-servers-with-restricted-nvidia-chips-end-up-in-china)
 - 📉 [Why Is IREN Stock Falling on Friday? / 為什麼 IREN 股票在星期五下跌？](https://www.benzinga.com/trading-ideas/movers/26/11/63258769/why-is-iren-stock-falling-on-friday-3)
 - 📉 [Huang Is Out of the Game: Now 20% of Nvidia's Asian Revenue Could Be at Risk / 黃仁勳出局：英偉達亞洲 20% 收入可能面臨風險](https://www.benzinga.com/markets/equities/26/11/63253669/huang-out-nvidia-asian-revenue-china-risk-megaspeed)
 - 📉 [Bitcoin Crashes to $68,000, but 'Real Test' Still Lies Ahead, Analyst Says / 分析師表示，比特幣暴跌至 68,000 美元，但「真正的考驗」仍在前方](https://www.benzinga.com/crypto/cryptocurrency/26/11/63257078/bitcoin-crashes-to-68000-but-real-test-still-lies-ahead-analyst-says)
@@ -247,55 +247,55 @@
 
 | 主題 | 則數 | 情緒 |
 |------|:----:|:----:|
-| 📊 大盤 / 指數 | 48 | 😊 偏多 |
-| 🤖 半導體 / AI | 44 | 😊 偏多 |
+| 📊 大盤 / 指數 | 49 | 😊 偏多 |
+| 🤖 半導體 / AI | 45 | 😊 偏多 |
 | 🏦 營收 / 財報 | 15 | 😊 偏多 |
 | 💰 法人 / 資金 | 14 | 😊 偏多 |
-| 📈 利率 / 匯率 | 1 | 😟 偏空 |
+| 📈 利率 / 匯率 | 1 | 😊 偏多 |
 | ⚡ 能源 / 原物料 | 1 | 😐 中性 |
 | 🌍 地緣 / 政策 | 1 | 😊 偏多 |
 | 🚢 航運 / 傳產 | 1 | 😊 偏多 |
 
-最常被提到：台積電(2330) 26、世芯(3661) 5、聯發科(2454) 4、日月光(3711) 3、嘉澤(3533) 2、金像電(2368) 2、欣興(3037) 2、創意(3443) 2
+最常被提到：台積電(2330) 26、世芯(3661) 5、聯發科(2454) 4、日月光(3711) 3、嘉澤(3533) 2、欣興(3037) 2、金像電(2368) 2、創意(3443) 2
 
 # 今日台股簡報
 
 ## 今日台股主軸
-1. 台股單週強彈逾10%，全球居第一，外資轉買結束連11賣，顯示市場信心回升。
-2. 投信連24買，資金流向高勝率股，聯發科、日月光等公司受到關注。
+1. 台股單週強彈逾10%，全球居第一，顯示市場情緒回暖。
+2. 資金大風吹，市場熱錢轉向台積電，顯示投資者對半導體股的信心。
 
 ## AI 供應鏈：龍頭與瓶頸
 ### 瓶頸環節
-- **台積電**（晶圓代工・CoWoS）：持續受到市場關注，Q3獲利540億元，海外廠獲利爆發，顯示其在AI供應鏈中的關鍵地位。
-- **欣興**（ABF載板）：產業定義的供應鏈瓶頸，近期新聞顯示其在市場中的重要性。
-- **奇鋐**（散熱）：被視為供應鏈瓶頸，水冷產品展望正面，周漲逾3成。
-- **旺矽**（探針卡）：作為供應鏈瓶頸，近期新聞顯示其市場需求穩定。
+- **台積電**（晶圓代工・CoWoS）：前三季獲利539億，年增逾10倍，顯示其在AI供應鏈中的關鍵地位。
+- **欣興**（ABF載板）：雖然新聞中提到的熱度偏多，但仍屬於產業定義的供應鏈瓶頸。
+- **奇鋐**（散熱）：水冷產品展望正面，顯示其在散熱解決方案中的重要性。
+- **台達電**（電源）：產業定義的供應鏈瓶頸，雖然新聞中提到的熱度偏空，但仍需關注其未來表現。
 
-### 龍頭公司
-- **聯發科**（ASIC・IC設計）：受到投信青睞，顯示其在AI應用中的潛力。
-- **日月光投控**（封測）：持續受到市場正面評價，顯示其在AI供應鏈中的重要角色。
-- **金像電**（伺服器PCB）：Q3 EPS逾28元，顯示其在PCB市場的競爭力。
+### 其他龍頭
+- **聯發科**（ASIC・IC設計）：市場熱度偏多，顯示其在AI晶片設計中的競爭力。
+- **日月光投控**（封測）：新聞熱度偏多，顯示其在封裝測試環節的穩定需求。
+- **金像電**（伺服器PCB）：前三季EPS逾28元，顯示其在PCB市場的強勁表現。
 
 ## 風險
-- 輝達市值持續下滑，可能影響市場情緒及相關供應鏈公司的表現。
+- 輝達股價連六周下跌，市場對其未來表現的信心受到影響，可能影響整體半導體市場情緒。
 
 ## 觀察重點
-持續關注台積電及其海外廠的營運狀況，作為AI供應鏈的關鍵指標。
+持續關注台積電的獲利表現及其對AI供應鏈的影響。
 
 ### 情緒最強的標題
 
 - +0.99 [竣邦Q3純益年增近1倍EPS1.79元創新高 Q4迎旺季訂單需求佳](https://news.cnyes.com/news/id/6662605)（鉅亨網・台股）
 - +0.96 [資金大風吹！市場熱錢「賣輝達、轉台積」 專家揭台股下周攻防關鍵指標](https://news.cnyes.com/news/id/6662541)（鉅亨網・台股）
+- -0.96 [台股血崩有解方　專家曝短期波動「靠這招」](https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E8%A1%80%E5%B4%A9%E6%9C%89%E8%A7%A3%E6%96%B9-%E5%B0%88%E5%AE%B6%E6%9B%9D%E7%9F%AD%E6%9C%9F%E6%B3%A2%E5%8B%95-%E9%9D%A0%E9%80%99%E6%8B%9B-041807320.html)（Yahoo奇摩股市）
 - +0.95 [〈熱門股〉東捷資訊搭資安列車 周漲逾4成股價創新高](https://news.cnyes.com/news/id/6662456)（鉅亨網・台股）
+- +0.95 [台積電美國廠獲利爆發 前三季大賺539億、年增逾10倍](https://tw.news.yahoo.com/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E7%BE%8E%E5%9C%8B%E5%BB%A0%E7%8D%B2%E5%88%A9%E7%88%86%E7%99%BC-%E5%89%8D%E4%B8%89%E5%AD%A3%E5%A4%A7%E8%B3%BA539%E5%84%84-%E5%B9%B4%E5%A2%9E%E9%80%BE10%E5%80%8D-215419715.html)（Yahoo奇摩股市）
 - +0.90 [台股這波反彈誰最會賺　它衝破14％漲幅居冠最驚人！](https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E9%80%99%E6%B3%A2%E5%8F%8D%E5%BD%88%E8%AA%B0%E6%9C%80%E6%9C%83%E8%B3%BA-%E5%AE%83%E8%A1%9D%E7%A0%B414-%E6%BC%B2%E5%B9%85%E5%B1%85%E5%86%A0%E6%9C%80%E9%A9%9A%E4%BA%BA-172500751.html)（Yahoo奇摩股市）
+- +0.90 [台積電海外廠營運報喜！前3季領1675億政府補貼　美國廠大賺逾539億](https://tw.stock.yahoo.com/news/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E6%B5%B7%E5%A4%96%E5%BB%A0%E7%87%9F%E9%81%8B%E5%A0%B1%E5%96%9C-%E5%89%8D3%E5%AD%A3%E9%A0%981675%E5%84%84%E6%94%BF%E5%BA%9C%E8%A3%9C%E8%B2%BC-%E7%BE%8E%E5%9C%8B%E5%BB%A0%E5%A4%A7%E8%B3%BA%E9%80%BE539%E5%84%84-021300107.html)（Yahoo奇摩股市）
 - +0.90 [累計EPS飆60元！「無塵室大廠」Q3營收、獲利齊創高　握台積電訂單需求達2029年](https://tw.stock.yahoo.com/news/%E7%B4%AF%E8%A8%88eps%E9%A3%8660%E5%85%83-%E7%84%A1%E5%A1%B5%E5%AE%A4%E5%A4%A7%E5%BB%A0-q3%E7%87%9F%E6%94%B6-%E7%8D%B2%E5%88%A9%E9%BD%8A%E5%89%B5%E9%AB%98-%E6%8F%A1%E5%8F%B0%E7%A9%8D%E9%9B%BB%E8%A8%82%E5%96%AE%E9%9C%80%E6%B1%82%E9%81%942029%E5%B9%B4-073500971.html)（Yahoo奇摩股市）
 - -0.89 [黃仁勳離職市值跌破4兆美元！輝達連六周收黑創14年紀錄 庫藏股護盤、台積電合作受矚](https://news.cnyes.com/news/id/6662375)（鉅亨網・台股）
+- +0.89 [黃仁勳卸任才是開始？台股反彈583點　郭哲榮突點名「這幾檔」接棒股](https://tw.stock.yahoo.com/news/%E9%BB%83%E4%BB%81%E5%8B%B3%E5%8D%B8%E4%BB%BB%E6%89%8D%E6%98%AF%E9%96%8B%E5%A7%8B-%E5%8F%B0%E8%82%A1%E5%8F%8D%E5%BD%88583%E9%BB%9E-%E9%83%AD%E5%93%B2%E6%A6%AE%E7%AA%81%E9%BB%9E%E5%90%8D-%E9%80%99%E5%B9%BE%E6%AA%94-%E6%8E%A5%E6%A3%92%E8%82%A1-021600799.html)（Yahoo奇摩股市）
+- -0.89 [盤前／黑色星期五晶片股遭血洗！台積電期貨盤後跌7元　台股反彈遇亂流](https://tw.news.yahoo.com/%E7%9B%A4%E5%89%8D-%E9%BB%91%E8%89%B2%E6%98%9F%E6%9C%9F%E4%BA%94%E6%99%B6%E7%89%87%E8%82%A1%E9%81%AD%E8%A1%80%E6%B4%97-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E6%9C%9F%E8%B2%A8%E7%9B%A4%E5%BE%8C%E8%B7%8C7%E5%85%83-%E5%8F%B0%E8%82%A1%E5%8F%8D%E5%BD%88%E9%81%87%E4%BA%82%E6%B5%81-231100003.html)（Yahoo奇摩股市）
 - +0.89 [飆股的故事／台玻兩岸擴產獲買盤力挺 股價創36年新高](https://money.udn.com/money/story/5710/9879207)（經濟日報・證券）
+- +0.83 [黃仁勳風波利空出盡？　台股強彈後仍未站回月線　公股投顧揭下周布局策略](https://tw.news.yahoo.com/%E9%BB%83%E4%BB%81%E5%8B%B3%E9%A2%A8%E6%B3%A2%E5%88%A9%E7%A9%BA%E5%87%BA%E7%9B%A1-%E5%8F%B0%E8%82%A1%E5%BC%B7%E5%BD%88%E5%BE%8C%E4%BB%8D%E6%9C%AA%E7%AB%99%E5%9B%9E%E6%9C%88%E7%B7%9A-%E5%85%AC%E8%82%A1%E6%8A%95%E9%A1%A7%E6%8F%AD%E4%B8%8B%E5%91%A8%E5%B8%83%E5%B1%80%E7%AD%96%E7%95%A5-001000814.html)（Yahoo奇摩股市）
 - +0.80 [台股單週強彈逾10％、全球居第一 投顧喊「拉回再布局」](https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E5%96%AE%E9%80%B1%E5%BC%B7%E5%BD%88%E9%80%BE10-%E5%85%A8%E7%90%83%E5%B1%85%E7%AC%AC-%E6%8A%95%E9%A1%A7%E5%96%8A-%E6%8B%89%E5%9B%9E%E5%86%8D%E5%B8%83%E5%B1%80-230333346.html)（Yahoo奇摩股市）
 - +0.80 [台股狂甩955點仍收漲583點！00418A重返10元　AI轉型股蓄勢待發](https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E7%8B%82%E7%94%A9955%E9%BB%9E%E4%BB%8D%E6%94%B6%E6%BC%B2583%E9%BB%9E-00418a%E9%87%8D%E8%BF%9410%E5%85%83-ai%E8%BD%89%E5%9E%8B%E8%82%A1%E8%93%84%E5%8B%A2%E5%BE%85%E7%99%BC-093456945.html)（Yahoo奇摩股市）
-- +0.80 [台積電美國廠賺翻了！前三季獲利540億元　熊本廠也轉虧為盈](https://tw.news.yahoo.com/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E7%BE%8E%E5%9C%8B%E5%BB%A0%E8%B3%BA%E7%BF%BB%E4%BA%86-%E5%89%8D%E4%B8%89%E5%AD%A3%E7%8D%B2%E5%88%A9540%E5%84%84%E5%85%83-%E7%86%8A%E6%9C%AC%E5%BB%A0%E4%B9%9F%E8%BD%89%E8%99%A7%E7%82%BA%E7%9B%88-065600966.html)（Yahoo奇摩股市）
-- +0.80 [台股外資轉買！結束連11賣 多頭戰黑天鵝](https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E5%A4%96%E8%B3%87%E8%BD%89%E8%B2%B7-%E7%B5%90%E6%9D%9F%E9%80%A311%E8%B3%A3-%E5%A4%9A%E9%A0%AD%E6%88%B0%E9%BB%91%E5%A4%A9%E9%B5%9D-215125832.html)（Yahoo奇摩股市）
-- +0.70 [投信連24買 高勝率股出列！聯發科、日月光等可伺機布局](https://tw.news.yahoo.com/%E6%8A%95%E4%BF%A1%E9%80%A324%E8%B2%B7-%E9%AB%98%E5%8B%9D%E7%8E%87%E8%82%A1%E5%87%BA%E5%88%97-%E8%81%AF%E7%99%BC%E7%A7%91-%E6%97%A5%E6%9C%88%E5%85%89%E7%AD%89%E5%8F%AF%E4%BC%BA%E6%A9%9F%E5%B8%83%E5%B1%80-220717120.html)（Yahoo奇摩股市）
-- +0.70 [台積電海外廠營運報喜！前3季領1675億政府補貼　美國廠大賺逾539億](https://tw.stock.yahoo.com/news/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E6%B5%B7%E5%A4%96%E5%BB%A0%E7%87%9F%E9%81%8B%E5%A0%B1%E5%96%9C-%E5%89%8D3%E5%AD%A3%E9%A0%981675%E5%84%84%E6%94%BF%E5%BA%9C%E8%A3%9C%E8%B2%BC-%E7%BE%8E%E5%9C%8B%E5%BB%A0%E5%A4%A7%E8%B3%BA%E9%80%BE539%E5%84%84-021300107.html)（Yahoo奇摩股市）
-- +0.70 [台股漲583點穩守4萬3關卡！國家隊大砍0050提款5.9億　放血「瑤池金母師兄弟」逾7100張](https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E6%BC%B2583%E9%BB%9E%E7%A9%A9%E5%AE%884%E8%90%AC3%E9%97%9C%E5%8D%A1-%E5%9C%8B%E5%AE%B6%E9%9A%8A%E5%A4%A7%E7%A0%8D0050%E6%8F%90%E6%AC%BE5-9%E5%84%84-%E6%94%BE%E8%A1%80-%E7%91%A4%E6%B1%A0%E9%87%91%E6%AF%8D%E5%B8%AB%E5%85%84%E5%BC%9F-053500074.html)（Yahoo奇摩股市）
-- +0.70 [台積電美國廠獲利爆發 前三季大賺539億、年增逾10倍](https://tw.news.yahoo.com/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E7%BE%8E%E5%9C%8B%E5%BB%A0%E7%8D%B2%E5%88%A9%E7%88%86%E7%99%BC-%E5%89%8D%E4%B8%89%E5%AD%A3%E5%A4%A7%E8%B3%BA539%E5%84%84-%E5%B9%B4%E5%A2%9E%E9%80%BE10%E5%80%8D-215419715.html)（Yahoo奇摩股市）
