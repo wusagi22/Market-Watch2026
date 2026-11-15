@@ -119,6 +119,7 @@
         border-radius: 8px; background: #fff; color: var(--ink); }
       .filters input { flex: 1 1 200px; min-width: 0; }
       .filters input[type="date"] { flex: 0 1 auto; }
+      #day-label { font-size: .84rem; color: var(--muted); }
       .active-topic { font-size: .84rem; color: var(--accent); }
       .active-topic button { border: 0; background: none; color: inherit; text-decoration: underline; cursor: pointer; font: inherit; }
       .count-line { font-size: .82rem; color: var(--muted); margin: 0 0 6px; }
@@ -249,7 +250,7 @@
             <button type="button" data-v="bull" aria-pressed="false">正面</button>
           </div>
           <select id="source" aria-label="來源"><option value="">所有來源</option></select>
-          <label id="day-wrap" style="display:inline-flex;align-items:center;gap:6px;font-size:.88rem;color:var(--muted)">日期 <input id="day" type="date" aria-label="日期" /></label>
+          <label id="day-wrap" style="display:inline-flex;align-items:center;gap:6px;font-size:.88rem;color:var(--muted)">日期 <input id="day" type="date" aria-label="日期" /><span id="day-label"></span></label>
           <input id="q" type="search" placeholder="搜尋標題（中英文皆可）" aria-label="搜尋標題" />
         </div>
         <p class="active-topic" id="active-topic" hidden></p>
@@ -347,6 +348,58 @@
       }
 
       let DATA = null, market = "us", INDEX = null, currentDay = null, WEEKLY = null, EVENTS = null;
+      const DAY_CACHE = new Map();   // 日期 → 已抓過的 dated 存檔（探測與載入共用，不重複抓）
+      const PROBE_LIMIT = 14;        // 自動往回找最多探測的天數（超過就停在最新一天、顯示空狀態）
+      let jumped = false;            // 這次顯示的日期是否因當日無新聞而自動往回跳
+
+      // 該分頁在這份存檔裡有沒有新聞：美股看 headlineCount／headlines，台股看 taiwan.headlineCount
+      function hasNews(data, m) {
+        if (!data) return false;
+        if (m === "tw") {
+          const t = data.taiwan || {};
+          return (t.headlineCount ?? (t.headlines || []).length) > 0;
+        }
+        return (data.headlineCount ?? (data.headlines || []).length) > 0;
+      }
+
+      // 抓一日存檔（有快取就直接用；抓不到回 null，探測時繼續往前找）
+      async function fetchDayCached(day) {
+        if (DAY_CACHE.has(day)) return DAY_CACHE.get(day);
+        try {
+          const r = await fetch(`/reports/market-buzz-${day}.json`, { cache: "no-store" });
+          if (!r.ok) return null;
+          const data = await r.json();
+          DAY_CACHE.set(day, data);
+          return data;
+        } catch (e) { return null; }
+      }
+
+      // 從 startDay（含）往回找最近一個該分頁有新聞的日期；找不到回 null
+      async function findLatestWithNews(m, startDay) {
+        const dates = (INDEX?.dates || []).slice().sort().reverse();
+        let probed = 0;
+        for (const d of dates) {
+          if (startDay && d > startDay) continue;
+          let data;
+          if (d === currentDay && DATA) {
+            data = DATA;   // 當日已在畫面上，不重抓
+          } else {
+            if (probed >= PROBE_LIMIT) break;
+            probed++;
+            data = await fetchDayCached(d);
+          }
+          if (data && hasNews(data, m)) return d;
+        }
+        return null;
+      }
+
+      // 日期欄旁邊永遠顯示實際在看的日期；自動跳過時加註
+      function updateDayLabel() {
+        const el = $("day-label");
+        if (!el) return;
+        if (!currentDay) { el.textContent = ""; return; }
+        el.textContent = jumped ? `目前顯示 ${currentDay} 的新聞（已自動顯示最近有新聞的一天）` : `目前顯示 ${currentDay} 的新聞`;
+      }
       const ENGINE_NAME = { finbert: "FinBERT（金融專用模型）", bigdata: "RavenPack", vader: "VADER", llm: "LLM", lexicon: "中文財經詞典" };
 
       function view(m) {
@@ -363,6 +416,7 @@
       }
 
       function render() {
+        updateDayLabel();
         const v = view(market);
         const mdUrl = currentDay ? `/reports/market-buzz-${currentDay}.md` : "/reports/market-buzz.md";
         document.querySelectorAll(".market-tabs button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.m === market)));
@@ -461,9 +515,14 @@
       async function loadDay(day) {
         const path = day ? `/reports/market-buzz-${day}.json` : "/reports/market-buzz.json";
         try {
-          const r = await fetch(path, { cache: "no-store" });
-          if (!r.ok) throw new Error(`HTTP ${r.status}`);
-          DATA = await r.json();
+          if (day && DAY_CACHE.has(day)) {
+            DATA = DAY_CACHE.get(day);   // 探測時已抓過，不重抓
+          } else {
+            const r = await fetch(path, { cache: "no-store" });
+            if (!r.ok) throw new Error(`HTTP ${r.status}`);
+            DATA = await r.json();
+            if (day) DAY_CACHE.set(day, DATA);
+          }
           currentDay = day;
           return true;
         } catch (e) {
@@ -589,8 +648,13 @@
         } catch (e) {
           $("day-wrap").hidden = true;
         }
-        if (!(await loadDay(INDEX?.latest || null))) return;
         market = location.hash === "#tw" ? "tw" : "us";
+        if (!(await loadDay(INDEX?.latest || null))) return;
+        // 預設跳到該分頁最近有新聞的一天（例如週六台股那段是空的，就往回找週五）
+        if (!hasNews(DATA, market)) {
+          const found = await findLatestWithNews(market, currentDay);
+          if (found && found !== currentDay && (await loadDay(found))) { $("day").value = currentDay; jumped = true; }
+        }
         $("seg").addEventListener("click", (e) => {
           const b = e.target.closest("button"); if (!b) return;
           state.tone = b.dataset.v; state.shown = 25;
@@ -602,11 +666,19 @@
         $("more").addEventListener("click", () => { state.shown += 25; renderNews(); });
         $("active-topic").addEventListener("click", (e) => { if (e.target.id === "clear-topic") setTopic(state.topic); });
         $("day").addEventListener("change", async (e) => {
-          if (await loadDay(e.target.value || null)) render();
+          // 手動選日：照選的顯示，不自動跳；該日該分頁沒新聞就顯示空狀態（既有行為）
+          if (await loadDay(e.target.value || null)) { jumped = false; render(); }
         });
-        document.querySelector(".market-tabs").addEventListener("click", (e) => {
+        document.querySelector(".market-tabs").addEventListener("click", async (e) => {
           const b = e.target.closest("button[data-m]"); if (!b || b.dataset.m === market) return;
-          market = b.dataset.m; history.replaceState(null, "", market === "tw" ? "#tw" : "#us"); render();
+          market = b.dataset.m; history.replaceState(null, "", market === "tw" ? "#tw" : "#us");
+          // 切換分頁時，若當日該分頁沒新聞，跳到該分頁最近有新聞的一天
+          if (!hasNews(DATA, market)) {
+            const found = await findLatestWithNews(market, currentDay);
+            if (found && found !== currentDay && (await loadDay(found))) { $("day").value = currentDay; jumped = true; }
+            else { jumped = false; }
+          } else { jumped = false; }
+          render();
         });
         loadWeekly();
         loadEvents();
