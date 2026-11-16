@@ -418,13 +418,22 @@
         chart.timeScale().fitContent();
       }
 
+      // 成交量格子的均量比較：20 日／半年（120 日）／一年（240 日），缺值自動省略
+      function volAvgLine(p) {
+        const parts = [];
+        if (typeof p.volume_vs_20d_avg === "number") parts.push(`20日 ${p.volume_vs_20d_avg} 倍`);
+        if (typeof p.volume_vs_120d_avg === "number") parts.push(`半年 ${p.volume_vs_120d_avg} 倍`);
+        if (typeof p.volume_vs_240d_avg === "number") parts.push(`一年 ${p.volume_vs_240d_avg} 倍`);
+        return parts.length ? `均量：${parts.join("｜")}` : "";
+      }
+
       // ---------------- 區塊
       function heroCard(sid, d) {
         const p = d.price || {}, inst = d.institutional || {}, m = d.margin || {}, rv = d.revenue || {}, L = inst.latest || {};
         const ind = d.indicators || {}, rng = ind.range_52w || {};
         const tiles = [
           tile("成交量", typeof p.volume_lots === "number" ? `${p.volume_lots.toLocaleString("zh-TW")} 張` : "—", "",
-            typeof p.volume_vs_20d_avg === "number" ? `20 日均量的 ${p.volume_vs_20d_avg} 倍` : ""),
+            volAvgLine(p)),
           tile("52 週區間", rng.high ? `${plain(rng.low)} – ${plain(rng.high)}` : "—", "", rng.high ? `距高點 ${num(rng.from_high_pct, 1, "%")}` : ""),
           tile(`三大法人 ${inst.date ? inst.date.slice(5) : ""}`, `${num(L.total)} 張`, tone(L.total), `外資 ${num(L.foreign)}｜投信 ${num(L.trust)}｜自營 ${num(L.dealer)}`),
           tile("外資 20 日", `${num(inst.foreign_20d)} 張`, tone(inst.foreign_20d), `5日 ${num(inst.foreign_5d)}｜連續 ${num(inst.foreign_streak)} 日`),

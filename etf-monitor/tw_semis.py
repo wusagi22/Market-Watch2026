@@ -200,6 +200,9 @@ def build_price(rows: list[dict]) -> dict:
         "chg_20d_pct": pct(closes[-1], closes[-21]) if len(closes) > 20 else None,
         "volume_lots": vol[-1],
         "volume_vs_20d_avg": round(vol[-1] / (sum(vol[-20:]) / len(vol[-20:])), 2) if vol[-20:] and sum(vol[-20:]) else None,
+        # 半年線 120 日、年線 240 日（交易日計）；歷史不足整段時留 None，不以短段充數
+        "volume_vs_120d_avg": round(vol[-1] / (sum(vol[-120:]) / 120), 2) if len(vol) >= 120 and sum(vol[-120:]) else None,
+        "volume_vs_240d_avg": round(vol[-1] / (sum(vol[-240:]) / 240), 2) if len(vol) >= 240 and sum(vol[-240:]) else None,
     }
 
 
