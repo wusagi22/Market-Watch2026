@@ -110,6 +110,7 @@ def test_restricted_sources_never_sent_to_llm_and_ai_chain():
     assert "2330" in by and by["2330"]["count"] >= 2
     assert "2317" not in {x["code"] for x in tw["hotStocks"]} and "2317" not in by    # 不看鴻海
     assert captured["chain"] == tw["aiChain"]
+    assert all(h.get("published") == "10-01 17:00" for r in tw["aiChain"] for h in r["headlines"])  # AI 供應鏈標題帶發布日期時間
 
 
 def test_twse_material_parse(monkeypatch=None):
