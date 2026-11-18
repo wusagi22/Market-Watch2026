@@ -376,7 +376,8 @@ def ai_chain(items: list[dict]) -> list[dict]:
         out.append({"code": code, "name": name, "role": role, "bottleneck": bottleneck, "count": len(its), "filings": len(filings),
                     "avgScore": round(avg, 3),
                     "sentiment": "偏多" if avg > 0.05 else "偏空" if avg < -0.05 else "中性",
-                    "headlines": [{"title": x["title"], "url": x["url"], "source": x["source"], "score": x["score"]} for x in top]})
+                    "headlines": [{"title": x["title"], "url": x["url"], "source": x["source"], "score": x["score"],
+                                   "published": x["published"].strftime("%m-%d %H:%M") if x.get("published") else ""} for x in top]})
     return sorted(out, key=lambda r: (-r["count"], -r["filings"], -abs(r["avgScore"])))
 
 
@@ -459,7 +460,7 @@ def markdown(tw: dict) -> list[str]:
     if tw.get("brief"):
         out += ["", tw["brief"]]
     out += ["", "### 情緒最強的標題", ""]
-    out += [f"- {h['score']:+.2f} [{h['title']}]({h['url']})（{h['source']}）" for h in tw["headlines"][:15]]
+    out += [f"- {h['score']:+.2f} [{h['title']}]({h['url']})（{h['source']}{(' ' + h['published']) if h.get('published') else ''}）" for h in tw["headlines"][:15]]
     return out
 
 
