@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>台積電收盤分析 · 心理畫像 · Market Watch 2026</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", sans-serif;
+        --paper: #f6f7f9;
+        --card: #ffffff;
+        --ink: #1d2433;
+        --muted: #667085;
+        --line: #e4e7ec;
+        --bull: #0f8b6d;
+        --bear: #d4493b;
+        --neu: #8a94a6;
+        --neu-soft: #eef0f3;
+        --accent: #4338ca;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--paper); color: var(--ink); line-height: 1.55; }
+      a { color: inherit; }
+      :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+      .nav { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center;
+        padding: 16px 20px; background: rgba(255,255,255,.95); border-bottom: 1px solid var(--line); }
+      .nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
+      .btn { display: inline-block; padding: 9px 15px; border-radius: 999px; text-decoration: none; font-weight: 600;
+        font-size: .88rem; border: 1px solid var(--line); background: #fff; color: var(--ink); }
+
+      .wrap { max-width: 1040px; margin: 0 auto; padding: 32px 20px 56px; }
+      header.page h1 { margin: 0; font-size: 2rem; letter-spacing: -.01em; }
+      header.page p { margin: 6px 0 0; color: var(--muted); font-size: .92rem; }
+
+      .filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 20px; }
+      .filters input[type="date"] { font: inherit; padding: 8px 10px; border: 1px solid var(--line);
+        border-radius: 10px; background: #fff; color: var(--ink); }
+      .filters .day-label { font-size: .88rem; color: var(--muted); }
+
+      .panel { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; margin-top: 20px; }
+      .analysis { max-width: 72ch; font-size: .96rem; }
+      .analysis h1 { font-size: 1.35rem; margin: 0 0 8px; }
+      .analysis h2 { font-size: 1.12rem; margin: 22px 0 8px; }
+      .analysis h3 { font-size: 1rem; margin: 18px 0 6px; }
+      .analysis p { margin: 0 0 10px; }
+      .analysis ul, .analysis ol { margin: 0 0 10px; padding-left: 1.3em; }
+      .analysis li { margin: 4px 0; }
+      .analysis blockquote { margin: 0 0 12px; padding: 10px 14px; background: var(--neu-soft);
+        border-left: 3px solid var(--neu); border-radius: 0 10px 10px 0; font-size: .9rem; color: var(--muted); }
+      .analysis blockquote p { margin: 0; }
+      .analysis hr { border: 0; border-top: 1px solid var(--line); margin: 20px 0; }
+      .foot { margin-top: 24px; font-size: .82rem; color: var(--muted); }
+    </style>
+  </head>
+  <body>
+    <nav class="nav">
+      <strong>Market Watch 2026 · 台股</strong>
+      <div class="nav-links">
+        <a class="btn" href="/">← ETF 觀察名單</a>
+        <a class="btn" href="/taiwan.html">🇹🇼 台股監控</a>
+        <a class="btn" href="/market-buzz.html#tw">台股新聞情緒</a>
+        <a class="btn" href="/etf-risk.html">ETF 風險簡報</a>
+      </div>
+    </nav>
+
+    <main class="wrap">
+      <header class="page">
+        <h1>台積電收盤分析 · 心理畫像</h1>
+        <p>每日 17:00 的收盤分析：收盤事實、盤中結構、投資人心理畫像、心理關卡與界線。狀態描述，不是投資建議。</p>
+      </header>
+
+      <div class="filters">
+        <label style="display:inline-flex;align-items:center;gap:6px;font-size:.88rem;color:var(--muted)">日期
+          <input id="day" type="date" aria-label="日期" /><span class="day-label" id="day-label"></span>
+        </label>
+        <a class="btn" id="raw-link" href="/reports/close-analysis.md" target="_blank" rel="noopener noreferrer">原始 Markdown</a>
+      </div>
+
+      <div class="panel"><div class="analysis" id="analysis">載入中…</div></div>
+      <p class="foot">成交量以 TWSE 官方終值為準；當日 17:00 初版用的是 16:30 快照，TWSE 終值公布後會更正並加註。15 分 K 為 yfinance 單一來源快照，僅供盤中結構參考。</p>
+    </main>
+
+    <script>
+      // 最小 Markdown 渲染：標題、粗體、無序／有序清單、引言、分隔線、段落。先轉義 HTML 再套格式。
+      function esc(s) {
+        return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      }
+      function inline(s) {
+        return esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+      }
+      function renderMd(md) {
+        const lines = md.split("\n");
+        let html = "";
+        const stack = []; // {type, indent}
+        let inQuote = false;
+        function closeLists(toIndent) {
+          while (stack.length && stack[stack.length - 1].indent >= toIndent) {
+            const t = stack.pop();
+            html += t.type === "ul" ? "</ul>" : "</ol>";
+          }
+        }
+        function closeQuote() { if (inQuote) { html += "</blockquote>"; inQuote = false; } }
+        for (const raw of lines) {
+          const line = raw.replace(/\s+$/, "");
+          if (!line.trim()) { closeLists(0); closeQuote(); continue; }
+          const h = line.match(/^(#{1,3})\s+(.*)$/);
+          if (h) { closeLists(0); closeQuote(); html += `<h${h[1].length}>${inline(h[2])}</h${h[1].length}>`; continue; }
+          if (/^---+$/.test(line.trim())) { closeLists(0); closeQuote(); html += "<hr>"; continue; }
+          const q = line.match(/^>\s?(.*)$/);
+          if (q) { closeLists(0); if (!inQuote) { html += "<blockquote>"; inQuote = true; } html += `<p>${inline(q[1])}</p>`; continue; }
+          closeQuote();
+          const ul = line.match(/^(\s*)-\s+(.*)$/);
+          const ol = line.match(/^(\s*)\d+\.\s+(.*)$/);
+          if (ul || ol) {
+            const indent = (ul ? ul[1] : ol[1]).replace(/\t/g, "  ").length;
+            const type = ul ? "ul" : "ol";
+            const text = ul ? ul[2] : ol[2];
+            while (stack.length && stack[stack.length - 1].indent > indent) {
+              const t = stack.pop(); html += t.type === "ul" ? "</ul>" : "</ol>";
+            }
+            const top = stack[stack.length - 1];
+            if (!top || top.indent < indent) { html += type === "ul" ? "<ul>" : "<ol>"; stack.push({ type, indent }); }
+            else if (top.type !== type) { const t = stack.pop(); html += t.type === "ul" ? "</ul>" : "</ol>"; html += type === "ul" ? "<ul>" : "<ol>"; stack.push({ type, indent }); }
+            html += `<li>${inline(text)}</li>`;
+            continue;
+          }
+          closeLists(0);
+          html += `<p>${inline(line.trim())}</p>`;
+        }
+        closeLists(0); closeQuote();
+        return html;
+      }
+
+      const $ = (id) => document.getElementById(id);
+      let INDEX = null, currentDay = null, jumped = false;
+      const DAY_CACHE = new Map();
+      const PROBE_LIMIT = 14; // 往回找最多探測的天數（週末無分析，超過就停）
+
+      async function fetchDay(day) {
+        if (DAY_CACHE.has(day)) return DAY_CACHE.get(day);
+        try {
+          const r = await fetch(`/reports/close-analysis-${day}.md`, { cache: "no-store" });
+          if (!r.ok) return null;
+          const text = await r.text();
+          DAY_CACHE.set(day, text);
+          return text;
+        } catch (e) { return null; }
+      }
+
+      function updateDayLabel() {
+        const el = $("day-label");
+        if (!el) return;
+        el.textContent = currentDay
+          ? (jumped ? `目前顯示 ${currentDay} 的分析（已自動顯示最近有分析的一天）` : `目前顯示 ${currentDay} 的分析`)
+          : "";
+      }
+
+      // 從 day（含）往回找最近一個有分析檔案的日期；找不到回 false
+      async function loadDay(day) {
+        const dates = (INDEX && INDEX.dates ? INDEX.dates.slice() : []).sort().reverse();
+        let chosen = null, text = null, probed = 0;
+        for (const d of dates) {
+          if (day && d > day) continue;
+          if (probed >= PROBE_LIMIT) break;
+          probed++;
+          text = await fetchDay(d);
+          if (text != null) { chosen = d; break; }
+        }
+        if (!chosen) {
+          // 沒有 index 時退回最新版副本
+          try {
+            const r = await fetch("/reports/close-analysis.md", { cache: "no-store" });
+            if (r.ok) { $("analysis").innerHTML = renderMd(await r.text()); return true; }
+          } catch (e) {}
+          $("analysis").textContent = "還沒有資料。";
+          return false;
+        }
+        jumped = day != null && chosen !== day;
+        currentDay = chosen;
+        $("analysis").innerHTML = renderMd(text);
+        $("day").value = chosen;
+        $("raw-link").href = `/reports/close-analysis-${chosen}.md`;
+        history.replaceState(null, "", `?day=${chosen}`);
+        updateDayLabel();
+        return true;
+      }
+
+      async function main() {
+        try {
+          const r = await fetch("/reports/close-analysis-index.json", { cache: "no-store" });
+          if (r.ok) INDEX = await r.json();
+        } catch (e) {}
+        if (INDEX && INDEX.dates && INDEX.dates.length) {
+          $("day").min = INDEX.dates[0];
+          $("day").max = INDEX.dates[INDEX.dates.length - 1];
+        }
+        const params = new URLSearchParams(location.search);
+        const day = params.get("day") || (INDEX && INDEX.latest);
+        await loadDay(day);
+        $("day").addEventListener("change", async (e) => { await loadDay(e.target.value || null); });
+      }
+      main();
+    </script>
+  </body>
+</html>
