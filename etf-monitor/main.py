@@ -235,7 +235,7 @@ def print_report(results: list[dict], calendar_events: list = None) -> None:
     print(f"\n{separator}\n")
 
 
-def write_readme(results: list[dict], calendar_events: list = None, factors_lines: list = None, reuters_lines: list = None, hyperscaler_lines: list = None, margin_lines: list = None) -> None:
+def write_readme(results: list[dict], calendar_events: list = None, factors_lines: list = None, reuters_lines: list = None, hyperscaler_lines: list = None, margin_lines: list = None, night_open_lines: list = None) -> None:
     """將風險報告寫入 README.md（含市場簡報、五層框架、情緒總覽、影響台股因素動態快照、路透社頭條與全市場融資餘額）"""
     now = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
@@ -316,6 +316,12 @@ def write_readme(results: list[dict], calendar_events: list = None, factors_line
         lines += ["", *margin_lines, "", "---"]
     else:
         lines += ["", "## 💰 全市場融資餘額（信用交易）", "本日融資餘額未能取得（來源失敗），以下留白。", "", "---"]
+
+    # ── 夜盤開盤分析（每日數字＋固定解讀；取不到就留白，絕不沿用舊數字）──
+    if night_open_lines:
+        lines += ["", *night_open_lines, "", "---"]
+    else:
+        lines += ["", "## 🌙 夜盤開盤分析（Night Session → Open）", "本日夜盤開盤分析未能取得（來源失敗），以下留白。", "", "---"]
 
     # ── 財經日曆事件列 ──
     lines += [
@@ -631,7 +637,23 @@ def main():
     except Exception as exc:
         print(f"⚠️ 融資餘額章節失敗：{exc}")
         margin_lines = None
-    write_readme(results, calendar_events, factors_lines, reuters_lines, hyperscaler_lines, margin_lines)
+    # 夜盤開盤分析（每日數字＋固定解讀；失敗不影響主報告，取不到就留白；
+    # 同時寫 docs/reports/night-open.json 供台灣頁卡片讀取）
+    night_open_lines = None
+    try:
+        from night_open import build_night_open_lines, fetch_night_open, write_night_open_json
+        night_open_summary = fetch_night_open()
+        night_open_lines = build_night_open_lines(night_open_summary)
+        write_night_open_json(night_open_summary)
+    except Exception as exc:
+        print(f"⚠️ 夜盤開盤分析失敗：{exc}")
+        night_open_lines = None
+        try:
+            from night_open import write_night_open_json
+            write_night_open_json(None)
+        except Exception:
+            pass
+    write_readme(results, calendar_events, factors_lines, reuters_lines, hyperscaler_lines, margin_lines, night_open_lines)
     write_risk_summary_json(results, watchlist_items)
     write_defense_rotation_json()
     write_core_satellite_json()
