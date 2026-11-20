@@ -235,8 +235,8 @@ def print_report(results: list[dict], calendar_events: list = None) -> None:
     print(f"\n{separator}\n")
 
 
-def write_readme(results: list[dict], calendar_events: list = None, factors_lines: list = None, reuters_lines: list = None, hyperscaler_lines: list = None) -> None:
-    """將風險報告寫入 README.md（含市場簡報、五層框架、情緒總覽、影響台股因素動態快照與路透社頭條）"""
+def write_readme(results: list[dict], calendar_events: list = None, factors_lines: list = None, reuters_lines: list = None, hyperscaler_lines: list = None, margin_lines: list = None) -> None:
+    """將風險報告寫入 README.md（含市場簡報、五層框架、情緒總覽、影響台股因素動態快照、路透社頭條與全市場融資餘額）"""
     now = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
     vol_high_str = f"{VOLATILITY_HIGH_THRESHOLD:.0%}"
@@ -311,6 +311,11 @@ def write_readme(results: list[dict], calendar_events: list = None, factors_line
         lines += ["", *hyperscaler_lines, "", "---"]
     # 無變化或來源失敗時不留段落（使用者的規則：有變化時才放進報告）
 
+    # ── 全市場融資餘額（每日數字＋固定解讀；取不到就留白，絕不沿用舊數字）──
+    if margin_lines:
+        lines += ["", *margin_lines, "", "---"]
+    else:
+        lines += ["", "## 💰 全市場融資餘額（信用交易）", "本日融資餘額未能取得（來源失敗），以下留白。", "", "---"]
 
     # ── 財經日曆事件列 ──
     lines += [
@@ -618,7 +623,15 @@ def main():
     except Exception as exc:
         print(f"⚠️ 雲業者資本支出失敗：{exc}")
         hyperscaler_lines = None
-    write_readme(results, calendar_events, factors_lines, reuters_lines, hyperscaler_lines)
+    # 全市場融資餘額（每日數字＋固定解讀；失敗不影響主報告，取不到就留白）
+    margin_lines = None
+    try:
+        from margin_summary import build_margin_lines, fetch_margin_summary
+        margin_lines = build_margin_lines(fetch_margin_summary())
+    except Exception as exc:
+        print(f"⚠️ 融資餘額章節失敗：{exc}")
+        margin_lines = None
+    write_readme(results, calendar_events, factors_lines, reuters_lines, hyperscaler_lines, margin_lines)
     write_risk_summary_json(results, watchlist_items)
     write_defense_rotation_json()
     write_core_satellite_json()
