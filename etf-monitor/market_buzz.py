@@ -20,6 +20,7 @@
 # ============================================================
 from __future__ import annotations
 
+import calendar
 import os
 import re
 import time
@@ -342,6 +343,47 @@ def _compile_topic_patterns() -> dict[str, re.Pattern]:
 TOPIC_PATTERNS = _compile_topic_patterns()
 
 
+TZ_TW = datetime.timezone(datetime.timedelta(hours=8))  # 台北／新加坡時間（UTC+8），與 tw_news.py 一致
+
+
+def _rss_published(entry) -> datetime.datetime | None:
+    """RSS published_parsed（feedparser 轉成 UTC 的 struct_time）→ 台北時間；缺失或解析失敗回 None。"""
+    parsed = entry.get("published_parsed")
+    if not parsed:
+        return None
+    try:
+        return datetime.datetime.fromtimestamp(
+            calendar.timegm(parsed), datetime.timezone.utc
+        ).astimezone(TZ_TW)
+    except Exception:
+        return None
+
+
+def _gdelt_published(raw: str | None) -> datetime.datetime | None:
+    """GDELT seendate（20261120T063000Z，UTC）→ 台北時間；缺失或解析失敗回 None。"""
+    if not raw:
+        return None
+    try:
+        return datetime.datetime.strptime(raw, "%Y%m%dT%H%M%SZ").replace(
+            tzinfo=datetime.timezone.utc
+        ).astimezone(TZ_TW)
+    except Exception:
+        return None
+
+
+def _iso_published(raw) -> datetime.datetime | None:
+    """ISO 時間字串（2026-11-20T06:30:00Z）→ 台北時間；缺失或解析失敗回 None。"""
+    if not raw or not isinstance(raw, str):
+        return None
+    try:
+        dt = datetime.datetime.fromisoformat(raw.replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=datetime.timezone.utc)
+        return dt.astimezone(TZ_TW)
+    except Exception:
+        return None
+
+
 # ============================================================
 # 資料抓取
 # ============================================================
@@ -383,6 +425,7 @@ def _fetch_one_feed(source: str, url: str) -> tuple[str, list[dict], str | None]
             "score": _analyzer.polarity_scores(blob)["compound"],
             "sentiment_engine": "vader",
             "url": link,
+            "published": _rss_published(entry),
         })
     if skipped:
         return source, items, f"__skipped__{skipped}"
@@ -450,6 +493,7 @@ def _gdelt_search(query: str) -> tuple[list[dict], str | None]:
             "score": 0.0,             # 稍後由 score_headlines() 統一評分
             "sentiment_engine": "pending",
             "url": art.get("url", ""),
+            "published": _gdelt_published(art.get("seendate")),
         })
     return items, None
 
@@ -544,6 +588,7 @@ def _bigdata_search(query: str) -> tuple[list[dict], float, str | None]:
             "score": round(float(score), 4),
             "sentiment_engine": engine,
             "url": doc.get("url", ""),
+            "published": _iso_published(doc.get("timestamp")),
         })
 
     units = float((data.get("usage") or {}).get("api_query_units", 0.0))
@@ -1103,7 +1148,9 @@ def _headline_line(item: dict, with_source: bool = True) -> str:
     if url:
         title = f"[{title}]({url})"
     prefix = f"**[{_source_label(item)}]** " if with_source else ""
-    return f"- {_sign(item['score'])} {prefix}{title}"
+    pub = item.get("published")
+    stamp = f"（{pub.strftime('%m-%d %H:%M')}）" if pub else ""
+    return f"- {_sign(item['score'])} {prefix}{title}{stamp}"
 
 
 # ============================================================
@@ -1246,6 +1293,7 @@ def _headlines_payload(headlines: list[dict], topics: dict) -> list[dict]:
             "url": h.get("url") or "",
             "score": round(float(h.get("score", 0)), 3),
             "engine": h.get("sentiment_engine", "vader"),
+            "published": h["published"].strftime("%m-%d %H:%M") if h.get("published") else "",
             "topics": topic_of.get(id(h), []),
         })
     return sorted(out, key=lambda x: abs(x["score"]), reverse=True)
