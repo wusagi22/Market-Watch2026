@@ -286,6 +286,12 @@
         <p class="hint" style="margin:10px 0 0">三票：隔夜（缺口模型預估台積電缺口，|預估| &lt; 0.25% 計 0）＋日內動能 15 分 K＋價格行為趨勢。標籤是收盤後狀態摘要，不是預測，不進 2,300 分批規則。動能與價格行為經驗證沒有獨立預測力。</p>
       </div></section>
 
+      <section class="card"><div class="card-body">
+        <div class="card-head"><h3>🌙 夜盤開盤分析</h3><span class="meta" id="no-meta">開盤前推算</span></div>
+        <div id="night-open"><span class="empty">載入中…</span></div>
+        <p class="hint" style="margin:10px 0 0">昨晚夜盤（台指期、台積電期貨，截至 05:00）＋ ADR，缺口模型推算今日開盤。推算不是預測，實際開盤由 09:00 集合競價決定；開盤缺口不等於全天方向，不進 2,300 分批規則。</p>
+      </div></section>
+
       <div id="stocks"></div>
       <div class="card">
         <div class="card-body foot">
@@ -1195,8 +1201,39 @@
         }
       }
 
+      function renderNightOpen(data) {
+        const el = $("night-open");
+        const d = data && data.night_open;
+        if (!d) {
+          el.innerHTML = '<p class="empty">尚未產生夜盤開盤分析。</p>';
+          return;
+        }
+        const tx = d.tx || {};
+        const fut = d.tsmc_fut || null;
+        const gap = d.gap || {};
+        const adr = d.adr || {};
+        $("no-meta").textContent = `夜盤 ${esc(d.night_date)} · 推算 ${esc(d.target_date)}（週${esc(d.target_weekday)}）開盤`;
+        el.innerHTML = `<div class="tiles">
+            <div class="tile"><div class="k">台指期夜盤</div><div class="v ${tone(tx.night_pct)}">${num(tx.night_close, 0, "", false)}（${num(tx.night_pct, 2, "%")}）</div><div class="s">${esc(tx.contract)}｜前結算 ${num(tx.prev_settle, 0, "", false)}｜成交 ${num(tx.volume, 0, "", false)} 口</div></div>
+            ${fut ? `<div class="tile"><div class="k">台積電期貨夜盤</div><div class="v ${tone(fut.night_pct)}">${num(fut.night_close, 0, "", false)}（${num(fut.night_pct, 2, "%")}）</div><div class="s">${esc(fut.contract)}｜前結算 ${num(fut.prev_settle, 0, "", false)}｜成交 ${num(fut.volume, 0, "", false)} 口</div></div>` : ""}
+            <div class="tile"><div class="k">ADR</div><div class="v ${tone(adr.pct)}">TSM ${num(adr.close, 2, "", false)}（${num(adr.pct, 2, "%")}）</div><div class="s">美股收盤</div></div>
+            <div class="tile"><div class="k">推算開盤（加權）</div><div class="v">約 ${num(gap.taiex_open, 0, "", false)} 點</div><div class="s">${num(gap.taiex_pct, 2, "%")}｜誤差帶 ±${gap.taiex_band} 個百分點</div></div>
+            <div class="tile"><div class="k">推算開盤（台積電）</div><div class="v">約 ${num(gap.tsmc_open, 0, "", false)} 元</div><div class="s">${num(gap.tsmc_pct, 2, "%")}｜誤差帶 ±${gap.tsmc_band} 個百分點</div></div>
+          </div>`;
+      }
+      async function loadNightOpen() {
+        try {
+          const res = await fetch("/reports/night-open.json", { cache: "no-store" });
+          if (res.ok) renderNightOpen(await res.json());
+          else $("night-open").innerHTML = '<p class="empty">尚未產生夜盤開盤分析。</p>';
+        } catch {
+          $("night-open").innerHTML = '<p class="empty">夜盤開盤分析讀取失敗，請重新整理。</p>';
+        }
+      }
+
       async function main() {
         loadCompositeLabel();
+        loadNightOpen();
         let report = null;
         try {
           const res = await fetch("/reports/tw-semis.json", { cache: "no-store" });
