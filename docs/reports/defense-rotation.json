@@ -1,6 +1,6 @@
 {
   "version": 4,
-  "updatedAt": "2026-11-20 04:28:01",
+  "updatedAt": "2026-11-20 06:50:51",
   "spy": {
     "price": 715.87,
     "drawdownFromHigh": 0.0811,
@@ -10,7 +10,7 @@
   "regime": "避險情緒偏強",
   "spyPulse": {
     "symbol": "SPY",
-    "updatedAt": "2026-11-20 04:28:01",
+    "updatedAt": "2026-11-20 06:50:51",
     "movingAverages": {
       "status": "ok",
       "price": 715.87,
@@ -64,55 +64,55 @@
       "status": "ok",
       "expiries": [
         "2026-11-20",
-        "2026-11-23"
+        "2026-11-30"
       ],
-      "callOi": 1125069,
-      "putOi": 2919918,
-      "totalOi": 4044987,
-      "putCallOiRatio": 2.6,
-      "callVolume": 1373391,
-      "putVolume": 1748236,
-      "bias": "Put 偏多（避險／看空情緒升溫）",
-      "biasTone": "bear",
+      "callOi": 854,
+      "putOi": 0,
+      "totalOi": 854,
+      "putCallOiRatio": 0.0,
+      "callVolume": 1287272,
+      "putVolume": 1757706,
+      "bias": "Call 偏多（追漲／看多情緒）",
+      "biasTone": "bull",
       "spot": 715.87,
-      "oiPercentile": 100.0,
-      "oiPercentileLabel": "100%（極高）",
-      "pressureLevel": "上方 Call 堡壘 800（OI 157,808 · +11.8%）；下方 Put 牆 500（OI 319,241 · -30.2%）",
+      "oiPercentile": 60.0,
+      "oiPercentileLabel": "60%（中軸）",
+      "pressureLevel": "上方 Call 堡壘 985（OI 851 · +37.6%）",
       "callWall": {
-        "strike": 800.0,
-        "oi": 157808
+        "strike": 985.0,
+        "oi": 851
       },
       "putWall": {
-        "strike": 500.0,
-        "oi": 319241
+        "strike": 300.0,
+        "oi": 0
       },
       "atmCall": {
         "strike": 716.0,
-        "price": 5.34,
-        "bid": 5.31,
-        "ask": 5.37
+        "price": 5.36,
+        "bid": 0.0,
+        "ask": 0.0
       },
       "atmPut": {
         "strike": 716.0,
-        "price": 4.81,
-        "bid": 4.78,
-        "ask": 4.84
+        "price": 4.82,
+        "bid": 0.0,
+        "ask": 0.0
       },
       "wallExpiry": "2026-11-20",
-      "interpretation": "P/C 2.60 偏高，避險／Put 需求強。OI 接近鏈內最高百分位，突破任一方向可能引發 Gamma 擠壓。下方 Put 牆較厚，下跌有緩衝／支撐。",
-      "oiStatus": "OI 接近鏈內最高百分位",
+      "interpretation": "P/C 0.00 極低，情緒偏極端樂觀／警惕。OI 處於鏈內中軸附近。",
+      "oiStatus": "OI 處於鏈內中軸",
       "byExpiry": [
         {
           "expiry": "2026-11-20",
-          "callOi": 1035201,
-          "putOi": 2849035,
-          "putCallOiRatio": 2.75
+          "callOi": 851,
+          "putOi": 0,
+          "putCallOiRatio": 0.0
         },
         {
-          "expiry": "2026-11-23",
-          "callOi": 89868,
-          "putOi": 70883,
-          "putCallOiRatio": 0.79
+          "expiry": "2026-11-30",
+          "callOi": 3,
+          "putOi": 0,
+          "putCallOiRatio": 0.0
         }
       ],
       "note": "OI 百分位為近月相對可掃到期日鏈內排名（非完整 52 週）；壓力位取最大 Call/Put OI 牆"
@@ -123,9 +123,9 @@
       "turnoverDetail": "換手約 8.333% · 日量相對 20 日均 1.46x",
       "volumeVsAvg": 1.46,
       "turnoverPct": 8.3327,
-      "oiStatus": "OI 接近鏈內最高百分位（總 OI 4,044,987）",
-      "pcBias": "Put 偏多（避險／看空情緒升溫） · P/C 2.6",
-      "tone": "bear",
+      "oiStatus": "OI 處於鏈內中軸（總 OI 854）",
+      "pcBias": "Call 偏多（追漲／看多情緒） · P/C 0.0",
+      "tone": "bull",
       "note": "預估日換手＝日量/流通股；OI 狀態與 P/C 來自近月期權鏈"
     },
     "volumeProfile": {
@@ -202,7 +202,7 @@
       "last": 715.87,
       "nearestSupport": {
         "name": "Put 牆",
-        "price": 500.0,
+        "price": 300.0,
         "kind": "put_wall"
       },
       "nearestResistance": {
@@ -213,7 +213,7 @@
       "supports": [
         {
           "name": "Put 牆",
-          "price": 500.0,
+          "price": 300.0,
           "kind": "put_wall"
         }
       ],
@@ -234,7 +234,7 @@
           "kind": "ma"
         }
       ],
-      "observation": "最近支撐 Put 牆 500.0（下方 43.2%）；上方阻力 MA5 734.57。",
+      "observation": "最近支撐 Put 牆 300.0（下方 138.6%）；上方阻力 MA5 734.57。",
       "action": "依 VP 分批：POC 第一批、VAL 第二批",
       "tone": "neutral",
       "rsi": 31.6,
@@ -1780,15 +1780,15 @@
       ],
       "status": "ok",
       "metrics": {
-        "return20d": 0.0031,
-        "spyReturn20d": -0.0555,
-        "rsSpread": 0.0586,
+        "return20d": 0.0032,
+        "spyReturn20d": -0.0629,
+        "rsSpread": 0.0661,
         "tone": "hedge",
         "fixedThresholdSignal": "避險偏強",
         "zscore": {
-          "zScore": 2.61,
-          "mean": -0.0014,
-          "stdDev": 0.023,
+          "zScore": 2.85,
+          "mean": -0.0004,
+          "stdDev": 0.0234,
           "sampleSize": 120,
           "label": "顯著避險",
           "tone": "hedge",
@@ -2455,7 +2455,7 @@
       {
         "date": "2026-11-03",
         "ratio": 0.107523,
-        "indexed": 100.69
+        "indexed": 100.7
       },
       {
         "date": "2026-11-04",
