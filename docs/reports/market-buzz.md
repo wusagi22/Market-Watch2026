@@ -1,5 +1,5 @@
 # 📰 每日市場討論表
-更新時間：2026-11-23 08:55:10 ｜ 共抓取 69 條標題（已去重）
+更新時間：2026-11-23 09:03:13 ｜ 共抓取 66 條標題（已去重）
 
 ---
 
@@ -8,7 +8,7 @@
 | 主題 | 熱度 | 則數 | 市場情緒 | 代表標題 |
 |------|:----:|:----:|:--------:|---------|
 | 🤖 AI / 科技 | 🔥🔥🔥 | 18 | 😟 偏空 | Bitcoin Crashes to $59,000 as Ethereum, XRP Dump 8%: Wh… |
-| 📊 股市整體 | 🔥🔥🔥 | 17 | 😟 偏空 | What's Going On With IES Holdings Stock on Friday? |
+| 📊 股市整體 | 🔥🔥🔥 | 15 | 😟 偏空 | What's Going On With IES Holdings Stock on Friday? |
 | 📈 利率 / Fed | 🔥🔥 | 9 | 😟 偏空 | Japan core inflation soars to highest this year as ener… |
 | ₿ 加密貨幣 | 🔥 | 6 | 😟 偏空 | Bitcoin Crashes to $59,000 as Ethereum, XRP Dump 8%: Wh… |
 | 🏦 財報 / 企業 | 🔥 | 5 | 😊 偏多 | Why Is Buckle Stock Rising Friday? Women's Apparel Stre… |
@@ -19,7 +19,7 @@
 > **💡 指標定義說明：**
 > * **熱度 (🔥)**：根據當日新聞出現頻率加權計算 (🔥 ≥15%, 🔥🔥 ≥40%, 🔥🔥🔥 ≥70%)。
 > * **則數**：該主題相關的新聞報導總篇數（同一則新聞跨來源已去重）。
-> * **市場情緒**：FinBERT（本地金融模型）（69 則） ＋ FinGPT（FINGPT_MODE=openrouter）；平均得分 >0.05 為偏多，< -0.05 為偏空。
+> * **市場情緒**：FinBERT（本地金融模型）（66 則） ＋ FinGPT（FINGPT_MODE=openrouter）；平均得分 >0.05 為偏多，< -0.05 為偏空。
 > * **評分標記**：🧬 RavenPack ｜ 🧠 FinBERT ｜ 無標記為 VADER。前兩者為金融專用模型，可信度高於通用 NLP。
 
 
@@ -32,16 +32,16 @@
 # 今日市場簡報
 
 ## 今日市場主軸
-1. 市場情緒極度恐懼，Fear & Greed指數顯示為10。
-2. AI及科技股持續承壓，特別是NVIDIA面臨不穩定情況。
+1. 市場情緒極度恐懼，Fear&Greed指數僅為10。
+2. 主要科技股如NVDA面臨壓力，導致整體股市偏空。
 3. 日本核心通脹上升，影響全球市場情緒。
 
 ## 風險／機會
-- **風險**：市場對於利率上升及地緣政治不確定性反應敏感，可能導致進一步的市場波動。
-- **機會**：企業財報顯示部分零售商如WMT表現強勁，可能成為避風港。
+- **風險**：市場對於科技股的信心下降，可能導致進一步的拋售。
+- **機會**：企業財報顯示部分零售商如WMT表現強勁，或成為避風港。
 
 ## 行動建議
-對於VOO及大盤投資人，建議密切關注市場情緒變化，適時調整持倉策略以應對潛在風險。
+對於VOO及大盤投資人，建議密切關注市場情緒變化，適時調整持倉策略。
 
 
 ---
@@ -72,6 +72,7 @@
 ## 🗂️ 今日新聞標題（依主題分類）
 
 ### 🤖 AI / 科技 😟 偏空 (18 則)
+- 📈 **[Seeking Alpha 🧠]** [European stocks edge higher on AI bounce and strong German PMI; Novartis flags Leqvio trial data / 歐洲股市因人工智慧反彈和德國強勁的 PMI 走高；諾華標記 Leqvio 試驗數據](https://seekingalpha.com/news/4675448-european-stocks-edge-higher-on-ai-bounce-and-strong-german-pmi-novartis-flags-leqvio-trial-data?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)（11-23 16:54）
 - 📈 **[MarketWatch 🧠]** [Corporate America hunts for ‘generational’ growth in AI, trading cards and the L.A. airport / 美國企業界尋求人工智慧、交易卡和洛杉磯機場的「世代」成長](https://www.marketwatch.com/story/corporate-america-hunts-for-generational-growth-in-ai-trading-cards-and-the-l-a-airport-3072eb1a?mod=mw_rss_topstories)（11-23 05:51）
 - 📈 **[CNBC Markets 🧠]** [Japan exports in October surge 20.5%, beating estimates on robust chip shipments / 日本 10 月出口激增 20.5%，晶片出貨量強勁，超乎預期](https://www.cnbc.com/2026/11/18/japan-exports-october-imports-chips.html)（11-18 08:35）
 - 📈 **[CNBC Markets 🧠]** [UK economy expands 0.7% in third quarter as AI provides 'extra engine of growth' / 英國經濟在第三季度增長0.7%，因為AI提供了「額外的增長引擎」](https://www.cnbc.com/2026/11/12/uk-gdp-third-quarter-2026.html)（11-12 16:02）
@@ -87,17 +88,14 @@
 - 📉 **[Benzinga 🧠]** [Semiconductor Stocks Heading for Worst 2-Month Slump Since 2001 as Nvidia, Anthropic and the AI Trade Crack: This Week on Wall Street / 英偉達、Anthropic 和 AI 貿易裂縫導致半導體股票面臨 2001 年以來最嚴重的兩個月暴跌：本週華爾街](https://www.benzinga.com/markets/market-summary/26/11/63510066/this-week-on-wall-street-semiconductor-worst-two-months-since-2001-nvidia-correction)（11-21 04:50）
 - 📉 **[Benzinga 🧠]** [QUICK SPARK: Semiconductor Stocks Head for Worst 2-Month Slump Since 2001 / QUICK SPARK：半導體股票將迎來 2001 年以來最嚴重的兩個月暴跌](https://www.benzinga.com/etfs/sector-etfs/26/11/63508639/semiconductor-stocks-worst-two-month-slump-since-2001)（11-21 04:38）
 - 📉 **[Benzinga 🧠]** [Why Is Arista Networks Stock Plunging Friday? / 為什麼 Arista Networks 股票週五會暴跌？](https://www.benzinga.com/trading-ideas/movers/26/11/63496102/why-is-arista-networks-stock-plunging-friday)（11-21 02:22）
-- 📉 **[GDELT · businessinsider.com 🧠]** [Elon Musk Warns Data Center Delays Could Leave AI Companies Cash Poor / 伊隆馬斯克警告資料中心延誤可能導致人工智慧公司現金短缺](https://www.businessinsider.com/elon-musk-warning-ai-compute-data-centers-cash-spacex-tesla-2026-11)（11-23 02:45）
 - 📉 **[Benzinga 🧠]** [Nasdaq 100 Tumbles Over 3% Amid Tech Bloodbath, Nvidia Sinks 7% on 7th Straight Weekly Loss: Stock Market Today / 納斯達克 100 指數在科技股大屠殺中暴跌超過 3%，英偉達連續第七週下跌 7%：今日股市](https://www.benzinga.com/markets/equities/26/11/63492512/stock-market-today-nasdaq-100-nvidia-seventh-day-chipmakers-smh)（11-21 01:43）
 - 📉 **[Benzinga 🧠]** [Bitcoin Crashes to $59,000 as Ethereum, XRP Dump 8%: What Is Going On? / 以太幣、XRP 暴跌 8%，比特幣暴跌至 59,000 美元：發生了什麼事？](https://www.benzinga.com/crypto/cryptocurrency/26/11/63486782/bitcoin-crashes-to-59000-as-ethereum-xrp-dump-8-what-is-going-on)（11-21 00:43）
 
-### 📊 股市整體 😟 偏空 (17 則)
+### 📊 股市整體 😟 偏空 (15 則)
 - 📈 **[Seeking Alpha 🧠]** [MEDIROM stock jumps 79% on regaining Nasdaq compliance / MEDIROM 股價因恢復納斯達克合規而上漲 79%](https://seekingalpha.com/news/4675442-medirom-stock-jumps-79-on-regaining-nasdaq-compliance?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)（11-23 15:55）
 - 📈 **[MarketWatch 🧠]** [Stock-market slides this steep and fast trigger a rebound 91% of the time over the last decade / 在過去 10 年 91% 的時間裡，股市如此急劇而快速的下滑都會引發反彈](https://www.marketwatch.com/story/stock-market-slides-this-steep-and-fast-trigger-a-rebound-91-of-the-time-over-the-last-decade-798bd2c2?mod=mw_rss_topstories)（11-23 16:37）
 - 📈 **[MarketWatch 🧠]** [These little-known investments could be among the best bargains in a crash / 這些鮮為人知的投資可能是股市崩盤時最划算的投資](https://www.marketwatch.com/story/these-little-known-investments-could-be-among-the-best-bargains-in-a-crash-78a379b4?mod=mw_rss_topstories)（11-23 02:23）
 - 📈 **[Benzinga 🧠]** [Walmart Gets Bullish Rating Despite Pharmacy Deflation Headwinds / 儘管藥房通縮逆風，沃爾瑪仍獲得看漲評級](https://www.benzinga.com/analyst-stock-ratings/analyst-color/26/11/63495713/walmart-gets-bullish-rating-despite-pharmacy-deflation-headwinds)（11-21 02:19）
-- ➖ **[GDELT · cnbc.com 🧠]** [3 big things were watching in the market this Thanksgiving week / 感恩節這一週市場關注的三件大事](https://www.cnbc.com/investingclub/2026/11/22/3-big-things-were-watching-in-the-market-this-thanksgiving-week.html)（11-23 10:30）
-- ➖ **[GDELT · cnbc.com 🧠]** [Stock market today : Live updates / 今日股市：即時更新](https://www.cnbc.com/2026/11/22/stock-market-today-live-updates.html)（11-23 08:30）
 - ➖ **[Benzinga 🧠]** [Anthropic Stock—The Bull, Base And Bear Case Into Nasdaq-100 Entry / 人類股票——進入納斯達克 100 指數的多頭、基本因素和熊市情況](https://www.benzinga.com/opinion/26/11/63512484/anthropic-stock-the-bull-base-and-bear-case-into-nasdaq-100-entry)（11-21 05:15）
 - 📉 **[Benzinga 🧠]** [Potential Sanofi-Insmed Deal: Analysts Split on Financial Strain Versus Pipeline Gains / 賽諾菲與 Insmed 的潛在交易：分析師對財務壓力與管線收益存在分歧](https://www.benzinga.com/m-a/26/11/63489801/potential-sanofi-insmed-deal-analysts-split-on-financial-strain-versus-pipeline-gains)（11-21 01:14）
 - 📉 **[MarketWatch 🧠]** [The number of 401(k) millionaires drops amid stock-market swings / 股市波動導致 401(k) 百萬富翁人數下降](https://www.marketwatch.com/story/the-number-of-401-k-millionaires-drops-amid-stock-market-swings-23939b94?mod=mw_rss_topstories)（11-23 13:01）
@@ -223,73 +221,68 @@
 ### Seeking Alpha (7 則)
 - 📈 [Novartis drug Leqvio shows promise in reducing heart risks in major late-stage trial / 諾華藥物 Leqvio 在重大後期試驗中顯示出降低心臟病風險的前景](https://seekingalpha.com/news/4675444-novartis-drug-leqvio-shows-promise-in-reducing-heart-risks-in-major-late-stage-trial?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)（11-23 16:07）
 - 📈 [Germany's flash composite PMI climbs to 56-month high as manufacturing and services grow / 隨著製造業和服務業的成長，德國綜合 PMI 初值攀升至 56 個月高點](https://seekingalpha.com/news/4675446-germanys-flash-composite-pmi-climbs-to-56-month-high-as-manufacturing-and-services-grow?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)（11-23 16:36）
-- 📈 [TotalEnergies deepens U.S. gas tie-up with Continental, eyes 850 MMscf/d U.S. gas output by 2032 / TotalEnergies 深化與大陸集團的美國天然氣合作，預計到 2032 年美國天然氣產量將達到 850 MMscf/d](https://seekingalpha.com/news/4675439-totalenergies-deepens-us-gas-tie-up-with-continental-eyes-850-mmscfd-us-gas-output-by-2032?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)（11-23 15:36）
 - 📈 [MEDIROM stock jumps 79% on regaining Nasdaq compliance / MEDIROM 股價因恢復納斯達克合規而上漲 79%](https://seekingalpha.com/news/4675442-medirom-stock-jumps-79-on-regaining-nasdaq-compliance?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)（11-23 15:55）
-- 📈 [ABB agrees to buy Germany's Ziehl-Abegg in $2.65B deal / ABB 同意以 $2.65B 交易收購德國 Ziehl-Abegg](https://seekingalpha.com/news/4675441-abb-agrees-to-buy-germanys-ziehl-abegg-in-2_65b-deal?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)（11-23 15:45）
+- 📈 [European stocks edge higher on AI bounce and strong German PMI; Novartis flags Leqvio trial data / 歐洲股市因人工智慧反彈和德國強勁的 PMI 走高；諾華標記 Leqvio 試驗數據](https://seekingalpha.com/news/4675448-european-stocks-edge-higher-on-ai-bounce-and-strong-german-pmi-novartis-flags-leqvio-trial-data?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)（11-23 16:54）
 - ➖ [Smith+Nephew names Univar CFO Nick Alexos as finance chief / Smith+Nephew 任命 Univar 財務長 Nick Alexos 為財務總監](https://seekingalpha.com/news/4675440-smithnephew-names-univar-cfo-nick-alexos-as-finance-chief?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)（11-23 15:49）
+- 📉 [Kalshi warns New York restraining order could shut it down; hearing set for Monday / 卡爾希警告說，紐約的限制令可能會使其關閉；聽證會定於週一舉行](https://seekingalpha.com/news/4675435-kalshi-new-york-restraining-order-hearing-set-for-monday?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)（11-23 16:48）
 - 📉 [France's composite PMI falls to six-month low as manufacturing slumps / 由於製造業下滑，法國綜合採購經理人指數跌至六個月低點](https://seekingalpha.com/news/4675445-frances-composite-pmi-falls-to-six-month-low-as-manufacturing-slumps?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)（11-23 16:26）
-
-### GDELT (3 則)
-- ➖ [3 big things were watching in the market this Thanksgiving week / 感恩節這一週市場關注的三件大事](https://www.cnbc.com/investingclub/2026/11/22/3-big-things-were-watching-in-the-market-this-thanksgiving-week.html)（11-23 10:30）
-- ➖ [Stock market today : Live updates / 今日股市：即時更新](https://www.cnbc.com/2026/11/22/stock-market-today-live-updates.html)（11-23 08:30）
-- 📉 [Elon Musk Warns Data Center Delays Could Leave AI Companies Cash Poor / 伊隆馬斯克警告資料中心延誤可能導致人工智慧公司現金短缺](https://www.businessinsider.com/elon-musk-warning-ai-compute-data-centers-cash-spacex-tesla-2026-11)（11-23 02:45）
 
 ---
 *由 ETF 風險監測系統自動彙整，僅供參考。先看來源，再看結論。*
 
 ---
 
-## 🇹🇼 台股市場討論（112 則，情緒引擎：LLM）
+## 🇹🇼 台股市場討論（111 則，情緒引擎：LLM）
 
 | 主題 | 則數 | 情緒 |
 |------|:----:|:----:|
-| 📊 大盤 / 指數 | 57 | 😊 偏多 |
-| 🏦 營收 / 財報 | 23 | 😊 偏多 |
-| 💰 法人 / 資金 | 22 | 😊 偏多 |
-| 🤖 半導體 / AI | 19 | 😊 偏多 |
-| 🏠 房地產 / 金融 | 5 | 😐 中性 |
-| 📈 利率 / 匯率 | 4 | 😊 偏多 |
-| ⚡ 能源 / 原物料 | 1 | 😐 中性 |
-| 🌍 地緣 / 政策 | 1 | 😐 中性 |
+| 📊 大盤 / 指數 | 56 | 😊 偏多 |
+| 💰 法人 / 資金 | 23 | 😊 偏多 |
+| 🏦 營收 / 財報 | 21 | 😊 偏多 |
+| 🤖 半導體 / AI | 20 | 😊 偏多 |
+| 🏠 房地產 / 金融 | 5 | 😊 偏多 |
+| 📈 利率 / 匯率 | 3 | 😊 偏多 |
+| 🌍 地緣 / 政策 | 2 | 😟 偏空 |
 | 🚢 航運 / 傳產 | 1 | 😐 中性 |
 
-最常被提到：台積電(2330) 7、聯發科(2454) 5、世芯(3661) 4、華邦電(2344) 3、創意(3443) 3、台達電(2308) 2、南亞(1303) 2、中華電(2412) 2
+最常被提到：台積電(2330) 7、聯發科(2454) 5、世芯(3661) 3、創意(3443) 3、華邦電(2344) 2、台達電(2308) 2、南亞(1303) 2、中華電(2412) 2
 
 # 今日台股簡報
 
 ## 今日台股主軸
-1. 護盤措施擴大，激勵大盤反彈，收盤漲778點，指數達36811點。
-2. 法人資金回流，量能重返兆元，顯示市場情緒改善。
+1. 台股因護盤措施擴大而反彈，收盤漲778點，指數達36811點（+0.80%）。
+2. 法人資金流入明顯，量能重返兆元，顯示市場情緒回暖。
 
 ## AI 供應鏈：龍頭與瓶頸
 ### 瓶頸環節
-- **台積電（晶圓代工・CoWoS）**：持續供不應求，AI長期需求看好，輝達Q4營收預估達1300億美元，帶動台積電人力需求爆增。
-- **台達電（電源）**：在AI供應鏈中被視為瓶頸環節，近期股價表現強勁，隨著市場需求上升，預期將持續受益。
+- **台積電**（晶圓代工・CoWoS）：持續供不應求，AI長期需求看好，為產業公認的供應鏈瓶頸（+0.70%）。
+- **台達電**（電源）：在AI供應鏈中被視為瓶頸環節，近期股價表現強勁，與市場需求回升有關（+0.80%）。
 
 ### 龍頭公司
-- **聯發科（ASIC・IC設計）**：近期股價表現亮眼，與世芯-KY等公司共同漲停，顯示IC設計領域的強勁需求。
-- **世芯-KY（ASIC）**：雖然目標價調降，但仍在市場中保持一定的關注度，顯示出ASIC市場的競爭激烈。
+- **聯發科**（ASIC・IC設計）：近期股價表現亮眼，漲停，顯示市場對其未來成長的信心（+0.80%）。
+- **世芯-KY**（ASIC）：雖然EPS預估下修，但近期仍表現強勁，與市場需求相關（-0.30%）。
+- **創意**（ASIC）：EPS預估上修至62.41元，顯示市場對其未來表現的期待（+0.50%）。
 
 ## 風險
-- 世芯-KY的EPS預估下修，可能影響市場信心，需持續關注其財報表現。
+- **世芯-KY**的EPS下修可能影響市場信心，需持續觀察其後續表現。
 
 ## 觀察重點
-- 觀察台積電與聯發科的訂單動向，以評估AI供應鏈的未來發展潛力。
+- 觀察台積電的產能擴張及其對整體AI供應鏈的影響。
 
 ### 情緒最強的標題
 
-- +1.00 [華碩EXPERTHUB跨出台灣 前進泰國拓展AI軟硬整合商機](https://news.cnyes.com/news/id/6670155)（鉅亨網・台股 11-23 16:20）
-- +1.00 [〈台股盤後〉護盤措施擴大激勵反彈 聯發科、台達電領軍漲778點收36811點](https://news.cnyes.com/news/id/6670135)（鉅亨網・台股 11-23 14:25）
-- +1.00 [〈焦點股〉南亞受惠法人反手轉買按讚 盤中爆量亮燈衝上漲停板](https://news.cnyes.com/news/id/6670112)（鉅亨網・台股 11-23 13:06）
 - +0.92 [智邦強攻漲停！外資看好2027成長卻砍目標價 關鍵在這](https://money.udn.com/money/story/5710/9896456)（經濟日報・證券 11-23 14:57）
-- +0.90 [最搶手AI職缺出爐！輝達Q4營收衝1300億美元 帶動台積電6台廠人力需求爆增](https://news.cnyes.com/news/id/6670110)（鉅亨網・台股 11-23 13:19）
-- +0.80 [AI股跌到不合理？一場錯殺，可能正在醞釀暴利行情！](https://news.cnyes.com/news/id/6670152)（鉅亨網・台股 11-23 16:13）
-- +0.70 [命中率70%！施羅德2027十大預測一表看 台股供應鏈首度上榜即居冠](https://news.cnyes.com/news/id/6670150)（鉅亨網・台股 11-23 16:10）
-- +0.70 [〈焦點股〉玻纖布全面復活 台玻亮燈爆量鎖漲停](https://news.cnyes.com/news/id/6670126)（鉅亨網・台股 11-23 13:50）
-- +0.70 [台積電注入強心針　AI長期看好先進製程持續供不應求](https://tw.news.yahoo.com/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E6%B3%A8%E5%85%A5%E5%BC%B7%E5%BF%83%E9%87%9D-ai%E9%95%B7%E6%9C%9F%E7%9C%8B%E5%A5%BD%E5%85%88%E9%80%B2%E8%A3%BD%E7%A8%8B%E6%8C%81%E7%BA%8C%E4%BE%9B%E4%B8%8D%E6%87%89%E6%B1%82-082453023.html)（Yahoo奇摩股市 11-23 16:24）
+- +0.90 [命中率70%！施羅德2027十大預測一表看 台股供應鏈首度上榜即居冠](https://news.cnyes.com/news/id/6670150)（鉅亨網・台股 11-23 16:10）
+- +0.90 [鉅亨速報 - Factset 最新調查：聯茂(6213-TW)EPS預估上修至23.1元，預估目標價為1042.5元](https://news.cnyes.com/news/id/6670133)（鉅亨網・台股 11-23 14:10）
+- +0.90 [施羅德2027全球投資10大預測　看好台股AI供應鏈](https://tw.news.yahoo.com/%E6%96%BD%E7%BE%85%E5%BE%B72027%E5%85%A8%E7%90%83%E6%8A%95%E8%B3%8710%E5%A4%A7%E9%A0%90%E6%B8%AC-%E7%9C%8B%E5%A5%BD%E5%8F%B0%E8%82%A1ai%E4%BE%9B%E6%87%89%E9%8F%88-071348862.html)（Yahoo奇摩股市 11-23 15:13）
+- +0.80 [流動性僵局正式化解！台股帶量強彈一掃陰霾，聰明錢已悄悄卡位這兩大主流](https://news.cnyes.com/news/id/6670161)（鉅亨網・台股 11-23 17:00）
+- +0.80 [減輕斷頭壓力！證交所：明起擔保維持率降至120% 同步取消舊制追繳](https://news.cnyes.com/news/id/6670143)（鉅亨網・台股 11-23 15:17）
+- +0.80 [〈台股盤後〉護盤措施擴大激勵反彈 聯發科、台達電領軍漲778點收36811點](https://news.cnyes.com/news/id/6670135)（鉅亨網・台股 11-23 14:25）
+- +0.80 [〈焦點股〉玻纖布全面復活 台玻亮燈爆量鎖漲停](https://news.cnyes.com/news/id/6670126)（鉅亨網・台股 11-23 13:50）
+- +0.80 [IC設計紅通通！聯發科、世芯、群聯帶5檔齊拉漲停　南亞科漲6%、華邦電衝7%](https://tw.stock.yahoo.com/news/ic%E8%A8%AD%E8%A8%88%E7%B4%85%E9%80%9A%E9%80%9A-%E8%81%AF%E7%99%BC%E7%A7%91-%E4%B8%96%E8%8A%AF-%E7%BE%A4%E8%81%AF%E5%B8%B65%E6%AA%94%E9%BD%8A%E6%8B%89%E6%BC%B2%E5%81%9C-%E5%8D%97%E4%BA%9E%E7%A7%91%E6%BC%B26-081000443.html)（Yahoo奇摩股市 11-23 16:10）
+- +0.80 [施羅德2027全球投資10大預測　點名台股重要性提升](https://tw.stock.yahoo.com/news/%E6%96%BD%E7%BE%85%E5%BE%B72027%E5%85%A8%E7%90%83%E6%8A%95%E8%B3%8710%E5%A4%A7%E9%A0%90%E6%B8%AC-%E9%BB%9E%E5%90%8D%E5%8F%B0%E8%82%A1%E9%87%8D%E8%A6%81%E6%80%A7%E6%8F%90%E5%8D%87-071436654.html)（Yahoo奇摩股市 11-23 15:14）
+- +0.70 [AI股跌到不合理？一場錯殺，可能正在醞釀暴利行情！](https://news.cnyes.com/news/id/6670152)（鉅亨網・台股 11-23 16:13）
+- +0.70 [登豐微電子切入NVIDIA DGX Spark與50系列顯卡 前三季EPS 1.92元毛利率創高](https://news.cnyes.com/news/id/6670140)（鉅亨網・台股 11-23 14:50）
+- +0.70 [資安需求帶旺離線存儲商機爆發 中環看好正面效益](https://news.cnyes.com/news/id/6670115)（鉅亨網・台股 11-23 13:23）
+- +0.70 [台積電注入強心針　AI長期看好先進製程持續供不應求](https://tw.stock.yahoo.com/news/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E6%B3%A8%E5%85%A5%E5%BC%B7%E5%BF%83%E9%87%9D-ai%E9%95%B7%E6%9C%9F%E7%9C%8B%E5%A5%BD%E5%85%88%E9%80%B2%E8%A3%BD%E7%A8%8B%E6%8C%81%E7%BA%8C%E4%BE%9B%E4%B8%8D%E6%87%89%E6%B1%82-082544423.html)（Yahoo奇摩股市 11-23 16:25）
 - +0.70 [永豐期貨：聯發科、台達電漲停！大盤反彈779點、量能重返兆元](https://tw.stock.yahoo.com/news/%E6%B0%B8%E8%B1%90%E6%9C%9F%E8%B2%A8-%E8%81%AF%E7%99%BC%E7%A7%91-%E5%8F%B0%E9%81%94%E9%9B%BB%E6%BC%B2%E5%81%9C-%E5%A4%A7%E7%9B%A4%E5%8F%8D%E5%BD%88779%E9%BB%9E-%E9%87%8F%E8%83%BD%E9%87%8D%E8%BF%94%E5%85%86%E5%85%83-072546094.html)（Yahoo奇摩股市 11-23 15:25）
-- +0.66 [台股擂台／「統一 e 起發」陳立委：外資連日大舉回補 聯電強攻漲停](https://money.udn.com/money/story/123397/9896542)（經濟日報・證券 11-23 15:44）
-- -0.66 [台股11月來重挫逾萬點 永豐金總座用這個理論向投資人信心喊話](https://money.udn.com/money/story/5607/9896504)（經濟日報・證券 11-23 15:16）
-- -0.66 [股后之爭再變天！創意一度跌停、川湖強彈逆襲 誰能坐穩？](https://money.udn.com/money/story/5607/9896385)（經濟日報・證券 11-23 14:30）
-- +0.60 [華邦電攜成大成立共同研發中心 聚焦四大核心技術領域](https://news.cnyes.com/news/id/6670154)（鉅亨網・台股 11-23 16:16）
-- +0.60 [減輕斷頭壓力！證交所：明起擔保維持率降至120% 同步取消舊制追繳](https://news.cnyes.com/news/id/6670143)（鉅亨網・台股 11-23 15:17）
