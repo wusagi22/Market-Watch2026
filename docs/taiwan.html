@@ -292,11 +292,18 @@
         <p class="hint" style="margin:10px 0 0">昨晚夜盤（台指期、台積電期貨，截至 05:00）＋ ADR，缺口模型推算今日開盤。推算不是預測，實際開盤由 09:00 集合競價決定；開盤缺口不等於全天方向，不進 2,300 分批規則。</p>
       </div></section>
 
+      <section class="card"><div class="card-body">
+        <div class="card-head"><h3>😨 臺指選擇權波動率指數（TAIWAN VIX）</h3><span class="meta" id="vix-meta">期交所 · 收盤值</span></div>
+        <div id="taiwan-vix"><span class="empty">載入中…</span></div>
+        <p class="hint" style="margin:10px 0 0">臺指選擇權波動率指數（TAIWAN VIX）以臺指選擇權報價、按 CBOE VIX 公式計算，反映市場對未來約 30 天加權指數波動的預期（年化），又稱恐慌指數；數值與指數大致反向，指數跌時 VIX 常上升。參考區間僅為描述性（非閾值、非觸發條件）：20 以下偏平靜、20–30 偏高、30–50 高度恐慌、50 以上極端。VIX 衡量的是預期波動，不是方向：VIX 高不代表一定反彈，也不代表一定續跌。僅供狀態描述，不構成投資建議，不進 2,300 分批規則、外資賣壓預警與任何日報評分。資料來源：期交所（TAIFEX）官方檔案，FinMind 為備援；數值為 13:45 收盤值。</p>
+      </div></section>
+
       <div id="stocks"></div>
       <div class="card">
         <div class="card-body foot">
           <strong>資料與方法</strong><br />
           FinMind：日線、三大法人、融資融券、借券賣出、本益比、月營收、新聞、持股與發行股數、期交所期貨／選擇權未平倉；Yahoo Finance：TSM ADR 與美元/台幣。
+          臺指選擇權波動率指數（TAIWAN VIX）取自期交所官方每日檔案（13:45 收盤值），FinMind 為備援。
           每天盤前（06:15 起，最晚 08:15 前；補齊前一日法人、融資與美股 ADR）與盤後（14:00 起，最晚 15:30；當日價量）自動更新，台北／新加坡時間。<br />
           籌碼分布是以近 120 日每根 K 棒成交量攤入價格區間的<strong>估算</strong>，不是真實持股成本；
           moomoo 的大單/中單/小單需要逐筆成交資料，這裡以三大法人與融資代替。
@@ -1231,9 +1238,42 @@
         }
       }
 
+      function renderTaiwanVix(data) {
+        const el = $("taiwan-vix");
+        const d = data && data.taiwan_vix;
+        if (!d) {
+          el.innerHTML = '<p class="empty">尚未產生台灣 VIX。</p>';
+          return;
+        }
+        const hist = (d.history || []).slice().reverse();
+        const chg = d.change == null ? "—" : `${d.change > 0 ? "+" : ""}${num(d.change, 2, "", false)} 點`;
+        $("vix-meta").textContent = `${esc(d.date)} 收盤 · 資料來源：期交所（TAIFEX）`;
+        el.innerHTML = `<div class="tiles">
+            <div class="tile"><div class="k">TAIWAN VIX（收盤）</div><div class="v">${num(d.value, 2, "", false)}</div><div class="s">較前一交易日 ${chg}（前值 ${num(d.prev_value, 2, "", false)}，${esc(d.prev_date)}）</div></div>
+            <div class="tile"><div class="k">目前區間（描述性）</div><div class="v">${esc(d.band || "—")}</div><div class="s">參考區間，非閾值、非觸發條件</div></div>
+          </div>
+          <h4 style="margin:14px 0 6px;font-size:.9rem">近 20 個交易日</h4>
+          <div class="table-scroll"><table><thead><tr><th>日期</th><th>TAIWAN VIX</th><th>較前一日</th></tr></thead><tbody>
+          ${hist.map((it, i) => {
+            const prev = hist[i + 1];
+            const dc = prev ? Math.round((it.value - prev.value) * 100) / 100 : null;
+            return `<tr><td>${esc(it.date)}</td><td>${num(it.value, 2, "", false)}</td><td class="${dc == null ? "" : dc > 0 ? "up" : dc < 0 ? "down" : ""}">${dc == null ? "—" : (dc > 0 ? "+" : "") + num(dc, 2, "", false)}</td></tr>`;
+          }).join("")}</tbody></table></div>`;
+      }
+      async function loadTaiwanVix() {
+        try {
+          const res = await fetch("/reports/taiwan-vix.json", { cache: "no-store" });
+          if (res.ok) renderTaiwanVix(await res.json());
+          else $("taiwan-vix").innerHTML = '<p class="empty">尚未產生台灣 VIX。</p>';
+        } catch {
+          $("taiwan-vix").innerHTML = '<p class="empty">台灣 VIX 讀取失敗，請重新整理。</p>';
+        }
+      }
+
       async function main() {
         loadCompositeLabel();
         loadNightOpen();
+        loadTaiwanVix();
         let report = null;
         try {
           const res = await fetch("/reports/tw-semis.json", { cache: "no-store" });

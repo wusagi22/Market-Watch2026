@@ -653,6 +653,19 @@ def main():
             write_night_open_json(None)
         except Exception:
             pass
+    # 臺指選擇權波動率指數（每日收盤＋近 20 日歷史；失敗不影響主報告；
+    # 只寫 docs/reports/taiwan-vix.json 供台灣頁卡片讀取，不進日報內文。
+    # 取不到（TAIFEX 與 FinMind 都失敗）時不寫 JSON，留著上一份，
+    # 絕不用舊數字冒充今日。）
+    try:
+        from taiwan_vix import fetch_taiwan_vix, write_taiwan_vix_json
+        taiwan_vix_summary = fetch_taiwan_vix()
+        if taiwan_vix_summary is not None:
+            write_taiwan_vix_json(taiwan_vix_summary)
+        else:
+            print("⚠️ 台灣 VIX 未能取得（TAIFEX 與 FinMind 皆失敗），JSON 留著上一份。")
+    except Exception as exc:
+        print(f"⚠️ 台灣 VIX 失敗：{exc}")
     write_readme(results, calendar_events, factors_lines, reuters_lines, hyperscaler_lines, margin_lines, night_open_lines)
     write_risk_summary_json(results, watchlist_items)
     write_defense_rotation_json()
