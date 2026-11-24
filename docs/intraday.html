@@ -99,7 +99,8 @@
       <div id="view"></div>
       <p class="foot">
         15 分 K 由 Yahoo Finance 5 分 K 合成（09:00–13:30 共 18 根），最後一根併入日線收盤價（13:30 收盤集合競價）。
-        資料每天盤前（06:15 起）與盤後（14:00 起）更新，盤後那次涵蓋當天完整盤中走勢；非即時報價。<br />
+        資料每天盤前（06:15 起）與盤後（14:00 起）更新，盤後那次涵蓋當天完整盤中走勢。動能分數、VWAP、MA20、MACD 皆為收盤快照；
+        卡片上方的「現價」一行由證交所即時報價提供，盤中每分鐘更新，僅供參考，不參與任何動能計算。<br />
         動能分數由五個面向各給 −1／0／+1：收盤相對當日 VWAP（±0.1% 內算 0）、MA20 位置且斜率同向、MACD 柱同號且擴大、RSI(14) ≥ 60 或 ≤ 40、突破或跌破開盤區間（第一根 15 分 K 的高低）。
         合計 ≥ +3 強勢多頭、+1～+2 偏多、0 盤整、−1～−2 偏空、≤ −3 強勢空頭。此為觀測指標，尚未回測，僅供研究參考，不構成投資建議。
       </p>
@@ -149,6 +150,7 @@
             ${gauge(m.score)}<span class="meta">分數 ${num(m.score)}／±5</span>
             ${m.rvol_note ? `<span class="meta">最後一根 ${esc(m.rvol_note)}</span>` : ""}
           </div>
+          <div class="meta" id="live-price" data-code="${esc(sid)}">現價載入中…</div>
           <div class="comps">${comps}${yl}</div>
           <div class="card-head" style="margin:16px 0 0"><h3 style="font-size:.92rem">當日轉折（${esc(m.date)}）</h3></div>
           ${ev}
@@ -308,10 +310,44 @@
         document.querySelectorAll("#ranges button").forEach((b) => b.classList.toggle("on", +b.dataset.n === n));
       }
 
+      // 現價：點選股票時向 /api/quote 抓證交所即時報價，只多一行顯示，不參與任何動能計算。
+      // 抓不到就留著收盤價（上方已顯示），絕不顯示錯誤數字。
+      let liveTimer = null, liveToken = 0;
+
+      function isTradingHours() {
+        // 台北時間週一至週五 09:00–13:30
+        const parts = new Intl.DateTimeFormat("zh-TW", { timeZone: "Asia/Taipei", weekday: "short", hour: "numeric", minute: "numeric", hour12: false }).formatToParts(new Date());
+        const get = (t) => +(parts.find((p) => p.type === t) || {}).value;
+        const wd = (parts.find((p) => p.type === "weekday") || {}).value;
+        if (wd === "週六" || wd === "週日") return false;
+        const mins = get("hour") * 60 + get("minute");
+        return mins >= 9 * 60 && mins < 13 * 60 + 30;
+      }
+
+      async function refreshLive(sid, token) {
+        const el = document.getElementById("live-price");
+        if (!el || el.dataset.code !== sid || token !== liveToken) return;
+        try {
+          const res = await fetch(`/api/quote?code=${encodeURIComponent(sid)}`, { cache: "no-store" });
+          const q = await res.json();
+          if (!q || !q.ok || typeof q.price !== "number") throw new Error("bad quote");
+          const el2 = document.getElementById("live-price");
+          if (!el2 || el2.dataset.code !== sid || token !== liveToken) return;
+          const when = (q.time || "").slice(5, 16); // "11-24 11:28"
+          el2.innerHTML = `現價 <b class="${cls(q.change)}">${plain(q.price, 2)}</b> ` +
+            `<span class="${cls(q.change)}">${num(q.change, 2)}（${num(q.changePct, 2, "%")}）</span>` +
+            `<span> · ${esc(when)} 證交所即時</span>`;
+        } catch {
+          const el2 = document.getElementById("live-price");
+          if (el2 && el2.dataset.code === sid && token === liveToken) el2.textContent = "現價暫時無法取得，仍顯示上方收盤價";
+        }
+      }
+
       function show(sid) {
         const d = report.stocks[sid] || {}, m = d.momentum15;
         document.querySelectorAll("#picker button").forEach((b) => b.classList.toggle("on", b.dataset.sid === sid));
         history.replaceState(null, "", `#${sid}`);
+        if (liveTimer) { clearInterval(liveTimer); liveTimer = null; }
         if (!m || !m.bars || !m.bars.length) {
           $("view").innerHTML = `<div class="card"><div class="card-body"><p class="empty">${esc(sid)} 尚無 15 分 K 資料（Yahoo 盤中資料可能抓取失敗，或下次排程才會產生）。</p></div></div>`;
           charts.forEach((c) => c.remove()); charts = [];
@@ -320,6 +356,9 @@
         $("view").innerHTML = summaryCard(sid, d, m) + edgeCard(m.edges) + chartCard() + daysCard(m);
         $("ranges").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) setRange(m, +b.dataset.n); });
         drawCharts(m);
+        const token = ++liveToken;
+        refreshLive(sid, token);
+        if (isTradingHours()) liveTimer = setInterval(() => refreshLive(sid, token), 60000);
       }
 
       async function main() {
