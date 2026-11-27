@@ -1,5 +1,5 @@
 # 📰 每日市場討論表
-更新時間：2026-11-24 09:27:50 ｜ 共抓取 66 條標題（已去重）
+更新時間：2026-11-27 09:49:59 ｜ 共抓取 67 條標題（已去重）
 
 ---
 
@@ -7,19 +7,19 @@
 
 | 主題 | 熱度 | 則數 | 市場情緒 | 代表標題 |
 |------|:----:|:----:|:--------:|---------|
-| 🤖 AI / 科技 | 🔥🔥🔥 | 29 | 😊 偏多 | Why Is Palantir Stock Surging on Monday? |
-| 📊 股市整體 | 🔥🔥🔥 | 23 | 😊 偏多 | Anteris DurAVR Heart Valve Delivers Sustained Gains In … |
-| 🏦 財報 / 企業 | 🔥 | 9 | 😊 偏多 | Anteris DurAVR Heart Valve Delivers Sustained Gains In … |
-| 📈 利率 / Fed | 🔥 | 8 | 😟 偏空 | Japan core inflation soars to highest this year as ener… |
-| 🌍 地緣政治 | 🔥 | 5 | 😟 偏空 | Japan's economy unexpectedly contracts in third-quarter… |
-| ⚡ 能源 / 大宗 | · | 2 | 😟 偏空 | Japan core inflation soars to highest this year as ener… |
-| ₿ 加密貨幣 | · | 1 | 😟 偏空 | Strategy Buys 457 Bitcoin as Spending Falls 64% Despite… |
-| 🏠 房地產 | · | 1 | 😐 中性 | LondonMetric Property Plc Non-GAAP EPS of 6.90p, revenu… |
+| 🤖 AI / 科技 | 🔥🔥🔥 | 17 | 😐 中性 | Why Is Super Micro Computer Stock Falling on Wednesday? |
+| 📊 股市整體 | 🔥🔥🔥 | 13 | 😟 偏空 | Blue Gold Stock Plunges 19% After Hours: What's Happeni… |
+| 📈 利率 / Fed | 🔥🔥🔥 | 12 | 😟 偏空 | S&P 500 Pares Losses as Fed Beige Book Signals Optimism… |
+| ⚡ 能源 / 大宗 | 🔥🔥 | 7 | 😟 偏空 | Blue Gold Stock Plunges 19% After Hours: What's Happeni… |
+| 🌍 地緣政治 | 🔥 | 6 | 😟 偏空 | EM equity funds pull in $36.7B, led by China and Taiwan… |
+| 🏦 財報 / 企業 | 🔥 | 5 | 😊 偏多 | Blue Gold Stock Plunges 19% After Hours: What's Happeni… |
+| ₿ 加密貨幣 | · | 1 | 😊 偏多 | Bitcoin Needs to Return to 'Original Narrative' to Hit … |
+| 🏠 房地產 | · | 1 | 😊 偏多 | China’s factories are growing profits again, but the AI… |
 
 > **💡 指標定義說明：**
 > * **熱度 (🔥)**：根據當日新聞出現頻率加權計算 (🔥 ≥15%, 🔥🔥 ≥40%, 🔥🔥🔥 ≥70%)。
 > * **則數**：該主題相關的新聞報導總篇數（同一則新聞跨來源已去重）。
-> * **市場情緒**：FinBERT（本地金融模型）（66 則） ＋ FinGPT（FINGPT_MODE=openrouter）；平均得分 >0.05 為偏多，< -0.05 為偏空。
+> * **市場情緒**：FinBERT（本地金融模型）（67 則） ＋ FinGPT（FINGPT_MODE=openrouter）；平均得分 >0.05 為偏多，< -0.05 為偏空。
 > * **評分標記**：🧬 RavenPack ｜ 🧠 FinBERT ｜ 無標記為 VADER。前兩者為金融專用模型，可信度高於通用 NLP。
 
 
@@ -32,16 +32,16 @@
 # 今日市場簡報
 
 ## 今日市場主軸
-1. 市場情緒持續偏向極度恐懼，Fear & Greed 指數為 17。
-2. AI 和科技股如 NVDA 和 ORCL 受到投資者青睞，顯示出強勁的增長潛力。
-3. 財報季節來臨，企業表現普遍樂觀，尤其是 HPE 和 AMZN。
+1. 市場情緒持續低迷，恐懼指數降至18，顯示極度恐懼。
+2. 科技股表現中性，特別是NVIDIA面臨壓力，影響整體市場情緒。
+3. 地緣政治風險加劇，尤其是中國和台灣的ETF資金流入情況引發關注。
 
 ## 風險／機會
-- **風險**：利率上升及地緣政治不穩定可能影響市場情緒，特別是日本經濟數據不佳。
-- **機會**：AI 相關股票持續吸引資金，尤其是在 NVIDIA 和 Oracle 的強勁表現下，可能帶來進一步的增長。
+- **風險**：利率上升的預期持續影響市場，特別是對科技股的壓力。
+- **機會**：企業財報表現相對穩健，可能為部分股票提供支撐。
 
 ## 行動建議
-對於 VOO 和大盤投資人，建議密切關注 AI 相關股票的動態，並評估市場情緒變化。
+對於VOO及大盤投資人，建議密切關注市場情緒變化，適時調整持倉策略。
 
 
 ---
@@ -50,8 +50,8 @@
 
 | 市場 | 指數 | 狀態 |
 |------|:----:|------|
-| US Stocks (CNN) | **17 / 100** | 🫨 極度恐慌 Extreme Fear |
-| Crypto (alternative.me) | **11 / 100** | 🫨 極度恐慌 Extreme Fear |
+| US Stocks (CNN) | **18 / 100** | 🫨 極度恐慌 Extreme Fear |
+| Crypto (alternative.me) | **12 / 100** | 🫨 極度恐慌 Extreme Fear |
 
 > 0–24 極度恐慌 ／ 25–44 恐慌 ／ 45–55 中性 ／ 56–74 貪婪 ／ 75–100 極度貪婪
 > ⚠️ 兩者衡量不同市場，請勿互相代用。股市判斷請看 CNN 那一列。
@@ -62,136 +62,128 @@
 
 | 排名 | 代號 | 出現則數 |
 |:----:|------|:-------:|
-| 1 | **NVDA** | 11 |
-| 2 | **HPE** | 3 |
-| 3 | **AMZN** | 1 |
-| 4 | **ORCL** | 1 |
-| 5 | **CRWD** | 1 |
-| 6 | **PLTR** | 1 |
+| 1 | **WMT** | 3 |
+| 2 | **AMZN** | 3 |
+| 3 | **NVDA** | 2 |
+| 4 | **GOOGL** | 2 |
+| 5 | **RDDT** | 1 |
+| 6 | **AAPL** | 1 |
+| 7 | **TSLA** | 1 |
+| 8 | **MCD** | 1 |
+| 9 | **INTC** | 1 |
+| 10 | **BRK** | 1 |
 
 ---
 
 ## 🗂️ 今日新聞標題（依主題分類）
 
-### 🤖 AI / 科技 😊 偏多 (29 則)
-- 📈 **[Benzinga 🧠]** [Why Is Palantir Stock Surging on Monday? / 為什麼 Palantir 股票在週一飆升？](https://www.benzinga.com/trading-ideas/movers/26/11/63552362/why-is-palantir-stock-surging-on-monday)（11-24 02:23）
-- 📈 **[Benzinga 🧠]** [Research Solutions Secures 52% Buyout Premium as CJK Group Expands AI Research Footprint / Research Solutions 獲得 52% 的收購溢價，CJK 集團擴大 AI 研究足跡](https://www.benzinga.com/m-a/26/11/63548229/research-solutions-secures-52-buyout-premium-as-cjk-group-expands-ai-research-footprint)（11-24 01:26）
-- 📈 **[Benzinga 🧠]** [Nvidia Soars 32% on Jensen Huang's Return, Nasdaq 100 Jumps 7%: Stock Market Today / Nvidia因Jensen Huang回歸而飆升32%，納斯達克100指數上漲7%：今日股市](https://www.benzinga.com/markets/equities/26/11/63551516/stock-market-today-nvidia-jensen-huang-return-nasdaq-100-anthropic-crowdstrike)（11-24 02:12）
-- 📈 **[Benzinga 🧠]** [Nvidia’s Stunning U-Turn Sparks a 72% ETF Surge. Meet the Biggest Winners / Nvidia驚人的U型反轉引發72%的ETF激增。認識最大的贏家](https://www.benzinga.com/etfs/specialty-etfs/26/11/63551839/nvidias-stunning-u-turn-sparks-a-72-etf-surge-meet-the-biggest-winners)（11-24 02:16）
-- 📈 **[Benzinga 🧠]** [Nvidia Stock Soars on Jensen Huang Return: Dan Ives Says ‘$300 Stock with Jensen and a $225 Stock Without’ / Nvidia股票因Jensen Huang回歸而飆升：Dan Ives表示“有Jensen的股票價值300美元，沒有Jensen的股票價值225美元”](https://www.benzinga.com/trading-ideas/movers/26/11/63542846/nvidia-stock-soars-on-jensen-huang-return-dan-ives-says-300-stock-with-jensen-and-a-225-stock-without)（11-24 00:25）
-- 📈 **[MarketWatch 🧠]** [Nvidia’s stock is surging again. What to know before chasing the AI rally. / Nvidia的股票再次飆升。在追逐AI反彈之前需要知道什麼。](https://www.marketwatch.com/story/nvidias-stock-is-surging-again-what-to-know-before-chasing-the-ai-rally-226688d7?mod=mw_rss_topstories)（11-24 06:04）
-- 📈 **[MarketWatch 🧠]** [U.S. stocks see best day in more than a year, as return of Jensen Huang revives AI enthusiasm / 美國股市迎來一年多以來最佳表現，Jensen Huang 的回歸重燃 AI 熱情](https://www.marketwatch.com/story/u-s-stocks-see-best-day-in-more-than-a-year-as-return-of-jensen-huang-revives-ai-enthusiasm-c3b9d274?mod=mw_rss_topstories)（11-24 05:51）
-- 📈 **[MarketWatch 🧠]** [These stocks are the biggest gainers after Jensen Huang’s return to Nvidia / 這些股票在 Jensen Huang 回歸 Nvidia 後成為最大贏家](https://www.marketwatch.com/story/these-stocks-are-the-biggest-gainers-after-jensen-huangs-return-to-nvidia-bb886140?mod=mw_rss_topstories)（11-24 05:36）
-- 📈 **[MarketWatch 🧠]** [Amazon may have just found a ‘cheap’ way to get a lot more out of its chips / 亞馬遜可能剛找到一種“便宜”的方法，讓其晶片發揮更多效能](https://www.marketwatch.com/story/amazon-may-have-just-found-a-cheap-way-to-get-a-lot-more-out-of-its-chips-bd822bd5?mod=mw_rss_topstories)（11-24 05:33）
-- 📈 **[MarketWatch 🧠]** [Oracle and CoreWeave stocks stage big gains as investors bet the AI cash will keep flowing / Oracle和CoreWeave股票大幅上漲，因為投資者押注AI資金將持續流入](https://www.marketwatch.com/story/oracle-and-coreweave-stocks-stage-big-gains-as-investors-bet-the-ai-cash-will-keep-flowing-eeb1aa85?mod=mw_rss_topstories)（11-24 05:24）
+### 🤖 AI / 科技 😐 中性 (17 則)
+- 📈 **[Benzinga 🧠]** [Intel Stock Is on the Verge of a Death Cross. Is Its Comeback Already in Trouble? / 英特爾股票正處於死亡十字的邊緣。復出之路是否已陷入困境？](https://www.benzinga.com/trading-ideas/technicals/26/11/63662170/intel-stock-death-cross)（11-26 22:30）
+- 📈 **[CNBC Markets 🧠]** [China’s factories are growing profits again, but the AI boom is picking the winners / 中國工廠利潤再次成長，但人工智慧熱潮正在挑選贏家](https://www.cnbc.com/2026/11/27/china-industrial-profits-october.html)（11-27 14:09）
 - 📈 **[CNBC Markets 🧠]** [Japan exports in October surge 20.5%, beating estimates on robust chip shipments / 日本 10 月出口激增 20.5%，晶片出貨量強勁，超乎預期](https://www.cnbc.com/2026/11/18/japan-exports-october-imports-chips.html)（11-18 08:35）
-- 📈 **[CNBC Markets 🧠]** [UK economy expands 0.7% in third quarter as AI provides 'extra engine of growth' / 英國經濟在第三季度增長0.7%，因為AI提供了「額外的增長引擎」](https://www.cnbc.com/2026/11/12/uk-gdp-third-quarter-2026.html)（11-12 16:02）
-- 📈 **[Benzinga 🧠]** [QUICK SPARK: Jensen Huang Is Back — Nvidia Stock Is Having Its Best Day Since 2003 / 快速火花：Jensen Huang 回歸 — Nvidia 股票自 2003 年以來表現最佳](https://www.benzinga.com/markets/large-cap/26/11/63557158/nvidia-stock-best-day-since-2003-jensen-huang-returns)（11-24 03:43）
-- 📈 **[Benzinga 🧠]** [Grant Cardone Says 'Fire the Board' as Nvidia Directors Pull a Stunning 6-Day U-Turn and Bring Back Ousted CEO Jensen Huang While Shares Rocket 32% / Grant Cardone表示“解雇董事會”，因為Nvidia董事們驚人地在6天內翻轉，重新聘回被罷免的CEO Jensen Huang，股價飆升32%](https://www.benzinga.com/news/movers-shakers/26/11/63556385/grant-cardone-says-fire-the-board-as-nvidia-directors-pull-a-stunning-6-day-u-turn-and-bring-back-ousted-ceo-jensen-huang-while-shares-rocket-32)（11-24 03:30）
+- 📈 **[Benzinga 🧠]** [Why Reddit Is Crushing Amazon and Walmart for Holiday Gift Traffic / 為什麼 Reddit 的節日禮物流量碾壓亞馬遜和沃爾瑪](https://www.benzinga.com/trading-ideas/long-ideas/26/11/63663205/reddit-ai-holiday-gift-traffic)（11-27 04:20）
+- 📈 **[Benzinga 🧠]** [Thanksgiving Shopping Is Going Mobile. Apple and Amazon Could Benefit From a $4.4 Billion Trend / 感恩節購物將走向行動化。蘋果和亞馬遜可能會從 44 億美元的趨勢中受益](https://www.benzinga.com/trading-ideas/long-ideas/26/11/63663131/thanksgiving-mobile-shopping-stocks)（11-27 03:45）
+- 📈 **[Benzinga 🧠]** [Elon Musk Says ‘Pretty Much Everyone’s Going to Want One, if Not Two’ Tesla Robots Once They Can Wash Dirty Dishes and Take Out Trash Within 18 Months / 馬斯克 (Elon Musk) 表示，一旦特斯拉機器人能夠在 18 個月內洗髒盤子並倒垃圾，“幾乎每個人都會想要一台，甚至兩台”](https://www.benzinga.com/news/26/11/63663113/elon-musk-says-pretty-much-everyones-going-to-want-one-if-not-two-tesla-robots-once-they-can-wash-dirty-dishes-and-take-out-trash-within-18-months)（11-27 03:30）
+- 📈 **[Benzinga 🧠]** [Cathie Wood Says AI Could Cut Drug Costs by $1.8 Billion. These 5 ARK-Backed Biotech Stocks Could Benefit / Cathie Wood 表示人工智慧可以將藥品成本降低 18 億美元。這 5 只 ARK 支援的生物技術股票可能會受益](https://www.benzinga.com/trading-ideas/long-ideas/26/11/63663030/cathie-wood-ai-biotech-stocks)（11-27 02:45）
+- ➖ **[MarketWatch 🧠]** [I hate that Jensen Huang is back at Nvidia, but I love what it’s done for my 401(k). Am I a hypocrite? / 我討厭 Jensen Huang 回到 Nvidia，但我喜歡它為我的 401(k) 所做的一切。我是偽君子嗎？](https://www.marketwatch.com/story/i-hate-that-jensen-huang-is-back-at-nvidia-but-i-love-what-its-done-for-my-401-k-am-i-a-hypocrite-f63c0303?mod=mw_rss_topstories)（11-27 09:15）
 - ➖ **[CNBC Markets 🧠]** [Peterson: Here’s what Bessent’s about-face on Jensen Huang reveals about Trump and China / Peterson：Bessent 對 Jensen Huang 的態度轉變揭示了特朗普與中國的關係](https://www.cnbc.com/2026/11/23/nvidia-jensen-huang-trump-bessent-china.html)（11-24 05:00）
 - ➖ **[CNBC Markets 🧠]** [Peterson: The Fed's chairman sees an AI revolution coming. Now he has to figure out what it means / 彼得森：美聯儲主席預見AI革命即將來臨，現在他必須弄清楚這意味著什麼](https://www.cnbc.com/2026/11/16/kevin-warsh-fed-ai-jobs-productivity-interest-rateshtml.html)（11-21 05:07）
-- ➖ **[Benzinga 🧠]** [Traders Are Pricing a 13% Swing In Dell Ahead of Earnings / 交易者在財報公布前為 Dell 定價 13% 的波動](https://www.benzinga.com/markets/options/26/11/63560554/traders-are-pricing-a-13-swing-in-dell-ahead-of-earnings)（11-24 04:32）
-- ➖ **[Seeking Alpha 🧠]** [Meta won't issue Class C shares during shareholder litigation / Meta不會在股東訴訟期間發行C類股票](https://seekingalpha.com/news/4675998-meta-wont-issue-class-c-shares-during-shareholder-litigation?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)（11-24 16:37）
-- 📉 **[MarketWatch 🧠]** [HPE just posted its strongest growth ever — but its stock is sinking / HPE剛發布其有史以來最強勁的增長——但其股票正在下跌](https://www.marketwatch.com/story/hpe-just-posted-its-strongest-growth-ever-and-its-stock-is-tacking-on-more-big-gains-4421cebb?mod=mw_rss_topstories)（11-24 09:01）
-- 📉 **[MarketWatch 🧠]** [Consumer stocks, seen as safe bet amid cracks in AI trade, were among the S&P 500’s biggest losers Monday / 消費者股票在AI交易出現裂痕時被視為安全選擇，週一成為標普500指數中最大的輸家之一](https://www.marketwatch.com/story/consumer-stocks-seen-as-safe-bet-amid-cracks-in-ai-trade-are-among-the-s-p-500s-biggest-losers-monday-80cf8f81?mod=mw_rss_topstories)（11-24 05:45）
+- 📉 **[MarketWatch 🧠]** [We are living in perilous times if Nvidia CEO Jensen Huang dictates your 401(k) balance / 如果 Nvidia 執行長黃仁勳決定你的 401(k) 餘額，我們就生活在危險的時代](https://www.marketwatch.com/story/we-are-living-in-perilous-times-if-nvidias-jensen-huang-dictates-your-401-k-balance-e0942d1e?mod=mw_rss_topstories)（11-27 08:31）
 - 📉 **[CNBC Markets 🧠]** [Tech outages are fueling a new doomsday economy / 科技中斷正在推動新的世界末日經濟](https://www.cnbc.com/2026/11/21/emergency-prep-spending-tech-outages.html)（11-21 23:04）
 - 📉 **[CNBC Markets 🧠]** [Southeast Asia’s data center boom leaned on Chinese demand. New U.S. rules put that pipeline at risk / 東南亞的數據中心繁榮依賴中國需求。新的美國規則使該管道面臨風險](https://www.cnbc.com/2026/11/18/nvidia-us-ai-chip-export-controls-data-centers-.html)（11-18 22:09）
 - 📉 **[CNBC Markets 🧠]** [AI risks are the biggest threat to the financial system, Fed survey finds / 聯準會調查發現人工智慧風險是金融體系的最大威脅](https://www.cnbc.com/2026/11/13/ai-risks-financial-system-federal-reserve.html)（11-14 05:18）
-- 📉 **[CNBC Markets 🧠]** [Bessent blames Lutnick’s Commerce as he slams Nvidia chip ‘leakage’ to China / 貝森特抨擊英偉達晶片「洩漏」到中國，指責盧特尼克的商務部](https://www.cnbc.com/2026/11/13/us-inflation-outlook-federal-reserve-rate-hike.html)（11-14 01:06）
-- 📉 **[CNBC Markets 🧠]** [Peterson: Nvidia’s leadership crisis tests the chipmaker’s role as the ‘central bank of AI’ / 彼得森：Nvidia的領導危機考驗著這家晶片製造商作為“AI中央銀行”的角色](https://www.cnbc.com/2026/11/11/nvidia-jensen-huang-ai-financial-system-risk.html)（11-20 04:21）
-- 📉 **[Benzinga 🧠]** [Jim Cramer, Anthony Pompliano Say Nvidia Board Has to Resign: ‘Disloyalty Has to Have Repercussions’ / Jim Cramer和Anthony Pompliano表示Nvidia董事會必須辭職：“不忠必須有後果”](https://www.benzinga.com/trading-ideas/movers/26/11/63556007/jim-cramer-anthony-pompliano-say-nvidia-board-has-to-resign-disloyalty-has-to-have-repercussions)（11-24 03:23）
-- 📉 **[Benzinga 🧠]** [Trump Dismisses Jensen Huang Spy Claim: Any 'Beautiful Woman That Comes From China' Gets Called a Spy / 特朗普駁斥 Jensen Huang 的間諜指控：任何「來自中國的美麗女性」都會被稱為間諜](https://www.benzinga.com/news/politics/26/11/63553652/trump-dismisses-jensen-huang-spy-claim-any-beautiful-woman-that-comes-from-china-gets-called-a-spy)（11-24 02:45）
-- 📉 **[Benzinga 🧠]** [QUICK SPARK: Chip Stocks Eye Best Day on Record Against the Broader Market / 快速火花：晶片股在大盤中迎來有史以來最佳表現](https://www.benzinga.com/etfs/sector-etfs/26/11/63552106/chip-stocks-best-day-on-record-vs-sp-500-soxx-nvidia-huang)（11-24 02:20）
-- 📉 **[Seeking Alpha 🧠]** [Stock futures slide after Nvidia-led Wall Street rally / 英偉達引領華爾街反彈後，股指期貨下跌](https://seekingalpha.com/news/4676026-sp500-nasdaq-dow-jones-outlook-stock-market?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)（11-24 17:23）
+- 📉 **[Benzinga 🧠]** [Google’s Amazon Blind Spot: Gemini Recommends It More Than Any Retailer, But Never Links to It / 谷歌的亞馬遜盲點：雙子座比任何零售商都更推薦它，但從未連結到它](https://www.benzinga.com/trading-ideas/long-ideas/26/11/63663089/amazon-gemini-ai-search-blind-spot)（11-27 03:20）
+- 📉 **[Benzinga 🧠]** [S&P 500 Pares Losses as Fed Beige Book Signals Optimism: 10 Tech Stocks Bouncing off Lows on Wednesday / 聯準會褐皮書顯示樂觀情緒，標準普爾 500 指數收復跌幅：10 檔科技股週三從低點反彈](https://www.benzinga.com/markets/equities/26/11/63652957/sp-500-pares-losses-beige-book-nasdaq-100-retest-tech-stocks-bounce)（11-26 04:15）
+- 📉 **[Benzinga 🧠]** [Why Is Super Micro Computer Stock Falling on Wednesday? / 為什麼超微電腦股票週三下跌？](https://www.benzinga.com/trading-ideas/movers/26/11/63646060/why-is-super-micro-computer-stock-falling-on-wednesday-3)（11-26 02:31）
 
-### 📊 股市整體 😊 偏多 (23 則)
-- 📈 **[Benzinga 🧠]** [Anteris DurAVR Heart Valve Delivers Sustained Gains In Complex Patients / Anteris DurAVR心臟瓣膜在複雜病患中持續獲得增益](https://www.benzinga.com/trading-ideas/movers/26/11/63547875/anteris-duravr-heart-valve-delivers-sustained-gains-in-complex-patients)（11-24 01:22）
-- 📈 **[Benzinga 🧠]** [Why Is Palantir Stock Surging on Monday? / 為什麼 Palantir 股票在週一飆升？](https://www.benzinga.com/trading-ideas/movers/26/11/63552362/why-is-palantir-stock-surging-on-monday)（11-24 02:23）
-- 📈 **[Benzinga 🧠]** [Rapid Symptom Relief Underscores Promising Data for Kymera Therapeutics Oral Atopic Dermatitis Drug / 快速緩解症狀凸顯 Kymera Therapeutics 口服異位性皮膚炎藥物的有希望數據](https://www.benzinga.com/news/health-care/26/11/63548414/rapid-symptom-relief-underscores-promising-data-for-kymera-therapeutics-oral-atopic-dermatitis-drug)（11-24 01:29）
-- 📈 **[Benzinga 🧠]** [Research Solutions Secures 52% Buyout Premium as CJK Group Expands AI Research Footprint / Research Solutions 獲得 52% 的收購溢價，CJK 集團擴大 AI 研究足跡](https://www.benzinga.com/m-a/26/11/63548229/research-solutions-secures-52-buyout-premium-as-cjk-group-expands-ai-research-footprint)（11-24 01:26）
-- 📈 **[Benzinga 🧠]** [Nvidia Soars 32% on Jensen Huang's Return, Nasdaq 100 Jumps 7%: Stock Market Today / Nvidia因Jensen Huang回歸而飆升32%，納斯達克100指數上漲7%：今日股市](https://www.benzinga.com/markets/equities/26/11/63551516/stock-market-today-nvidia-jensen-huang-return-nasdaq-100-anthropic-crowdstrike)（11-24 02:12）
-- 📈 **[Benzinga 🧠]** [Nvidia’s Stunning U-Turn Sparks a 72% ETF Surge. Meet the Biggest Winners / Nvidia驚人的U型反轉引發72%的ETF激增。認識最大的贏家](https://www.benzinga.com/etfs/specialty-etfs/26/11/63551839/nvidias-stunning-u-turn-sparks-a-72-etf-surge-meet-the-biggest-winners)（11-24 02:16）
-- 📈 **[Benzinga 🧠]** [Nvidia Stock Soars on Jensen Huang Return: Dan Ives Says ‘$300 Stock with Jensen and a $225 Stock Without’ / Nvidia股票因Jensen Huang回歸而飆升：Dan Ives表示“有Jensen的股票價值300美元，沒有Jensen的股票價值225美元”](https://www.benzinga.com/trading-ideas/movers/26/11/63542846/nvidia-stock-soars-on-jensen-huang-return-dan-ives-says-300-stock-with-jensen-and-a-225-stock-without)（11-24 00:25）
-- 📈 **[MarketWatch 🧠]** [The newest addition to the S&P 500 is a maker of viral ice-cream machines / S&P 500 的最新成員是一家製造病毒冰淇淋機的公司](https://www.marketwatch.com/story/the-newest-addition-to-the-s-p-500-is-a-maker-of-viral-ice-cream-machines-5c6e209a?mod=mw_rss_topstories)（11-24 07:18）
-- 📈 **[MarketWatch 🧠]** [Nvidia’s stock is surging again. What to know before chasing the AI rally. / Nvidia的股票再次飆升。在追逐AI反彈之前需要知道什麼。](https://www.marketwatch.com/story/nvidias-stock-is-surging-again-what-to-know-before-chasing-the-ai-rally-226688d7?mod=mw_rss_topstories)（11-24 06:04）
-- 📈 **[MarketWatch 🧠]** [U.S. stocks see best day in more than a year, as return of Jensen Huang revives AI enthusiasm / 美國股市迎來一年多以來最佳表現，Jensen Huang 的回歸重燃 AI 熱情](https://www.marketwatch.com/story/u-s-stocks-see-best-day-in-more-than-a-year-as-return-of-jensen-huang-revives-ai-enthusiasm-c3b9d274?mod=mw_rss_topstories)（11-24 05:51）
-- 📈 **[Benzinga 🧠]** [Peloton Stock Pops on $300 Million Buyback / Peloton 股票因 3 億美元的回購計劃而大幅上漲](https://www.benzinga.com/trading-ideas/movers/26/11/63564631/peloton-stock-pops-on-300-million-buyback)（11-24 05:42）
-- 📈 **[Benzinga 🧠]** [Zoom Posts Q3 Double Beat, Lifts 2026 Outlook / Zoom 公布第三季度雙重超預期，提升 2026 年展望](https://www.benzinga.com/markets/earnings/26/11/63563841/zoom-posts-q3-double-beat-lifts-2026-outlook)（11-24 05:20）
-- 📈 **[Benzinga 🧠]** [QUICK SPARK: Jensen Huang Is Back — Nvidia Stock Is Having Its Best Day Since 2003 / 快速火花：Jensen Huang 回歸 — Nvidia 股票自 2003 年以來表現最佳](https://www.benzinga.com/markets/large-cap/26/11/63557158/nvidia-stock-best-day-since-2003-jensen-huang-returns)（11-24 03:43）
-- 📈 **[Benzinga 🧠]** [Grant Cardone Says 'Fire the Board' as Nvidia Directors Pull a Stunning 6-Day U-Turn and Bring Back Ousted CEO Jensen Huang While Shares Rocket 32% / Grant Cardone表示“解雇董事會”，因為Nvidia董事們驚人地在6天內翻轉，重新聘回被罷免的CEO Jensen Huang，股價飆升32%](https://www.benzinga.com/news/movers-shakers/26/11/63556385/grant-cardone-says-fire-the-board-as-nvidia-directors-pull-a-stunning-6-day-u-turn-and-bring-back-ousted-ceo-jensen-huang-while-shares-rocket-32)（11-24 03:30）
-- 📈 **[Benzinga 🧠]** [Palo Alto Networks' Acquisition Spree Continues During $44 Billion CrowdStrike, Zscaler Cybersecurity Megadeal / Palo Alto Networks在440億美元的CrowdStrike和Zscaler網絡安全巨型交易期間繼續其收購狂潮](https://www.benzinga.com/m-a/26/11/63553801/palo-alto-networks-acquisition-spree-continues-during-44-billion-crowdstrike-zscaler-cybersecurity-megadeal)（11-24 02:47）
-- 📉 **[Seeking Alpha 🧠]** [European markets flat after strong gains in previous session / 歐洲市場在前一交易日強勁上漲後表現平淡](https://seekingalpha.com/news/4676001-european-markets-flat-after-strong-gains-in-previous-session?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)（11-24 17:03）
-- 📉 **[MarketWatch 🧠]** [Consumer stocks, seen as safe bet amid cracks in AI trade, were among the S&P 500’s biggest losers Monday / 消費者股票在AI交易出現裂痕時被視為安全選擇，週一成為標普500指數中最大的輸家之一](https://www.marketwatch.com/story/consumer-stocks-seen-as-safe-bet-amid-cracks-in-ai-trade-are-among-the-s-p-500s-biggest-losers-monday-80cf8f81?mod=mw_rss_topstories)（11-24 05:45）
+### 📊 股市整體 😟 偏空 (13 則)
+- 📈 **[Benzinga 🧠]** [EXCLUSIVE: Market Expert Likes What Greg Abel is Doing at Berkshire – ‘Alphabet Investment is Going to Pay Big Dividends’ / 獨家報導：市場專家喜歡格雷格·阿貝爾在伯克希爾所做的事情——“Alphabet 投資將帶來巨額股息”](https://www.benzinga.com/trading-ideas/long-ideas/26/11/63656651/exclusive-market-expert-likes-what-greg-abel-is-doing-at-berkshire-alphabet-investment-is-going-to-pay-big-dividends)（11-26 05:08）
+- 📈 **[Benzinga 🧠]** [Intel Stock Is on the Verge of a Death Cross. Is Its Comeback Already in Trouble? / 英特爾股票正處於死亡十字的邊緣。復出之路是否已陷入困境？](https://www.benzinga.com/trading-ideas/technicals/26/11/63662170/intel-stock-death-cross)（11-26 22:30）
+- 📈 **[Benzinga 🧠]** [Elon Musk Says ‘Pretty Much Everyone’s Going to Want One, if Not Two’ Tesla Robots Once They Can Wash Dirty Dishes and Take Out Trash Within 18 Months / 馬斯克 (Elon Musk) 表示，一旦特斯拉機器人能夠在 18 個月內洗髒盤子並倒垃圾，“幾乎每個人都會想要一台，甚至兩台”](https://www.benzinga.com/news/26/11/63663113/elon-musk-says-pretty-much-everyones-going-to-want-one-if-not-two-tesla-robots-once-they-can-wash-dirty-dishes-and-take-out-trash-within-18-months)（11-27 03:30）
+- ➖ **[MarketWatch 🧠]** [Is the stock market open on Black Friday? / 黑色星期五股市開市嗎？](https://www.marketwatch.com/story/is-the-stock-market-open-on-black-friday-0a735c45?mod=mw_rss_topstories)（11-27 13:01）
+- 📉 **[Benzinga 🧠]** [Walmart Is Winning Thanksgiving. Is Target Losing the Holiday Shopping Battle? / 沃爾瑪贏得感恩節。 Target 在假期購物大戰中失敗了嗎？](https://www.benzinga.com/news/retail-sales/26/11/63662288/walmart-thanksgiving-target-shopping)（11-26 23:00）
+- 📉 **[MarketWatch 🧠]** [I’m terrified of a market crash. Should I put $400,000 of my $1 million retirement savings into an annuity? / 我害怕市場崩潰。我應該將 100 萬美元退休儲蓄中的 40 萬美元存入年金嗎？](https://www.marketwatch.com/story/were-in-our-50s-and-terrified-of-a-market-crash-should-we-put-400-000-of-our-1-million-retirement-savings-into-an-annuity-1943f240?mod=mw_rss_topstories)（11-27 05:45）
+- 📉 **[CNBC Markets 🧠]** [Fed’s preferred inflation gauge accelerated to 3.8% in October, raising the 2027 stakes for the central bank / 聯準會首選通膨指標10月加速至3.8%，提高了央行2027年的賭注](https://www.cnbc.com/2026/11/25/pce-inflation-report-october-2026.html)（11-25 22:18）
 - 📉 **[CNBC Markets 🧠]** [Wholesale prices rose 0.3% in October, putting annual rate at 6.5%, the highest in nearly four years / 10月批發價格上漲0.3%，年率上漲6.5%，近四年最高](https://www.cnbc.com/2026/11/13/ppi-inflation-report-october-2026.html)（11-13 23:44）
-- 📉 **[Benzinga 🧠]** [Semtech Stock Gives Back Some Gains After Q3 Earnings Print / Semtech 股票在第三季度財報公布後回吐部分漲幅](https://www.benzinga.com/markets/earnings/26/11/63564719/semtech-stock-gives-back-some-gains-after-q3-earnings-print)（11-24 05:45）
-- 📉 **[Benzinga 🧠]** [Jim Cramer, Anthony Pompliano Say Nvidia Board Has to Resign: ‘Disloyalty Has to Have Repercussions’ / Jim Cramer和Anthony Pompliano表示Nvidia董事會必須辭職：“不忠必須有後果”](https://www.benzinga.com/trading-ideas/movers/26/11/63556007/jim-cramer-anthony-pompliano-say-nvidia-board-has-to-resign-disloyalty-has-to-have-repercussions)（11-24 03:23）
-- 📉 **[Benzinga 🧠]** [QUICK SPARK: Chip Stocks Eye Best Day on Record Against the Broader Market / 快速火花：晶片股在大盤中迎來有史以來最佳表現](https://www.benzinga.com/etfs/sector-etfs/26/11/63552106/chip-stocks-best-day-on-record-vs-sp-500-soxx-nvidia-huang)（11-24 02:20）
-- 📉 **[Benzinga 🧠]** [Strategy Buys 457 Bitcoin as Spending Falls 64% Despite Cheaper Prices / 策略性購買 457 顆比特幣，儘管價格較低，支出仍下降 64%](https://www.benzinga.com/crypto/cryptocurrency/26/11/63540573/strategy-buys-457-bitcoin-as-spending-falls-64-despite-cheaper-prices)（11-24 00:01）
-- 📉 **[Seeking Alpha 🧠]** [Stock futures slide after Nvidia-led Wall Street rally / 英偉達引領華爾街反彈後，股指期貨下跌](https://seekingalpha.com/news/4676026-sp500-nasdaq-dow-jones-outlook-stock-market?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)（11-24 17:23）
+- 📉 **[Benzinga 🧠]** [Google’s Amazon Blind Spot: Gemini Recommends It More Than Any Retailer, But Never Links to It / 谷歌的亞馬遜盲點：雙子座比任何零售商都更推薦它，但從未連結到它](https://www.benzinga.com/trading-ideas/long-ideas/26/11/63663089/amazon-gemini-ai-search-blind-spot)（11-27 03:20）
+- 📉 **[Benzinga 🧠]** [S&P 500 Pares Losses as Fed Beige Book Signals Optimism: 10 Tech Stocks Bouncing off Lows on Wednesday / 聯準會褐皮書顯示樂觀情緒，標準普爾 500 指數收復跌幅：10 檔科技股週三從低點反彈](https://www.benzinga.com/markets/equities/26/11/63652957/sp-500-pares-losses-beige-book-nasdaq-100-retest-tech-stocks-bounce)（11-26 04:15）
+- 📉 **[Benzinga 🧠]** [Why Is Super Micro Computer Stock Falling on Wednesday? / 為什麼超微電腦股票週三下跌？](https://www.benzinga.com/trading-ideas/movers/26/11/63646060/why-is-super-micro-computer-stock-falling-on-wednesday-3)（11-26 02:31）
+- 📉 **[Benzinga 🧠]** [Palo Alto Networks Stock Slides After the Close: What's Happening? / 帕洛阿爾托網絡股價在收盤後下滑：發生了什麼事？](https://www.benzinga.com/trading-ideas/movers/26/11/63657926/palo-alto-networks-stock-slides-after-the-close-whats-happening)（11-26 05:55）
+- 📉 **[Benzinga 🧠]** [Blue Gold Stock Plunges 19% After Hours: What's Happening? / 藍金股票盤後暴跌 19%：發生了什麼事？](https://www.benzinga.com/markets/equities/26/11/63659973/blue-gold-stock-plunges-19-after-hours-whats-happening)（11-26 14:12）
 
-### 🏦 財報 / 企業 😊 偏多 (9 則)
-- 📈 **[Benzinga 🧠]** [Anteris DurAVR Heart Valve Delivers Sustained Gains In Complex Patients / Anteris DurAVR心臟瓣膜在複雜病患中持續獲得增益](https://www.benzinga.com/trading-ideas/movers/26/11/63547875/anteris-duravr-heart-valve-delivers-sustained-gains-in-complex-patients)（11-24 01:22）
-- 📈 **[Benzinga 🧠]** [Zoom Posts Q3 Double Beat, Lifts 2026 Outlook / Zoom 公布第三季度雙重超預期，提升 2026 年展望](https://www.benzinga.com/markets/earnings/26/11/63563841/zoom-posts-q3-double-beat-lifts-2026-outlook)（11-24 05:20）
-- 📈 **[Benzinga 🧠]** [Palo Alto Networks' Acquisition Spree Continues During $44 Billion CrowdStrike, Zscaler Cybersecurity Megadeal / Palo Alto Networks在440億美元的CrowdStrike和Zscaler網絡安全巨型交易期間繼續其收購狂潮](https://www.benzinga.com/m-a/26/11/63553801/palo-alto-networks-acquisition-spree-continues-during-44-billion-crowdstrike-zscaler-cybersecurity-megadeal)（11-24 02:47）
-- 📈 **[Seeking Alpha 🧠]** [BingEx GAAP EPS of -$0.01, revenue of $138.6M / BingEx GAAP 每股盈餘 - 0.01 美元，營收 1.386 億美元](https://seekingalpha.com/news/4676028-bingex-gaap-eps-of--001-revenue-of-1386m?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)（11-24 17:10）
-- ➖ **[Seeking Alpha 🧠]** [Accsys Technologies PLC Non-GAAP EPS of -€0.01, revenue of €74.6M / Accsys Technologies PLC 非 GAAP 每股盈餘 - 0.01 歐元，營收 7,460 萬歐元](https://seekingalpha.com/news/4676024-accsys-technologies-plc-non-gaap-eps-of-001-revenue-of-746m?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)（11-24 16:53）
-- ➖ **[Seeking Alpha 🧠]** [LondonMetric Property Plc Non-GAAP EPS of 6.90p, revenue of £240.6M / LondonMetric Property Plc 非 GAAP 每股盈餘為 6.90 便士，營收為 2.406 億英鎊](https://seekingalpha.com/news/4676006-londonmetric-property-plc-non-gaap-eps-of-690p-revenue-of-2406m?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)（11-24 16:25）
-- ➖ **[Benzinga 🧠]** [Hewlett Packard Enterprise Q4 Results Are In — Here's What to Know / Hewlett Packard Enterprise第四季度業績已公布——這裡是你需要知道的](https://www.benzinga.com/markets/earnings/26/11/63564030/hewlett-packard-enterprise-q4-results-are-in-heres-what-to-know)（11-24 05:25）
-- ➖ **[Benzinga 🧠]** [Traders Are Pricing a 13% Swing In Dell Ahead of Earnings / 交易者在財報公布前為 Dell 定價 13% 的波動](https://www.benzinga.com/markets/options/26/11/63560554/traders-are-pricing-a-13-swing-in-dell-ahead-of-earnings)（11-24 04:32）
-- 📉 **[Benzinga 🧠]** [Semtech Stock Gives Back Some Gains After Q3 Earnings Print / Semtech 股票在第三季度財報公布後回吐部分漲幅](https://www.benzinga.com/markets/earnings/26/11/63564719/semtech-stock-gives-back-some-gains-after-q3-earnings-print)（11-24 05:45）
-
-### 📈 利率 / Fed 😟 偏空 (8 則)
+### 📈 利率 / Fed 😟 偏空 (12 則)
+- 📈 **[CNBC Markets 🧠]** [Consumer confidence shoots up after Democrats' midterm victories — though inflation worries persist / 民主黨中期選舉勝利後，消費者信心大增——儘管通膨擔憂依然存在](https://www.cnbc.com/2026/11/24/consumer-confidence-november-election-midterm.html)（11-25 02:34）
+- ➖ **[CNBC Markets 🧠]** [Liesman: Why Greenspan could bet on productivity — and Warsh needs to hike / 里斯曼：為什麼葛林斯潘可以押注在生產力中——而沃許需要升息](https://www.cnbc.com/2026/11/25/kevin-warsh-greenspan-fed-rates-ai-inflation.html)（11-26 05:56）
 - ➖ **[CNBC Markets 🧠]** [Peterson: Here’s what Bessent’s about-face on Jensen Huang reveals about Trump and China / Peterson：Bessent 對 Jensen Huang 的態度轉變揭示了特朗普與中國的關係](https://www.cnbc.com/2026/11/23/nvidia-jensen-huang-trump-bessent-china.html)（11-24 05:00）
 - ➖ **[CNBC Markets 🧠]** [Peterson: The Fed's chairman sees an AI revolution coming. Now he has to figure out what it means / 彼得森：美聯儲主席預見AI革命即將來臨，現在他必須弄清楚這意味著什麼](https://www.cnbc.com/2026/11/16/kevin-warsh-fed-ai-jobs-productivity-interest-rateshtml.html)（11-21 05:07）
-- ➖ **[CNBC Markets 🧠]** [A key report for where inflation stood in October comes out Tuesday. Here's what to expect / 有關 10 月通膨情況的重要報告將於週二發布。這是值得期待的](https://www.cnbc.com/2026/11/09/october-cpi-report-2026-inflation.html)（11-10 05:03）
+- ➖ **[Benzinga 🧠]** [Inflation May Have Peaked in October: Economists Split on How Many Fed Hikes Are Effectively Needed / 通膨可能已於十月見頂：經濟學家對於聯準會實際需要升息的次數有分歧](https://www.benzinga.com/markets/economic-data/26/11/63662948/inflation-may-have-peaked-economists-split-fed-hikes)（11-27 02:20）
+- 📉 **[CNBC Markets 🧠]** [Fed’s preferred inflation gauge accelerated to 3.8% in October, raising the 2027 stakes for the central bank / 聯準會首選通膨指標10月加速至3.8%，提高了央行2027年的賭注](https://www.cnbc.com/2026/11/25/pce-inflation-report-october-2026.html)（11-25 22:18）
+- 📉 **[CNBC Markets 🧠]** [Even the price of toys is on the rise. How Americans are scaling back holiday plans / 就連玩具的價格也在漲。美國人如何縮減假期計劃](https://www.cnbc.com/2026/11/25/holiday-inflation-thanksgiving-travel-food-gifts.html)（11-26 00:17）
 - 📉 **[CNBC Markets 🧠]** [Japan core inflation soars to highest this year as energy subsidy expiry pushes up consumer prices / 日本核心通脹飆升至今年最高，能源補貼到期推高消費者價格](https://www.cnbc.com/2026/11/20/japan-inflation-cpi-october.html)（11-20 09:49）
 - 📉 **[CNBC Markets 🧠]** [Record diesel prices drive UK inflation to 1-year high of 3.6% / 創紀錄的柴油價格將英國通脹推升至1年高點3.6%](https://www.cnbc.com/2026/11/18/uk-inflation-cpi-fuel-prices.html)（11-18 15:57）
 - 📉 **[CNBC Markets 🧠]** [St. Louis Fed's Musalem says four more rate hikes may be needed in coming months / 聖路易聯邦儲備銀行穆薩勒姆表示未來幾個月可能還需要升息四次](https://www.cnbc.com/2026/11/17/alberto-musalem-fed-interest-rates.html)（11-17 21:40）
 - 📉 **[CNBC Markets 🧠]** [AI risks are the biggest threat to the financial system, Fed survey finds / 聯準會調查發現人工智慧風險是金融體系的最大威脅](https://www.cnbc.com/2026/11/13/ai-risks-financial-system-federal-reserve.html)（11-14 05:18）
-- 📉 **[CNBC Markets 🧠]** [Consumer prices rose 0.4% in October, more than expected, complicating Fed's inflation fight / 10月份消費者物價上漲0.4%，超出預期，讓美聯儲的抗通脹戰鬥更加複雜](https://www.cnbc.com/2026/11/10/cpi-inflation-report-october-2026.html)（11-11 07:53）
+- 📉 **[Benzinga 🧠]** [S&P 500 Pares Losses as Fed Beige Book Signals Optimism: 10 Tech Stocks Bouncing off Lows on Wednesday / 聯準會褐皮書顯示樂觀情緒，標準普爾 500 指數收復跌幅：10 檔科技股週三從低點反彈](https://www.benzinga.com/markets/equities/26/11/63652957/sp-500-pares-losses-beige-book-nasdaq-100-retest-tech-stocks-bounce)（11-26 04:15）
 
-### 🌍 地緣政治 😟 偏空 (5 則)
-- ➖ **[CNBC Markets 🧠]** [Peterson: Here’s what Bessent’s about-face on Jensen Huang reveals about Trump and China / Peterson：Bessent 對 Jensen Huang 的態度轉變揭示了特朗普與中國的關係](https://www.cnbc.com/2026/11/23/nvidia-jensen-huang-trump-bessent-china.html)（11-24 05:00）
-- ➖ **[CNBC Markets 🧠]** [China's goods surplus tops $1 trillion for a second year amid calls for Beijing to rebalance trade / 呼籲北京重新平衡貿易，中國商品順差連續第二年突破1兆美元](https://www.cnbc.com/2026/11/10/china-trade-october-exports-imports-surplus-.html)（11-10 18:24）
-- 📉 **[CNBC Markets 🧠]** [Japan's economy unexpectedly contracts in third-quarter as elevated energy costs bite / 由於能源成本上升，日本經濟第三季意外收縮](https://www.cnbc.com/2026/11/16/japan-q3-gdp-energy-oil-prices.html)（11-16 10:56）
-- 📉 **[CNBC Markets 🧠]** [Bessent blames Lutnick’s Commerce as he slams Nvidia chip ‘leakage’ to China / 貝森特抨擊英偉達晶片「洩漏」到中國，指責盧特尼克的商務部](https://www.cnbc.com/2026/11/13/us-inflation-outlook-federal-reserve-rate-hike.html)（11-14 01:06）
-- 📉 **[Benzinga 🧠]** [Trump Dismisses Jensen Huang Spy Claim: Any 'Beautiful Woman That Comes From China' Gets Called a Spy / 特朗普駁斥 Jensen Huang 的間諜指控：任何「來自中國的美麗女性」都會被稱為間諜](https://www.benzinga.com/news/politics/26/11/63553652/trump-dismisses-jensen-huang-spy-claim-any-beautiful-woman-that-comes-from-china-gets-called-a-spy)（11-24 02:45）
-
-### ⚡ 能源 / 大宗 😟 偏空 (2 則)
+### ⚡ 能源 / 大宗 😟 偏空 (7 則)
+- ➖ **[Benzinga 🧠]** [Inflation May Have Peaked in October: Economists Split on How Many Fed Hikes Are Effectively Needed / 通膨可能已於十月見頂：經濟學家對於聯準會實際需要升息的次數有分歧](https://www.benzinga.com/markets/economic-data/26/11/63662948/inflation-may-have-peaked-economists-split-fed-hikes)（11-27 02:20）
+- 📉 **[Seeking Alpha 🧠]** [Trump admin urged Venezuela, Iraq to quit OPEC, blocked Venezuela’s membership dues: Reuters / 川普政府敦促委內瑞拉、伊拉克退出歐佩克，並阻止委內瑞拉繳交會費：路透社](https://seekingalpha.com/news/4676971-trump-admin-urged-venezuela-iraq-to-quit-opec-blocked-venezuelas-membership-dues-reuters?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)（11-27 17:10）
+- 📉 **[CNBC Markets 🧠]** [Even the price of toys is on the rise. How Americans are scaling back holiday plans / 就連玩具的價格也在漲。美國人如何縮減假期計劃](https://www.cnbc.com/2026/11/25/holiday-inflation-thanksgiving-travel-food-gifts.html)（11-26 00:17）
 - 📉 **[CNBC Markets 🧠]** [Japan core inflation soars to highest this year as energy subsidy expiry pushes up consumer prices / 日本核心通脹飆升至今年最高，能源補貼到期推高消費者價格](https://www.cnbc.com/2026/11/20/japan-inflation-cpi-october.html)（11-20 09:49）
 - 📉 **[CNBC Markets 🧠]** [Japan's economy unexpectedly contracts in third-quarter as elevated energy costs bite / 由於能源成本上升，日本經濟第三季意外收縮](https://www.cnbc.com/2026/11/16/japan-q3-gdp-energy-oil-prices.html)（11-16 10:56）
+- 📉 **[Seeking Alpha 🧠]** [Carl Icahn's wealth takes a hit as debt pressures mount, CVR Energy slumps / 債務壓力加大，卡爾伊坎的財富受到打擊，CVR Energy 股價暴跌](https://seekingalpha.com/news/4676943-carl-icahn-wealth-icahn-enterprises-debt-cvr-energy?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)（11-27 16:08）
+- 📉 **[Benzinga 🧠]** [Blue Gold Stock Plunges 19% After Hours: What's Happening? / 藍金股票盤後暴跌 19%：發生了什麼事？](https://www.benzinga.com/markets/equities/26/11/63659973/blue-gold-stock-plunges-19-after-hours-whats-happening)（11-26 14:12）
 
-### ₿ 加密貨幣 😟 偏空 (1 則)
-- 📉 **[Benzinga 🧠]** [Strategy Buys 457 Bitcoin as Spending Falls 64% Despite Cheaper Prices / 策略性購買 457 顆比特幣，儘管價格較低，支出仍下降 64%](https://www.benzinga.com/crypto/cryptocurrency/26/11/63540573/strategy-buys-457-bitcoin-as-spending-falls-64-despite-cheaper-prices)（11-24 00:01）
+### 🌍 地緣政治 😟 偏空 (6 則)
+- 📈 **[Investing.com 🧠]** [EM equity funds pull in $36.7B, led by China and Taiwan ETFs / 新興市場股票基金吸收 $36.7B，以中國和台灣 ETF 為首](https://www.investing.com/news/stock-market-news/em-equity-funds-pull-in-367b-led-by-china-and-taiwan-etfs-93CH-5053187)（11-27 17:41）
+- 📈 **[CNBC Markets 🧠]** [China’s factories are growing profits again, but the AI boom is picking the winners / 中國工廠利潤再次成長，但人工智慧熱潮正在挑選贏家](https://www.cnbc.com/2026/11/27/china-industrial-profits-october.html)（11-27 14:09）
+- ➖ **[CNBC Markets 🧠]** [Peterson: Here’s what Bessent’s about-face on Jensen Huang reveals about Trump and China / Peterson：Bessent 對 Jensen Huang 的態度轉變揭示了特朗普與中國的關係](https://www.cnbc.com/2026/11/23/nvidia-jensen-huang-trump-bessent-china.html)（11-24 05:00）
+- 📉 **[CNBC Markets 🧠]** [U.S. tariff-hike threats pile pressure on partners to sign trade deals / 美國加徵關稅威脅給合作夥伴帶來簽署貿易協定的壓力](https://www.cnbc.com/2026/11/26/us-tariffs-hike-trade-agreement.html)（11-26 20:46）
+- 📉 **[CNBC Markets 🧠]** [Even the price of toys is on the rise. How Americans are scaling back holiday plans / 就連玩具的價格也在漲。美國人如何縮減假期計劃](https://www.cnbc.com/2026/11/25/holiday-inflation-thanksgiving-travel-food-gifts.html)（11-26 00:17）
+- 📉 **[CNBC Markets 🧠]** [Japan's economy unexpectedly contracts in third-quarter as elevated energy costs bite / 由於能源成本上升，日本經濟第三季意外收縮](https://www.cnbc.com/2026/11/16/japan-q3-gdp-energy-oil-prices.html)（11-16 10:56）
 
-### 🏠 房地產 😐 中性 (1 則)
-- ➖ **[Seeking Alpha 🧠]** [LondonMetric Property Plc Non-GAAP EPS of 6.90p, revenue of £240.6M / LondonMetric Property Plc 非 GAAP 每股盈餘為 6.90 便士，營收為 2.406 億英鎊](https://seekingalpha.com/news/4676006-londonmetric-property-plc-non-gaap-eps-of-690p-revenue-of-2406m?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)（11-24 16:25）
+### 🏦 財報 / 企業 😊 偏多 (5 則)
+- 📈 **[Investing.com 🧠]** [Dottikon ES shares rise 9% on strong first-half results / Dottikon ES 上半年業績強勁，股價上漲 9%](https://www.investing.com/news/stock-market-news/dottikon-es-shares-rise-9-on-strong-firsthalf-results-93CH-5053176)（11-27 17:17）
+- 📈 **[Benzinga 🧠]** [EXCLUSIVE: Market Expert Likes What Greg Abel is Doing at Berkshire – ‘Alphabet Investment is Going to Pay Big Dividends’ / 獨家報導：市場專家喜歡格雷格·阿貝爾在伯克希爾所做的事情——“Alphabet 投資將帶來巨額股息”](https://www.benzinga.com/trading-ideas/long-ideas/26/11/63656651/exclusive-market-expert-likes-what-greg-abel-is-doing-at-berkshire-alphabet-investment-is-going-to-pay-big-dividends)（11-26 05:08）
+- 📈 **[Benzinga 🧠]** [Intel Stock Is on the Verge of a Death Cross. Is Its Comeback Already in Trouble? / 英特爾股票正處於死亡十字的邊緣。復出之路是否已陷入困境？](https://www.benzinga.com/trading-ideas/technicals/26/11/63662170/intel-stock-death-cross)（11-26 22:30）
+- 📈 **[CNBC Markets 🧠]** [China’s factories are growing profits again, but the AI boom is picking the winners / 中國工廠利潤再次成長，但人工智慧熱潮正在挑選贏家](https://www.cnbc.com/2026/11/27/china-industrial-profits-october.html)（11-27 14:09）
+- 📉 **[Benzinga 🧠]** [Blue Gold Stock Plunges 19% After Hours: What's Happening? / 藍金股票盤後暴跌 19%：發生了什麼事？](https://www.benzinga.com/markets/equities/26/11/63659973/blue-gold-stock-plunges-19-after-hours-whats-happening)（11-26 14:12）
+
+### ₿ 加密貨幣 😊 偏多 (1 則)
+- 📈 **[Benzinga 🧠]** [Bitcoin Needs to Return to 'Original Narrative' to Hit $100,000, Bloomberg Analyst Says / 彭博社分析師表示，比特幣需要回到「最初的敘述」才能達到 10 萬美元](https://www.benzinga.com/crypto/cryptocurrency/26/11/63655723/bitcoin-needs-to-return-to-original-narrative-to-hit-100000-bloomberg-analyst-says)（11-26 04:59）
+
+### 🏠 房地產 😊 偏多 (1 則)
+- 📈 **[CNBC Markets 🧠]** [China’s factories are growing profits again, but the AI boom is picking the winners / 中國工廠利潤再次成長，但人工智慧熱潮正在挑選贏家](https://www.cnbc.com/2026/11/27/china-industrial-profits-october.html)（11-27 14:09）
 
 ---
 
 ## 📋 所有標題（依來源）
 
 ### MarketWatch (10 則)
-- 📈 [The biggest biotech deal in nearly three years carries a hefty $41 billion price tag / 近三年來最大的生技交易標價高達 410 億美元](https://www.marketwatch.com/story/the-biggest-biotech-deal-in-nearly-three-years-carries-a-hefty-41-billion-price-tag-dd7fa228?mod=mw_rss_topstories)（11-24 17:14）
-- 📈 [The newest addition to the S&P 500 is a maker of viral ice-cream machines / S&P 500 的最新成員是一家製造病毒冰淇淋機的公司](https://www.marketwatch.com/story/the-newest-addition-to-the-s-p-500-is-a-maker-of-viral-ice-cream-machines-5c6e209a?mod=mw_rss_topstories)（11-24 07:18）
-- 📈 [Nvidia’s stock is surging again. What to know before chasing the AI rally. / Nvidia的股票再次飆升。在追逐AI反彈之前需要知道什麼。](https://www.marketwatch.com/story/nvidias-stock-is-surging-again-what-to-know-before-chasing-the-ai-rally-226688d7?mod=mw_rss_topstories)（11-24 06:04）
-- 📈 [U.S. stocks see best day in more than a year, as return of Jensen Huang revives AI enthusiasm / 美國股市迎來一年多以來最佳表現，Jensen Huang 的回歸重燃 AI 熱情](https://www.marketwatch.com/story/u-s-stocks-see-best-day-in-more-than-a-year-as-return-of-jensen-huang-revives-ai-enthusiasm-c3b9d274?mod=mw_rss_topstories)（11-24 05:51）
-- 📈 [These stocks are the biggest gainers after Jensen Huang’s return to Nvidia / 這些股票在 Jensen Huang 回歸 Nvidia 後成為最大贏家](https://www.marketwatch.com/story/these-stocks-are-the-biggest-gainers-after-jensen-huangs-return-to-nvidia-bb886140?mod=mw_rss_topstories)（11-24 05:36）
-- 📈 [Amazon may have just found a ‘cheap’ way to get a lot more out of its chips / 亞馬遜可能剛找到一種“便宜”的方法，讓其晶片發揮更多效能](https://www.marketwatch.com/story/amazon-may-have-just-found-a-cheap-way-to-get-a-lot-more-out-of-its-chips-bd822bd5?mod=mw_rss_topstories)（11-24 05:33）
-- 📈 [Oracle and CoreWeave stocks stage big gains as investors bet the AI cash will keep flowing / Oracle和CoreWeave股票大幅上漲，因為投資者押注AI資金將持續流入](https://www.marketwatch.com/story/oracle-and-coreweave-stocks-stage-big-gains-as-investors-bet-the-ai-cash-will-keep-flowing-eeb1aa85?mod=mw_rss_topstories)（11-24 05:24）
-- ➖ [I’ve been married for 58 years. It’s ‘our’ money, not ‘his’ and ‘hers.’ Why do so many couples keep their finances separate? / 我已婚58年。這是“我們”的錢，而不是“他的”和“她的”。為什麼這麼多夫妻會將財務分開？](https://www.marketwatch.com/story/ive-been-married-for-58-years-its-our-money-not-his-and-hers-why-dont-others-feel-the-same-c5745889?mod=mw_rss_topstories)（11-24 09:01）
-- 📉 [HPE just posted its strongest growth ever — but its stock is sinking / HPE剛發布其有史以來最強勁的增長——但其股票正在下跌](https://www.marketwatch.com/story/hpe-just-posted-its-strongest-growth-ever-and-its-stock-is-tacking-on-more-big-gains-4421cebb?mod=mw_rss_topstories)（11-24 09:01）
-- 📉 [Consumer stocks, seen as safe bet amid cracks in AI trade, were among the S&P 500’s biggest losers Monday / 消費者股票在AI交易出現裂痕時被視為安全選擇，週一成為標普500指數中最大的輸家之一](https://www.marketwatch.com/story/consumer-stocks-seen-as-safe-bet-amid-cracks-in-ai-trade-are-among-the-s-p-500s-biggest-losers-monday-80cf8f81?mod=mw_rss_topstories)（11-24 05:45）
+- ➖ [Is the stock market open on Black Friday? / 黑色星期五股市開市嗎？](https://www.marketwatch.com/story/is-the-stock-market-open-on-black-friday-0a735c45?mod=mw_rss_topstories)（11-27 13:01）
+- ➖ [I hate that Jensen Huang is back at Nvidia, but I love what it’s done for my 401(k). Am I a hypocrite? / 我討厭 Jensen Huang 回到 Nvidia，但我喜歡它為我的 401(k) 所做的一切。我是偽君子嗎？](https://www.marketwatch.com/story/i-hate-that-jensen-huang-is-back-at-nvidia-but-i-love-what-its-done-for-my-401-k-am-i-a-hypocrite-f63c0303?mod=mw_rss_topstories)（11-27 09:15）
+- ➖ [I’ve been married for 58 years. It’s ‘our’ money, not ‘his’ and ‘hers.’ Why do so many couples keep their finances separate? / 我已婚58年。這是“我們”的錢，而不是“他的”和“她的”。為什麼這麼多夫妻會將財務分開？](https://www.marketwatch.com/story/ive-been-married-for-58-years-its-our-money-not-his-and-hers-why-dont-others-feel-the-same-c5745889?mod=mw_rss_topstories)（11-27 09:00）
+- ➖ [I’m in my 70s and buying a new BMW X1. Should I put my only son on the title? / 我已經 70 多歲了，買了一輛新的 BMW X1。我應該把我唯一的兒子放在頭銜上嗎？](https://www.marketwatch.com/story/im-in-my-70s-and-buying-a-new-bmw-x1-should-i-put-my-only-son-on-the-title-25731040?mod=mw_rss_topstories)（11-27 00:00）
+- ➖ [My husband secretly sends his ex-wife $1,500 a month after she lost her job. We have $2.4 million saved. Has he lied by omission? / 我的丈夫在前妻失業後每月偷偷地寄給她 1,500 美元。我們節省了 240 萬美元。他是否因疏忽而撒了謊？](https://www.marketwatch.com/story/my-husband-secretly-sends-his-ex-wife-1-500-a-month-after-she-lost-her-job-we-have-2-4-million-saved-has-he-lied-by-omission-ede1972a?mod=mw_rss_topstories)（11-26 23:13）
+- ➖ [This retired professor has reinvented himself — as a Taylor Swift scholar / 這位退休教授重塑了自己——成為泰勒·斯威夫特學者](https://www.marketwatch.com/story/this-retired-professor-has-reinvented-himself-as-a-taylor-swift-scholar-88456c8d?mod=mw_rss_topstories)（11-26 22:35）
+- 📉 [We are living in perilous times if Nvidia CEO Jensen Huang dictates your 401(k) balance / 如果 Nvidia 執行長黃仁勳決定你的 401(k) 餘額，我們就生活在危險的時代](https://www.marketwatch.com/story/we-are-living-in-perilous-times-if-nvidias-jensen-huang-dictates-your-401-k-balance-e0942d1e?mod=mw_rss_topstories)（11-27 08:31）
+- 📉 [‘I’ve been a stay-at-home mom’: I’m 50 and have a chronic illness. My husband lost his job. Should he raid his 401(k)? / 「我一直是全職媽媽」：我今年 50 歲，患有慢性病。我先生失業了。他應該搜查他的 401(k) 嗎？](https://www.marketwatch.com/story/ive-been-a-stay-at-home-mom-im-50-and-have-a-chronic-illness-my-husband-lost-his-job-should-he-raid-his-401-k-63e59123?mod=mw_rss_topstories)（11-27 06:00）
+- 📉 [I’m terrified of a market crash. Should I put $400,000 of my $1 million retirement savings into an annuity? / 我害怕市場崩潰。我應該將 100 萬美元退休儲蓄中的 40 萬美元存入年金嗎？](https://www.marketwatch.com/story/were-in-our-50s-and-terrified-of-a-market-crash-should-we-put-400-000-of-our-1-million-retirement-savings-into-an-annuity-1943f240?mod=mw_rss_topstories)（11-27 05:45）
+- 📉 [A 66-year-old nurse is facing down retirement with just $500 saved. Who’s to blame? / 一名 66 歲的護士僅存了 500 美元，即將退休。誰該受責備？](https://www.marketwatch.com/story/a-66-year-old-nurse-faces-retirement-with-just-500-saved-whos-to-blame-4249a0fd?mod=mw_rss_topstories)（11-27 03:00）
 
 ### CNBC Markets (20 則)
+- 📈 [China’s factories are growing profits again, but the AI boom is picking the winners / 中國工廠利潤再次成長，但人工智慧熱潮正在挑選贏家](https://www.cnbc.com/2026/11/27/china-industrial-profits-october.html)（11-27 14:09）
+- 📈 [‘Ready for any storm’: UAE minister optimistic on economy as IMF lifts forecast / 「做好應對任何風暴的準備」：隨著國際貨幣基金組織上調預測，阿聯酋部長對經濟持樂觀態度](https://www.cnbc.com/2026/11/25/uae-iran-war-economy-oil.html)（11-27 16:47）
+- 📈 [Consumer confidence shoots up after Democrats' midterm victories — though inflation worries persist / 民主黨中期選舉勝利後，消費者信心大增——儘管通膨擔憂依然存在](https://www.cnbc.com/2026/11/24/consumer-confidence-november-election-midterm.html)（11-25 02:34）
 - 📈 [Japan exports in October surge 20.5%, beating estimates on robust chip shipments / 日本 10 月出口激增 20.5%，晶片出貨量強勁，超乎預期](https://www.cnbc.com/2026/11/18/japan-exports-october-imports-chips.html)（11-18 08:35）
-- 📈 [UK economy expands 0.7% in third quarter as AI provides 'extra engine of growth' / 英國經濟在第三季度增長0.7%，因為AI提供了「額外的增長引擎」](https://www.cnbc.com/2026/11/12/uk-gdp-third-quarter-2026.html)（11-12 16:02）
-- 📈 [3 unexpected reasons the October jobs report was so strong / 10 月就業報告如此強勁的 3 個意想不到的原因](https://www.cnbc.com/2026/11/09/october-jobs-report-hiring-by-sector.html)（11-10 06:23）
+- ➖ [Spain’s Pablo Hernández de Cos set to lead European Central Bank / 西班牙央行總裁巴勃羅·埃爾南德斯·德科斯將出任歐洲央行總裁](https://www.cnbc.com/2026/11/26/pablo-hernandez-de-cos-ecb-president.html)（11-27 14:50）
+- ➖ [Liesman: Why Greenspan could bet on productivity — and Warsh needs to hike / 里斯曼：為什麼葛林斯潘可以押注在生產力中——而沃許需要升息](https://www.cnbc.com/2026/11/25/kevin-warsh-greenspan-fed-rates-ai-inflation.html)（11-26 05:56）
 - ➖ [Peterson: Here’s what Bessent’s about-face on Jensen Huang reveals about Trump and China / Peterson：Bessent 對 Jensen Huang 的態度轉變揭示了特朗普與中國的關係](https://www.cnbc.com/2026/11/23/nvidia-jensen-huang-trump-bessent-china.html)（11-24 05:00）
 - ➖ [Peterson: The Fed's chairman sees an AI revolution coming. Now he has to figure out what it means / 彼得森：美聯儲主席預見AI革命即將來臨，現在他必須弄清楚這意味著什麼](https://www.cnbc.com/2026/11/16/kevin-warsh-fed-ai-jobs-productivity-interest-rateshtml.html)（11-21 05:07）
-- ➖ [China's goods surplus tops $1 trillion for a second year amid calls for Beijing to rebalance trade / 呼籲北京重新平衡貿易，中國商品順差連續第二年突破1兆美元](https://www.cnbc.com/2026/11/10/china-trade-october-exports-imports-surplus-.html)（11-10 18:24）
-- ➖ [A key report for where inflation stood in October comes out Tuesday. Here's what to expect / 有關 10 月通膨情況的重要報告將於週二發布。這是值得期待的](https://www.cnbc.com/2026/11/09/october-cpi-report-2026-inflation.html)（11-10 05:03）
-- 📉 [Why France is at risk of recession — and what could keep it out of one / 為什麼法國面臨經濟衰退的風險——以及什麼可以避免法國陷入經濟衰退](https://www.cnbc.com/2026/11/24/france-recession-risk-pmi.html)（11-24 14:55）
+- 📉 [U.S. tariff-hike threats pile pressure on partners to sign trade deals / 美國加徵關稅威脅給合作夥伴帶來簽署貿易協定的壓力](https://www.cnbc.com/2026/11/26/us-tariffs-hike-trade-agreement.html)（11-26 20:46）
+- 📉 [Fed’s preferred inflation gauge accelerated to 3.8% in October, raising the 2027 stakes for the central bank / 聯準會首選通膨指標10月加速至3.8%，提高了央行2027年的賭注](https://www.cnbc.com/2026/11/25/pce-inflation-report-october-2026.html)（11-25 22:18）
+- 📉 [Even the price of toys is on the rise. How Americans are scaling back holiday plans / 就連玩具的價格也在漲。美國人如何縮減假期計劃](https://www.cnbc.com/2026/11/25/holiday-inflation-thanksgiving-travel-food-gifts.html)（11-26 00:17）
+- 📉 [Why France is at risk of recession — and what could keep it out of one / 為什麼法國面臨經濟衰退的風險——以及什麼可以避免法國陷入經濟衰退](https://www.cnbc.com/2026/11/24/france-recession-risk-pmi.html)（11-24 19:15）
 - 📉 [Tech outages are fueling a new doomsday economy / 科技中斷正在推動新的世界末日經濟](https://www.cnbc.com/2026/11/21/emergency-prep-spending-tech-outages.html)（11-21 23:04）
 - 📉 [Japan core inflation soars to highest this year as energy subsidy expiry pushes up consumer prices / 日本核心通脹飆升至今年最高，能源補貼到期推高消費者價格](https://www.cnbc.com/2026/11/20/japan-inflation-cpi-october.html)（11-20 09:49）
 - 📉 [Southeast Asia’s data center boom leaned on Chinese demand. New U.S. rules put that pipeline at risk / 東南亞的數據中心繁榮依賴中國需求。新的美國規則使該管道面臨風險](https://www.cnbc.com/2026/11/18/nvidia-us-ai-chip-export-controls-data-centers-.html)（11-18 22:09）
@@ -200,109 +192,107 @@
 - 📉 [Japan's economy unexpectedly contracts in third-quarter as elevated energy costs bite / 由於能源成本上升，日本經濟第三季意外收縮](https://www.cnbc.com/2026/11/16/japan-q3-gdp-energy-oil-prices.html)（11-16 10:56）
 - 📉 [AI risks are the biggest threat to the financial system, Fed survey finds / 聯準會調查發現人工智慧風險是金融體系的最大威脅](https://www.cnbc.com/2026/11/13/ai-risks-financial-system-federal-reserve.html)（11-14 05:18）
 - 📉 [Wholesale prices rose 0.3% in October, putting annual rate at 6.5%, the highest in nearly four years / 10月批發價格上漲0.3%，年率上漲6.5%，近四年最高](https://www.cnbc.com/2026/11/13/ppi-inflation-report-october-2026.html)（11-13 23:44）
-- 📉 [Bessent blames Lutnick’s Commerce as he slams Nvidia chip ‘leakage’ to China / 貝森特抨擊英偉達晶片「洩漏」到中國，指責盧特尼克的商務部](https://www.cnbc.com/2026/11/13/us-inflation-outlook-federal-reserve-rate-hike.html)（11-14 01:06）
-- 📉 [Peterson: Nvidia’s leadership crisis tests the chipmaker’s role as the ‘central bank of AI’ / 彼得森：Nvidia的領導危機考驗著這家晶片製造商作為“AI中央銀行”的角色](https://www.cnbc.com/2026/11/11/nvidia-jensen-huang-ai-financial-system-risk.html)（11-20 04:21）
-- 📉 [Consumers are showing signs of strain even as they keep spending, CNBC/NRF Retail Monitor shows / CNBC/NRF Retail Monitor 顯示，儘管消費者仍在繼續消費，但他們仍顯示出緊張的跡象](https://www.cnbc.com/2026/11/11/october-retail-sales-cnbc-nrf-2026.html)（11-11 20:27）
-- 📉 [Consumer prices rose 0.4% in October, more than expected, complicating Fed's inflation fight / 10月份消費者物價上漲0.4%，超出預期，讓美聯儲的抗通脹戰鬥更加複雜](https://www.cnbc.com/2026/11/10/cpi-inflation-report-october-2026.html)（11-11 07:53）
 
 ### Benzinga (20 則)
-- 📈 [Anteris DurAVR Heart Valve Delivers Sustained Gains In Complex Patients / Anteris DurAVR心臟瓣膜在複雜病患中持續獲得增益](https://www.benzinga.com/trading-ideas/movers/26/11/63547875/anteris-duravr-heart-valve-delivers-sustained-gains-in-complex-patients)（11-24 01:22）
-- 📈 [Why Is Palantir Stock Surging on Monday? / 為什麼 Palantir 股票在週一飆升？](https://www.benzinga.com/trading-ideas/movers/26/11/63552362/why-is-palantir-stock-surging-on-monday)（11-24 02:23）
-- 📈 [Rapid Symptom Relief Underscores Promising Data for Kymera Therapeutics Oral Atopic Dermatitis Drug / 快速緩解症狀凸顯 Kymera Therapeutics 口服異位性皮膚炎藥物的有希望數據](https://www.benzinga.com/news/health-care/26/11/63548414/rapid-symptom-relief-underscores-promising-data-for-kymera-therapeutics-oral-atopic-dermatitis-drug)（11-24 01:29）
-- 📈 [Research Solutions Secures 52% Buyout Premium as CJK Group Expands AI Research Footprint / Research Solutions 獲得 52% 的收購溢價，CJK 集團擴大 AI 研究足跡](https://www.benzinga.com/m-a/26/11/63548229/research-solutions-secures-52-buyout-premium-as-cjk-group-expands-ai-research-footprint)（11-24 01:26）
-- 📈 [Nvidia Soars 32% on Jensen Huang's Return, Nasdaq 100 Jumps 7%: Stock Market Today / Nvidia因Jensen Huang回歸而飆升32%，納斯達克100指數上漲7%：今日股市](https://www.benzinga.com/markets/equities/26/11/63551516/stock-market-today-nvidia-jensen-huang-return-nasdaq-100-anthropic-crowdstrike)（11-24 02:12）
-- 📈 [Nvidia’s Stunning U-Turn Sparks a 72% ETF Surge. Meet the Biggest Winners / Nvidia驚人的U型反轉引發72%的ETF激增。認識最大的贏家](https://www.benzinga.com/etfs/specialty-etfs/26/11/63551839/nvidias-stunning-u-turn-sparks-a-72-etf-surge-meet-the-biggest-winners)（11-24 02:16）
-- 📈 [Nvidia Stock Soars on Jensen Huang Return: Dan Ives Says ‘$300 Stock with Jensen and a $225 Stock Without’ / Nvidia股票因Jensen Huang回歸而飆升：Dan Ives表示“有Jensen的股票價值300美元，沒有Jensen的股票價值225美元”](https://www.benzinga.com/trading-ideas/movers/26/11/63542846/nvidia-stock-soars-on-jensen-huang-return-dan-ives-says-300-stock-with-jensen-and-a-225-stock-without)（11-24 00:25）
-- 📈 [Peloton Stock Pops on $300 Million Buyback / Peloton 股票因 3 億美元的回購計劃而大幅上漲](https://www.benzinga.com/trading-ideas/movers/26/11/63564631/peloton-stock-pops-on-300-million-buyback)（11-24 05:42）
-- 📈 [Zoom Posts Q3 Double Beat, Lifts 2026 Outlook / Zoom 公布第三季度雙重超預期，提升 2026 年展望](https://www.benzinga.com/markets/earnings/26/11/63563841/zoom-posts-q3-double-beat-lifts-2026-outlook)（11-24 05:20）
-- 📈 [QUICK SPARK: Jensen Huang Is Back — Nvidia Stock Is Having Its Best Day Since 2003 / 快速火花：Jensen Huang 回歸 — Nvidia 股票自 2003 年以來表現最佳](https://www.benzinga.com/markets/large-cap/26/11/63557158/nvidia-stock-best-day-since-2003-jensen-huang-returns)（11-24 03:43）
-- 📈 [Grant Cardone Says 'Fire the Board' as Nvidia Directors Pull a Stunning 6-Day U-Turn and Bring Back Ousted CEO Jensen Huang While Shares Rocket 32% / Grant Cardone表示“解雇董事會”，因為Nvidia董事們驚人地在6天內翻轉，重新聘回被罷免的CEO Jensen Huang，股價飆升32%](https://www.benzinga.com/news/movers-shakers/26/11/63556385/grant-cardone-says-fire-the-board-as-nvidia-directors-pull-a-stunning-6-day-u-turn-and-bring-back-ousted-ceo-jensen-huang-while-shares-rocket-32)（11-24 03:30）
-- 📈 [Palo Alto Networks' Acquisition Spree Continues During $44 Billion CrowdStrike, Zscaler Cybersecurity Megadeal / Palo Alto Networks在440億美元的CrowdStrike和Zscaler網絡安全巨型交易期間繼續其收購狂潮](https://www.benzinga.com/m-a/26/11/63553801/palo-alto-networks-acquisition-spree-continues-during-44-billion-crowdstrike-zscaler-cybersecurity-megadeal)（11-24 02:47）
-- ➖ [Hewlett Packard Enterprise Q4 Results Are In — Here's What to Know / Hewlett Packard Enterprise第四季度業績已公布——這裡是你需要知道的](https://www.benzinga.com/markets/earnings/26/11/63564030/hewlett-packard-enterprise-q4-results-are-in-heres-what-to-know)（11-24 05:25）
-- ➖ [Traders Are Pricing a 13% Swing In Dell Ahead of Earnings / 交易者在財報公布前為 Dell 定價 13% 的波動](https://www.benzinga.com/markets/options/26/11/63560554/traders-are-pricing-a-13-swing-in-dell-ahead-of-earnings)（11-24 04:32）
-- 📉 [Semtech Stock Gives Back Some Gains After Q3 Earnings Print / Semtech 股票在第三季度財報公布後回吐部分漲幅](https://www.benzinga.com/markets/earnings/26/11/63564719/semtech-stock-gives-back-some-gains-after-q3-earnings-print)（11-24 05:45）
-- 📉 [Jim Cramer, Anthony Pompliano Say Nvidia Board Has to Resign: ‘Disloyalty Has to Have Repercussions’ / Jim Cramer和Anthony Pompliano表示Nvidia董事會必須辭職：“不忠必須有後果”](https://www.benzinga.com/trading-ideas/movers/26/11/63556007/jim-cramer-anthony-pompliano-say-nvidia-board-has-to-resign-disloyalty-has-to-have-repercussions)（11-24 03:23）
-- 📉 [Trump Dismisses Jensen Huang Spy Claim: Any 'Beautiful Woman That Comes From China' Gets Called a Spy / 特朗普駁斥 Jensen Huang 的間諜指控：任何「來自中國的美麗女性」都會被稱為間諜](https://www.benzinga.com/news/politics/26/11/63553652/trump-dismisses-jensen-huang-spy-claim-any-beautiful-woman-that-comes-from-china-gets-called-a-spy)（11-24 02:45）
-- 📉 [QUICK SPARK: Chip Stocks Eye Best Day on Record Against the Broader Market / 快速火花：晶片股在大盤中迎來有史以來最佳表現](https://www.benzinga.com/etfs/sector-etfs/26/11/63552106/chip-stocks-best-day-on-record-vs-sp-500-soxx-nvidia-huang)（11-24 02:20）
-- 📉 [Strategy Buys 457 Bitcoin as Spending Falls 64% Despite Cheaper Prices / 策略性購買 457 顆比特幣，儘管價格較低，支出仍下降 64%](https://www.benzinga.com/crypto/cryptocurrency/26/11/63540573/strategy-buys-457-bitcoin-as-spending-falls-64-despite-cheaper-prices)（11-24 00:01）
-- 📉 [Arcus Biosciences Pulls Plug on Pancreatic Cancer Drug, Analyst Maintains Bullish View / Arcus Biosciences終止胰腺癌藥物開發，分析師維持看漲觀點](https://www.benzinga.com/analyst-stock-ratings/analyst-color/26/11/63549294/arcus-biosciences-pulls-plug-on-pancreatic-cancer-drug-analyst-maintains-bullish-view)（11-24 01:40）
+- 📈 [Bitcoin Needs to Return to 'Original Narrative' to Hit $100,000, Bloomberg Analyst Says / 彭博社分析師表示，比特幣需要回到「最初的敘述」才能達到 10 萬美元](https://www.benzinga.com/crypto/cryptocurrency/26/11/63655723/bitcoin-needs-to-return-to-original-narrative-to-hit-100000-bloomberg-analyst-says)（11-26 04:59）
+- 📈 [Klarna Expands Global Reach With European Shopping Tool, Canadian Virtual Card Ahead Of Black Friday / Klarna 在黑色星期五之前透過歐洲購物工具和加拿大虛擬卡擴大全球影響力](https://www.benzinga.com/markets/tech/26/11/63647243/klarna-expands-global-reach-with-european-shopping-tool-canadian-virtual-card-ahead-of-black-friday)（11-26 02:50）
+- 📈 [EXCLUSIVE: Market Expert Likes What Greg Abel is Doing at Berkshire – ‘Alphabet Investment is Going to Pay Big Dividends’ / 獨家報導：市場專家喜歡格雷格·阿貝爾在伯克希爾所做的事情——“Alphabet 投資將帶來巨額股息”](https://www.benzinga.com/trading-ideas/long-ideas/26/11/63656651/exclusive-market-expert-likes-what-greg-abel-is-doing-at-berkshire-alphabet-investment-is-going-to-pay-big-dividends)（11-26 05:08）
+- 📈 [Intel Stock Is on the Verge of a Death Cross. Is Its Comeback Already in Trouble? / 英特爾股票正處於死亡十字的邊緣。復出之路是否已陷入困境？](https://www.benzinga.com/trading-ideas/technicals/26/11/63662170/intel-stock-death-cross)（11-26 22:30）
+- 📈 [Why Reddit Is Crushing Amazon and Walmart for Holiday Gift Traffic / 為什麼 Reddit 的節日禮物流量碾壓亞馬遜和沃爾瑪](https://www.benzinga.com/trading-ideas/long-ideas/26/11/63663205/reddit-ai-holiday-gift-traffic)（11-27 04:20）
+- 📈 [Thanksgiving Shopping Is Going Mobile. Apple and Amazon Could Benefit From a $4.4 Billion Trend / 感恩節購物將走向行動化。蘋果和亞馬遜可能會從 44 億美元的趨勢中受益](https://www.benzinga.com/trading-ideas/long-ideas/26/11/63663131/thanksgiving-mobile-shopping-stocks)（11-27 03:45）
+- 📈 [Elon Musk Says ‘Pretty Much Everyone’s Going to Want One, if Not Two’ Tesla Robots Once They Can Wash Dirty Dishes and Take Out Trash Within 18 Months / 馬斯克 (Elon Musk) 表示，一旦特斯拉機器人能夠在 18 個月內洗髒盤子並倒垃圾，“幾乎每個人都會想要一台，甚至兩台”](https://www.benzinga.com/news/26/11/63663113/elon-musk-says-pretty-much-everyones-going-to-want-one-if-not-two-tesla-robots-once-they-can-wash-dirty-dishes-and-take-out-trash-within-18-months)（11-27 03:30）
+- 📈 [Cathie Wood Says AI Could Cut Drug Costs by $1.8 Billion. These 5 ARK-Backed Biotech Stocks Could Benefit / Cathie Wood 表示人工智慧可以將藥品成本降低 18 億美元。這 5 只 ARK 支援的生物技術股票可能會受益](https://www.benzinga.com/trading-ideas/long-ideas/26/11/63663030/cathie-wood-ai-biotech-stocks)（11-27 02:45）
+- 📈 [Buy Now, Pay Later Is Becoming a Holiday Shopping Lifeline. Should Affirm Investors Be Excited? / 「先買後付」正成為假日購物的生命線。 Affirm 投資者應該感到興奮嗎？](https://www.benzinga.com/trading-ideas/long-ideas/26/11/63663014/affirm-stock-holiday-bnpl-growth)（11-27 02:30）
+- ➖ [Mark Cuban Says He’d ‘Love Universal Healthcare’ at Just $10 a Month for Every American — ‘Even the Most Libertarian Person Would Say Yes’ / 馬克·庫班 (Mark Cuban) 表示，他“喜歡全民醫療保健”，每個美國人每月只需 10 美元——“即使是最自由主義的人也會說是”](https://www.benzinga.com/news/26/11/63662574/mark-cuban-says-hed-love-universal-healthcare-at-just-10-a-month-for-every-american-even-the-most-libertarian-person-would-say-yes)（11-27 00:00）
+- ➖ [Pablo Hernández de Cos Gets the ECB Job: Analysts Call It Continuity — With a Twist / 巴勃羅·埃爾南德斯·德·科斯 (Pablo Hernández de Cos) 獲得歐洲央行職位：分析師稱其為連續性——但有所不同](https://www.benzinga.com/markets/eurozone/26/11/63663246/hernandez-de-cos-ecb-president-analysts-continuity-twist)（11-27 04:45）
+- ➖ [Inflation May Have Peaked in October: Economists Split on How Many Fed Hikes Are Effectively Needed / 通膨可能已於十月見頂：經濟學家對於聯準會實際需要升息的次數有分歧](https://www.benzinga.com/markets/economic-data/26/11/63662948/inflation-may-have-peaked-economists-split-fed-hikes)（11-27 02:20）
+- ➖ [Stock Valuations Just Fell to 2018 Levels: Last Time, the Recession Never Came / 股票估值剛跌至 2018 年水準：上一次，經濟衰退從未到來](https://www.benzinga.com/markets/equities/26/11/63662867/stock-valuations-2018-levels-recession-yardeni-sp-500-correction)（11-27 01:45）
+- 📉 [Walmart Is Winning Thanksgiving. Is Target Losing the Holiday Shopping Battle? / 沃爾瑪贏得感恩節。 Target 在假期購物大戰中失敗了嗎？](https://www.benzinga.com/news/retail-sales/26/11/63662288/walmart-thanksgiving-target-shopping)（11-26 23:00）
+- 📉 [Google’s Amazon Blind Spot: Gemini Recommends It More Than Any Retailer, But Never Links to It / 谷歌的亞馬遜盲點：雙子座比任何零售商都更推薦它，但從未連結到它](https://www.benzinga.com/trading-ideas/long-ideas/26/11/63663089/amazon-gemini-ai-search-blind-spot)（11-27 03:20）
+- 📉 [Walmart, McDonald's Are Rallying: GLP-1 Drugs Say the Food Trade Won't Last / 沃爾瑪、麥當勞正在集結：GLP-1藥物顯示食品交易不會持久](https://www.benzinga.com/markets/equities/26/11/63662851/glp-1-drugs-food-stocks-xlp-rotation-thanksgiving)（11-27 01:30）
+- 📉 [S&P 500 Pares Losses as Fed Beige Book Signals Optimism: 10 Tech Stocks Bouncing off Lows on Wednesday / 聯準會褐皮書顯示樂觀情緒，標準普爾 500 指數收復跌幅：10 檔科技股週三從低點反彈](https://www.benzinga.com/markets/equities/26/11/63652957/sp-500-pares-losses-beige-book-nasdaq-100-retest-tech-stocks-bounce)（11-26 04:15）
+- 📉 [Why Is Super Micro Computer Stock Falling on Wednesday? / 為什麼超微電腦股票週三下跌？](https://www.benzinga.com/trading-ideas/movers/26/11/63646060/why-is-super-micro-computer-stock-falling-on-wednesday-3)（11-26 02:31）
+- 📉 [Palo Alto Networks Stock Slides After the Close: What's Happening? / 帕洛阿爾托網絡股價在收盤後下滑：發生了什麼事？](https://www.benzinga.com/trading-ideas/movers/26/11/63657926/palo-alto-networks-stock-slides-after-the-close-whats-happening)（11-26 05:55）
+- 📉 [Blue Gold Stock Plunges 19% After Hours: What's Happening? / 藍金股票盤後暴跌 19%：發生了什麼事？](https://www.benzinga.com/markets/equities/26/11/63659973/blue-gold-stock-plunges-19-after-hours-whats-happening)（11-26 14:12）
 
-### Investing.com (9 則)
-- 📈 [ICOP shares surge nearly 10% on €74.5m contract wins / ICOP 股價飆升近 10%，贏得 7,450 萬歐元合約](https://www.investing.com/news/stock-market-news/icop-shares-surge-nearly-10-on-745m-contract-wins-93CH-5047388)（11-24 17:05）
-- 📉 [Why is Clariane stock surging today? / 為什麼 Clariane 股票今天飆升？](https://www.investing.com/news/stock-market-news/why-is-clariane-stock-surging-today-93CH-5047391)（11-24 17:06）
-- 📉 [Why is Balfour Beatty stock surging today? / 為什麼 Balfour Beatty 的股票今天飆升？](https://www.investing.com/news/stock-market-news/why-is-balfour-beatty-stock-surging-today-93CH-5047393)（11-24 17:08）
-- 📉 [Why is flatexDEGIRO stock surging today? / 為什麼今天 flatexDEGIRO 股票飆漲？](https://www.investing.com/news/stock-market-news/why-is-flatexdegiro-stock-surging-today-93CH-5047381)（11-24 17:01）
-- 📉 [Why is Sanofi stock surging today? / 為什麼賽諾菲股價今天飆漲？](https://www.investing.com/news/stock-market-news/why-is-sanofi-stock-surging-today-93CH-5047383)（11-24 17:03）
-- 📉 [Why is Insmed stock surging today? / 為什麼今天 Insmed 股票飆升？](https://www.investing.com/news/stock-market-news/why-is-insmed-stock-surging-today-93CH-5047394)（11-24 17:08）
-- 📉 [Why is Hewlett Packard Enterprise stock tumbling today? / 為什麼惠普企業股票今天會暴跌？](https://www.investing.com/news/stock-market-news/why-is-hewlett-packard-enterprise-stock-tumbling-today-93CH-5047400)（11-24 17:12）
-- 📉 [Why is Ao World stock sliding today? / 為什麼今天歐世界股價下跌？](https://www.investing.com/news/stock-market-news/why-is-ao-world-stock-sliding-today-93CH-5047392)（11-24 17:07）
-- 📉 [Why is Clariant stock sliding today? / 為什麼科萊恩股價今天下跌？](https://www.investing.com/news/stock-market-news/why-is-clariant-stock-sliding-today-93CH-5047398)（11-24 17:12）
+### Investing.com (10 則)
+- 📈 [Dottikon ES shares rise 9% on strong first-half results / Dottikon ES 上半年業績強勁，股價上漲 9%](https://www.investing.com/news/stock-market-news/dottikon-es-shares-rise-9-on-strong-firsthalf-results-93CH-5053176)（11-27 17:17）
+- 📈 [Bekaert shares jump 8% on strong Q3 sales growth / 第三季銷售強勁成長，貝卡爾特股價上漲 8%](https://www.investing.com/news/stock-market-news/bekaert-shares-jump-8-on-strong-q3-2026-sales-growth-5053185)（11-27 17:39）
+- 📈 [Fincantieri wins €500M navy contract, shares rise 6% / 芬坎蒂尼贏得 5 億歐元海軍合同，股價上漲 6%](https://www.investing.com/news/stock-market-news/fincantieri-wins-500m-navy-contract-shares-rise-6-93CH-5053180)（11-27 17:31）
+- 📈 [Exosens shares jump 6% on German army night vision order / 德國陸軍夜視訂單令 Exosens 股價上漲 6%](https://www.investing.com/news/stock-market-news/exosens-shares-jump-6-on-german-army-night-vision-order-93CH-5053181)（11-27 17:33）
+- 📈 [Rheinmetall shares rise on €738 million Romanian vehicle order / 萊茵金屬股價因羅馬尼亞價值 7.38 億歐元的汽車訂單而上漲](https://www.investing.com/news/stock-market-news/rheinmetall-shares-rise-on-738-million-romanian-vehicle-order-5053178)（11-27 17:27）
+- 📈 [EM equity funds pull in $36.7B, led by China and Taiwan ETFs / 新興市場股票基金吸收 $36.7B，以中國和台灣 ETF 為首](https://www.investing.com/news/stock-market-news/em-equity-funds-pull-in-367b-led-by-china-and-taiwan-etfs-93CH-5053187)（11-27 17:41）
+- 📈 [Sanofi CEO got to work on $41 billion Insmed deal straight after taking office / 賽諾菲執行長上任後立即著手處理 410 億美元的 Insmed 交易](https://www.investing.com/news/stock-market-news/sanofi-ceo-got-to-work-on-41-billion-insmed-deal-straight-after-taking-office-5052971)（11-27 17:30）
+- ➖ [Vietnamese partners of Trump Organization plan Trump Tower in Hanoi, sources say / 消息人士稱，川普集團的越南合作夥伴計劃在河內建造川普大廈](https://www.investing.com/news/stock-market-news/vietnamese-partners-of-trump-organization-plan-trump-tower-in-hanoi-sources-say-5053107)（11-27 17:18）
+- ➖ [Why is Exosens stock surging today? / 為什麼 Exosens 股票今天飆升？](https://www.investing.com/news/stock-market-news/why-is-exosens-stock-surging-today-93CH-5053166)（11-27 17:02）
+- 📉 [Why is Dottikon ES stock surging today? / 為什麼 Dottikon ES 股票今天飆升？](https://www.investing.com/news/stock-market-news/why-is-dottikon-es-stock-surging-today-93CH-5053184)（11-27 17:37）
 
 ### Seeking Alpha (7 則)
-- 📈 [Petrobras enters into an agreement to acquire a 42% interest in Neomille S.A. / Petrobras 簽署協議收購 Neomille S.A. 42% 的股權](https://seekingalpha.com/news/4676004-petrobras-enters-into-an-agreement-to-acquire-a-42-percent-interest-in-neomille-s-a?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)（11-24 16:48）
-- 📈 [BingEx GAAP EPS of -$0.01, revenue of $138.6M / BingEx GAAP 每股盈餘 - 0.01 美元，營收 1.386 億美元](https://seekingalpha.com/news/4676028-bingex-gaap-eps-of--001-revenue-of-1386m?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)（11-24 17:10）
-- ➖ [Accsys Technologies PLC Non-GAAP EPS of -€0.01, revenue of €74.6M / Accsys Technologies PLC 非 GAAP 每股盈餘 - 0.01 歐元，營收 7,460 萬歐元](https://seekingalpha.com/news/4676024-accsys-technologies-plc-non-gaap-eps-of-001-revenue-of-746m?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)（11-24 16:53）
-- ➖ [LondonMetric Property Plc Non-GAAP EPS of 6.90p, revenue of £240.6M / LondonMetric Property Plc 非 GAAP 每股盈餘為 6.90 便士，營收為 2.406 億英鎊](https://seekingalpha.com/news/4676006-londonmetric-property-plc-non-gaap-eps-of-690p-revenue-of-2406m?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)（11-24 16:25）
-- ➖ [Meta won't issue Class C shares during shareholder litigation / Meta不會在股東訴訟期間發行C類股票](https://seekingalpha.com/news/4675998-meta-wont-issue-class-c-shares-during-shareholder-litigation?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)（11-24 16:37）
-- 📉 [European markets flat after strong gains in previous session / 歐洲市場在前一交易日強勁上漲後表現平淡](https://seekingalpha.com/news/4676001-european-markets-flat-after-strong-gains-in-previous-session?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)（11-24 17:03）
-- 📉 [Stock futures slide after Nvidia-led Wall Street rally / 英偉達引領華爾街反彈後，股指期貨下跌](https://seekingalpha.com/news/4676026-sp500-nasdaq-dow-jones-outlook-stock-market?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)（11-24 17:23）
+- 📈 [European stocks edge higher on chipmaker bounce / 歐洲股市因晶片製造商反彈而走高](https://seekingalpha.com/news/4676947-european-stocks-edge-higher-on-chipmaker-bounce?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)（11-27 16:54）
+- 📈 [Uber secures ~87.13% stake in Delivery Hero following takeover offer / Uber 在收購要約後獲得 Delivery Hero 約 87.13% 的股份](https://seekingalpha.com/news/4676960-uber-secures-87_13-percent-stake-in-delivery-hero-following-takeover-offer?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)（11-27 17:08）
+- 📉 [Stock futures jump as Wall Street looks to end volatile week on a high / 華爾街希望以高點結束動盪的一周，股指期貨上漲](https://seekingalpha.com/news/4676974-sp500-nasdaq-dow-jones-outlook-stock-market?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)（11-27 17:28）
+- 📉 [Trump admin urged Venezuela, Iraq to quit OPEC, blocked Venezuela’s membership dues: Reuters / 川普政府敦促委內瑞拉、伊拉克退出歐佩克，並阻止委內瑞拉繳交會費：路透社](https://seekingalpha.com/news/4676971-trump-admin-urged-venezuela-iraq-to-quit-opec-blocked-venezuelas-membership-dues-reuters?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)（11-27 17:10）
+- 📉 [Germany's unemployment stays flat at 6.40% in November / 德國11月失業率持平於6.40%](https://seekingalpha.com/news/4676922-germany-unemployment-stays-flat-at-640-in-november?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)（11-27 17:00）
+- 📉 [Norse Atlantic is on the brink of bankruptcy; lessors want 787 jets back / 北歐大西洋航空瀕臨破產；租賃公司希望收回787噴射機](https://seekingalpha.com/news/4676946-norse-atlantic-is-on-the-brink-of-bankruptcy?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)（11-27 17:36）
+- 📉 [Carl Icahn's wealth takes a hit as debt pressures mount, CVR Energy slumps / 債務壓力加大，卡爾伊坎的財富受到打擊，CVR Energy 股價暴跌](https://seekingalpha.com/news/4676943-carl-icahn-wealth-icahn-enterprises-debt-cvr-energy?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)（11-27 16:08）
 
 ---
 *由 ETF 風險監測系統自動彙整，僅供參考。先看來源，再看結論。*
 
 ---
 
-## 🇹🇼 台股市場討論（118 則，情緒引擎：中文詞典）
+## 🇹🇼 台股市場討論（112 則，情緒引擎：LLM）
 
 | 主題 | 則數 | 情緒 |
 |------|:----:|:----:|
-| 📊 大盤 / 指數 | 73 | 😊 偏多 |
-| 🤖 半導體 / AI | 39 | 😊 偏多 |
-| 💰 法人 / 資金 | 30 | 😊 偏多 |
-| 🏦 營收 / 財報 | 6 | 😊 偏多 |
-| 📈 利率 / 匯率 | 3 | 😊 偏多 |
+| 📊 大盤 / 指數 | 50 | 😊 偏多 |
+| 🤖 半導體 / AI | 40 | 😊 偏多 |
+| 💰 法人 / 資金 | 25 | 😐 中性 |
+| 🏦 營收 / 財報 | 13 | 😊 偏多 |
+| ⚡ 能源 / 原物料 | 4 | 😊 偏多 |
 | 🌍 地緣 / 政策 | 3 | 😊 偏多 |
-| 🏠 房地產 / 金融 | 1 | 😊 偏多 |
+| 📈 利率 / 匯率 | 2 | 😊 偏多 |
+| 🚢 航運 / 傳產 | 1 | 😐 中性 |
+| 🏠 房地產 / 金融 | 1 | 😐 中性 |
 
-最常被提到：台積電(2330) 17、聯發科(2454) 5、日月光(3711) 4、國泰金(2882) 2、金像電(2368) 2、元大高股息(0056) 2、智邦(2345) 1、世芯(3661) 1
+最常被提到：台積電(2330) 23、智邦(2345) 6、國泰金(2882) 4、華通(2313) 3、萬泰科(6190) 3、聯發科(2454) 3、欣興(3037) 3、兆赫(2485) 2
 
 # 今日台股簡報
 
 ## 今日台股主軸
-1. 台股因黃仁勳回歸而大幅上漲，創下3310點的歷史最大漲幅，市場情緒偏多。
-2. 外資持續賣超台股503.8億元，顯示資金面仍有壓力。
+1. 台股選前收紅，上漲156點，成交量約6190億元，顯示市場情緒偏多。
+2. 台積電成為市場焦點，尾盤拉升助攻，穩住台股表現。
 
 ## AI 供應鏈：龍頭與瓶頸
 ### 瓶頸環節
-- **台積電**（晶圓代工・CoWoS）：作為產業公認的供應鏈瓶頸，台積電在AI資本支出上看10兆美元，顯示未來需求強勁。
-- **上詮**（光通訊・CPO）：在光通訊領域被視為瓶頸，近期市場熱度回升，超過10檔相關股票漲停。
-- **華星光**（光通訊・CPO）：同樣為光通訊瓶頸環節，市場對其前景持樂觀態度。
+- **台積電（晶圓代工・CoWoS）**：擬在美國布局第二座先進晶圓廠，顯示其在全球晶圓代工市場的主導地位，並持續吸引外資關注。近期報導指出，台積電在全球晶圓代工市場中佔有75%的市佔率，顯示其在供應鏈中的關鍵角色。
+- **欣興（ABF 載板）**：在台積電的帶動下，欣興也表現穩定，顯示其在ABF載板供應鏈中的重要性。
+- **台達電（電源）**：作為電源供應的關鍵廠商，台達電在AI應用中也扮演著重要角色。
 
 ### 其他龍頭
-- **聯發科**（ASIC・IC設計）：近期發表17篇論文入選國際期刊，顯示其在邊緣AI到雲端AI的技術實力。
-- **日月光投控**（封測）：持續獲得市場關注，並公告取得廠務工程，顯示其在封測環節的穩定性。
-- **金像電**（伺服器PCB）：在伺服器需求上升的背景下，持續受到市場關注。
+- **智邦（交換器）**：在法說會中宣布領先同業出貨1.6T全液冷交換器，並計劃在明年於灣區設立研發中心，顯示其在AI相關基礎設施中的競爭力。
+- **聯發科（ASIC・IC 設計）**：持續在ASIC設計領域中發揮影響力，雖然近期新聞較少，但仍為AI供應鏈的重要一環。
 
 ## 風險
-外資持續賣超可能影響市場信心，需關注資金流向及市場情緒變化。
+- 外資持續賣超，近期賣出296億元，可能影響市場情緒及資金流向。
 
 ## 觀察重點
-持續關注台積電及光通訊相關公司的產能擴張進度。
+持續關注台積電的擴產計畫及其對整體AI供應鏈的影響。
 
 ### 情緒最強的標題
 
-- +1.00 [黃仁勳回鍋一人救全村！台股史詩級反彈3310點 57檔ETF集體漲停](https://news.cnyes.com/news/id/6670961)（鉅亨網・台股 11-24 15:52）
-- +1.00 [〈台股盤後〉黃仁勳回鍋激勵大漲3310點創歷史最大漲點 收40122點站回年線](https://news.cnyes.com/news/id/6670948)（鉅亨網・台股 11-24 14:31）
-- +0.99 [黃仁勳重返台股噴3310點！載板、被動元件套牢族別急賣　專家：還有2根](https://tw.news.yahoo.com/%E9%BB%83%E4%BB%81%E5%8B%B3%E9%87%8D%E8%BF%94%E5%8F%B0%E8%82%A1%E5%99%B43310%E9%BB%9E-%E8%BC%89%E6%9D%BF-%E8%A2%AB%E5%8B%95%E5%85%83%E4%BB%B6%E5%A5%97%E7%89%A2%E6%97%8F%E5%88%A5%E6%80%A5%E8%B3%A3-%E5%B0%88%E5%AE%B6-%E9%82%84%E6%9C%892%E6%A0%B9-091900344.html)（Yahoo奇摩股市 11-24 17:19）
-- +0.99 [黃仁勳重磅回歸台股飆3310史上最大漲點！台積電領上市櫃621檔漲停「瑤池金母」拿下吸金王｜Yahoo財經掃描](https://tw.stock.yahoo.com/news/%E9%BB%83%E4%BB%81%E5%8B%B3%E9%87%8D%E7%A3%85%E5%9B%9E%E6%AD%B8%E5%8F%B0%E8%82%A1%E9%A3%863310%E5%8F%B2%E4%B8%8A%E6%9C%80%E5%A4%A7%E6%BC%B2%E9%BB%9E%EF%BC%81%E5%8F%B0%E7%A9%8D%E9%9B%BB%E9%A0%98%E4%B8%8A%E5%B8%82%E6%AB%83621%E6%AA%94%E6%BC%B2%E5%81%9C%E3%80%8C%E7%91%A4%E6%B1%A0%E9%87%91%E6%AF%8D%E3%80%8D%E6%8B%BF%E4%B8%8B%E5%90%B8%E9%87%91%E7%8E%8B%EF%BD%9Cyahoo%E8%B2%A1%E7%B6%93%E6%8E%83%E6%8F%8F-092417776.html)（Yahoo奇摩股市 11-24 17:24）
-- +0.98 [散戶別硬追AI基建？黃仁勳、馬斯克聯手復仇？台股下一棒名單曝光](https://tw.stock.yahoo.com/news/%E6%95%A3%E6%88%B6%E5%88%A5%E7%A1%AC%E8%BF%BDai%E5%9F%BA%E5%BB%BA-%E9%BB%83%E4%BB%81%E5%8B%B3-%E9%A6%AC%E6%96%AF%E5%85%8B%E8%81%AF%E6%89%8B%E5%BE%A9%E4%BB%87-%E5%8F%B0%E8%82%A1%E4%B8%8B-%E6%A3%92%E5%90%8D%E5%96%AE%E6%9B%9D%E5%85%89-085631578.html)（Yahoo奇摩股市 11-24 16:56）
-- +0.98 [台股 4檔正2 ETF漲停、00631L飆20%奪冠](https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1-4%E6%AA%94%E6%AD%A32-etf%E6%BC%B2%E5%81%9C-00631l%E9%A3%8620-%E5%A5%AA%E5%86%A0-084054197.html)（Yahoo奇摩股市 11-24 16:40）
-- +0.96 [台股回升到4萬點助選情？綠黨團：聚焦政策、對股市基本面有信心](https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E5%9B%9E%E5%8D%87%E5%88%B04%E8%90%AC%E9%BB%9E%E5%8A%A9%E9%81%B8%E6%83%85-%E7%B6%A0%E9%BB%A8%E5%9C%98-%E8%81%9A%E7%84%A6%E6%94%BF%E7%AD%96-%E5%B0%8D%E8%82%A1%E5%B8%82%E5%9F%BA%E6%9C%AC%E9%9D%A2%E6%9C%89%E4%BF%A1%E5%BF%83-084219489.html)（Yahoo奇摩股市 11-24 16:42）
-- +0.96 [外資打死不認輸！今日仍大賣台股503.8億元](https://tw.news.yahoo.com/%E5%A4%96%E8%B3%87%E6%89%93%E6%AD%BB%E4%B8%8D%E8%AA%8D%E8%BC%B8-%E4%BB%8A%E6%97%A5%E4%BB%8D%E5%A4%A7%E8%B3%A3%E5%8F%B0%E8%82%A1503-8%E5%84%84%E5%85%83-083528145.html)（Yahoo奇摩股市 11-24 16:35）
-- +0.96 [台股狂飆3310點重返4萬點！621檔漲停  外資、自營商卻還在提款](https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E7%8B%82%E9%A3%863310%E9%BB%9E%E9%87%8D%E8%BF%944%E8%90%AC%E9%BB%9E-621%E6%AA%94%E6%BC%B2%E5%81%9C-%E5%A4%96%E8%B3%87-%E8%87%AA%E7%87%9F%E5%95%86%E4%BB%8D%E6%8C%81%E7%BA%8C%E6%8F%90%E6%AC%BE-073054165.html)（Yahoo奇摩股市 11-24 16:25）
-- +0.92 [台股飆漲破4萬點　金管會回應救市調整時機](https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E9%A3%86%E6%BC%B2%E7%A0%B44%E8%90%AC%E9%BB%9E-%E9%87%91%E7%AE%A1%E6%9C%83%E5%9B%9E%E6%87%89%E6%95%91%E5%B8%82%E8%AA%BF%E6%95%B4%E6%99%82%E6%A9%9F-091737644.html)（Yahoo奇摩股市 11-24 17:17）
-- +0.92 [台股迎「鈕祜祿甄黃回宮」狂飆3310點重返4大關！多檔權值股齊飆漲停、外資反站賣方提款503億　網笑：不用住公園了](https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E8%BF%8E-%E9%88%95%E7%A5%9C%E7%A5%BF%E7%94%84%E9%BB%83%E5%9B%9E%E5%AE%AE-%E7%8B%82%E9%A3%863310%E9%BB%9E%E9%87%8D%E8%BF%944%E5%A4%A7%E9%97%9C-%E5%A4%9A%E6%AA%94%E6%AC%8A%E5%80%BC%E8%82%A1%E9%BD%8A%E9%A3%86%E6%BC%B2%E5%81%9C-%E5%A4%96%E8%B3%87%E5%8F%8D%E7%AB%99%E8%B3%A3%E6%96%B9%E6%8F%90%E6%AC%BE503%E5%84%84-083200714.html)（Yahoo奇摩股市 11-24 16:32）
-- +0.92 [黃仁勳回任引爆台股 大盤狂飆3310點重返4萬點 創史上最大漲點](https://money.udn.com/money/story/5607/9898806)（經濟日報・證券 11-24 15:02）
-- +0.90 [〈焦點股〉黃仁勳回鍋激勵台股大奇蹟日上演！ 光通訊族群滿血復活超過10檔亮燈衝漲停](https://news.cnyes.com/news/id/6670891)（鉅亨網・台股 11-24 13:11）
-- +0.90 [台股狂飆逾3300點重返4萬大關！救市禁空令是否退場？金管會定調「暫不喊卡」](https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E7%8B%82%E9%A3%86%E9%80%BE3300%E9%BB%9E%E9%87%8D%E8%BF%944%E8%90%AC%E5%A4%A7%E9%97%9C-%E6%95%91%E5%B8%82%E7%A6%81%E7%A9%BA%E4%BB%A4%E6%98%AF%E5%90%A6%E9%80%80%E5%A0%B4-%E9%87%91%E7%AE%A1%E6%9C%83%E5%AE%9A%E8%AA%BF-%E6%9A%AB%E4%B8%8D%E5%96%8A%E5%8D%A1-080400909.html)（Yahoo奇摩股市 11-24 16:04）
-- +0.90 [台股一天灌進18.64兆 市值相當於三家聯發科 下道關卡曝光](https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1-%E5%A4%A9%E7%81%8C%E9%80%B218-64%E5%85%86-%E5%B8%82%E5%80%BC%E7%9B%B8%E7%95%B6%E6%96%BC%E4%B8%89%E5%AE%B6%E8%81%AF%E7%99%BC%E7%A7%91-%E4%B8%8B%E9%81%93%E9%97%9C%E5%8D%A1%E6%9B%9D%E5%85%89-074443019.html)（Yahoo奇摩股市 11-24 15:44）
+- +1.00 [台積電擬在美布局第二座先進晶圓廠！美銀重申買進、目標價3260、隱含漲幅逾5成](https://news.cnyes.com/news/id/6673758)（鉅亨網・台股 11-27 17:00）
+- +0.90 [全球晶圓代工排名！台積電狂吞75％霸榜 三星急了…快被中芯逼到牆角](https://tw.stock.yahoo.com/news/%E5%85%A8%E7%90%83%E6%99%B6%E5%9C%93%E4%BB%A3%E5%B7%A5%E6%8E%92%E5%90%8D-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E7%8B%82%E5%90%9E75-%E9%9C%B8%E6%A6%9C-%E4%B8%89%E6%98%9F%E6%80%A5%E4%BA%86-%E5%BF%AB%E8%A2%AB%E4%B8%AD%E8%8A%AF%E9%80%BC%E5%88%B0%E7%89%86%E8%A7%92-081420351.html)（Yahoo奇摩股市 11-27 16:14）
+- +0.90 [九合一大選前最後交易日！台積電助攻收漲156點 衛星概念股掀漲停潮](https://tw.news.yahoo.com/%E4%B9%9D%E5%90%88-%E5%A4%A7%E9%81%B8%E5%89%8D%E6%9C%80%E5%BE%8C%E4%BA%A4%E6%98%93%E6%97%A5-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E5%8A%A9%E6%94%BB%E6%94%B6%E6%BC%B2156%E9%BB%9E-%E8%A1%9B%E6%98%9F%E6%A6%82%E5%BF%B5%E8%82%A1%E6%8E%80%E6%BC%B2%E5%81%9C%E6%BD%AE-062109381.html)（Yahoo奇摩股市 11-27 14:21）
+- +0.80 [鴻海FoxBrain v2.1主權AI評測全球第二！臺灣價值觀正確率98%，31B模型可單機部署](https://tw.news.yahoo.com/%E9%B4%BB%E6%B5%B7foxbrain-v2-1%E4%B8%BB%E6%AC%8Aai%E8%A9%95%E6%B8%AC%E5%85%A8%E7%90%83%E7%AC%AC%E4%BA%8C-%E8%87%BA%E7%81%A3%E5%83%B9%E5%80%BC%E8%A7%80%E6%AD%A3%E7%A2%BA%E7%8E%8798-31b%E6%A8%A1%E5%9E%8B%E5%8F%AF%E5%96%AE%E6%A9%9F%E9%83%A8%E7%BD%B2-093740932.html)（Yahoo奇摩股市 11-27 17:37）
+- +0.80 [台股選前收紅漲156點　台積電尾盤急拉漲35元收2180元](https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E9%81%B8%E5%89%8D%E6%94%B6%E7%B4%85%E6%BC%B2156%E9%BB%9E-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E5%B0%BE%E7%9B%A4%E6%80%A5%E6%8B%89%E6%BC%B235%E5%85%83%E6%94%B62180%E5%85%83-073200784.html)（Yahoo奇摩股市 11-27 15:32）
+- +0.70 [〈焦點股〉 萊德光電、東典聯袂亮燈衝漲停 低軌衛星題材續噴發](https://news.cnyes.com/news/id/6673668)（鉅亨網・台股 11-27 13:26）
+- +0.70 [台股一度差153點即達年線！「生技大廠」驚天逆轉同列35檔漲停股　GOGOLOOK持有1張大賺1.5萬元](https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1-%E5%BA%A6%E5%B7%AE153%E9%BB%9E%E5%8D%B3%E9%81%94%E5%B9%B4%E7%B7%9A-%E7%94%9F%E6%8A%80%E5%A4%A7%E5%BB%A0-%E9%A9%9A%E5%A4%A9%E9%80%86%E8%BD%89%E5%90%8C%E5%88%9735%E6%AA%94%E6%BC%B2%E5%81%9C%E8%82%A1-gogolook%E6%8C%81%E6%9C%891%E5%BC%B5%E5%A4%A7%E8%B3%BA1-085000207.html)（Yahoo奇摩股市 11-27 16:50）
+- +0.70 [鴻海AI模型主權AI評測居全球第2 台灣價值觀正確率達98%](https://tw.news.yahoo.com/%E9%B4%BB%E6%B5%B7ai%E6%A8%A1%E5%9E%8B%E4%B8%BB%E6%AC%8Aai%E8%A9%95%E6%B8%AC%E5%B1%85%E5%85%A8%E7%90%83%E7%AC%AC2-%E5%8F%B0%E7%81%A3%E5%83%B9%E5%80%BC%E8%A7%80%E6%AD%A3%E7%A2%BA%E7%8E%87%E9%81%9498-073704682.html)（Yahoo奇摩股市 11-27 15:37）
+- +0.70 [鴻海研究院FoxBrain　台灣主權AI評測居全球第2](https://tw.stock.yahoo.com/news/%E9%B4%BB%E6%B5%B7%E7%A0%94%E7%A9%B6%E9%99%A2foxbrain-%E5%8F%B0%E7%81%A3%E4%B8%BB%E6%AC%8Aai%E8%A9%95%E6%B8%AC%E5%B1%85%E5%85%A8%E7%90%83%E7%AC%AC2-071158316.html)（Yahoo奇摩股市 11-27 15:11）
+- +0.70 [台積電尾盤爆「11300張大單」 台股狂拉翻紅收漲156點](https://tw.stock.yahoo.com/news/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E5%B0%BE%E7%9B%A4%E7%88%86-11300%E5%BC%B5%E5%A4%A7%E5%96%AE-%E5%8F%B0%E8%82%A1%E7%8B%82%E6%8B%89%E7%BF%BB%E7%B4%85%E6%94%B6%E6%BC%B2156%E9%BB%9E-061000477.html)（Yahoo奇摩股市 11-27 14:10）
+- +0.70 [今日台股》台積電拉尾盤收最高價2180元　台股終場上漲156點、本週上漲3274點](https://tw.news.yahoo.com/%E4%BB%8A%E6%97%A5%E5%8F%B0%E8%82%A1-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E6%8B%89%E5%B0%BE%E7%9B%A4%E6%94%B6%E6%9C%80%E9%AB%98%E5%83%B92180%E5%85%83-%E5%8F%B0%E8%82%A1%E7%B5%82%E5%A0%B4%E4%B8%8A%E6%BC%B2156%E9%BB%9E-%E6%9C%AC%E9%80%B1%E4%B8%8A%E6%BC%B23274%E9%BB%9E-055759421.html)（Yahoo奇摩股市 11-27 13:57）
+- +0.66 [緯穎從眾多 ODM 廠脫穎而出 早盤一度逼近漲停、收1,670元](https://money.udn.com/money/story/5710/9905796)（經濟日報・證券 11-27 13:52）
+- +0.60 [鴻海增持雲智匯獲越南放行首批股權預計12月3日交割](https://news.cnyes.com/news/id/6673864)（鉅亨網・台股 11-27 17:00）
+- -0.60 [台股選前量縮 外資續砍296億、三大法人賣超213.04億元](https://news.cnyes.com/news/id/6673736)（鉅亨網・台股 11-27 14:59）
+- +0.60 [半導體ETF震盪中突圍 00891今年報酬率59%奪ETF績效王](https://news.cnyes.com/news/id/6673600)（鉅亨網・台股 11-27 11:53）
