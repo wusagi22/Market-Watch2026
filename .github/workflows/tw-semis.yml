@@ -40,137 +40,31 @@ permissions:
   actions: write # 用來觸發 Cloudflare Pages 部署
 
 jobs:
-  # 排程觸發時先檢查：這個時段（盤前／盤後）是否已經有新鮮的報告；有的話取消本次執行。
-  # 手動執行（workflow_dispatch）一律照跑。
-  guard:
-    runs-on: ubuntu-latest
-    timeout-minutes: 3
-    outputs:
-      skip: ${{ steps.check.outputs.skip }}
-    steps:
-      - id: check
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          EVENT: ${{ github.event_name }}
-        run: |
-          if [ "$EVENT" != "schedule" ]; then echo "skip=false" >> "$GITHUB_OUTPUT"; exit 0; fi
-          gh api "repos/${{ github.repository }}/contents/docs/reports/tw-semis.json?ref=main" \
-            -H "Accept: application/vnd.github.raw" > report.json || echo '{}' > report.json
-          python3 - <<'PY' >> "$GITHUB_OUTPUT"
-          import json
-          from datetime import datetime, timedelta, timezone
-          tz = timezone(timedelta(hours=8))
-          now = datetime.now(tz)
-          try:
-              r = json.load(open("report.json"))
-          except Exception:
-              r = {}
-          gen = r.get("generated_at_tw")
-          gen = datetime.fromisoformat(gen) if gen else None
-          today = now.date()
-          if now.hour < 12:   # 盤前時段：外資賣壓預警已指向今天（或之後，週末時為下週一）才算完成
-              # 只看產生時間不夠：其他手動執行也會改寫這份檔案，且 Yahoo 有時清晨還沒發布昨夜美股收盤
-              w = ((r.get("stocks") or {}).get("2330") or {}).get("foreign_warning") or {}
-              tgt = w.get("target_date") or ""
-              done = gen is not None and gen >= now.replace(hour=5, minute=0, second=0, microsecond=0) and tgt >= today.isoformat()
-              why = f"盤前報告已在 {gen:%H:%M} 產生，預警日期 {tgt}" if done else f"盤前報告尚未完成（產生 {gen}，預警日期 {tgt or '無'}）"
-          else:               # 盤後時段：今天 13:40 之後產生過，且 2330 已有今天的收盤（休市日 15:30 後不再等）
-              stocks = r.get("stocks") or {}
-              px_date = ((stocks.get("2330") or next(iter(stocks.values()), {})).get("price") or {}).get("date")
-              fresh = gen is not None and gen >= now.replace(hour=13, minute=40, second=0, microsecond=0)
-              done = fresh and (px_date == today.isoformat() or now.hour * 60 + now.minute >= 15 * 60 + 30)
-              why = f"盤後報告已在 {gen:%H:%M} 產生（價格日期 {px_date}）" if done else f"盤後報告尚未完成（產生 {gen}，價格日期 {px_date}）"
-          print(f"skip={'true' if done else 'false'}")
-          print(f"::notice::{why}", file=__import__("sys").stderr)
-          PY
-      - name: Cancel duplicate scheduled run
-        if: ${{ steps.check.outputs.skip == 'true' }}
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          echo "這個時段已更新過，取消本次排程（不觸發價格行為重算）"
-          gh api -X POST "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/cancel"
-          sleep 60
-
   build:
-    needs: guard
-    if: ${{ needs.guard.outputs.skip != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
-
-    env:
-      GIT_AUTHOR_NAME: github-actions[bot]
-      GIT_AUTHOR_EMAIL: github-actions[bot]@users.noreply.github.com
-      GIT_COMMITTER_NAME: github-actions[bot]
-      GIT_COMMITTER_EMAIL: github-actions[bot]@users.noreply.github.com
-
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           ref: ${{ github.ref_name }}
-          token: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      # 不必裝整份 requirements.txt（torch/transformers 很重）
-      - name: Install dependencies
-        run: pip install requests "pandas>=2.0" numpy yfinance "psycopg[binary]>=3.1"
-
-      - name: Offline tests
-        working-directory: etf-monitor
+      - name: Probe TAIFEX VIX
         run: |
-          python test_tw_analytics.py
-          python test_tw_semis.py
-
-      - name: Build TW semis report
-        env:
-          FINMIND_TOKEN: ${{ secrets.FINMIND_TOKEN }}
-          FUGLE_API_KEY: ${{ secrets.FUGLE_API_KEY }}
-          # 名單來自 Neon tw_watchlist（台股頁可新增/刪除）；設定 vars.TW_SEMIS_IDS 會覆蓋
-          DATABASE_URL: ${{ secrets.DATABASE_URL }}
-          TW_SEMIS_IDS: ${{ vars.TW_SEMIS_IDS }}
-        run: python etf-monitor/tw_semis.py
-
-      - name: Commit report
-        id: commit
-        if: ${{ github.event_name == 'schedule' || inputs.commit_report }}
-        run: |
-          set -e
-          BRANCH="${GITHUB_REF_NAME:-main}"
-          git add etf-monitor/TW_SEMIS.md \
-                  etf-monitor/data/tw-semis.json \
-                  docs/reports/tw-semis.json
-          if git diff --cached --quiet; then
-            echo "沒有變更，略過 commit"
-            exit 0
-          fi
-          git commit -m "chore: update tw semis $(date -u +%Y-%m-%d)"
-          # 與其他排程撞在一起時重試，沿用 report-pipeline 的模式
-          for attempt in 1 2 3 4 5; do
-            git fetch origin "$BRANCH"
-            if git rebase -X theirs "origin/$BRANCH"; then
-              if git push origin "HEAD:refs/heads/$BRANCH"; then
-                echo "第 $attempt 次嘗試推送成功"
-                echo "pushed=true" >> "$GITHUB_OUTPUT"
-                exit 0
-              fi
-            else
-              git rebase --abort || true
-            fi
-            echo "推送失敗（第 $attempt 次），重試中…"
-            sleep 3
+          mkdir -p probe
+          UA="Mozilla/5.0"
+          for u in cht/7/vixDaily3MNew cht/7/vixMinNew cht/7/vixMin3MNew; do
+            f=probe/$(basename $u).html
+            curl -sSL -A "$UA" -m 30 "https://www.taifex.com.tw/$u" -o "$f" || true
+            echo "== $u $(wc -c < $f)"
+            grep -oiE '(href|onclick|action)="[^"]*"' "$f" | grep -iE 'vix|file|down|txt|csv|zip' | sort -u | head -40
           done
-          echo "重試 5 次後仍無法推送"
-          exit 1
-
-      # GITHUB_TOKEN 推的 commit 不會觸發 on: push 的部署 workflow，
-      # 所以這裡手動 dispatch，讓網站當晚就看得到新數據。
-      - name: Trigger Cloudflare Pages deploy
-        if: ${{ steps.commit.outputs.pushed == 'true' && github.ref_name == 'main' }}
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh workflow run deploy-cloudflare-pages.yml --repo "${{ github.repository }}" --ref main
+          curl -sSL -A "$UA" -m 30 https://www.taifex.com.tw/robots.txt -o probe/robots.txt || true
+          cat probe/robots.txt | head -40
+          for m in 202611 202610; do
+            for pat in "file/taifex/Dailydownload/vix/log2data/${m}new.txt" "file/taifex/Dailydownload/vix/log2data/${m}.txt"; do
+              code=$(curl -sS -A "$UA" -m 30 -o probe/$(echo $pat|tr / _) -w "%{http_code}" "https://www.taifex.com.tw/$pat"); echo "$pat $code"
+            done
+          done
+      - name: Commit
+        run: |
+          git config user.name github-actions[bot]; git config user.email github-actions[bot]@users.noreply.github.com
+          git add probe && git commit -qm "tmp: vix probe" && git push origin HEAD:${{ github.ref_name }}
