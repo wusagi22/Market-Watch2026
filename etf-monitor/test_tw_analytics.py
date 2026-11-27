@@ -507,6 +507,35 @@ def test_momentum15_year_line():
     assert abs(y["next_ma_if_flat"] - (exp + (105 - closes[-240]) / 240)) < 0.01
 
 
+def test_adr_night_gap():
+    import numpy as np
+    idx = pd.bdate_range("2026-01-05", periods=80)
+    rng = np.random.default_rng(1)
+    adr_r = rng.normal(0, 2, len(idx))
+    tsm = pd.Series(100 * np.cumprod(1 + adr_r / 100), index=idx - pd.Timedelta(hours=10))  # 美股收盤在台股日前一晚
+    tsm.index = tsm.index.normalize() - pd.offsets.BDay(0)
+    night = pd.DataFrame({"night_pct": rng.normal(0, 1, len(idx))}, index=idx)
+    close = pd.Series(1000.0, index=idx)
+    opn = close * (1 + (0.03 + 0.2 * adr_r + 0.96 * night["night_pct"].values) / 100)
+    px = pd.DataFrame({"open": opn, "close": close})
+    # 已收盤模式：最新 ADR 收盤早於台股最後一天
+    tsm_s = pd.Series(tsm.values, index=idx - pd.offsets.BDay(1))
+    o = ta.adr_night_gap(px, tsm_s.iloc[:-1], night)
+    assert o["mode"] == "settled" and o["model"] == "adr_night" and o["actual"] is not None
+    assert o["band_pct"] is not None and len(o["history"]) >= 5
+    # 盤前模式：多一筆 ADR 收盤；夜盤尚未公布 → 只用 ADR
+    tsm_pre = pd.concat([tsm_s, pd.Series([tsm_s.iloc[-1] * 0.97], index=[idx[-1]])])
+    p = ta.adr_night_gap(px, tsm_pre, night)
+    assert p["mode"] == "pre_open" and p["model"] == "adr_only" and p["night_pct"] is None
+    assert abs(p["adr_pct"] + 3.0) < 1e-6 and p["pred_gap_pct"] < 0
+    # 夜盤已公布 → ADR＋夜盤
+    night2 = pd.concat([night, pd.DataFrame({"night_pct": [-1.0]}, index=[p and pd.Timestamp(p["target_date"])])])
+    q = ta.adr_night_gap(px, tsm_pre, night2)
+    assert q["model"] == "adr_night" and q["night_pct"] == -1.0
+    assert abs(q["pred_gap_pct"] - round(0.0305 + 0.2170 * -3.0 + 0.9639 * -1.0, 2)) < 0.011
+    assert ta.adr_night_gap(px, None, night) == {}
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):
