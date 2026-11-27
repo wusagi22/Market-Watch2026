@@ -309,7 +309,7 @@ def write_readme(results: list[dict], calendar_events: list = None, factors_line
     # ── 超大雲業者資本支出（有變化時才顯示）──
     if hyperscaler_lines:
         lines += ["", *hyperscaler_lines, "", "---"]
-    # 無變化或來源失敗時不留段落（Serena 的規則：有變化時才放進報告）
+    # 無變化或來源失敗時不留段落（使用者的規則：有變化時才放進報告）
 
     # ── 全市場融資餘額（每日數字＋固定解讀；取不到就留白，絕不沿用舊數字）──
     if margin_lines:

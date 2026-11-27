@@ -1,6 +1,6 @@
 """超大雲業者資本支出觀察（有變化時才顯示）。
 
-監看名單（Serena 2026-11-05 定）：微軟（MSFT，Azure）、亞馬遜（AMZN，AWS）、
+監看名單（使用者 2026-11-05 定）：微軟（MSFT，Azure）、亞馬遜（AMZN，AWS）、
 Alphabet（GOOGL，Google Cloud）、Meta（META）、甲骨文（ORCL，Oracle Cloud）。
 蘋果走消費電子週期、中國雲業者受出口管制影響，先不列入本節。
 
@@ -8,7 +8,7 @@ Alphabet（GOOGL，Google Cloud）、Meta（META）、甲骨文（ORCL，Oracle 
 單位換算為億美元。每一家取最新一季，與基準檔
 hyperscaler_capex_baseline.json 比對。
 
-「有變化」的定義（預設值，Serena 可在 PR 審閱時調整）：
+「有變化」的定義（預設值，使用者 可在 PR 審閱時調整）：
   新一季財報出現，且下列任一成立：
   (a) 年增率（與去年同季比，依季度結束月份對齊，不依序號對齊）
       與基準季的年增率相差 >= 30 個百分點；

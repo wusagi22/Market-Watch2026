@@ -52,7 +52,7 @@ BACKOFF_429 = 20
 # 本模組只有 3 個查詢，循序加間隔最穩）。
 QUERY_GAP_SECS = 6
 
-# 主題鎖定 Serena 的關注範圍：台積電／台灣半導體、AI 基建舉債、
+# 主題鎖定 使用者的關注範圍：台積電／台灣半導體、AI 基建舉債、
 # 輝達與 AI 晶片。查詢語法與 market_buzz.py 的 GDELT_QUERIES 一致，
 # 來源過濾在客戶端做（只留 reuters.com），不依賴 GDELT 的 domain 語法。
 QUERIES = [
