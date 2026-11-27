@@ -435,7 +435,7 @@
             mood(v.moods[1], true, "衡量加密貨幣市場，和美股是不同的指標。");
           requestAnimationFrame(() => document.querySelectorAll(".needle").forEach((n) => { n.style.left = `${n.dataset.left}%`; }));
         } else {
-          $("moods").innerHTML = `<div class="tw-note" style="grid-column:1/-1">台股沒有公認的恐慌貪婪指數，下方「情緒光譜」就是今天台股新聞的整體溫度。來源：鉅亨網、Yahoo 奇摩股市、經濟日報、工商時報、證交所重大訊息。PTT、Dcard、Mobile01、財經M平方擋自動存取，無法納入。</div>`;
+          $("moods").innerHTML = `<div class="tw-note" style="grid-column:1/-1">台股的恐慌指標是期交所的「臺指選擇權波動率指數（TAIWAN VIX）」，越高代表市場預期未來 30 天波動越大（尚未接入本頁）。下方「情緒光譜」是今天台股新聞的整體溫度。來源：鉅亨網、Yahoo 奇摩股市、經濟日報、工商時報、證交所重大訊息。PTT、Dcard、Mobile01、財經M平方擋自動存取，無法納入。</div>`;
         }
 
         // 光譜
