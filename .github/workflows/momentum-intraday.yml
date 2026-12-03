@@ -1,0 +1,92 @@
+name: Momentum Intraday Refresh
+
+# 日內動能盤中刷新：平日 09:00–13:30（台北時間）每 15 分鐘跑一次，
+# 抓 Yahoo 5 分 K 重算動能頁各檔的 15 分 K 動能，寫回 tw-semis.json。延遲約 15 分鐘。
+# 注意：GitHub App 推不動 .github/workflows/（403），此檔須由 Serena 在網頁上手動新增：
+#   GitHub 倉庫頁 → Add file → Create new file → 路徑填 .github/workflows/momentum-intraday.yml
+#   → 貼上本檔全部內容 → Commit changes（直接 commit 到 main）。
+# 時間以 UTC 表示（台北 = UTC+8）：09:00–13:30 台北 = 01:00–05:30 UTC。
+# GitHub 排程常延遲，腳本本身冪等（無新 K 線就不寫入、不 commit），延遲只是晚一點更新。
+on:
+  schedule:
+    # 台北 09:00、09:15、09:30、09:45、10:00、10:15、10:30、10:45、11:00、11:15、11:30、11:45、
+    #      12:00、12:15、12:30、12:45、13:00、13:15、13:30（UTC 01:00–05:30）
+    - cron: "0,15,30,45 1,2,3,4 * * 1-5"
+    - cron: "0,15,30 5 * * 1-5"
+  workflow_dispatch:
+
+concurrency:
+  group: momentum-intraday
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: write # 用來觸發 Cloudflare Pages 部署
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GIT_AUTHOR_NAME: github-actions[bot]
+      GIT_AUTHOR_EMAIL: github-actions[bot]@users.noreply.github.com
+      GIT_COMMITTER_NAME: github-actions[bot]
+      GIT_COMMITTER_EMAIL: github-actions[bot]@users.noreply.github.com
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # 不必裝整份 requirements.txt（torch/transformers 很重）
+      - name: Install dependencies
+        run: pip install requests "pandas>=2.0" numpy yfinance "psycopg[binary]>=3.1"
+
+      - name: Offline tests
+        working-directory: etf-monitor
+        run: python test_momentum_intraday.py
+
+      - name: Refresh intraday momentum
+        run: python etf-monitor/momentum_intraday.py
+
+      - name: Commit report
+        id: commit
+        run: |
+          set -e
+          git add etf-monitor/data/tw-semis.json docs/reports/tw-semis.json
+          if git diff --cached --quiet; then
+            echo "沒有變更，略過 commit"
+            exit 0
+          fi
+          git commit -m "chore: intraday momentum $(date -u +%Y-%m-%dT%H:%M)"
+          # 與其他排程撞在一起時重試，沿用 tw-semis.yml 的模式
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            if git rebase -X theirs origin/main; then
+              if git push origin "HEAD:refs/heads/main"; then
+                echo "第 $attempt 次嘗試推送成功"
+                echo "pushed=true" >> "$GITHUB_OUTPUT"
+                exit 0
+              fi
+            else
+              git rebase --abort || true
+            fi
+            echo "推送失敗（第 $attempt 次），重試中…"
+            sleep 3
+          done
+          echo "重試 5 次後仍無法推送"
+          exit 1
+
+      # GITHUB_TOKEN 推的 commit 不會觸發 on: push 的部署 workflow，
+      # 所以這裡手動 dispatch，讓網站稍後就看得到新數據。
+      - name: Trigger Cloudflare Pages deploy
+        if: ${{ steps.commit.outputs.pushed == 'true' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run deploy-cloudflare-pages.yml --repo "${{ github.repository }}" --ref main
