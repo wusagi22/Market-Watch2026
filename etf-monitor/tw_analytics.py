@@ -2574,6 +2574,90 @@ def _overnight_series(days: pd.DatetimeIndex, us: pd.Series) -> pd.Series:
     return pd.Series(out, index=days)
 
 
+# 台積電開盤缺口：ADR＋台指期夜盤（gap_validation/README.md 2026-11-04 定版的生產規格）
+# 係數：2021-01～2026-11-03 全資料重估（n=1,412）；誤差用樣本外數字（訓練 2021–2023、測試 2024-01～2026-11，n=684）。
+# 夜盤缺資料時退回只用 ADR（2021-11～2026-11 單變數回歸）。
+ADR_GAP_MODEL = {"a": 0.0305, "b_adr": 0.2170, "b_night": 0.9639, "a_adr": 0.07, "b_adr_only": 0.473,
+                 "mae_test": 0.726, "mae_adr_only": 0.879, "mae_base": 1.269, "n_fit": 1412, "n_test": 684,
+                 "test_window": "2024-01～2026-11", "adr_corr": 0.69, "adr_same_dir_pct": 79.6}
+
+
+def adr_night_gap(px: pd.DataFrame, tsm: pd.Series, night: pd.DataFrame | None = None) -> dict:
+    """
+    px：台積電日線（open, close）；tsm：TSM ADR 日收盤（美股日期）；night：night_session() 輸出（index＝台股日 D）。
+    台股最後一天之後已有新的 ADR 收盤 → 盤前模式（預估下一個台股日）；否則為已收盤模式（對照實際）。
+    """
+    if px is None or px.empty or tsm is None or len(tsm) < 30:
+        return {}
+    M = ADR_GAP_MODEL
+    tsm = tsm.dropna().sort_index()
+    df = px[["open", "close"]].astype(float).sort_index()
+    df = df[(df["open"] > 0) & (df["close"] > 0)]
+    if len(df) < 30:
+        return {}
+    prev = df["close"].shift(1)
+    gap = (df["open"] / prev - 1) * 100
+    intra = (df["close"] / df["open"] - 1) * 100
+    adr = _overnight_series(df.index, tsm)
+    ns = (night["night_pct"].astype(float) if night is not None and not night.empty and "night_pct" in night
+          else pd.Series(dtype=float))
+    ns.index = pd.to_datetime(ns.index)
+    nt = ns.reindex(df.index)
+    pred_full = M["a"] + M["b_adr"] * adr + M["b_night"] * nt
+    pred_adr = M["a_adr"] + M["b_adr_only"] * adr
+
+    def band(pred):
+        r = (gap - pred).dropna().iloc[-250:]
+        return ((float(r.quantile(0.1)), float(r.quantile(0.9))), len(r), float(r.abs().mean())) if len(r) >= 40 else (None, len(r), None)
+
+    u, t_last = tsm.index[-1], df.index[-1]
+    if u >= t_last:
+        mode = "pre_open"
+        target = u + pd.offsets.BDay(1)
+        while target <= t_last:
+            target += pd.offsets.BDay(1)
+        ia = tsm.index.searchsorted(t_last) - 1
+        a_pct = (float(tsm.iloc[-1]) / float(tsm.iloc[ia]) - 1) * 100 if ia >= 0 else None
+        later = ns[ns.index > t_last]
+        n_pct = float(later.iloc[-1]) if len(later) else None
+        n_date = later.index[-1].strftime("%Y-%m-%d") if len(later) else None
+        ref_close = float(df["close"].iloc[-1])
+    else:
+        mode = "settled"
+        target = t_last
+        a_pct = float(adr.iloc[-1]) if not np.isnan(adr.iloc[-1]) else None
+        n_pct = float(nt.iloc[-1]) if not np.isnan(nt.iloc[-1]) else None
+        n_date = t_last.strftime("%Y-%m-%d") if n_pct is not None else None
+        ref_close = float(prev.iloc[-1])
+    if a_pct is None:
+        return {}
+    full = n_pct is not None
+    pg = M["a"] + M["b_adr"] * a_pct + M["b_night"] * n_pct if full else M["a_adr"] + M["b_adr_only"] * a_pct
+    (bd, n_res, mae_recent) = band(pred_full if full else pred_adr)
+    out = {"mode": mode, "target_date": target.strftime("%Y-%m-%d"), "us_date": u.strftime("%Y-%m-%d"),
+           "model": "adr_night" if full else "adr_only", "adr_pct": round(a_pct, 2),
+           "night_pct": round(n_pct, 2) if full else None, "night_date": n_date,
+           "ref_close": round(ref_close, 2), "pred_gap_pct": round(pg, 2), "pred_open": round(ref_close * (1 + pg / 100), 1),
+           "band_pct": [round(pg + bd[0], 2), round(pg + bd[1], 2)] if bd else None,
+           "open_band": [round(ref_close * (1 + (pg + bd[0]) / 100), 1), round(ref_close * (1 + (pg + bd[1]) / 100), 1)] if bd else None,
+           "recent": {"n": n_res, "mae": round(mae_recent, 3) if mae_recent is not None else None},
+           "coef": {k: M[k] for k in M}}
+    if mode == "settled":
+        out["actual"] = {"gap_pct": round(float(gap.iloc[-1]), 2), "intra_pct": round(float(intra.iloc[-1]), 2),
+                         "in_band": bool(bd is not None and pg + bd[0] <= gap.iloc[-1] <= pg + bd[1])}
+    hist = []
+    for t in (df.index[-11:-1] if mode == "settled" else df.index[-10:]):
+        if np.isnan(adr.get(t, np.nan)) or np.isnan(gap.get(t, np.nan)):
+            continue
+        nv = nt.get(t, np.nan)
+        p_ = float(pred_full.loc[t]) if not np.isnan(nv) else float(pred_adr.loc[t])
+        hist.append({"date": t.strftime("%Y-%m-%d"), "adr_pct": round(float(adr.loc[t]), 2),
+                     "night_pct": None if np.isnan(nv) else round(float(nv), 2), "pred_gap_pct": round(p_, 2),
+                     "gap_pct": round(float(gap.loc[t]), 2), "intra_pct": round(float(intra.loc[t]), 2)})
+    out["history"] = hist[::-1]
+    return out
+
+
 def overnight_gap(sox: pd.Series, frames: dict) -> dict:
     """
     sox：費半日收盤（美股日期）；frames：{"taiex": df, "2330": df}，df 為台股日線（open, close）。
