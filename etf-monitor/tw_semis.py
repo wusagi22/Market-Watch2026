@@ -589,6 +589,7 @@ def run(stock_ids: list[str], token: str | None, today: date | None = None, fetc
     ago = lambda days: (today - timedelta(days=days)).isoformat()  # noqa: E731
     stocks = {}
     px2330 = None
+    tsm2330 = None
     errors = []
 
     def get(sid, dataset, start):
@@ -692,6 +693,7 @@ def run(stock_ids: list[str], token: str | None, today: date | None = None, fetc
             dxy_s = safe(f"{sid}/dxy", lambda: yf_fill("DX-Y.NYB"), None)
             post = safe(f"{sid}/tsm_post", lambda: tsm_postmarket(ADR[sid][0]), None) if yahoo is fetch_yahoo_close else None
             night = safe(f"{sid}/night", lambda: ta.night_session(tx_rows), None)
+            tsm2330 = tsm_s if tsm_s is not None else adr_s
             d["foreign_warning"] = safe(f"{sid}/foreign_warning", lambda: ta.foreign_sell_warning(
                 px, inst_by_day(inst_rows), tsm_s if tsm_s is not None else adr_s, dxy_s, night, post), {}) if dxy_s is not None else {}
         d["profile"] = safe(f"{sid}/profile", lambda: cnyes_profile(sid), {})
@@ -773,6 +775,12 @@ def run(stock_ids: list[str], token: str | None, today: date | None = None, fetc
         twii = safe("overnight/twii", lambda: fetch_yahoo_ohlc("^TWII"), None)
         frames = {"taiex": twii, "2330": px2330[["open", "close"]] if px2330 is not None else None}
         overnight = safe("overnight", lambda: ta.overnight_gap(sox_s, frames), {}) if sox_s is not None else {}
+        # 台積電：ADR＋台指期夜盤缺口模型（夜盤歷史抓約 400 天，用來估 80% 區間）
+        if px2330 is not None and tsm2330 is not None:
+            night_hist = safe("overnight/night_hist", lambda: ta.night_session(get("TX", "TaiwanFuturesDaily", ago(400))), None)
+            ag = safe("overnight/adr_night", lambda: ta.adr_night_gap(px2330[["open", "close"]], tsm2330, night_hist), {})
+            if ag:
+                overnight.setdefault("items", {}).setdefault("2330", {})["adr_night"] = ag
         # 加權指數日 K 價量四象限（狀態摘要；量為 TWSE FMTQIK 官方成交金額）
         taiex_price_volume = safe("overnight/taiex_pv", lambda: price_volume_taiex(twii), {}) if twii is not None and not twii.empty else {}
         # 大盤寬度（狀態摘要；TWSE MI_INDEX 官方，股票口徑）

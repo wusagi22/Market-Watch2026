@@ -598,12 +598,15 @@
       function overnightCard(o) {
         if (!o || !o.items || !Object.keys(o.items).length) return "";
         const NAMES = { taiex: "加權指數", "2330": "台積電" };
-        const items = ["taiex", "2330"].filter((k) => o.items[k]).map((k) => [k, o.items[k]]);
+        const an = (o.items["2330"] || {}).adr_night;
+        const items = ["taiex", "2330"].filter((k) => o.items[k] && o.items[k].pred_gap_pct != null).map((k) => [k, o.items[k]]);
+        if (!items.length) return an ? adrGapCard(an) : "";
         const first = items[0][1], pre = first.mode === "pre_open";
         const pct = (k, n) => `${k}/${n}（${plain((k / n) * 100, 0)}%）`;
         const ci = (c) => `區間 ${plain(c[0], 0)}–${plain(c[1], 0)}%`;
         const tiles = items.map(([k, it]) => {
           const unit = k === "taiex" ? 0 : 1;
+          if (k === "2330" && an) return adrTile(an, it);
           const act = it.actual ? `<div class="s">實際跳空 <b class="${tone(it.actual.gap_pct)}">${num(it.actual.gap_pct, 2, "%")}</b>（${it.actual.in_band ? "在區間內" : "超出區間"}）｜盤中 ${num(it.actual.intra_pct, 2, "%")}</div>` : "";
           return `<div class="tile"><div class="k">${NAMES[k]} 預估開盤跳空</div><div class="v ${tone(it.pred_gap_pct)}">${num(it.pred_gap_pct, 2, "%")}</div>
             <div class="s">80% 區間 ${it.band_pct ? `${num(it.band_pct[0], 2, "%")} ～ ${num(it.band_pct[1], 2, "%")}` : "—"}<br>約 ${it.open_band ? `${plain(it.open_band[0], unit)} – ${plain(it.open_band[1], unit)}` : plain(it.pred_open, unit)}（前收 ${plain(it.ref_close, unit)}）</div>${act}</div>`;
@@ -618,7 +621,7 @@
             <td class="${tone(h.gap_pct)}">${num(h.gap_pct, 2, "%")}</td><td class="${tone(h.intra_pct)}">${num(h.intra_pct, 2, "%")}</td></tr>`).join("")}</tbody></table></div></div>`).join("");
         const m = (o.items.taiex || first).model, m2 = (o.items["2330"] || first).model;
         return `<section class="card"><div class="card-body">
-          <div class="card-head"><h3>🌙 隔夜費半 → 開盤跳空：${esc(first.target_date)} ${pre ? "盤前" : "預估 vs 實際"}</h3><span class="meta">歷史情境參考｜依美股 ${esc(o.us_date)} 收盤</span></div>
+          <div class="card-head"><h3>🌙 隔夜費半／ADR → 開盤跳空：${esc(first.target_date)} ${pre ? "盤前" : "預估 vs 實際"}</h3><span class="meta">歷史情境參考｜依美股 ${esc(o.us_date)} 收盤</span></div>
           <div class="tiles"><div class="tile"><div class="k">費半${first.us_sessions > 1 ? `（${first.us_sessions} 個美股交易日累計）` : "隔夜"}</div><div class="v ${tone(first.sox_pct)}">${num(first.sox_pct, 2, "%")}</div>
             <div class="s">落在「${esc(first.scenario.bin)}」分組</div></div>${tiles}</div>
           <h4 style="margin:14px 0 6px;font-size:.9rem">歷史上費半隔夜落在「${esc(first.scenario.bin)}」時（2016-08–2026-10）</h4>
@@ -630,7 +633,34 @@
             <li>表中比例是歷史頻率，不是下一次的機率，也不是交易勝率（未計成本與進出場）。費半收盤不含盤後消息，請搭配下方台積電「外資賣壓預警」的 TSM 盤後價。</li>
           </ul>
           <div class="grid2" style="margin-top:14px;gap:14px">${hist}</div>
+          ${an ? adrDetail(an) : ""}
         </div></section>`;
+      }
+
+      // 台積電：ADR＋台指期夜盤 → 開盤跳空（gap_validation 定版的生產模型）
+      function adrTile(a, soxIt) {
+        const act = a.actual ? `<div class="s">實際跳空 <b class="${tone(a.actual.gap_pct)}">${num(a.actual.gap_pct, 2, "%")}</b>（${a.actual.in_band ? "在區間內" : "超出區間"}）｜盤中 ${num(a.actual.intra_pct, 2, "%")}</div>` : "";
+        return `<div class="tile"><div class="k">台積電 預估開盤跳空（${a.model === "adr_night" ? "ADR＋夜盤" : "只用 ADR"}）</div><div class="v ${tone(a.pred_gap_pct)}">${num(a.pred_gap_pct, 2, "%")}</div>
+          <div class="s">ADR <b class="${tone(a.adr_pct)}">${num(a.adr_pct, 2, "%")}</b>｜夜盤 ${a.night_pct != null ? `<b class="${tone(a.night_pct)}">${num(a.night_pct, 2, "%")}</b>` : "尚未公布"}<br>
+          80% 區間 ${a.band_pct ? `${num(a.band_pct[0], 2, "%")} ～ ${num(a.band_pct[1], 2, "%")}` : "—"}｜約 ${a.open_band ? `${plain(a.open_band[0], 1)} – ${plain(a.open_band[1], 1)}` : plain(a.pred_open, 1)}（前收 ${plain(a.ref_close, 1)}）${soxIt ? `<br>費半模型：${num(soxIt.pred_gap_pct, 2, "%")}` : ""}</div>${act}</div>`;
+      }
+      function adrDetail(a) {
+        const c = a.coef || {};
+        const rows = (a.history || []).map((h) => `<tr><td>${esc(h.date.slice(5))}</td><td class="${tone(h.adr_pct)}">${num(h.adr_pct, 2, "%")}</td><td class="${tone(h.night_pct)}">${h.night_pct != null ? num(h.night_pct, 2, "%") : "—"}</td>
+          <td class="${tone(h.pred_gap_pct)}">${num(h.pred_gap_pct, 2, "%")}</td><td class="${tone(h.gap_pct)}">${num(h.gap_pct, 2, "%")}</td><td class="${tone(h.intra_pct)}">${num(h.intra_pct, 2, "%")}</td></tr>`).join("");
+        return `<h4 style="margin:16px 0 6px;font-size:.9rem">台積電：ADR＋夜盤模型，近 10 日預估 vs 實際跳空</h4>
+          <div class="table-scroll"><table><thead><tr><th>日期</th><th>ADR</th><th>夜盤</th><th>預估跳空</th><th>實際跳空</th><th>盤中</th></tr></thead><tbody>${rows}</tbody></table></div>
+          <ul style="margin:10px 0 0;padding-left:18px;font-size:.84rem;line-height:1.7">
+            <li>台積電跳空 = ${plain(c.a, 4)} + ${plain(c.b_adr, 3)} × ADR% + ${plain(c.b_night, 3)} × 夜盤%（2021–2026 年 ${c.n_fit} 天重估）。夜盤還沒公布時改用只看 ADR：${plain(c.a_adr, 2)} + ${plain(c.b_adr_only, 3)} × ADR%。</li>
+            <li>樣本外（${esc(c.test_window || "")}，${c.n_test} 天）平均誤差：ADR＋夜盤 ${plain(c.mae_test, 2)} 個百分點、只用 ADR ${plain(c.mae_adr_only, 2)}、不看隔夜 ${plain(c.mae_base, 2)}。ADR 與隔日跳空相關 ${plain(c.adr_corr, 2)}，方向一致約 ${plain(c.adr_same_dir_pct, 0)}%。</li>
+            <li>80% 區間用近 ${a.recent?.n ?? "—"} 個交易日的誤差估計（近期平均誤差 ${a.recent?.mae != null ? plain(a.recent.mae, 2) : "—"} 個百分點）。ADR 用正規交易收盤，盤後價見下方外資賣壓預警。</li>
+            <li>這是開盤跳空的幅度估計，不是盤中方向，也不是交易訊號。</li>
+          </ul>`;
+      }
+      function adrGapCard(a) {
+        return `<section class="card"><div class="card-body">
+          <div class="card-head"><h3>🌙 台積電 ADR＋夜盤 → 開盤跳空：${esc(a.target_date)} ${a.mode === "pre_open" ? "盤前" : "預估 vs 實際"}</h3><span class="meta">依美股 ${esc(a.us_date)} 收盤</span></div>
+          <div class="tiles">${adrTile(a, null)}</div>${adrDetail(a)}</div></section>`;
       }
 
       function priceVolumeCard(pv, title, srcNote) {
