@@ -99,6 +99,7 @@
       <div id="view"></div>
       <p class="foot">
         15 分 K 由 Yahoo Finance 5 分 K 合成（09:00–13:30 共 18 根），最後一根併入日線收盤價（13:30 收盤集合競價）。
+        資料每天盤前（06:15 起）與盤後（14:00 起）更新；平日 09:00–13:30 盤中每 15 分鐘刷新（延遲約 15 分鐘），收盤後以收盤動能為準；非即時報價。<br />
         資料每天盤前（06:15 起）與盤後（14:00 起）更新，盤後那次涵蓋當天完整盤中走勢。動能分數、VWAP、MA20、MACD 皆為收盤快照；
         卡片上方的「現價」一行由證交所即時報價提供，盤中每分鐘更新，僅供參考，不參與任何動能計算。<br />
         動能分數由五個面向各給 −1／0／+1：收盤相對當日 VWAP（±0.1% 內算 0）、MA20 位置且斜率同向、MACD 柱同號且擴大、RSI(14) ≥ 60 或 ≤ 40、突破或跌破開盤區間（第一根 15 分 K 的高低）。
@@ -143,7 +144,7 @@
           ? `<ul class="events">${m.events.map((e) => `<li><time>${esc(e.time)}</time><span class="tone ${e.tone}">${e.tone === "bull" ? "多" : e.tone === "bear" ? "空" : "留意"}</span><span>${esc(e.text)}</span></li>`).join("")}</ul>`
           : '<p class="empty">當日沒有 MACD 交叉、VWAP 或開盤區間的突破／跌破。</p>';
         return `<section class="card"><div class="card-body">
-          <div class="card-head"><h3>${esc(sid)} ${esc(d.name || "")}｜收盤動能</h3><span class="meta">${esc(m.date)} ${m.time === "13:15" ? `最後一根 ${esc(m.time)}–13:30` : `盤中，最後一根 ${esc(m.time)} 起（尚未收盤）`}</span></div>
+          <div class="card-head"><h3>${esc(sid)} ${esc(d.name || "")}｜${m.intraday ? "盤中動能" : "收盤動能"}</h3><span class="meta">${esc(m.date)} ${m.intraday ? `盤中、截至 ${esc(m.time)}（延遲約15分鐘）` : m.time === "13:15" ? `最後一根 ${esc(m.time)}–13:30` : `盤中，最後一根 ${esc(m.time)} 起（尚未收盤）`}</span></div>
           <div class="hero">
             <span class="px">${plain(m.close, 2)}</span>
             <span class="tone ${m.tone}" style="font-size:.95rem;padding:4px 12px">${esc(m.state)}</span>
@@ -369,7 +370,9 @@
         const sids = Object.keys((report && report.stocks) || {});
         if (!sids.length) { $("page-meta").textContent = "尚未產生台股資料。"; return; }
         const ready = sids.filter((s) => report.stocks[s].momentum15 && report.stocks[s].momentum15.bars);
+        const anyIntra = sids.some((s) => report.stocks[s].momentum15 && report.stocks[s].momentum15.intraday);
         $("page-meta").textContent = `更新 ${report.updatedAt || report.generated_at_tw || "—"} · ${ready.length}／${sids.length} 檔有 15 分 K` +
+          (anyIntra ? " · 盤中" : "") +
           (ready.length ? "" : " · 新指標將於下次排程（盤前 06:15 或盤後 14:00 起）產生");
         $("picker").innerHTML = sids.map((s) => {
           const m = report.stocks[s].momentum15;
