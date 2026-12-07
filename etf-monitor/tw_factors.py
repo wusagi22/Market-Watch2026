@@ -200,14 +200,26 @@ def build_snapshot():
                 day_by_date[r["date"]] = day_by_date.get(r["date"], []) + [r]
             elif sess == "after_market":
                 night_by_date[r["date"]] = night_by_date.get(r["date"], []) + [r]
-        drow = _front(day_by_date[max(day_by_date)]) if day_by_date else None
+        # FinMind 的 after_market 日期 D ＝ D-1 15:00 至 D 05:00 的夜盤，
+        # 所以基準要用「夜盤開始前」那一個日盤（日期嚴格小於 D），而且同一契約月份；
+        # 優先用結算價（與 night_open.py、TAIFEX 盤後一致），缺失才退回收盤價。
+        # 不能直接拿最新日盤：盤後跑的時候最新日盤是 D 當天，發生在夜盤之後。
         nrow = _front(night_by_date[max(night_by_date)]) if night_by_date else None
+        drow = None
+        if nrow:
+            prev_days = sorted(d for d in day_by_date if d < nrow["date"])
+            if prev_days:
+                same = [r for r in day_by_date[prev_days[-1]]
+                        if str(r.get("contract_date")) == str(nrow.get("contract_date"))]
+                drow = same[0] if same else None
         if drow and nrow:
-            dc, nc = float(drow["close"]), float(nrow["close"])
+            settle = float(drow.get("settlement_price") or 0)
+            base, base_name = (settle, "結算價") if settle > 0 else (float(drow["close"]), "收盤價")
+            nc = float(nrow["close"])
             rows.append(_row("台指期夜盤收盤",
-                             f"{nc:,.0f}", _fmt_pct(_pct(nc, dc)),
-                             f"夜盤 {nrow['date']}（FinMind 以次一交易日標示）／日盤 {drow['date']}",
-                             "FinMind TX 期貨日資料（夜盤較日盤，近月）"))
+                             f"{nc:,.0f}", _fmt_pct(_pct(nc, base)),
+                             f"夜盤 {nrow['date']}（FinMind 以夜盤結束日標示）／基準日盤 {drow['date']}",
+                             f"FinMind TX 期貨日資料（夜盤較前一日盤{base_name}，近月）"))
         else:
             raise RuntimeError("TX futures daily: missing day or night rows")
     except Exception:  # noqa: BLE001
