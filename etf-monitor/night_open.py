@@ -37,6 +37,8 @@ from zoneinfo import ZoneInfo
 
 import requests
 
+from redact import redact
+
 FINMIND_URL = "https://api.finmindtrade.com/api/v4/data"
 SGT = ZoneInfo("Asia/Singapore")
 WALKBACK_DAYS = 4
@@ -70,7 +72,7 @@ def _finmind_fetch(dataset, data_id, start, token=None, retries=2):
         except Exception as e:  # noqa: BLE001
             last_err = e
             time.sleep(2 * (attempt + 1))
-    raise RuntimeError(f"FinMind fetch failed for {dataset}/{data_id}: {last_err}")
+    raise RuntimeError(redact(f"FinMind fetch failed for {dataset}/{data_id}: {last_err}"))
 
 
 def _twse_fmtqik(date_str: str):

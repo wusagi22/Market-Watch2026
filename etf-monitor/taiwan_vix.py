@@ -36,6 +36,8 @@ from zoneinfo import ZoneInfo
 
 import requests
 
+from redact import redact
+
 TAIFEX_VIX_URL = ("https://www.taifex.com.tw/file/taifex/Dailydownload/vix"
                   "/log2data/{yyyymm}new.txt")
 FINMIND_URL = "https://api.finmindtrade.com/api/v4/data"
@@ -132,7 +134,7 @@ def _fetch_finmind_vix(start: str, token=None) -> list:
         except Exception as e:  # noqa: BLE001
             last_err = e
             time.sleep(2 * (attempt + 1))
-    raise RuntimeError(f"FinMind TaiwanOptionVix failed: {last_err}")
+    raise RuntimeError(redact(f"FinMind TaiwanOptionVix failed: {last_err}"))
 
 
 def _build_summary(rows: list, history_days: int, source: str) -> dict | None:

@@ -14,6 +14,8 @@ from zoneinfo import ZoneInfo
 
 import requests
 
+from redact import redact
+
 FINMIND_URL = "https://api.finmindtrade.com/api/v4/data"
 FOREIGN_NAMES = {"Foreign_Investor", "Foreign_Dealer_Self"}
 SGT = ZoneInfo("Asia/Singapore")
@@ -53,7 +55,7 @@ def finmind_fetch(dataset, data_id, start, token=None, end=None, retries=2):
         except Exception as e:  # noqa: BLE001
             last_err = e
             time.sleep(2 * (attempt + 1))
-    raise RuntimeError(f"FinMind fetch failed for {dataset}/{data_id}: {last_err}")
+    raise RuntimeError(redact(f"FinMind fetch failed for {dataset}/{data_id}: {last_err}"))
 
 
 def yahoo_closes(symbol, period="10d"):
