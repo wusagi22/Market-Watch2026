@@ -31,6 +31,7 @@ import pandas as pd
 import requests
 
 import tw_analytics as ta
+from redact import redact
 from price_volume_analysis import analyze_price_volume
 from tw_breadth import fetch_market_breadth
 
@@ -92,7 +93,7 @@ def fetch(dataset: str, stock_id: str, start: str, token: str | None, retries: i
         except Exception as e:  # noqa: BLE001
             last_err = e
             time.sleep(2 * (attempt + 1))
-    raise RuntimeError(f"FinMind fetch failed for {dataset}/{stock_id}: {last_err}")
+    raise RuntimeError(redact(f"FinMind fetch failed for {dataset}/{stock_id}: {last_err}"))
 
 
 # ---------------------------------------------------------------- helpers
@@ -796,7 +797,7 @@ def run(stock_ids: list[str], token: str | None, today: date | None = None, fetc
         "overnight": overnight,
         "taiex_price_volume": taiex_price_volume,
         "market_breadth": market_breadth,
-        "errors": errors,
+        "errors": [redact(e) for e in errors],
     }
 
 
