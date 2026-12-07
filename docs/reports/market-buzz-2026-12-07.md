@@ -1,5 +1,5 @@
 # 📰 每日市場討論表
-更新時間：2026-12-07 07:30:14 ｜ 共抓取 67 條標題（已去重）
+更新時間：2026-12-07 07:51:17 ｜ 共抓取 67 條標題（已去重）
 
 ---
 
@@ -7,13 +7,13 @@
 
 | 主題 | 熱度 | 則數 | 市場情緒 | 代表標題 |
 |------|:----:|:----:|:--------:|---------|
-| 🤖 AI / 科技 | 🔥🔥🔥 | 17 | 😟 偏空 | Why Is Nebius Stock Falling Friday? |
 | 📊 股市整體 | 🔥🔥🔥 | 17 | 😟 偏空 | Why Is Galaxy Digital Stock Falling Friday? |
+| 🤖 AI / 科技 | 🔥🔥🔥 | 16 | 😟 偏空 | Why Is Nebius Stock Falling Friday? |
 | 📈 利率 / Fed | 🔥🔥 | 11 | 😟 偏空 | Asian stocks mostly lower as AI jitters linger; eyes on… |
 | 🏦 財報 / 企業 | 🔥🔥 | 9 | 😐 中性 | Why Is Nebius Stock Falling Friday? |
 | 🌍 地緣政治 | 🔥🔥 | 7 | 😐 中性 | Asian stocks mostly lower as AI jitters linger; eyes on… |
 | ₿ 加密貨幣 | 🔥 | 4 | 😟 偏空 | Why Is Galaxy Digital Stock Falling Friday? |
-| ⚡ 能源 / 大宗 | 🔥 | 3 | 😟 偏空 | Tesla and GM battery supplier LG Energy Solution halts … |
+| ⚡ 能源 / 大宗 | · | 2 | 😟 偏空 | Bank of Japan flags monthly core inflation could exceed… |
 | 🏠 房地產 | · | 1 | 😊 偏多 | China’s factories are growing profits again, but the AI… |
 
 > **💡 指標定義說明：**
@@ -32,16 +32,16 @@
 # 今日市場簡報
 
 ## 今日市場主軸
-1. 市場情緒偏向恐懼，Fear & Greed 指數為 40。
-2. AI 和科技股持續受到壓力，特別是 Micron 和 NVIDIA。
-3. 投資者對利率和通脹的擔憂加劇，影響股市表現。
+1. 整體市場情緒偏向恐懼，Fear&Greed指數為40。
+2. AI及科技股持續承壓，特別是Micron及Nebius的股價下滑。
+3. 投資者對於利率及通脹的擔憂仍然存在，影響亞洲股市表現。
 
 ## 風險／機會
-- **風險**：AI 相關股票面臨不確定性，市場情緒低迷可能導致進一步下跌。
-- **機會**：若市場情緒改善，科技股可能迎來反彈，特別是長期基本面良好的公司。
+- **風險**: AI股的波動性加大，可能導致短期內資金流出。
+- **機會**: 若市場情緒改善，科技股可能迎來反彈，特別是大型科技股如AAPL和NVDA。
 
 ## 行動建議
-對於 VOO 和大盤投資人，建議密切關注市場情緒變化，適時調整持倉策略。
+對於VOO及大盤投資人，建議密切關注市場情緒變化，適時調整持倉策略。
 
 
 ---
@@ -77,25 +77,6 @@
 
 ## 🗂️ 今日新聞標題（依主題分類）
 
-### 🤖 AI / 科技 😟 偏空 (17 則)
-- 📈 **[CNBC Markets 🧠]** [South Korea exports more than double in November as chip shipments surge 265% / 韓國11月出口量成長一倍多，晶片出貨量暴增265%](https://www.cnbc.com/2026/12/01/south-korea-exports-double-as-chip-shipments-surge-265percent.html)（12-01 16:27）
-- 📈 **[CNBC Markets 🧠]** [China’s factories are growing profits again, but the AI boom is picking the winners / 中國工廠利潤再次成長，但人工智慧熱潮正在挑選贏家](https://www.cnbc.com/2026/11/27/china-industrial-profits-october.html)（11-27 14:09）
-- 📈 **[Benzinga 🧠]** [QQQ In Focus as Anthropic’s Nasdaq-100 Entry Could Trigger $12.7B In ETF Buying / QQQ 成為焦點，因為 Anthropic 進入納斯達克 100 指數可能會引發 12.7B 美元的 ETF 購買](https://www.benzinga.com/etfs/sector-etfs/26/12/63885396/qqq-in-focus-as-anthropics-nasdaq-100-entry-could-trigger-12-7b-in-etf-buying)（12-05 01:49）
-- 📈 **[Seeking Alpha 🧠]** [Anthropic's Amodei pushes for AI guardrails, says he will be ‘very involved’ / Anthropic 的 Amodei 推動人工智慧護欄，表示他將“積極參與”](https://seekingalpha.com/news/4679815-anthropics-amodei-pushes-for-ai-guardrails-says-he-will-be-very-involved?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)（12-07 14:52）
-- 📈 **[Seeking Alpha 🧠]** [Cognizant selected by Tyro for three-year data and agentic AI transformation / Tyro 選擇 Cognizant 進行為期三年的數據與代理商人工智慧轉型](https://seekingalpha.com/news/4679821-cognizant-selected-by-tyro-for-three-year-data-and-agentic-ai-transformation?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)（12-07 14:09）
-- ➖ **[Benzinga 🧠]** [Apple’s Former Design Chief Now Building Meta’s iPhone Challenger / 蘋果前設計總監現在打造 Meta 的 iPhone Challenger](https://www.benzinga.com/trading-ideas/long-ideas/26/12/63880894/apple-chief-building-meta-iphone-challenger)（12-05 00:41）
-- ➖ **[Benzinga 🧠]** [Nvidia’s Next 10X Rally — or Cisco-Style Crash? Tom Lee and a Peter Lynch Protégé See Opposite Futures / Nvidia 的下一次 10 倍反彈——還是思科式的崩盤？湯姆李和彼得林區的門徒看到了相反的未來](https://www.benzinga.com/trading-ideas/long-ideas/26/12/63878594/nvidia-cisco-tom-lee-noble)（12-05 00:12）
-- ➖ **[MarketWatch 🧠]** [Jensen Huang’s Senate performance was revealing — but not because of his answers / 黃仁勳在參議院的表現很能說明問題，但不是因為他的回答](https://www.marketwatch.com/story/jensen-huangs-senate-performance-was-revealing-but-not-because-of-his-answers-f7c74bd3?mod=mw_rss_topstories)（12-07 06:46）
-- ➖ **[CNBC Markets 🧠]** [AI is changing the labor market — even if it’s not killing jobs / 人工智慧正在改變勞動市場——即使它不會扼殺就業機會](https://www.cnbc.com/2026/12/05/ai-job-market-hiring-workplace-changes.html)（12-06 23:06）
-- ➖ **[CNBC Markets 🧠]** [Global economy to add 89 million net new jobs by 2032 — but worker skills gap looms / 全球經濟到 2032 年將新增 8900 萬個淨新工作，但勞動者技能差距仍然存在](https://www.cnbc.com/2026/12/03/global-economy-jobs-skills-gap.html)（12-04 17:46）
-- ➖ **[Benzinga 🧠]** [Earnings Volatility Watch: Broadcom Tests The AI Trade, But 5 Stocks Are Priced Fo Bigger Swings This Week / 獲利波動觀察：博通測試人工智慧交易，但本週 5 隻股票的定價波動更大](https://www.benzinga.com/markets/earnings/26/12/63901683/earnings-volatility-watch-broadcom-ai-test-sailpoint-ciena-lululemon)（12-06 21:30）
-- 📉 **[MarketWatch 🧠]** [Micron’s stock set to fall as Bernstein warns its memory-chip advantage could flip / 伯恩斯坦警告稱，美光科技的記憶體晶片優勢可能會逆轉，股價將下跌](https://www.marketwatch.com/story/microns-stock-set-to-fall-as-bernstein-warns-its-memory-chip-advantage-could-flip-a26164b5?mod=mw_rss_topstories)（12-07 10:37）
-- 📉 **[CNBC Markets 🧠]** [World economy’s ‘buffers wearing thin’ as OECD warns AI sell-off could hamper global growth / 經合組織警告人工智慧拋售可能阻礙全球成長，世界經濟“緩衝正在減弱”](https://www.cnbc.com/2026/12/04/oecd-growth-forecast-ai-sell-off.html)（12-04 21:57）
-- 📉 **[CNBC Markets 🧠]** [Bank of Japan flags monthly core inflation could exceed 3% in 2027, raising rate hike expectations / 日本銀行表示，2027 年的月核心通脹可能超過 3%，提高了加息預期](https://www.cnbc.com/2026/11/30/japan-inflation-boj-kazuo-ueda.html)（11-30 14:43）
-- 📉 **[Seeking Alpha 🧠]** [Asian stocks mostly lower as AI jitters linger; eyes on China trade and inflation data / 由於對人工智慧的擔憂揮之不去，亞洲股市大多走低；關注中國貿易和通膨數據](https://seekingalpha.com/news/4679819-asian-stocks-mostly-lower-as-ai-jitters-linger-eyes-on-china-trade-and-inflation-data?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)（12-07 14:45）
-- 📉 **[Benzinga 🧠]** [Nvidia Slides 7.7% on Filing Delay Report, Health Care Rallies: Stock Market Today / Nvidia 因提交延遲報告而下跌 7.7%，醫療保健集會：今日股市](https://www.benzinga.com/markets/equities/26/12/63884869/stock-market-today-nvidia-10q-filing-delay-health-care-jobs-report)（12-05 01:41）
-- 📉 **[Benzinga 🧠]** [Why Is Nebius Stock Falling Friday? / 為什麼 Nebius 股票週五下跌？](https://www.benzinga.com/trading-ideas/movers/26/12/63880142/why-is-nebius-stock-falling-friday)（12-05 00:31）
-
 ### 📊 股市整體 😟 偏空 (17 則)
 - 📈 **[Benzinga 🧠]** [ServiceTitan Raises Sales Outlook, Stock Jumps / ServiceTitan 上調銷售前景，股價上漲](https://www.benzinga.com/markets/earnings/26/12/63883089/servicetitan-raises-sales-outlook-stock-jumps)（12-05 01:11）
 - 📈 **[Benzinga 🧠]** [Broadcom Could Swing $139 Billion In Value After Earnings / 博通獲利後市值可能達到 1,390 億美元](https://www.benzinga.com/trading-ideas/movers/26/12/63902109/broadcom-could-swing-139-billion-in-value-after-earnings-2)（12-07 02:51）
@@ -113,6 +94,24 @@
 - 📉 **[Benzinga 🧠]** [Why Is Newmont Stock Surging Friday? / 為什麼紐蒙特股票週五飆升？](https://www.benzinga.com/trading-ideas/movers/26/12/63881191/why-is-newmont-stock-surging-friday-2)（12-05 00:45）
 - 📉 **[Benzinga 🧠]** [Nvidia Slides 7.7% on Filing Delay Report, Health Care Rallies: Stock Market Today / Nvidia 因提交延遲報告而下跌 7.7%，醫療保健集會：今日股市](https://www.benzinga.com/markets/equities/26/12/63884869/stock-market-today-nvidia-10q-filing-delay-health-care-jobs-report)（12-05 01:41）
 - 📉 **[Benzinga 🧠]** [Why Is Galaxy Digital Stock Falling Friday? / 為什麼 Galaxy Digital 股票週五會下跌？](https://www.benzinga.com/trading-ideas/movers/26/12/63884521/why-is-galaxy-digital-stock-falling-friday-2)（12-05 01:36）
+- 📉 **[Benzinga 🧠]** [Why Is Nebius Stock Falling Friday? / 為什麼 Nebius 股票週五下跌？](https://www.benzinga.com/trading-ideas/movers/26/12/63880142/why-is-nebius-stock-falling-friday)（12-05 00:31）
+
+### 🤖 AI / 科技 😟 偏空 (16 則)
+- 📈 **[CNBC Markets 🧠]** [South Korea exports more than double in November as chip shipments surge 265% / 韓國11月出口量成長一倍多，晶片出貨量暴增265%](https://www.cnbc.com/2026/12/01/south-korea-exports-double-as-chip-shipments-surge-265percent.html)（12-01 16:27）
+- 📈 **[CNBC Markets 🧠]** [China’s factories are growing profits again, but the AI boom is picking the winners / 中國工廠利潤再次成長，但人工智慧熱潮正在挑選贏家](https://www.cnbc.com/2026/11/27/china-industrial-profits-october.html)（11-27 14:09）
+- 📈 **[Benzinga 🧠]** [QQQ In Focus as Anthropic’s Nasdaq-100 Entry Could Trigger $12.7B In ETF Buying / QQQ 成為焦點，因為 Anthropic 進入納斯達克 100 指數可能會引發 12.7B 美元的 ETF 購買](https://www.benzinga.com/etfs/sector-etfs/26/12/63885396/qqq-in-focus-as-anthropics-nasdaq-100-entry-could-trigger-12-7b-in-etf-buying)（12-05 01:49）
+- 📈 **[Seeking Alpha 🧠]** [Anthropic's Amodei pushes for AI guardrails, says he will be ‘very involved’ / Anthropic 的 Amodei 推動人工智慧護欄，表示他將“積極參與”](https://seekingalpha.com/news/4679815-anthropics-amodei-pushes-for-ai-guardrails-says-he-will-be-very-involved?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)（12-07 14:52）
+- ➖ **[Benzinga 🧠]** [Apple’s Former Design Chief Now Building Meta’s iPhone Challenger / 蘋果前設計總監現在打造 Meta 的 iPhone Challenger](https://www.benzinga.com/trading-ideas/long-ideas/26/12/63880894/apple-chief-building-meta-iphone-challenger)（12-05 00:41）
+- ➖ **[Benzinga 🧠]** [Nvidia’s Next 10X Rally — or Cisco-Style Crash? Tom Lee and a Peter Lynch Protégé See Opposite Futures / Nvidia 的下一次 10 倍反彈——還是思科式的崩盤？湯姆李和彼得林區的門徒看到了相反的未來](https://www.benzinga.com/trading-ideas/long-ideas/26/12/63878594/nvidia-cisco-tom-lee-noble)（12-05 00:12）
+- ➖ **[MarketWatch 🧠]** [Jensen Huang’s Senate performance was revealing — but not because of his answers / 黃仁勳在參議院的表現很能說明問題，但不是因為他的回答](https://www.marketwatch.com/story/jensen-huangs-senate-performance-was-revealing-but-not-because-of-his-answers-f7c74bd3?mod=mw_rss_topstories)（12-07 06:46）
+- ➖ **[CNBC Markets 🧠]** [AI is changing the labor market — even if it’s not killing jobs / 人工智慧正在改變勞動市場——即使它不會扼殺就業機會](https://www.cnbc.com/2026/12/05/ai-job-market-hiring-workplace-changes.html)（12-06 23:06）
+- ➖ **[CNBC Markets 🧠]** [Global economy to add 89 million net new jobs by 2032 — but worker skills gap looms / 全球經濟到 2032 年將新增 8900 萬個淨新工作，但勞動者技能差距仍然存在](https://www.cnbc.com/2026/12/03/global-economy-jobs-skills-gap.html)（12-04 17:46）
+- ➖ **[Benzinga 🧠]** [Earnings Volatility Watch: Broadcom Tests The AI Trade, But 5 Stocks Are Priced Fo Bigger Swings This Week / 獲利波動觀察：博通測試人工智慧交易，但本週 5 隻股票的定價波動更大](https://www.benzinga.com/markets/earnings/26/12/63901683/earnings-volatility-watch-broadcom-ai-test-sailpoint-ciena-lululemon)（12-06 21:30）
+- 📉 **[MarketWatch 🧠]** [Micron’s stock set to fall as Bernstein warns its memory-chip advantage could flip / 伯恩斯坦警告稱，美光科技的記憶體晶片優勢可能會逆轉，股價將下跌](https://www.marketwatch.com/story/microns-stock-set-to-fall-as-bernstein-warns-its-memory-chip-advantage-could-flip-a26164b5?mod=mw_rss_topstories)（12-07 10:37）
+- 📉 **[CNBC Markets 🧠]** [World economy’s ‘buffers wearing thin’ as OECD warns AI sell-off could hamper global growth / 經合組織警告人工智慧拋售可能阻礙全球成長，世界經濟“緩衝正在減弱”](https://www.cnbc.com/2026/12/04/oecd-growth-forecast-ai-sell-off.html)（12-04 21:57）
+- 📉 **[CNBC Markets 🧠]** [Bank of Japan flags monthly core inflation could exceed 3% in 2027, raising rate hike expectations / 日本銀行表示，2027 年的月核心通脹可能超過 3%，提高了加息預期](https://www.cnbc.com/2026/11/30/japan-inflation-boj-kazuo-ueda.html)（11-30 14:43）
+- 📉 **[Seeking Alpha 🧠]** [Asian stocks mostly lower as AI jitters linger; eyes on China trade and inflation data / 由於對人工智慧的擔憂揮之不去，亞洲股市大多走低；關注中國貿易和通膨數據](https://seekingalpha.com/news/4679819-asian-stocks-mostly-lower-as-ai-jitters-linger-eyes-on-china-trade-and-inflation-data?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)（12-07 14:45）
+- 📉 **[Benzinga 🧠]** [Nvidia Slides 7.7% on Filing Delay Report, Health Care Rallies: Stock Market Today / Nvidia 因提交延遲報告而下跌 7.7%，醫療保健集會：今日股市](https://www.benzinga.com/markets/equities/26/12/63884869/stock-market-today-nvidia-10q-filing-delay-health-care-jobs-report)（12-05 01:41）
 - 📉 **[Benzinga 🧠]** [Why Is Nebius Stock Falling Friday? / 為什麼 Nebius 股票週五下跌？](https://www.benzinga.com/trading-ideas/movers/26/12/63880142/why-is-nebius-stock-falling-friday)（12-05 00:31）
 
 ### 📈 利率 / Fed 😟 偏空 (11 則)
@@ -154,10 +153,9 @@
 - 📉 **[Benzinga 🧠]** [Bitcoin Down to $51,000 Is 'Not Entirely Rational,' Finance Exec Says / 財務高層表示，比特幣跌至 51,000 美元“並不完全理性”](https://www.benzinga.com/crypto/cryptocurrency/26/12/63889772/bitcoin-down-to-51000-is-not-entirely-rational-finance-exec-says)（12-05 03:02）
 - 📉 **[Benzinga 🧠]** [Why Is Galaxy Digital Stock Falling Friday? / 為什麼 Galaxy Digital 股票週五會下跌？](https://www.benzinga.com/trading-ideas/movers/26/12/63884521/why-is-galaxy-digital-stock-falling-friday-2)（12-05 01:36）
 
-### ⚡ 能源 / 大宗 😟 偏空 (3 則)
+### ⚡ 能源 / 大宗 😟 偏空 (2 則)
 - ➖ **[CNBC Markets 🧠]** [Euro zone inflation eases from three-year high — but rate hike still looms / 歐元區通膨從三年高點回落，但升息仍迫在眉睫](https://www.cnbc.com/2026/12/01/euro-zone-inflation-interest-rates.html)（12-01 19:23）
 - 📉 **[CNBC Markets 🧠]** [Bank of Japan flags monthly core inflation could exceed 3% in 2027, raising rate hike expectations / 日本銀行表示，2027 年的月核心通脹可能超過 3%，提高了加息預期](https://www.cnbc.com/2026/11/30/japan-inflation-boj-kazuo-ueda.html)（11-30 14:43）
-- 📉 **[Seeking Alpha 🧠]** [Tesla and GM battery supplier LG Energy Solution halts global production after cyberattack / 特斯拉和通用汽車電池供應商 LG Energy Solution 在網路攻擊後停止全球生產](https://seekingalpha.com/news/4679825-lg-energy-solution-tesla-and-gm-battery-supplier-halts-global-production-after-cyberattack?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)（12-07 14:06）
 
 ### 🏠 房地產 😊 偏多 (1 則)
 - 📈 **[CNBC Markets 🧠]** [China’s factories are growing profits again, but the AI boom is picking the winners / 中國工廠利潤再次成長，但人工智慧熱潮正在挑選贏家](https://www.cnbc.com/2026/11/27/china-industrial-profits-october.html)（11-27 14:09）
@@ -239,68 +237,70 @@
 - 📈 [BAE Systems unit secures $1.69M U.S. Navy ship repair contract / BAE Systems 部門獲得價值 169 萬美元的美國海軍船舶維修合約](https://seekingalpha.com/news/4679823-bae-systems-unit-secures-169m-us-navy-ship-repair-contract?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)（12-07 14:20）
 - 📈 [Space42, Amazon Leo partner to bring high-speed satellite broadband to UAE by Q4 2027 / Space42 與 Amazon Leo 合作，將於 2027 年第四季為阿聯酋提供高速衛星寬頻](https://seekingalpha.com/news/4679826-space42-amazon-leo-partner-to-bring-high-speed-satellite-broadband-to-uae-by-q4-2027?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)（12-07 15:15）
 - 📈 [Anthropic's Amodei pushes for AI guardrails, says he will be ‘very involved’ / Anthropic 的 Amodei 推動人工智慧護欄，表示他將“積極參與”](https://seekingalpha.com/news/4679815-anthropics-amodei-pushes-for-ai-guardrails-says-he-will-be-very-involved?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)（12-07 14:52）
-- 📈 [Cognizant selected by Tyro for three-year data and agentic AI transformation / Tyro 選擇 Cognizant 進行為期三年的數據與代理商人工智慧轉型](https://seekingalpha.com/news/4679821-cognizant-selected-by-tyro-for-three-year-data-and-agentic-ai-transformation?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)（12-07 14:09）
+- ➖ [Lucara Diamond names Luctor Roode as COO and Johane Mchive as Botswana Country Director / Lucara Diamond 任命 Luctor Roode 為營運官，Johane Mchive 為波札那國家總監](https://seekingalpha.com/news/4679828-lucara-diamond-names-luctor-roode-as-coo-and-johane-mchive-as-botswana-country-director?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)（12-07 15:30）
 - 📉 [Asian stocks mostly lower as AI jitters linger; eyes on China trade and inflation data / 由於對人工智慧的擔憂揮之不去，亞洲股市大多走低；關注中國貿易和通膨數據](https://seekingalpha.com/news/4679819-asian-stocks-mostly-lower-as-ai-jitters-linger-eyes-on-china-trade-and-inflation-data?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)（12-07 14:45）
-- 📉 [Tesla and GM battery supplier LG Energy Solution halts global production after cyberattack / 特斯拉和通用汽車電池供應商 LG Energy Solution 在網路攻擊後停止全球生產](https://seekingalpha.com/news/4679825-lg-energy-solution-tesla-and-gm-battery-supplier-halts-global-production-after-cyberattack?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)（12-07 14:06）
+- 📉 [Brighthouse Financial scraps $4.1B Aquarian deal / Brighthouse Financial 取消了 $4.1B Aquarian 交易](https://seekingalpha.com/news/4679831-brighthouse-financial-scraps-41b-aquarian-deal?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)（12-07 15:30）
 
 ---
 *由 ETF 風險監測系統自動彙整，僅供參考。先看來源，再看結論。*
 
 ---
 
-## 🇹🇼 台股市場討論（111 則，情緒引擎：中文詞典）
+## 🇹🇼 台股市場討論（109 則，情緒引擎：LLM）
 
 | 主題 | 則數 | 情緒 |
 |------|:----:|:----:|
-| 📊 大盤 / 指數 | 64 | 😟 偏空 |
-| 🤖 半導體 / AI | 38 | 😟 偏空 |
-| 🏦 營收 / 財報 | 26 | 😊 偏多 |
-| 💰 法人 / 資金 | 17 | 😟 偏空 |
-| ⚡ 能源 / 原物料 | 2 | 😊 偏多 |
-| 🌍 地緣 / 政策 | 2 | 😊 偏多 |
+| 📊 大盤 / 指數 | 67 | 😟 偏空 |
+| 🤖 半導體 / AI | 33 | 😟 偏空 |
+| 🏦 營收 / 財報 | 28 | 😊 偏多 |
+| 💰 法人 / 資金 | 16 | 😟 偏空 |
+| ⚡ 能源 / 原物料 | 3 | 😐 中性 |
 | 📈 利率 / 匯率 | 1 | 😊 偏多 |
+| 🌍 地緣 / 政策 | 1 | 😟 偏空 |
 | 🏠 房地產 / 金融 | 1 | 😐 中性 |
 
-最常被提到：台積電(2330) 24、台達電(2308) 2、奇鋐(3017) 2、欣興(3037) 2、台光電(2383) 2、景碩(3189) 2、上銀(2049) 1、大銀微系統(4576) 1
+最常被提到：台積電(2330) 20、台達電(2308) 3、奇鋐(3017) 2、台光電(2383) 2、欣興(3037) 2、大銀微系統(4576) 1、上銀(2049) 1、大同(2371) 1
 
 # 今日台股簡報
 
 ## 今日台股主軸
-1. 台股重挫2077點，創下史上第4大跌點，收盤失守39000點。
-2. 台積電大跌120元，成為市場焦點，影響整體資金面。
+1. 台股重挫2077點，創下史上第4大跌點，失守39000點。
+2. 三大法人賣超207億，市場情緒偏空。
 
 ## AI 供應鏈：龍頭與瓶頸
 ### 瓶頸環節公司
-- **台積電**（晶圓代工・CoWoS）：作為AI供應鏈的核心，近期股價重挫120元，對整體市場情緒造成壓力。
-- **台達電**（電源）：被視為供應鏈瓶頸，今日跌停，顯示市場對其未來表現的擔憂。
-- **台光電**（高階 CCL）：同樣跌停，反映出高階材料供應的緊張情況。
-- **欣興**（ABF 載板）：今日跌停，顯示其在AI供應鏈中的關鍵角色受到市場質疑。
-- **奇鋐**（散熱）：跌停，顯示散熱解決方案在AI應用中的重要性及其面臨的挑戰。
+- **台積電**（晶圓代工・CoWoS）：今日股價大跌120元，市場對其未來展望偏空，並被視為AI供應鏈的關鍵瓶頸。
+- **台達電**（電源）：全跌停，顯示市場對其未來表現的擔憂，亦被視為供應鏈瓶頸。
+- **台光電**（高階 CCL）：今日股價表現不佳，市場情緒偏空，屬於供應鏈瓶頸。
+- **奇鋐**（散熱）：全跌停，顯示市場對其未來展望的負面情緒，為供應鏈瓶頸之一。
+- **欣興**（ABF 載板）：今日股價大跌，市場情緒偏空，屬於供應鏈瓶頸。
+- **景碩**（ABF 載板）：今日股價表現不佳，市場情緒偏空，亦為供應鏈瓶頸。
 
 ### 其他龍頭公司
-- **智邦**（交換器）：雖然新聞偏多，但在整體市場下跌中仍需關注其表現。
-- **聯發科**（ASIC・IC設計）：保持中性，未來發展仍需觀察。
+- **智邦**（交換器）：今日新聞偏多，顯示市場對其未來展望的正面情緒。
+- **川湖**（滑軌）：今日新聞偏多，顯示市場對其未來展望的正面情緒。
+- **聯發科**（ASIC・IC 設計）：今日新聞偏多，顯示市場對其未來展望的正面情緒。
 
 ## 風險
-- 整體市場情緒偏空，特別是AI供應鏈的關鍵環節公司面臨股價壓力，可能影響未來訂單及產能規劃。
+市場情緒偏空，特別是對於供應鏈瓶頸公司的未來展望，可能影響整體AI供應鏈的發展。
 
 ## 觀察重點
-- 持續關注台積電及其他瓶頸環節公司的後續表現及市場反應。
+持續關注台積電及其他供應鏈瓶頸公司的股價走勢與市場情緒變化。
 
 ### 情緒最強的標題
 
+- -1.00 [台股崩逾2000點！巴逆逆悲喊：我...快...不行了](https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E5%B4%A9%E9%80%BE2000%E9%BB%9E-%E5%B7%B4%E9%80%86%E9%80%86%E6%82%B2%E5%96%8A-%E6%88%91-%E5%BF%AB-%E4%B8%8D%E8%A1%8C%E4%BA%86-074600688.html)（Yahoo奇摩股市 12-07 15:46）
+- -1.00 [台股創史上第4大跌點！台達電、PCB股倒一片 三大法人僅賣超207億](https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E5%89%B5%E5%8F%B2%E4%B8%8A%E7%AC%AC4%E5%A4%A7%E8%B7%8C%E9%BB%9E-%E5%8F%B0%E9%81%94%E9%9B%BB-pcb%E8%82%A1%E5%80%92-%E7%89%87-%E4%B8%89%E5%A4%A7%E6%B3%95%E4%BA%BA%E5%83%85%E8%B3%A3%E8%B6%85207%E5%84%84-072404232.html)（Yahoo奇摩股市 12-07 15:24）
+- -1.00 [台股血崩2077點！達人甩出2大應對策略：先求存活再談賺](https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E8%A1%80%E5%B4%A92077%E9%BB%9E-%E9%81%94%E4%BA%BA%E7%94%A9%E5%87%BA2%E5%A4%A7%E6%87%89%E5%B0%8D%E7%AD%96%E7%95%A5-%E5%85%88%E6%B1%82%E5%AD%98%E6%B4%BB%E5%86%8D%E8%AB%87%E8%B3%BA-071935717.html)（Yahoo奇摩股市 12-07 15:19）
+- -1.00 [台積電收史上第3大跌點　台股重挫2077點失守39000點](https://tw.news.yahoo.com/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E6%94%B6%E5%8F%B2%E4%B8%8A%E7%AC%AC3%E5%A4%A7%E8%B7%8C%E9%BB%9E-%E5%8F%B0%E8%82%A1%E9%87%8D%E6%8C%AB2077%E9%BB%9E%E5%A4%B1%E5%AE%8839000%E9%BB%9E-065652712.html)（Yahoo奇摩股市 12-07 14:56）
+- -1.00 [多頭總司令張錫打強心針！　黃仁勳事件台股「短空長多」　本益比回到疫情的11倍超甜價](https://tw.news.yahoo.com/%E5%A4%9A%E9%A0%AD%E7%B8%BD%E5%8F%B8%E4%BB%A4%E5%BC%B5%E9%8C%AB%E6%89%93%E5%BC%B7%E5%BF%83%E9%87%9D-%E9%BB%83%E4%BB%81%E5%8B%B3%E4%BA%8B%E4%BB%B6%E5%8F%B0%E8%82%A1-%E7%9F%AD%E7%A9%BA%E9%95%B7%E5%A4%9A-%E6%9C%AC%E7%9B%8A%E6%AF%94%E5%9B%9E%E5%88%B0%E7%96%AB%E6%83%85%E7%9A%8411%E5%80%8D%E8%B6%85%E7%94%9C%E5%83%B9-065527169.html)（Yahoo奇摩股市 12-07 14:55）
+- -1.00 [台股收盤重挫2077點「失守3萬9大關」　創史上第4大跌點](https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E6%94%B6%E7%9B%A4%E9%87%8D%E6%8C%AB2077%E9%BB%9E-%E5%A4%B1%E5%AE%883%E8%90%AC9%E5%A4%A7%E9%97%9C-%E5%89%B5%E5%8F%B2%E4%B8%8A%E7%AC%AC4%E5%A4%A7%E8%B7%8C%E9%BB%9E-062426119.html)（Yahoo奇摩股市 12-07 14:24）
+- -1.00 [國安基金銀彈卡關！台股終場暴跌2077點](https://tw.news.yahoo.com/%E5%9C%8B%E5%AE%89%E5%9F%BA%E9%87%91%E9%8A%80%E5%BD%88%E5%8D%A1%E9%97%9C-%E5%8F%B0%E8%82%A1%E7%B5%82%E5%A0%B4%E6%9A%B4%E8%B7%8C2077%E9%BB%9E-061020593.html)（Yahoo奇摩股市 12-07 14:10）
 - -1.00 [天崩開局沒逃過！台股重挫2077點 收最低](https://tw.stock.yahoo.com/news/%E5%A4%A9%E5%B4%A9%E9%96%8B%E5%B1%80%E6%B2%92%E9%80%83%E9%81%8E-%E5%8F%B0%E8%82%A1%E9%87%8D%E6%8C%AB2077%E9%BB%9E-%E6%94%B6%E6%9C%80%E4%BD%8E-060700120.html)（Yahoo奇摩股市 12-07 14:07）
+- -1.00 [台積電再跌回年線、台股跌破3萬9千點　國泰銀首席經濟學家：台股本益比已低於10年均值](https://tw.news.yahoo.com/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E5%86%8D%E8%B7%8C%E5%9B%9E%E5%B9%B4%E7%B7%9A-%E5%8F%B0%E8%82%A1%E8%B7%8C%E7%A0%B43%E8%90%AC9%E5%8D%83%E9%BB%9E-%E5%9C%8B%E6%B3%B0%E9%8A%80%E9%A6%96%E5%B8%AD%E7%B6%93%E6%BF%9F%E5%AD%B8%E5%AE%B6-%E5%8F%B0%E8%82%A1%E6%9C%AC%E7%9B%8A%E6%AF%94%E5%B7%B2%E4%BD%8E%E6%96%BC10%E5%B9%B4%E5%9D%87%E5%80%BC-060519081.html)（Yahoo奇摩股市 12-07 14:05）
 - -1.00 [【台股期指】12月台股期指跌1795點](https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E6%9C%9F%E6%8C%87-12%E6%9C%88%E5%8F%B0%E8%82%A1%E6%9C%9F%E6%8C%87%E8%B7%8C1795%E9%BB%9E-060233022.html)（Yahoo奇摩股市 12-07 14:02）
 - -1.00 [12月台股期指跌1795點](https://tw.news.yahoo.com/12%E6%9C%88%E5%8F%B0%E8%82%A1%E6%9C%9F%E6%8C%87%E8%B7%8C1795%E9%BB%9E-060205749.html)（Yahoo奇摩股市 12-07 14:02）
 - -1.00 [台達電、台光電、欣興、奇鋐全跌停！台積電慘跌120元　台股暴跌2077點「史上第4慘」再丟月線](https://tw.stock.yahoo.com/news/%E5%8F%B0%E9%81%94%E9%9B%BB-%E5%8F%B0%E5%85%89%E9%9B%BB-%E6%AC%A3%E8%88%88-%E5%A5%87%E9%8B%90%E5%85%A8%E8%B7%8C%E5%81%9C-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E6%85%98%E8%B7%8C120%E5%85%83-060200617.html)（Yahoo奇摩股市 12-07 14:02）
 - -1.00 [台股收盤／台股狂殺2077點、台積電重摔120元！年線失守　下一道防線曝光](https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E6%94%B6%E7%9B%A4-%E5%8F%B0%E8%82%A1%E7%8B%82%E6%AE%BA2077%E9%BB%9E-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E9%87%8D%E6%91%94120%E5%85%83-%E5%B9%B4%E7%B7%9A%E5%A4%B1%E5%AE%88-%E4%B8%8B-060000844.html)（Yahoo奇摩股市 12-07 14:00）
 - -1.00 [收盤／台股重挫逾2000點　史上第4大跌點！台積電跌120元　1581檔跳綠海](https://tw.news.yahoo.com/%E6%94%B6%E7%9B%A4-%E5%8F%B0%E8%82%A1%E9%87%8D%E6%8C%AB%E9%80%BE2000%E9%BB%9E-%E5%8F%B2%E4%B8%8A%E7%AC%AC4%E5%A4%A7%E8%B7%8C%E9%BB%9E-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E8%B7%8C120%E5%85%83-1581%E6%AA%94%E8%B7%B3%E7%B6%A0%E6%B5%B7-060000796.html)（Yahoo奇摩股市 12-07 14:00）
 - -1.00 [台股收盤重挫2077點！創史上第4大跌點　台積電跌120元](https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E6%94%B6%E7%9B%A4%E9%87%8D%E6%8C%AB2077%E9%BB%9E-%E5%89%B5%E5%8F%B2%E4%B8%8A%E7%AC%AC4%E5%A4%A7%E8%B7%8C%E9%BB%9E-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E8%B7%8C120%E5%85%83-055802740.html)（Yahoo奇摩股市 12-07 13:58）
-- -1.00 [失守39K！台股收盤跌2077點　史上第4慘紀錄](https://tw.news.yahoo.com/%E5%A4%B1%E5%AE%8839k-%E5%8F%B0%E8%82%A1%E6%94%B6%E7%9B%A4%E8%B7%8C2077%E9%BB%9E-%E5%8F%B2%E4%B8%8A%E7%AC%AC4%E6%85%98%E7%B4%80%E9%8C%84-055125197.html)（Yahoo奇摩股市 12-07 13:51）
-- -1.00 [台積電跌120元　台股重挫2077點寫史上收盤第4大跌點](https://tw.stock.yahoo.com/news/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E8%B7%8C120%E5%85%83-%E5%8F%B0%E8%82%A1%E9%87%8D%E6%8C%AB2077%E9%BB%9E%E5%AF%AB%E5%8F%B2%E4%B8%8A%E6%94%B6%E7%9B%A4%E7%AC%AC4%E5%A4%A7%E8%B7%8C%E9%BB%9E-054902210.html)（Yahoo奇摩股市 12-07 13:49）
-- -1.00 [黑色星期一！台股慘遭血洗狂崩2077點　台積電重挫120元](https://tw.stock.yahoo.com/news/%E9%BB%91%E8%89%B2%E6%98%9F%E6%9C%9F-%E5%8F%B0%E8%82%A1%E6%85%98%E9%81%AD%E8%A1%80%E6%B4%97%E7%8B%82%E5%B4%A92077%E9%BB%9E-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E9%87%8D%E6%8C%AB120%E5%85%83-054739013.html)（Yahoo奇摩股市 12-07 13:47）
-- -1.00 [台股收盤重挫2077點摜破3萬9！創史上第4大　台積電大跌120元](https://tw.news.yahoo.com/%E7%A9%BA%E9%A0%AD%E8%A1%80%E6%B4%97-%E5%8F%B0%E8%82%A1%E6%97%A9%E7%9B%A4%E6%9A%B4%E8%B7%8C%E9%80%BE2%E5%8D%83%E9%BB%9E%E6%91%9C%E7%A0%B43%E8%90%AC9-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E8%B7%8C%E8%87%B32165%E5%85%83-%E5%8F%B0%E9%81%94%E9%9B%BB%E6%85%98%E8%B7%8C%E5%81%9C-012004625.html)（Yahoo奇摩股市 12-07 13:42）
-- -1.00 [台股收跌2077.18點　收38886.28點](https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E6%94%B6%E8%B7%8C2077-18%E9%BB%9E-%E6%94%B638886-28%E9%BB%9E-053800993.html)（Yahoo奇摩股市 12-07 13:38）
-- -1.00 [摩爾定律撞牆後錢往哪走？高盛點名五大環節：台積電、定製ASIC、先進封裝成2028主戰場](https://tw.stock.yahoo.com/news/%E6%91%A9%E7%88%BE%E5%AE%9A%E5%BE%8B%E6%92%9E%E7%89%86%E5%BE%8C%E9%8C%A2%E5%BE%80%E5%93%AA%E8%B5%B0-%E9%AB%98%E7%9B%9B%E9%BB%9E%E5%90%8D%E4%BA%94%E5%A4%A7%E7%92%B0%E7%AF%80-%E5%8F%B0%E7%A9%8D%E9%9B%BB-%E5%AE%9A%E8%A3%BDasic-%E5%85%88%E9%80%B2%E5%B0%81%E8%A3%9D%E6%88%902028%E4%B8%BB%E6%88%B0%E5%A0%B4-053012912.html)（Yahoo奇摩股市 12-07 13:30）
-- -1.00 [台股崩跌2077點失守3萬9！郭哲榮曝真相喊「亂跌一通」：點名11檔優質股](https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E5%B4%A9%E8%B7%8C2077%E9%BB%9E%E5%A4%B1%E5%AE%883%E8%90%AC9-%E9%83%AD%E5%93%B2%E6%A6%AE%E6%9B%9D%E7%9C%9F%E7%9B%B8%E5%96%8A-%E4%BA%82%E8%B7%8C-%E9%80%9A-%E9%BB%9E%E5%90%8D11%E6%AA%94%E5%84%AA%E8%B3%AA%E8%82%A1-071400237.html)（Yahoo奇摩股市 12-07 15:14）
-- -1.00 [【台股盤後】台積電收史上第3大跌點　台股重挫2077點失守39000點](https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E7%9B%A4%E5%BE%8C-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E6%94%B6%E5%8F%B2%E4%B8%8A%E7%AC%AC3%E5%A4%A7%E8%B7%8C%E9%BB%9E-%E5%8F%B0%E8%82%A1%E9%87%8D%E6%8C%AB2077%E9%BB%9E%E5%A4%B1%E5%AE%8839000%E9%BB%9E-065809521.html)（Yahoo奇摩股市 12-07 14:58）
