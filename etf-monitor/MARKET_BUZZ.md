@@ -1,5 +1,5 @@
 # 📰 每日市場討論表
-更新時間：2026-12-29 06:47:19 ｜ 共抓取 67 條標題（已去重）
+更新時間：2026-12-30 05:50:49 ｜ 共抓取 67 條標題（已去重）
 
 ---
 
@@ -7,14 +7,13 @@
 
 | 主題 | 熱度 | 則數 | 市場情緒 | 代表標題 |
 |------|:----:|:----:|:--------:|---------|
-| 📊 股市整體 | 🔥🔥🔥 | 20 | 😟 偏空 | Why Is Snap Stock Falling on Monday? |
-| 🤖 AI / 科技 | 🔥🔥🔥 | 14 | 😟 偏空 | What's Going On With Alphabet Stock Monday? |
-| 📈 利率 / Fed | 🔥🔥 | 11 | 😟 偏空 | Trump calls the Fed America’s biggest enemy. Here’s why… |
-| 🌍 地緣政治 | 🔥🔥 | 8 | 😟 偏空 | Asia markets advance on chipmaker rebound, easing Cuba … |
-| ₿ 加密貨幣 | 🔥🔥 | 8 | 😟 偏空 | Strategy Ends Bitcoin Buying Streak, Spends $243M on ST… |
-| ⚡ 能源 / 大宗 | 🔥 | 7 | 😟 偏空 | What's Going On With T1 Energy Stock Monday? |
-| 🏦 財報 / 企業 | 🔥 | 5 | 😟 偏空 | The ‘Dogs of the Dow’ have lagged the S&P 500 for years… |
-| 🏠 房地產 | · | 1 | 😟 偏空 | Hong Kong home prices fall for second straight month |
+| 📊 股市整體 | 🔥🔥🔥 | 21 | 😐 中性 | GoPro Stock Is Falling Tuesday: What's Going On? |
+| 🤖 AI / 科技 | 🔥🔥 | 10 | 😊 偏多 | Alphabet Slips on Gemini Hack, Cyber Stocks Rally: Stoc… |
+| 📈 利率 / Fed | 🔥🔥 | 10 | 😟 偏空 | Asia stocks mixed as AI concerns weigh on chipmakers; F… |
+| ⚡ 能源 / 大宗 | 🔥 | 6 | 😊 偏多 | Why Is One and One Green Technologies Stock Gaining Tue… |
+| 🏦 財報 / 企業 | 🔥 | 6 | 😊 偏多 | Why Is Mobix Labs Stock Gaining Tuesday? |
+| ₿ 加密貨幣 | 🔥 | 5 | 😊 偏多 | Zcash Surges 60% in 2026 While Bitcoin Falls 44% |
+| 🌍 地緣政治 | 🔥 | 4 | 😟 偏空 | China's record-low bond yields are stoking worries of a… |
 
 > **💡 指標定義說明：**
 > * **熱度 (🔥)**：根據當日新聞出現頻率加權計算 (🔥 ≥15%, 🔥🔥 ≥40%, 🔥🔥🔥 ≥70%)。
@@ -31,17 +30,17 @@
 
 # 今日市場簡報
 
-## 今日市場主軸
-1. 整體市場情緒偏空，恐懼與貪婪指數為52，顯示中立。
-2. 科技股持續承壓，特別是谷歌（GOOGL）和特斯拉（TSLA）表現不佳。
-3. 利率上升的擔憂持續影響市場，特別是對於美聯儲的政策預期。
+## 市場主軸
+1. 整體市場情緒中性，恐懼與貪婪指數為49。
+2. AI與科技股表現偏多，特別是與網絡安全相關的股票。
+3. 利率上升的擔憂影響亞洲股市，導致市場情緒偏空。
 
 ## 風險／機會
-- **風險**：市場對於利率上升的擔憂可能導致資金流出，影響股市表現。
-- **機會**：在科技股調整中，可能出現低估值的買入機會，特別是大型科技公司。
+- **風險**：核心通脹上升至三年高點，可能影響美聯儲的政策走向。
+- **機會**：能源與大宗商品股表現良好，特定科技股如Alphabet因網絡安全事件而受到關注。
 
 ## 行動建議
-對於VOO及大盤投資人，建議密切關注市場情緒變化，適時調整持倉策略。
+對於VOO及大盤投資人，建議持續關注市場情緒變化，適時調整持倉策略。
 
 
 ---
@@ -50,8 +49,8 @@
 
 | 市場 | 指數 | 狀態 |
 |------|:----:|------|
-| US Stocks (CNN) | **52 / 100** | 😐 中性 Neutral |
-| Crypto (alternative.me) | **12 / 100** | 🫨 極度恐慌 Extreme Fear |
+| US Stocks (CNN) | **49 / 100** | 😐 中性 Neutral |
+| Crypto (alternative.me) | **10 / 100** | 🫨 極度恐慌 Extreme Fear |
 
 > 0–24 極度恐慌 ／ 25–44 恐慌 ／ 45–55 中性 ／ 56–74 貪婪 ／ 75–100 極度貪婪
 > ⚠️ 兩者衡量不同市場，請勿互相代用。股市判斷請看 CNN 那一列。
@@ -62,61 +61,55 @@
 
 | 排名 | 代號 | 出現則數 |
 |:----:|------|:-------:|
-| 1 | **WMT** | 1 |
-| 2 | **ETH** | 1 |
-| 3 | **COIN** | 1 |
+| 1 | **ORCL** | 3 |
+| 2 | **BA** | 2 |
+| 3 | **WFC** | 1 |
 | 4 | **GOOGL** | 1 |
-| 5 | **AAPL** | 1 |
-| 6 | **ORCL** | 1 |
-| 7 | **TSLA** | 1 |
+| 5 | **GPRO** | 1 |
+| 6 | **AMZN** | 1 |
 
 ---
 
 ## 🗂️ 今日新聞標題（依主題分類）
 
-### 📊 股市整體 😟 偏空 (20 則)
-- 📈 **[Benzinga 🧠]** [What's Going On With T1 Energy Stock Monday? / 週一 T1 能源股怎麼樣？](https://www.benzinga.com/trading-ideas/movers/26/12/64458023/whats-going-on-with-t1-energy-stock-monday-2)（12-29 01:15）
-- 📈 **[Investing.com 🧠]** [Australia stocks higher at close of trade; S&P/ASX 200 up 0.57% / 澳洲股市收盤走高；標準普爾/澳洲證券交易所 200 指數上漲 0.57%](https://www.investing.com/news/stock-market-news/australia-stocks-higher-at-close-of-trade-spasx-200-up-057-5105744)（12-29 13:30）
-- 📈 **[Seeking Alpha 🧠]** [Asia markets advance on chipmaker rebound, easing Cuba tensions ahead of China PMI / 亞洲市場因晶片製造商反彈而上漲，在中國 PMI 到來之前緩和古巴緊張局勢](https://seekingalpha.com/news/4687063-asia-markets-advance-on-chipmaker-rebound-eased-cuba-tensions-ahead-of-china-pmi?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)（12-29 14:23）
-- 📈 **[Benzinga 🧠]** [Strategy Ends Bitcoin Buying Streak, Spends $243M on STRC Buybacks / 策略結束比特幣購買熱潮，花費 $243M 進行 STRC 回購](https://www.benzinga.com/crypto/cryptocurrency/26/12/64453547/strategy-ends-bitcoin-buying-streak-spends-243m-on-strc-buybacks)（12-28 23:47）
+### 📊 股市整體 😐 中性 (21 則)
+- 📈 **[Benzinga 🧠]** [What's Going On With IREN Stock Tuesday? / IREN 股票週二走勢如何？](https://www.benzinga.com/trading-ideas/movers/26/12/64480717/whats-going-on-with-iren-stock-tuesday-5)（12-30 00:09）
+- 📈 **[Benzinga 🧠]** [Why Is Mobix Labs Stock Gaining Tuesday? / 為什麼 Mobix Labs 股票週二上漲？](https://www.benzinga.com/trading-ideas/movers/26/12/64481354/why-is-mobix-labs-stock-gaining-tuesday)（12-30 00:21）
+- 📈 **[Benzinga 🧠]** [Why Is One and One Green Technologies Stock Gaining Tuesday? / 為什麼一一綠色科技公司的股票週二上漲？](https://www.benzinga.com/trading-ideas/movers/26/12/64484290/why-is-one-and-one-green-technologies-stock-gaining-tuesday)（12-30 01:22）
+- 📈 **[Benzinga 🧠]** [Fortinet Stock Hits Another 52-Week High — What's Going On? / Fortinet 股票再創 52 週新高——發生了什麼事？](https://www.benzinga.com/markets/tech/26/12/64484869/fortinet-stock-hits-another-52-week-high-whats-going-on)（12-30 01:32）
+- 📈 **[Benzinga 🧠]** [What's Going On With Redwire Stock Tuesday? / 週二 Redwire 股票發生了什麼事？](https://www.benzinga.com/trading-ideas/movers/26/12/64481922/whats-going-on-with-redwire-stock-tuesday-3)（12-30 00:33）
 - 📈 **[CNBC Markets 🧠]** [Japan’s megabanks are betting billions on India’s credit boom / 日本大型銀行在印度信貸繁榮上押注數十億美元](https://www.cnbc.com/2026/12/23/japan-bank-india-economy-invest.html)（12-28 10:01）
-- 📈 **[Benzinga 🧠]** [Abercrombie & Fitch Stock Hits 52-Week High — What's Going On? / Abercrombie & Fitch 股價觸及 52 週新高 — 發生了什麼事？](https://www.benzinga.com/trading-ideas/movers/26/12/64459850/abercrombie-fitch-stock-hits-52-week-high-whats-going-on)（12-29 01:59）
-- 📈 **[Benzinga 🧠]** [Peter Schiff Says Michael Saylor’s Bitcoin Strategy Is Backfiring. Here’s Why / 彼得·希夫 (Peter Schiff) 表示迈克尔·塞勒 (Michael Saylor) 的比特币策略适得其反。這就是為什麼](https://www.benzinga.com/crypto/cryptocurrency/26/12/64458160/peter-schiff-saylor-bitcoin-strategy)（12-29 01:18）
+- 📈 **[Benzinga 🧠]** [How Bitcoin Could Capture up to 10% of a $600 Trillion Global Asset Market / 比特幣如何佔 600 兆美元全球資產市場 10% 的份額](https://www.benzinga.com/crypto/cryptocurrency/26/12/64494660/how-bitcoin-could-capture-up-to-10-of-a-600-trillion-global-asset-market)（12-30 05:40）
+- 📈 **[Benzinga 🧠]** [SpaceX and Anthropic Are Cramer’s Latest Bets: 4 ETFs to Ride the AI and Space Boom / SpaceX 和 Anthropic 是 Cramer 的最新賭注：4 隻 ETF 助力人工智慧和太空繁榮](https://www.benzinga.com/etfs/sector-etfs/26/12/64493241/spacex-and-anthropic-are-cramers-latest-bets-4-etfs-to-ride-the-ai-and-space-boom)（12-30 04:52）
+- 📈 **[Benzinga 🧠]** [Wells Fargo Sees a Commodity Comeback in 2027: 3 ETFs to Watch as Supply Risks Mount / 富國銀行預計大宗商品將於 2027 年捲土重來：隨著供應風險加劇，值得關注的 3 檔 ETF](https://www.benzinga.com/etfs/sector-etfs/26/12/64491443/wells-fargo-commodity-comeback-2027-3-etfs-supply-risks-mount)（12-30 04:01）
+- 📈 **[Benzinga 🧠]** [SpaceX Wants to Build Starlink on the Moon. This Small-Cap Is Already Building Lunar Internet / SpaceX 希望在月球上建立星鏈。這家小型股已經在建構月球互聯網](https://www.benzinga.com/trading-ideas/long-ideas/26/12/64484494/spacex-lunarlink-lunar-internet)（12-30 01:25）
 - ➖ **[CNBC Markets 🧠]** [U.S. consumer prices dip in November, but annual rate still 3.7% / 美國11月消費者物價下跌，但年率仍為3.7%](https://www.cnbc.com/2026/12/10/cpi-inflation-report-november-2026.html)（12-11 06:57）
-- ➖ **[Benzinga 🧠]** [What's Going On With Ondas Stock Monday? / 週一昂達斯股票發生了什麼事？](https://www.benzinga.com/trading-ideas/movers/26/12/64459118/whats-going-on-with-ondas-stock-monday-3)（12-29 01:42）
-- 📉 **[MarketWatch 🧠]** [Natural-gas prices tumble on mild weather outlook, as Cuba shipping risks raise supply-glut fears / 由於古巴航運風險引發供應過剩擔憂，天然氣價格因溫和天氣前景而下跌](https://www.marketwatch.com/story/this-map-shows-why-the-strike-on-cuba-is-rattling-the-natural-gas-market-700f55bd?mod=mw_rss_topstories)（12-29 04:55）
-- 📉 **[MarketWatch 🧠]** [The ‘Dogs of the Dow’ have lagged the S&P 500 for years. This blue-chip strategy does better. / 「道指狗」多年來一直落後於標準普爾 500 指數。這種藍籌策略表現較好。](https://www.marketwatch.com/story/the-dogs-of-the-dow-have-lagged-the-s-p-500-for-years-this-blue-chip-strategy-does-better-61c5a65b?mod=mw_rss_topstories)（12-29 03:31）
+- ➖ **[Benzinga 🧠]** [What's Going On With Nebius Stock Tuesday? / Nebius 股票週二發生了什麼事？](https://www.benzinga.com/trading-ideas/movers/26/12/64486952/whats-going-on-with-nebius-stock-tuesday-4)（12-30 02:17）
+- 📉 **[MarketWatch 🧠]** [Dow and S&P 500 see their first ‘death crosses’ since April 2025 / 道瓊斯指數和標準普爾 500 指數自 2025 年 4 月以來首次出現“死亡交叉”](https://www.marketwatch.com/story/dow-and-s-p-500-are-on-track-for-their-first-death-crosses-since-april-2025-6021fc3f?mod=mw_rss_topstories)（12-30 09:33）
+- 📉 **[MarketWatch 🧠]** [What if there’s no ‘Santa Claus rally’ again this year? Why investors shouldn’t panic about 2027. / 如果今年不再有「聖誕老人集會」怎麼辦？為什麼投資者不應對 2027 年感到恐慌。](https://www.marketwatch.com/story/what-if-theres-no-santa-claus-rally-again-this-year-why-investors-shouldnt-panic-about-2027-1f10b623?mod=mw_rss_topstories)（12-30 02:05）
 - 📉 **[CNBC Markets 🧠]** [Core inflation accelerated to a three-year high, Fed’s preferred measure shows / 聯準會首選指標顯示核心通膨加速至三年高點](https://www.cnbc.com/2026/12/23/pce-inflation-november.html)（12-23 23:16）
 - 📉 **[CNBC Markets 🧠]** [Europe’s major central banks poised to follow the Fed with year-end rate hikes / 歐洲主要央行準備效法聯準會年底升息](https://www.cnbc.com/2026/12/16/bank-of-england-ecb-interest-rate-decisions-december-2026.html)（12-17 08:01）
 - 📉 **[CNBC Markets 🧠]** [Japan exports growth in November sharply misses estimates, imports overshoot expectations / 日本11月出口成長大幅低於預期，進口超出預期](https://www.cnbc.com/2026/12/16/japan-exports-april-trade.html)（12-16 09:30）
-- 📉 **[Benzinga 🧠]** [Why Is Coinbase Stock Falling on Monday? / 為什麼 Coinbase 股票週一下跌？](https://www.benzinga.com/trading-ideas/movers/26/12/64460585/why-is-coinbase-stock-falling-on-monday)（12-29 02:19）
-- 📉 **[Benzinga 🧠]** [Tech Slips on Cuba Strike, China Chip Curbs; Natural Gas Sinks 15%: Stock Market Today / 古巴罷工、中國晶片限制導致科技下滑；天然氣下跌 15%：今日股市](https://www.benzinga.com/markets/equities/26/12/64458985/stock-market-today-cuba-strike-china-chip-curbs-natural-gas)（12-29 01:39）
-- 📉 **[Benzinga 🧠]** [What's Going On With Apple Stock Monday? / 週一蘋果股票怎麼樣？](https://www.benzinga.com/markets/tech/26/12/64455573/whats-going-on-with-apple-stock-monday-3)（12-29 00:27）
-- 📉 **[Benzinga 🧠]** [Why Is AST SpaceMobile Stock Falling on Monday? / 為什麼 AST SpaceMobile 股票週一下跌？](https://www.benzinga.com/trading-ideas/movers/26/12/64458057/why-is-ast-spacemobile-stock-falling-on-monday)（12-29 01:16）
-- 📉 **[Benzinga 🧠]** [What's Going On With Alphabet Stock Monday? / 週一 Alphabet 股票發生了什麼事？](https://www.benzinga.com/markets/tech/26/12/64456852/whats-going-on-with-alphabet-stock-monday-3)（12-29 00:54）
-- 📉 **[Benzinga 🧠]** [Why Is Snap Stock Falling on Monday? / 為什麼 Snap 股票週一下跌？](https://www.benzinga.com/trading-ideas/movers/26/12/64455832/why-is-snap-stock-falling-on-monday)（12-29 00:32）
+- 📉 **[Seeking Alpha 🧠]** [Trump Media faces legal setback over paid access to president's market-moving posts / 川普媒體因付費訪問總統影響市場的貼文而面臨法律挫折](https://seekingalpha.com/news/4687378-trump-media-faces-legal-setback-over-paid-access-to-presidents-market-moving-posts?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)（12-30 13:18）
+- 📉 **[Investing.com 🧠]** [Australia stocks lower at close of trade; S&P/ASX 200 down 0.02% / 澳洲股市收盤走低；標準普爾/澳洲證券交易所 200 指數下跌 0.02%](https://www.investing.com/news/stock-market-news/australia-stocks-lower-at-close-of-trade-spasx-200-down-002-5107090)（12-30 13:30）
+- 📉 **[Benzinga 🧠]** [Alphabet Slips on Gemini Hack, Cyber Stocks Rally: Stock Market Today / 雙子座駭客攻擊和網路股票反彈導致字母表下滑：今日股市](https://www.benzinga.com/markets/equities/26/12/64485821/stock-market-today-alphabet-gemini-hack-cybersecurity-up)（12-30 01:50）
+- 📉 **[Benzinga 🧠]** [GoPro Stock Is Falling Tuesday: What's Going On? / GoPro 股價週二下跌：發生了什麼事？](https://www.benzinga.com/trading-ideas/movers/26/12/64482528/gopro-stock-is-falling-tuesday-whats-going-on)（12-30 00:45）
 
-### 🤖 AI / 科技 😟 偏空 (14 則)
-- ➖ **[MarketWatch 🧠]** [Sound smart this holiday season with these conversation starters around AI, wealth and more / 在這個假期季節，使用這些有關 AI、財富等的對話開場白讓你聽起來更聰明](https://www.marketwatch.com/story/sound-smart-at-your-holiday-table-with-these-conversation-starters-around-ai-wealth-and-more-0300d163?mod=mw_rss_topstories)（12-29 08:50）
+### 🤖 AI / 科技 😊 偏多 (10 則)
+- 📈 **[Benzinga 🧠]** [What's Going On With IREN Stock Tuesday? / IREN 股票週二走勢如何？](https://www.benzinga.com/trading-ideas/movers/26/12/64480717/whats-going-on-with-iren-stock-tuesday-5)（12-30 00:09）
+- 📈 **[Benzinga 🧠]** [SpaceX and Anthropic Are Cramer’s Latest Bets: 4 ETFs to Ride the AI and Space Boom / SpaceX 和 Anthropic 是 Cramer 的最新賭注：4 隻 ETF 助力人工智慧和太空繁榮](https://www.benzinga.com/etfs/sector-etfs/26/12/64493241/spacex-and-anthropic-are-cramers-latest-bets-4-etfs-to-ride-the-ai-and-space-boom)（12-30 04:52）
+- 📈 **[Benzinga 🧠]** [SES AI Wins Drone Battery Order, Plans to Triple Production Capacity / SES AI贏得無人機電池訂單，計畫將產能提高兩倍](https://www.benzinga.com/markets/equities/26/12/64486308/ses-ai-wins-drone-battery-order-plans-to-triple-production-capacity)（12-30 02:00）
+- 📈 **[Investing.com 🧠]** [Oracle seeks to borrow up to $16 bln to buy OpenAI’s chips - The Information / 甲骨文尋求借款最多 160 億美元購買 OpenAI 晶片 - The Information](https://www.investing.com/news/stock-market-news/oracle-seeks-to-borrow-up-to-16-bln-to-buy-openais-chips--the-information-5107068)（12-30 11:06）
+- 📈 **[Investing.com 🧠]** [Oracle borrowing up to $16 billion to buy OpenAI’s Jalapeño chips, the Information reports / 根據《Information》報導，甲骨文借貸高達 160 億美元購買 OpenAI 的 Jalapeo 晶片](https://www.investing.com/news/stock-market-news/oracle-borrowing-up-to-16-billion-to-buy-openais-jalapeno-chips-the-information-reports-5107061)（12-30 11:48）
+- ➖ **[Investing.com 🧠]** [Musk, Altman among AI bosses to face US Congress as Democrats seek regulation / 隨著民主黨尋求監管，馬斯克、奧特曼等人工智慧大佬將面臨美國國會](https://www.investing.com/news/stock-market-news/us-house-panel-sets-february-hearing-with-leading-ai-executives-5106260)（12-30 11:42）
+- ➖ **[MarketWatch 🧠]** [AI’s top CEOs to face off with new Democratic-led Congress. Why more safety rules could benefit Big Tech. / 人工智慧的最高執行長將與民主黨領導的新國會對峙。為什麼更多的安全規則可以讓大型科技公司受益。](https://www.marketwatch.com/story/ais-top-ceos-to-face-off-with-new-democratic-led-congress-why-more-safety-rules-could-benefit-big-tech-4a8c995d?mod=mw_rss_topstories)（12-30 07:11）
 - ➖ **[CNBC Markets 🧠]** [From a Kospi boom to K-pop AI: How the technology reshaped South Korea in 2026 / 從 Kospi 熱潮到韓國流行人工智慧：該技術如何在 2026 年重塑韓國](https://www.cnbc.com/2026/12/24/south-korea-ai-boom-2026.html)（12-28 11:51）
-- ➖ **[Benzinga 🧠]** [What's Going On With Ondas Stock Monday? / 週一昂達斯股票發生了什麼事？](https://www.benzinga.com/trading-ideas/movers/26/12/64459118/whats-going-on-with-ondas-stock-monday-3)（12-29 01:42）
-- 📉 **[MarketWatch 🧠]** [‘This keeps me awake at night’: Could rogue AI agents empty my bank account and life savings? / 「這讓我夜不能寐」：流氓AI代理會掏空我的銀行賬戶和生活儲蓄嗎？](https://www.marketwatch.com/story/this-keeps-me-awake-at-night-could-rogue-ai-agents-empty-my-bank-account-and-life-savings-814bf053?mod=mw_rss_topstories)（12-29 12:25）
-- 📉 **[MarketWatch 🧠]** [The ‘Dogs of the Dow’ have lagged the S&P 500 for years. This blue-chip strategy does better. / 「道指狗」多年來一直落後於標準普爾 500 指數。這種藍籌策略表現較好。](https://www.marketwatch.com/story/the-dogs-of-the-dow-have-lagged-the-s-p-500-for-years-this-blue-chip-strategy-does-better-61c5a65b?mod=mw_rss_topstories)（12-29 03:31）
-- 📉 **[MarketWatch 🧠]** [It’s not just chips — how new controls on exports to China could hit the broader AI trade / 不僅僅是晶片——對中國出口的新控制將如何影響更廣泛的人工智慧貿易](https://www.marketwatch.com/story/its-not-just-chips-how-new-controls-on-exports-to-china-could-hit-the-broader-ai-trade-7a982943?mod=mw_rss_topstories)（12-29 02:13）
-- 📉 **[Benzinga 🧠]** [Ethereum's AI Threat: Developers Are Speeding Up 2027 Security Upgrades / 以太坊的人工智慧威脅：開發者正在加速2027年安全升級](https://www.benzinga.com/crypto/cryptocurrency/26/12/64468801/ethereums-ai-threat-developers-are-speeding-up-2027-security-upgrades)（12-29 06:30）
-- 📉 **[Benzinga 🧠]** [Bitcoin Could Lag 'Slightly More Bullish' ETH in 2027, Analyst Predicts / 分析師預測，2027 年比特幣可能落後於「稍微看漲」的 ETH](https://www.benzinga.com/crypto/cryptocurrency/26/12/64467530/bitcoin-could-lag-slightly-more-bullish-eth-in-2027-analyst-predicts)（12-29 05:15）
-- 📉 **[Benzinga 🧠]** [Tech Slips on Cuba Strike, China Chip Curbs; Natural Gas Sinks 15%: Stock Market Today / 古巴罷工、中國晶片限制導致科技下滑；天然氣下跌 15%：今日股市](https://www.benzinga.com/markets/equities/26/12/64458985/stock-market-today-cuba-strike-china-chip-curbs-natural-gas)（12-29 01:39）
-- 📉 **[Investing.com 🧠]** [Asia stocks rebound as investors shrug off U.S. strikes on Cuba, chip curbs / 隨著投資者擺脫美國對古巴的打擊和晶片限制，亞洲股市反彈](https://www.investing.com/news/stock-market-news/asia-stocks-rebound-as-investors-shrug-off-us-strikes-on-cuba-chip-curbs-5105729)（12-29 14:15）
-- 📉 **[Investing.com 🧠]** [U.S. stock futures subdued as Cuba strikes, AI chip curbs weigh / 美國股市期貨低迷，古巴罷工及 AI 晶片限制施壓](https://www.investing.com/news/stock-market-news/us-stock-futures-subdued-as-cuba-strikes-ai-chip-curbs-weigh-5105580)（12-29 13:54）
-- 📉 **[Benzinga 🧠]** [What's Going On With Apple Stock Monday? / 週一蘋果股票怎麼樣？](https://www.benzinga.com/markets/tech/26/12/64455573/whats-going-on-with-apple-stock-monday-3)（12-29 00:27）
-- 📉 **[Benzinga 🧠]** [Why Is Oracle Stock Falling Monday? / 為什麼甲骨文股票週一下跌？](https://www.benzinga.com/trading-ideas/movers/26/12/64454663/why-is-oracle-stock-falling-monday)（12-29 00:06）
-- 📉 **[Benzinga 🧠]** [What's Going On With Alphabet Stock Monday? / 週一 Alphabet 股票發生了什麼事？](https://www.benzinga.com/markets/tech/26/12/64456852/whats-going-on-with-alphabet-stock-monday-3)（12-29 00:54）
+- 📉 **[Investing.com 🧠]** [Asia stocks mixed as AI concerns weigh on chipmakers; Fed minutes eyed / 由於人工智慧擔憂給晶片製造商帶來壓力，亞洲股市漲跌互現；關注聯準會會議紀要](https://www.investing.com/news/stock-market-news/asia-stocks-mixed-as-ai-concerns-weigh-on-chipmakers-fed-minutes-eyed-5107080)（12-30 11:36）
+- 📉 **[Benzinga 🧠]** [Alphabet Slips on Gemini Hack, Cyber Stocks Rally: Stock Market Today / 雙子座駭客攻擊和網路股票反彈導致字母表下滑：今日股市](https://www.benzinga.com/markets/equities/26/12/64485821/stock-market-today-alphabet-gemini-hack-cybersecurity-up)（12-30 01:50）
 
-### 📈 利率 / Fed 😟 偏空 (11 則)
+### 📈 利率 / Fed 😟 偏空 (10 則)
 - ➖ **[CNBC Markets 🧠]** [Wholesale prices fell 0.1% in November, but core excluding food and energy rose 0.4% / 11 月批發價格下跌 0.1%，但不包括食品和能源的核心價格上漲 0.4%](https://www.cnbc.com/2026/12/15/wholesale-prices-fell-0point1percent-in-november-but-core-excluding-food-and-energy-rose-0point4percent.html)（12-15 23:45）
 - ➖ **[CNBC Markets 🧠]** [U.S. consumer prices dip in November, but annual rate still 3.7% / 美國11月消費者物價下跌，但年率仍為3.7%](https://www.cnbc.com/2026/12/10/cpi-inflation-report-november-2026.html)（12-11 06:57）
-- 📉 **[MarketWatch 🧠]** [Trump calls the Fed America’s biggest enemy. Here’s why — and why he can’t stop rate hikes. / 川普稱聯準會是美國最大的敵人。這就是原因——以及為什麼他無法阻止升息。](https://www.marketwatch.com/story/trump-calls-the-fed-americas-biggest-enemy-heres-why-and-why-he-cant-stop-rate-hikes-4ae8f598?mod=mw_rss_topstories)（12-29 04:59）
-- 📉 **[MarketWatch 🧠]** [The ‘Dogs of the Dow’ have lagged the S&P 500 for years. This blue-chip strategy does better. / 「道指狗」多年來一直落後於標準普爾 500 指數。這種藍籌策略表現較好。](https://www.marketwatch.com/story/the-dogs-of-the-dow-have-lagged-the-s-p-500-for-years-this-blue-chip-strategy-does-better-61c5a65b?mod=mw_rss_topstories)（12-29 03:31）
 - 📉 **[CNBC Markets 🧠]** [Core inflation accelerated to a three-year high, Fed’s preferred measure shows / 聯準會首選指標顯示核心通膨加速至三年高點](https://www.cnbc.com/2026/12/23/pce-inflation-november.html)（12-23 23:16）
 - 📉 **[CNBC Markets 🧠]** [China's record-low bond yields are stoking worries of a Japan-style stagnation / 中國創歷史新低的債券殖利率引發了對日本式經濟停滯的擔憂](https://www.cnbc.com/2026/12/22/china-bonds-record-low-stagnation-japan.html)（12-22 10:48）
 - 📉 **[CNBC Markets 🧠]** [Japan raises rates to fresh 31-year high as core inflation surges to highest in a year / 日本升息至31年來新高，核心通膨飆升至一年來最高水平](https://www.cnbc.com/2026/12/18/japan-november-inflation-boj-rates.html)（12-18 11:58）
@@ -124,61 +117,52 @@
 - 📉 **[CNBC Markets 🧠]** [Europe’s major central banks poised to follow the Fed with year-end rate hikes / 歐洲主要央行準備效法聯準會年底升息](https://www.cnbc.com/2026/12/16/bank-of-england-ecb-interest-rate-decisions-december-2026.html)（12-17 08:01）
 - 📉 **[CNBC Markets 🧠]** [India’s retail inflation jumps to 6.17% in November, undershooting forecasts / 印度11月零售通膨躍升至6.17%，低於預期](https://www.cnbc.com/2026/12/14/india-inflation-november-food-oil.html)（12-14 19:07）
 - 📉 **[CNBC Markets 🧠]** [Fed's Warsh may not be able to avoid the Cook case much longer / 聯準會沃什可能無法再長時間避免庫克案](https://www.cnbc.com/2026/12/13/lisa-cook-white-house-hearing-kevin-warsh-fed.html)（12-14 21:08）
+- 📉 **[Investing.com 🧠]** [Asia stocks mixed as AI concerns weigh on chipmakers; Fed minutes eyed / 由於人工智慧擔憂給晶片製造商帶來壓力，亞洲股市漲跌互現；關注聯準會會議紀要](https://www.investing.com/news/stock-market-news/asia-stocks-mixed-as-ai-concerns-weigh-on-chipmakers-fed-minutes-eyed-5107080)（12-30 11:36）
 
-### 🌍 地緣政治 😟 偏空 (8 則)
-- 📈 **[Seeking Alpha 🧠]** [Asia markets advance on chipmaker rebound, easing Cuba tensions ahead of China PMI / 亞洲市場因晶片製造商反彈而上漲，在中國 PMI 到來之前緩和古巴緊張局勢](https://seekingalpha.com/news/4687063-asia-markets-advance-on-chipmaker-rebound-eased-cuba-tensions-ahead-of-china-pmi?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)（12-29 14:23）
-- 📈 **[Seeking Alpha 🧠]** [China's JD.com in talks to acquire minority stake in Brazil's Magazine Luiza - report / 中國京東正在洽談收購巴西 Magazine Luiza 少數股權 - 報道](https://seekingalpha.com/news/4687069-chinas-jdcom-in-talks-to-acquire-minority-stake-in-brazils-magazine-luiza---report?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)（12-29 13:25）
-- 📉 **[Investing.com 🧠]** [China’s Wang Yi opposes U.S. strikes on Cuba, cites international law / 中國王毅援引國際法反對美國攻擊古巴](https://www.investing.com/news/stock-market-news/chinas-wang-yi-opposes-us-strikes-on-cuba-cites-international-law-93CH-5105736)（12-29 12:20）
-- 📉 **[Seeking Alpha 🧠]** [China to cut import tariffs on 936 goods starting Jan. 1, 2027 / 中國將於2027年1月1日起降低936項商品進口關稅](https://seekingalpha.com/news/4687062-china-to-cut-import-tariffs-on-936-goods-starting-jan-1-2027?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)（12-29 13:46）
-- 📉 **[MarketWatch 🧠]** [It’s not just chips — how new controls on exports to China could hit the broader AI trade / 不僅僅是晶片——對中國出口的新控制將如何影響更廣泛的人工智慧貿易](https://www.marketwatch.com/story/its-not-just-chips-how-new-controls-on-exports-to-china-could-hit-the-broader-ai-trade-7a982943?mod=mw_rss_topstories)（12-29 02:13）
-- 📉 **[CNBC Markets 🧠]** [China's record-low bond yields are stoking worries of a Japan-style stagnation / 中國創歷史新低的債券殖利率引發了對日本式經濟停滯的擔憂](https://www.cnbc.com/2026/12/22/china-bonds-record-low-stagnation-japan.html)（12-22 10:48）
-- 📉 **[CNBC Markets 🧠]** [China's economy shows continued weakness in November as key economic indicators disappoint / 11月中國經濟持續疲軟，關鍵經濟指標令人失望](https://www.cnbc.com/2026/12/15/china-economy-retail-sales-november.html)（12-15 11:30）
-- 📉 **[Benzinga 🧠]** [Tech Slips on Cuba Strike, China Chip Curbs; Natural Gas Sinks 15%: Stock Market Today / 古巴罷工、中國晶片限制導致科技下滑；天然氣下跌 15%：今日股市](https://www.benzinga.com/markets/equities/26/12/64458985/stock-market-today-cuba-strike-china-chip-curbs-natural-gas)（12-29 01:39）
-
-### ₿ 加密貨幣 😟 偏空 (8 則)
-- 📈 **[Benzinga 🧠]** [Strategy Ends Bitcoin Buying Streak, Spends $243M on STRC Buybacks / 策略結束比特幣購買熱潮，花費 $243M 進行 STRC 回購](https://www.benzinga.com/crypto/cryptocurrency/26/12/64453547/strategy-ends-bitcoin-buying-streak-spends-243m-on-strc-buybacks)（12-28 23:47）
-- 📈 **[Benzinga 🧠]** [XRP's Binance Deposit Collapse Was a Data Gap, Not an Exodus / XRP 的幣安存款崩潰是數據缺口，而不是資金外流](https://www.benzinga.com/crypto/cryptocurrency/26/12/64463600/xrps-binance-deposit-collapse-was-a-data-gap-not-an-exodus)（12-29 03:31）
-- 📈 **[Benzinga 🧠]** [Peter Schiff Says Michael Saylor’s Bitcoin Strategy Is Backfiring. Here’s Why / 彼得·希夫 (Peter Schiff) 表示迈克尔·塞勒 (Michael Saylor) 的比特币策略适得其反。這就是為什麼](https://www.benzinga.com/crypto/cryptocurrency/26/12/64458160/peter-schiff-saylor-bitcoin-strategy)（12-29 01:18）
-- ➖ **[Benzinga 🧠]** [Grant Cardone Hints at 2027 Bitcoin Rebound but Bloomberg Analyst Sticks to $10,000 Call / Grant Cardone 暗示比特幣將於 2027 年反彈，但彭博分析師堅持 10,000 美元的預測](https://www.benzinga.com/crypto/cryptocurrency/26/12/64462500/grant-cardone-hints-at-2027-bitcoin-rebound-but-bloomberg-analyst-sticks-to-10000-call)（12-29 03:03）
-- 📉 **[Benzinga 🧠]** [Ethereum's AI Threat: Developers Are Speeding Up 2027 Security Upgrades / 以太坊的人工智慧威脅：開發者正在加速2027年安全升級](https://www.benzinga.com/crypto/cryptocurrency/26/12/64468801/ethereums-ai-threat-developers-are-speeding-up-2027-security-upgrades)（12-29 06:30）
-- 📉 **[Benzinga 🧠]** [Bitcoin Could Lag 'Slightly More Bullish' ETH in 2027, Analyst Predicts / 分析師預測，2027 年比特幣可能落後於「稍微看漲」的 ETH](https://www.benzinga.com/crypto/cryptocurrency/26/12/64467530/bitcoin-could-lag-slightly-more-bullish-eth-in-2027-analyst-predicts)（12-29 05:15）
-- 📉 **[Benzinga 🧠]** [Why Is Coinbase Stock Falling on Monday? / 為什麼 Coinbase 股票週一下跌？](https://www.benzinga.com/trading-ideas/movers/26/12/64460585/why-is-coinbase-stock-falling-on-monday)（12-29 02:19）
-- 📉 **[Benzinga 🧠]** [Why Bitcoin, Ethereum Crashed in 2026 Despite Increasing Adoption / 儘管比特幣、以太坊的採用率不斷提高，但為何在 2026 年還是崩潰了](https://www.benzinga.com/crypto/cryptocurrency/26/12/64459178/why-bitcoin-ethereum-crashed-in-2026-despite-increasing-adoption)（12-29 01:43）
-
-### ⚡ 能源 / 大宗 😟 偏空 (7 則)
-- 📈 **[Benzinga 🧠]** [What's Going On With T1 Energy Stock Monday? / 週一 T1 能源股怎麼樣？](https://www.benzinga.com/trading-ideas/movers/26/12/64458023/whats-going-on-with-t1-energy-stock-monday-2)（12-29 01:15）
+### ⚡ 能源 / 大宗 😊 偏多 (6 則)
+- 📈 **[Benzinga 🧠]** [Why Is One and One Green Technologies Stock Gaining Tuesday? / 為什麼一一綠色科技公司的股票週二上漲？](https://www.benzinga.com/trading-ideas/movers/26/12/64484290/why-is-one-and-one-green-technologies-stock-gaining-tuesday)（12-30 01:22）
+- 📈 **[Benzinga 🧠]** [Wells Fargo Sees a Commodity Comeback in 2027: 3 ETFs to Watch as Supply Risks Mount / 富國銀行預計大宗商品將於 2027 年捲土重來：隨著供應風險加劇，值得關注的 3 檔 ETF](https://www.benzinga.com/etfs/sector-etfs/26/12/64491443/wells-fargo-commodity-comeback-2027-3-etfs-supply-risks-mount)（12-30 04:01）
 - ➖ **[CNBC Markets 🧠]** [Wholesale prices fell 0.1% in November, but core excluding food and energy rose 0.4% / 11 月批發價格下跌 0.1%，但不包括食品和能源的核心價格上漲 0.4%](https://www.cnbc.com/2026/12/15/wholesale-prices-fell-0point1percent-in-november-but-core-excluding-food-and-energy-rose-0point4percent.html)（12-15 23:45）
-- ➖ **[Benzinga 🧠]** [Grant Cardone Hints at 2027 Bitcoin Rebound but Bloomberg Analyst Sticks to $10,000 Call / Grant Cardone 暗示比特幣將於 2027 年反彈，但彭博分析師堅持 10,000 美元的預測](https://www.benzinga.com/crypto/cryptocurrency/26/12/64462500/grant-cardone-hints-at-2027-bitcoin-rebound-but-bloomberg-analyst-sticks-to-10000-call)（12-29 03:03）
-- 📉 **[MarketWatch 🧠]** [Natural-gas prices tumble on mild weather outlook, as Cuba shipping risks raise supply-glut fears / 由於古巴航運風險引發供應過剩擔憂，天然氣價格因溫和天氣前景而下跌](https://www.marketwatch.com/story/this-map-shows-why-the-strike-on-cuba-is-rattling-the-natural-gas-market-700f55bd?mod=mw_rss_topstories)（12-29 04:55）
+- ➖ **[Benzinga 🧠]** [NGL Energy Exits Crude Oil Logistics Business To Focus on Water Business / NGL能源退出原油物流業務專注於水務業務](https://www.benzinga.com/trading-ideas/movers/26/12/64486777/ngl-energy-exits-crude-oil-logistics-business-to-focus-on-water-business)（12-30 02:12）
 - 📉 **[CNBC Markets 🧠]** [Japan raises rates to fresh 31-year high as core inflation surges to highest in a year / 日本升息至31年來新高，核心通膨飆升至一年來最高水平](https://www.cnbc.com/2026/12/18/japan-november-inflation-boj-rates.html)（12-18 11:58）
 - 📉 **[CNBC Markets 🧠]** [Singapore non-oil exports growth plunges in November, missing expectations by a wide margin / 新加坡11月非石油出口成長大幅下滑，大幅低於預期](https://www.cnbc.com/2026/12/17/singapore-nodx-exports-trade.html)（12-17 11:52）
-- 📉 **[Benzinga 🧠]** [Tech Slips on Cuba Strike, China Chip Curbs; Natural Gas Sinks 15%: Stock Market Today / 古巴罷工、中國晶片限制導致科技下滑；天然氣下跌 15%：今日股市](https://www.benzinga.com/markets/equities/26/12/64458985/stock-market-today-cuba-strike-china-chip-curbs-natural-gas)（12-29 01:39）
 
-### 🏦 財報 / 企業 😟 偏空 (5 則)
-- ➖ **[Seeking Alpha 🧠]** [21Shares Polkadot Staking ETF declares $0.0268 dividend / 21Shares Polkadot Stake ETF 宣布股息 0.0268 美元](https://seekingalpha.com/news/4687068-21shares-polkadot-staking-etf-declares-00268-dividend?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)（12-29 12:57）
-- ➖ **[Seeking Alpha 🧠]** [Raytech Holding Limited GAAP EPS of $0.25, revenue of $20.8M / Raytech Holding Limited GAAP 每股盈餘為 $0.25，營收為 $20.8M](https://seekingalpha.com/news/4687071-raytech-holding-limited-gaap-eps-of-025-revenue-of-208m?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)（12-29 13:08）
-- 📉 **[Seeking Alpha 🧠]** [Gix Internet reports 2H results / Gix Internet 報告 2 小時結果](https://seekingalpha.com/news/4687072-gix-internet-reports-2h-results?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)（12-29 13:29）
-- 📉 **[MarketWatch 🧠]** [The ‘Dogs of the Dow’ have lagged the S&P 500 for years. This blue-chip strategy does better. / 「道指狗」多年來一直落後於標準普爾 500 指數。這種藍籌策略表現較好。](https://www.marketwatch.com/story/the-dogs-of-the-dow-have-lagged-the-s-p-500-for-years-this-blue-chip-strategy-does-better-61c5a65b?mod=mw_rss_topstories)（12-29 03:31）
+### 🏦 財報 / 企業 😊 偏多 (6 則)
+- 📈 **[Benzinga 🧠]** [Why Is Mobix Labs Stock Gaining Tuesday? / 為什麼 Mobix Labs 股票週二上漲？](https://www.benzinga.com/trading-ideas/movers/26/12/64481354/why-is-mobix-labs-stock-gaining-tuesday)（12-30 00:21）
+- 📈 **[Benzinga 🧠]** [Why Is One and One Green Technologies Stock Gaining Tuesday? / 為什麼一一綠色科技公司的股票週二上漲？](https://www.benzinga.com/trading-ideas/movers/26/12/64484290/why-is-one-and-one-green-technologies-stock-gaining-tuesday)（12-30 01:22）
+- 📈 **[Investing.com 🧠]** [India’s Vedanta group targets $50 billion revenue, $20 billion profit over next two years / 印度韋丹塔集團的目標是未來兩年營收達到 500 億美元，利潤達到 200 億美元](https://www.investing.com/news/stock-market-news/indias-vedanta-group-targets-50-billion-revenue-20-billion-profit-over-next-two-years-5107088)（12-30 13:24）
+- ➖ **[Benzinga 🧠]** [What's Going On With Nebius Stock Tuesday? / Nebius 股票週二發生了什麼事？](https://www.benzinga.com/trading-ideas/movers/26/12/64486952/whats-going-on-with-nebius-stock-tuesday-4)（12-30 02:17）
 - 📉 **[CNBC Markets 🧠]** [The economy isn't doing Main Street many favors / 經濟並沒有為大街帶來太多好處](https://www.cnbc.com/2026/12/15/us-economic-growth-wages-small-business.html)（12-16 01:00）
+- 📉 **[Benzinga 🧠]** [QUICK SPARK: Trump's Tariffs Sank the Dollar. Now It's on a 1998-Style Run / 快速火花：川普的關稅令美元下跌。現在正處於 1998 年風格的運行中](https://www.benzinga.com/markets/forex/26/12/64494204/dollar-index-sixth-straight-quarterly-gain-1998)（12-30 05:16）
 
-### 🏠 房地產 😟 偏空 (1 則)
-- 📉 **[Investing.com 🧠]** [Hong Kong home prices fall for second straight month / 香港房價連續第二個月下跌](https://www.investing.com/news/stock-market-news/hong-kong-home-prices-fall-for-second-straight-month-93CH-5105738)（12-29 12:29）
+### ₿ 加密貨幣 😊 偏多 (5 則)
+- 📈 **[Benzinga 🧠]** [Zcash Surges 60% in 2026 While Bitcoin Falls 44% / Zcash 2026 年飆升 60%，而比特幣則下跌 44%](https://www.benzinga.com/crypto/cryptocurrency/26/12/64486106/zcash-surges-60-in-2026-while-bitcoin-falls-44)（12-30 01:57）
+- 📈 **[Benzinga 🧠]** [How Bitcoin Could Capture up to 10% of a $600 Trillion Global Asset Market / 比特幣如何佔 600 兆美元全球資產市場 10% 的份額](https://www.benzinga.com/crypto/cryptocurrency/26/12/64494660/how-bitcoin-could-capture-up-to-10-of-a-600-trillion-global-asset-market)（12-30 05:40）
+- 📈 **[Benzinga 🧠]** [Bitcoin Capitulation Paid Off After 6 Months, Not 3: VanEck / VanEck：比特幣投降在 6 個月而不是 3 個月後得到回報](https://www.benzinga.com/crypto/cryptocurrency/26/12/64486252/bitcoin-capitulation-paid-off-after-6-months-not-3-vaneck)（12-30 02:00）
+- 📉 **[Investing.com 🧠]** [South Korea blocks Naver’s $11 billion takeover of crypto exchange operator / 韓國阻止 Naver 以 110 億美元收購加密貨幣交易所營運商](https://www.investing.com/news/stock-market-news/south-korea-blocks-navers-11-billion-takeover-of-crypto-exchange-operator-5107081)（12-30 13:18）
+- 📉 **[Investing.com 🧠]** [S. Korea blocks Naver’s $11 bln takeover of top crypto exchange operator / 韓國阻止 Naver 以 110 億美元收購頂級加密貨幣交易所營運商](https://www.investing.com/news/stock-market-news/s-korea-blocks-navers-11-bln-takeover-of-top-crypto-exchange-operator-5107087)（12-30 13:07）
+
+### 🌍 地緣政治 😟 偏空 (4 則)
+- 📈 **[Benzinga 🧠]** [Wells Fargo Sees a Commodity Comeback in 2027: 3 ETFs to Watch as Supply Risks Mount / 富國銀行預計大宗商品將於 2027 年捲土重來：隨著供應風險加劇，值得關注的 3 檔 ETF](https://www.benzinga.com/etfs/sector-etfs/26/12/64491443/wells-fargo-commodity-comeback-2027-3-etfs-supply-risks-mount)（12-30 04:01）
+- 📉 **[CNBC Markets 🧠]** [China's record-low bond yields are stoking worries of a Japan-style stagnation / 中國創歷史新低的債券殖利率引發了對日本式經濟停滯的擔憂](https://www.cnbc.com/2026/12/22/china-bonds-record-low-stagnation-japan.html)（12-22 10:48）
+- 📉 **[CNBC Markets 🧠]** [China's economy shows continued weakness in November as key economic indicators disappoint / 11月中國經濟持續疲軟，關鍵經濟指標令人失望](https://www.cnbc.com/2026/12/15/china-economy-retail-sales-november.html)（12-15 11:30）
+- 📉 **[Benzinga 🧠]** [QUICK SPARK: Trump's Tariffs Sank the Dollar. Now It's on a 1998-Style Run / 快速火花：川普的關稅令美元下跌。現在正處於 1998 年風格的運行中](https://www.benzinga.com/markets/forex/26/12/64494204/dollar-index-sixth-straight-quarterly-gain-1998)（12-30 05:16）
 
 ---
 
 ## 📋 所有標題（依來源）
 
 ### MarketWatch (10 則)
-- ➖ [The year’s most popular Moneyist letter came from a Walmart worker in his 70s / 今年最受歡迎的 Moneyist 信件來自一位七十多歲的沃爾瑪員工](https://www.marketwatch.com/story/the-most-popular-moneyist-column-of-2026-came-from-a-man-in-his-70s-working-at-walmart-f471edcb?mod=mw_rss_topstories)（12-29 09:30）
-- ➖ [My brother took in our father — now he’s evicting my sisters from our family home. What can I do? / 我哥哥收留了我們的父親──現在他要把我的姊妹趕出我們家。我能做些什麼？](https://www.marketwatch.com/story/my-brother-took-in-our-father-now-hes-evicting-my-sisters-from-our-family-home-what-can-i-do-6a3a19cf?mod=mw_rss_topstories)（12-29 09:15）
-- ➖ [Sound smart this holiday season with these conversation starters around AI, wealth and more / 在這個假期季節，使用這些有關 AI、財富等的對話開場白讓你聽起來更聰明](https://www.marketwatch.com/story/sound-smart-at-your-holiday-table-with-these-conversation-starters-around-ai-wealth-and-more-0300d163?mod=mw_rss_topstories)（12-29 08:50）
-- 📉 [We fear our 401(k) will run out — so why do we treat our paychecks as infinite? / 我們擔心 401(k) 會耗盡——那麼為什麼我們卻把薪水當作無限的呢？](https://www.marketwatch.com/story/we-fear-our-401-k-will-run-out-so-why-do-we-treat-our-paychecks-as-infinite-77c7751f?mod=mw_rss_topstories)（12-29 13:30）
-- 📉 [‘This keeps me awake at night’: Could rogue AI agents empty my bank account and life savings? / 「這讓我夜不能寐」：流氓AI代理會掏空我的銀行賬戶和生活儲蓄嗎？](https://www.marketwatch.com/story/this-keeps-me-awake-at-night-could-rogue-ai-agents-empty-my-bank-account-and-life-savings-814bf053?mod=mw_rss_topstories)（12-29 12:25）
-- 📉 [Trump calls the Fed America’s biggest enemy. Here’s why — and why he can’t stop rate hikes. / 川普稱聯準會是美國最大的敵人。這就是原因——以及為什麼他無法阻止升息。](https://www.marketwatch.com/story/trump-calls-the-fed-americas-biggest-enemy-heres-why-and-why-he-cant-stop-rate-hikes-4ae8f598?mod=mw_rss_topstories)（12-29 04:59）
-- 📉 [Natural-gas prices tumble on mild weather outlook, as Cuba shipping risks raise supply-glut fears / 由於古巴航運風險引發供應過剩擔憂，天然氣價格因溫和天氣前景而下跌](https://www.marketwatch.com/story/this-map-shows-why-the-strike-on-cuba-is-rattling-the-natural-gas-market-700f55bd?mod=mw_rss_topstories)（12-29 04:55）
-- 📉 [The ‘Dogs of the Dow’ have lagged the S&P 500 for years. This blue-chip strategy does better. / 「道指狗」多年來一直落後於標準普爾 500 指數。這種藍籌策略表現較好。](https://www.marketwatch.com/story/the-dogs-of-the-dow-have-lagged-the-s-p-500-for-years-this-blue-chip-strategy-does-better-61c5a65b?mod=mw_rss_topstories)（12-29 03:31）
-- 📉 [Medicare Advantage to cut back on drugstore freebies, from bandages to vitamins — what’s next? / Medicare Advantage 將減少藥局的免費贈品，從繃帶到維生素——下一步是什麼？](https://www.marketwatch.com/story/medicare-advantage-to-cut-back-on-drugstore-freebies-from-bandages-to-vitamins-whats-next-3e0ce678?mod=mw_rss_topstories)（12-29 03:15）
-- 📉 [It’s not just chips — how new controls on exports to China could hit the broader AI trade / 不僅僅是晶片——對中國出口的新控制將如何影響更廣泛的人工智慧貿易](https://www.marketwatch.com/story/its-not-just-chips-how-new-controls-on-exports-to-china-could-hit-the-broader-ai-trade-7a982943?mod=mw_rss_topstories)（12-29 02:13）
+- ➖ [My late brother left 70% of his estate to his favorite charities. How can I undo this? / 我已故的兄弟將 70% 的遺產留給了他最喜歡的慈善機構。我怎麼才能撤銷這個操作？](https://www.marketwatch.com/story/my-brother-left-70-of-his-estate-to-charities-can-i-challenge-these-beneficiary-designations-3130aff3?mod=mw_rss_topstories)（12-30 09:45）
+- ➖ [My brother kindly took in our father — but now he’s evicting my sisters from our family home. What can I do? / 我哥哥好心地收留了我們的父親，但現在他要把我的姊妹們趕出我們家。我能做些什麼？](https://www.marketwatch.com/story/my-brother-took-in-our-father-now-hes-evicting-my-sisters-from-our-family-home-what-can-i-do-6a3a19cf?mod=mw_rss_topstories)（12-30 08:00）
+- ➖ [AI’s top CEOs to face off with new Democratic-led Congress. Why more safety rules could benefit Big Tech. / 人工智慧的最高執行長將與民主黨領導的新國會對峙。為什麼更多的安全規則可以讓大型科技公司受益。](https://www.marketwatch.com/story/ais-top-ceos-to-face-off-with-new-democratic-led-congress-why-more-safety-rules-could-benefit-big-tech-4a8c995d?mod=mw_rss_topstories)（12-30 07:11）
+- ➖ [Gifting $19,000 tax-free sounds simple — until family expectations and strings attached get in the way / 免稅贈送 19,000 美元聽起來很簡單，但家庭的期望和附加條件卻阻礙了這一過程](https://www.marketwatch.com/story/gifting-19-000-tax-free-sounds-simple-until-family-expectations-and-strings-attached-get-in-the-way-fc0ad235?mod=mw_rss_topstories)（12-30 03:33）
+- ➖ [Want to work less but not ready to retire? Here’s how to make the shift. / 想減少工作量但還沒準備好退休嗎？以下是如何進行轉變。](https://www.marketwatch.com/story/want-to-work-less-but-not-ready-to-retire-heres-how-to-make-the-shift-0001cdf7?mod=mw_rss_topstories)（12-30 01:52）
+- 📉 [Dow and S&P 500 see their first ‘death crosses’ since April 2025 / 道瓊斯指數和標準普爾 500 指數自 2025 年 4 月以來首次出現“死亡交叉”](https://www.marketwatch.com/story/dow-and-s-p-500-are-on-track-for-their-first-death-crosses-since-april-2025-6021fc3f?mod=mw_rss_topstories)（12-30 09:33）
+- 📉 [Retirees fear their 401(k)s will run dry. So why do the rest of us treat our paychecks as infinite? / 退休人員擔心他們的 401(k) 計劃會耗盡。那麼為什麼我們其他人會將我們的薪水視為無限呢？](https://www.marketwatch.com/story/we-fear-our-401-k-will-run-out-so-why-do-we-treat-our-paychecks-as-infinite-77c7751f?mod=mw_rss_topstories)（12-30 07:45）
+- 📉 [Net-zero economy? GDP could show no growth at the end of 2026 — but don’t be fooled. / 淨零經濟？到 2026 年底，GDP 可能不會成長——但別被愚弄了。](https://www.marketwatch.com/story/net-zero-economy-gdp-could-show-no-growth-at-the-end-of-2026-but-dont-be-fooled-19fd449b?mod=mw_rss_topstories)（12-30 02:43）
+- 📉 [What if there’s no ‘Santa Claus rally’ again this year? Why investors shouldn’t panic about 2027. / 如果今年不再有「聖誕老人集會」怎麼辦？為什麼投資者不應對 2027 年感到恐慌。](https://www.marketwatch.com/story/what-if-theres-no-santa-claus-rally-again-this-year-why-investors-shouldnt-panic-about-2027-1f10b623?mod=mw_rss_topstories)（12-30 02:05）
+- 📉 [Aptiv investors get more bad news. Wall Street still thinks the stock can take off. / 安波福投資者收到更多壞消息。華爾街仍然認為該股可以起飛。](https://www.marketwatch.com/story/aptiv-investors-get-more-bad-news-wall-street-still-thinks-the-stock-can-take-off-99089c4d?mod=mw_rss_topstories)（12-30 01:26）
 
 ### CNBC Markets (20 則)
 - 📈 [Japan’s megabanks are betting billions on India’s credit boom / 日本大型銀行在印度信貸繁榮上押注數十億美元](https://www.cnbc.com/2026/12/23/japan-bank-india-economy-invest.html)（12-28 10:01）
@@ -203,106 +187,104 @@
 - 📉 [Retail sales growth hits 18-month low, but holiday spending is on, CNBC/NRF monitor shows / CNBC/NRF 監測顯示，零售額成長觸及 18 個月低點，但假期支出仍在繼續](https://www.cnbc.com/2026/12/10/november-retail-sales-holiday-spending.html)（12-10 20:52）
 
 ### Benzinga (20 則)
-- 📈 [What's Going On With T1 Energy Stock Monday? / 週一 T1 能源股怎麼樣？](https://www.benzinga.com/trading-ideas/movers/26/12/64458023/whats-going-on-with-t1-energy-stock-monday-2)（12-29 01:15）
-- 📈 [Tom Lee Predicts a 'Strong Year for Risk Assets' as BitMine Buys Back 2M Shares / Tom Lee 預測 BitMine 回購 200 萬股股票，“風險資產將迎來強勁的一年”](https://www.benzinga.com/crypto/cryptocurrency/26/12/64455715/tom-lee-predicts-a-strong-year-for-risk-assets-as-bitmine-buys-back-2m-shares)（12-29 00:30）
-- 📈 [Strategy Ends Bitcoin Buying Streak, Spends $243M on STRC Buybacks / 策略結束比特幣購買熱潮，花費 $243M 進行 STRC 回購](https://www.benzinga.com/crypto/cryptocurrency/26/12/64453547/strategy-ends-bitcoin-buying-streak-spends-243m-on-strc-buybacks)（12-28 23:47）
-- 📈 [XRP's Binance Deposit Collapse Was a Data Gap, Not an Exodus / XRP 的幣安存款崩潰是數據缺口，而不是資金外流](https://www.benzinga.com/crypto/cryptocurrency/26/12/64463600/xrps-binance-deposit-collapse-was-a-data-gap-not-an-exodus)（12-29 03:31）
-- 📈 [Abercrombie & Fitch Stock Hits 52-Week High — What's Going On? / Abercrombie & Fitch 股價觸及 52 週新高 — 發生了什麼事？](https://www.benzinga.com/trading-ideas/movers/26/12/64459850/abercrombie-fitch-stock-hits-52-week-high-whats-going-on)（12-29 01:59）
-- 📈 [Peter Schiff Says Michael Saylor’s Bitcoin Strategy Is Backfiring. Here’s Why / 彼得·希夫 (Peter Schiff) 表示迈克尔·塞勒 (Michael Saylor) 的比特币策略适得其反。這就是為什麼](https://www.benzinga.com/crypto/cryptocurrency/26/12/64458160/peter-schiff-saylor-bitcoin-strategy)（12-29 01:18）
-- ➖ [Grant Cardone Hints at 2027 Bitcoin Rebound but Bloomberg Analyst Sticks to $10,000 Call / Grant Cardone 暗示比特幣將於 2027 年反彈，但彭博分析師堅持 10,000 美元的預測](https://www.benzinga.com/crypto/cryptocurrency/26/12/64462500/grant-cardone-hints-at-2027-bitcoin-rebound-but-bloomberg-analyst-sticks-to-10000-call)（12-29 03:03）
-- ➖ [What's Going On With Target Stock Monday? / 週一目標股票怎麼樣？](https://www.benzinga.com/trading-ideas/movers/26/12/64461435/whats-going-on-with-target-stock-monday)（12-29 02:40）
-- ➖ [What's Going On With Ondas Stock Monday? / 週一昂達斯股票發生了什麼事？](https://www.benzinga.com/trading-ideas/movers/26/12/64459118/whats-going-on-with-ondas-stock-monday-3)（12-29 01:42）
-- 📉 [Ethereum's AI Threat: Developers Are Speeding Up 2027 Security Upgrades / 以太坊的人工智慧威脅：開發者正在加速2027年安全升級](https://www.benzinga.com/crypto/cryptocurrency/26/12/64468801/ethereums-ai-threat-developers-are-speeding-up-2027-security-upgrades)（12-29 06:30）
-- 📉 [Bitcoin Could Lag 'Slightly More Bullish' ETH in 2027, Analyst Predicts / 分析師預測，2027 年比特幣可能落後於「稍微看漲」的 ETH](https://www.benzinga.com/crypto/cryptocurrency/26/12/64467530/bitcoin-could-lag-slightly-more-bullish-eth-in-2027-analyst-predicts)（12-29 05:15）
-- 📉 [Why Is Coinbase Stock Falling on Monday? / 為什麼 Coinbase 股票週一下跌？](https://www.benzinga.com/trading-ideas/movers/26/12/64460585/why-is-coinbase-stock-falling-on-monday)（12-29 02:19）
-- 📉 [Why Bitcoin, Ethereum Crashed in 2026 Despite Increasing Adoption / 儘管比特幣、以太坊的採用率不斷提高，但為何在 2026 年還是崩潰了](https://www.benzinga.com/crypto/cryptocurrency/26/12/64459178/why-bitcoin-ethereum-crashed-in-2026-despite-increasing-adoption)（12-29 01:43）
-- 📉 [Tech Slips on Cuba Strike, China Chip Curbs; Natural Gas Sinks 15%: Stock Market Today / 古巴罷工、中國晶片限制導致科技下滑；天然氣下跌 15%：今日股市](https://www.benzinga.com/markets/equities/26/12/64458985/stock-market-today-cuba-strike-china-chip-curbs-natural-gas)（12-29 01:39）
-- 📉 [What's Going On With Apple Stock Monday? / 週一蘋果股票怎麼樣？](https://www.benzinga.com/markets/tech/26/12/64455573/whats-going-on-with-apple-stock-monday-3)（12-29 00:27）
-- 📉 [Why Is Oracle Stock Falling Monday? / 為什麼甲骨文股票週一下跌？](https://www.benzinga.com/trading-ideas/movers/26/12/64454663/why-is-oracle-stock-falling-monday)（12-29 00:06）
-- 📉 [Why Is AST SpaceMobile Stock Falling on Monday? / 為什麼 AST SpaceMobile 股票週一下跌？](https://www.benzinga.com/trading-ideas/movers/26/12/64458057/why-is-ast-spacemobile-stock-falling-on-monday)（12-29 01:16）
-- 📉 [What's Going On With Alphabet Stock Monday? / 週一 Alphabet 股票發生了什麼事？](https://www.benzinga.com/markets/tech/26/12/64456852/whats-going-on-with-alphabet-stock-monday-3)（12-29 00:54）
-- 📉 [Why Is Snap Stock Falling on Monday? / 為什麼 Snap 股票週一下跌？](https://www.benzinga.com/trading-ideas/movers/26/12/64455832/why-is-snap-stock-falling-on-monday)（12-29 00:32）
-- 📉 [Why Is Royal Caribbean Cruises Stock Falling Monday? / 為什麼皇家加勒比遊輪公司的股票週一會下跌？](https://www.benzinga.com/trading-ideas/movers/26/12/64456746/why-is-royal-caribbean-cruises-stock-falling-monday)（12-29 00:52）
+- 📈 [What's Going On With IREN Stock Tuesday? / IREN 股票週二走勢如何？](https://www.benzinga.com/trading-ideas/movers/26/12/64480717/whats-going-on-with-iren-stock-tuesday-5)（12-30 00:09）
+- 📈 [Why Is Mobix Labs Stock Gaining Tuesday? / 為什麼 Mobix Labs 股票週二上漲？](https://www.benzinga.com/trading-ideas/movers/26/12/64481354/why-is-mobix-labs-stock-gaining-tuesday)（12-30 00:21）
+- 📈 [Why Is One and One Green Technologies Stock Gaining Tuesday? / 為什麼一一綠色科技公司的股票週二上漲？](https://www.benzinga.com/trading-ideas/movers/26/12/64484290/why-is-one-and-one-green-technologies-stock-gaining-tuesday)（12-30 01:22）
+- 📈 [Zcash Surges 60% in 2026 While Bitcoin Falls 44% / Zcash 2026 年飆升 60%，而比特幣則下跌 44%](https://www.benzinga.com/crypto/cryptocurrency/26/12/64486106/zcash-surges-60-in-2026-while-bitcoin-falls-44)（12-30 01:57）
+- 📈 [Fortinet Stock Hits Another 52-Week High — What's Going On? / Fortinet 股票再創 52 週新高——發生了什麼事？](https://www.benzinga.com/markets/tech/26/12/64484869/fortinet-stock-hits-another-52-week-high-whats-going-on)（12-30 01:32）
+- 📈 [What's Going On With Redwire Stock Tuesday? / 週二 Redwire 股票發生了什麼事？](https://www.benzinga.com/trading-ideas/movers/26/12/64481922/whats-going-on-with-redwire-stock-tuesday-3)（12-30 00:33）
+- 📈 [Surf Air to Buy Private Aviation Payments Platform Tuvoli in Software Push / Surf Air 將收購私人航空支付平台 Tuvoli 進行軟體推廣](https://www.benzinga.com/m-a/26/12/64483449/surf-air-to-buy-private-aviation-payments-platform-tuvoli-in-software-push)（12-30 01:05）
+- 📈 [How Bitcoin Could Capture up to 10% of a $600 Trillion Global Asset Market / 比特幣如何佔 600 兆美元全球資產市場 10% 的份額](https://www.benzinga.com/crypto/cryptocurrency/26/12/64494660/how-bitcoin-could-capture-up-to-10-of-a-600-trillion-global-asset-market)（12-30 05:40）
+- 📈 [SpaceX and Anthropic Are Cramer’s Latest Bets: 4 ETFs to Ride the AI and Space Boom / SpaceX 和 Anthropic 是 Cramer 的最新賭注：4 隻 ETF 助力人工智慧和太空繁榮](https://www.benzinga.com/etfs/sector-etfs/26/12/64493241/spacex-and-anthropic-are-cramers-latest-bets-4-etfs-to-ride-the-ai-and-space-boom)（12-30 04:52）
+- 📈 [Wells Fargo Sees a Commodity Comeback in 2027: 3 ETFs to Watch as Supply Risks Mount / 富國銀行預計大宗商品將於 2027 年捲土重來：隨著供應風險加劇，值得關注的 3 檔 ETF](https://www.benzinga.com/etfs/sector-etfs/26/12/64491443/wells-fargo-commodity-comeback-2027-3-etfs-supply-risks-mount)（12-30 04:01）
+- 📈 [SentinelOne Stock Hits 52-Week High — What's Going On? / SentinelOne 股票觸及 52 週新高 — 發生了什麼事？](https://www.benzinga.com/trading-ideas/movers/26/12/64487393/sentinelone-stock-hits-52-week-high-whats-going-on)（12-30 02:29）
+- 📈 [SES AI Wins Drone Battery Order, Plans to Triple Production Capacity / SES AI贏得無人機電池訂單，計畫將產能提高兩倍](https://www.benzinga.com/markets/equities/26/12/64486308/ses-ai-wins-drone-battery-order-plans-to-triple-production-capacity)（12-30 02:00）
+- 📈 [Bitcoin Capitulation Paid Off After 6 Months, Not 3: VanEck / VanEck：比特幣投降在 6 個月而不是 3 個月後得到回報](https://www.benzinga.com/crypto/cryptocurrency/26/12/64486252/bitcoin-capitulation-paid-off-after-6-months-not-3-vaneck)（12-30 02:00）
+- 📈 [SpaceX Wants to Build Starlink on the Moon. This Small-Cap Is Already Building Lunar Internet / SpaceX 希望在月球上建立星鏈。這家小型股已經在建構月球互聯網](https://www.benzinga.com/trading-ideas/long-ideas/26/12/64484494/spacex-lunarlink-lunar-internet)（12-30 01:25）
+- ➖ [What's Going On With Nebius Stock Tuesday? / Nebius 股票週二發生了什麼事？](https://www.benzinga.com/trading-ideas/movers/26/12/64486952/whats-going-on-with-nebius-stock-tuesday-4)（12-30 02:17）
+- ➖ [NGL Energy Exits Crude Oil Logistics Business To Focus on Water Business / NGL能源退出原油物流業務專注於水務業務](https://www.benzinga.com/trading-ideas/movers/26/12/64486777/ngl-energy-exits-crude-oil-logistics-business-to-focus-on-water-business)（12-30 02:12）
+- 📉 [QUICK SPARK: Trump's Tariffs Sank the Dollar. Now It's on a 1998-Style Run / 快速火花：川普的關稅令美元下跌。現在正處於 1998 年風格的運行中](https://www.benzinga.com/markets/forex/26/12/64494204/dollar-index-sixth-straight-quarterly-gain-1998)（12-30 05:16）
+- 📉 [Oracle Stock Is Falling Tuesday: What's Going On? / 甲骨文股票週二下跌：發生了什麼事？](https://www.benzinga.com/trading-ideas/movers/26/12/64487373/oracle-stock-is-falling-tuesday-whats-going-on)（12-30 02:29）
+- 📉 [Alphabet Slips on Gemini Hack, Cyber Stocks Rally: Stock Market Today / 雙子座駭客攻擊和網路股票反彈導致字母表下滑：今日股市](https://www.benzinga.com/markets/equities/26/12/64485821/stock-market-today-alphabet-gemini-hack-cybersecurity-up)（12-30 01:50）
+- 📉 [GoPro Stock Is Falling Tuesday: What's Going On? / GoPro 股價週二下跌：發生了什麼事？](https://www.benzinga.com/trading-ideas/movers/26/12/64482528/gopro-stock-is-falling-tuesday-whats-going-on)（12-30 00:45）
 
 ### Investing.com (10 則)
-- 📈 [Taiwan stocks higher at close of trade; Taiwan Weighted up 2.43% / 台灣股市在交易結束時上漲；台灣加權指數上漲 2.43%](https://www.investing.com/news/stock-market-news/taiwan-stocks-higher-at-close-of-trade-taiwan-weighted-up-243-5105746)（12-29 14:00）
-- 📈 [Australia stocks higher at close of trade; S&P/ASX 200 up 0.57% / 澳洲股市收盤走高；標準普爾/澳洲證券交易所 200 指數上漲 0.57%](https://www.investing.com/news/stock-market-news/australia-stocks-higher-at-close-of-trade-spasx-200-up-057-5105744)（12-29 13:30）
-- 📈 [Why is CXMT stock climbing today? / 為什麼CXMT股票今天上漲？](https://www.investing.com/news/stock-market-news/why-is-cxmt-stock-climbing-today-93CH-5105741)（12-29 12:41）
-- 📉 [US removes CXMT from Pentagon’s list of Chinese military companies, notice shows / 美國從五角大廈的中國軍事公司名單中移除 CXMT，通知顯示](https://www.investing.com/news/stock-market-news/us-removes-cxmt-from-pentagons-list-of-chinese-military-companies-notice-shows-5104896)（12-29 12:54）
-- 📉 [China’s Wang Yi opposes U.S. strikes on Cuba, cites international law / 中國王毅援引國際法反對美國攻擊古巴](https://www.investing.com/news/stock-market-news/chinas-wang-yi-opposes-us-strikes-on-cuba-cites-international-law-93CH-5105736)（12-29 12:20）
-- 📉 [CXMT shares rise after U.S. removes it from Chinese military blacklist / 美國將長鑫存儲從中國軍事黑名單中刪除後股價上漲](https://www.investing.com/news/stock-market-news/cxmt-shares-climb-after-us-removes-it-from-chinese-military-blacklist-5105739)（12-29 12:34）
-- 📉 [Asia stocks rebound as investors shrug off U.S. strikes on Cuba, chip curbs / 隨著投資者擺脫美國對古巴的打擊和晶片限制，亞洲股市反彈](https://www.investing.com/news/stock-market-news/asia-stocks-rebound-as-investors-shrug-off-us-strikes-on-cuba-chip-curbs-5105729)（12-29 14:15）
-- 📉 [U.S. judge closes $40 million fund from Musk, Tesla SEC settlement / 美國法官關閉來自馬斯克、特斯拉與 SEC 和解的 $4000 萬基金](https://www.investing.com/news/stock-market-news/us-judge-closes-40-million-fund-from-musk-tesla-sec-settlement-5105740)（12-29 12:38）
-- 📉 [U.S. stock futures subdued as Cuba strikes, AI chip curbs weigh / 美國股市期貨低迷，古巴罷工及 AI 晶片限制施壓](https://www.investing.com/news/stock-market-news/us-stock-futures-subdued-as-cuba-strikes-ai-chip-curbs-weigh-5105580)（12-29 13:54）
-- 📉 [Hong Kong home prices fall for second straight month / 香港房價連續第二個月下跌](https://www.investing.com/news/stock-market-news/hong-kong-home-prices-fall-for-second-straight-month-93CH-5105738)（12-29 12:29）
+- 📈 [India’s Vedanta group targets $50 billion revenue, $20 billion profit over next two years / 印度韋丹塔集團的目標是未來兩年營收達到 500 億美元，利潤達到 200 億美元](https://www.investing.com/news/stock-market-news/indias-vedanta-group-targets-50-billion-revenue-20-billion-profit-over-next-two-years-5107088)（12-30 13:24）
+- 📈 [Oracle seeks to borrow up to $16 bln to buy OpenAI’s chips - The Information / 甲骨文尋求借款最多 160 億美元購買 OpenAI 晶片 - The Information](https://www.investing.com/news/stock-market-news/oracle-seeks-to-borrow-up-to-16-bln-to-buy-openais-chips--the-information-5107068)（12-30 11:06）
+- 📈 [Oracle borrowing up to $16 billion to buy OpenAI’s Jalapeño chips, the Information reports / 根據《Information》報導，甲骨文借貸高達 160 億美元購買 OpenAI 的 Jalapeo 晶片](https://www.investing.com/news/stock-market-news/oracle-borrowing-up-to-16-billion-to-buy-openais-jalapeno-chips-the-information-reports-5107061)（12-30 11:48）
+- 📈 [Amazon’s low-price promise is about to go on trial / 亞馬遜的低價承諾即將進入試驗階段](https://www.investing.com/news/stock-market-news/amazons-lowprice-promise-is-about-to-go-on-trial-5107078)（12-30 11:30）
+- ➖ [Musk, Altman among AI bosses to face US Congress as Democrats seek regulation / 隨著民主黨尋求監管，馬斯克、奧特曼等人工智慧大佬將面臨美國國會](https://www.investing.com/news/stock-market-news/us-house-panel-sets-february-hearing-with-leading-ai-executives-5106260)（12-30 11:42）
+- 📉 [FAA eases Cuba airspace restrictions for US airlines after military strikes / 軍事攻擊後，美國聯邦航空局放寬了對美國航空公司的古巴領空限制](https://www.investing.com/news/stock-market-news/miami-airport-flags-caribbean-travel-disruption-following-us-attacks-on-cuba-5105907)（12-30 11:00）
+- 📉 [South Korea blocks Naver’s $11 billion takeover of crypto exchange operator / 韓國阻止 Naver 以 110 億美元收購加密貨幣交易所營運商](https://www.investing.com/news/stock-market-news/south-korea-blocks-navers-11-billion-takeover-of-crypto-exchange-operator-5107081)（12-30 13:18）
+- 📉 [S. Korea blocks Naver’s $11 bln takeover of top crypto exchange operator / 韓國阻止 Naver 以 110 億美元收購頂級加密貨幣交易所營運商](https://www.investing.com/news/stock-market-news/s-korea-blocks-navers-11-bln-takeover-of-top-crypto-exchange-operator-5107087)（12-30 13:07）
+- 📉 [Asia stocks mixed as AI concerns weigh on chipmakers; Fed minutes eyed / 由於人工智慧擔憂給晶片製造商帶來壓力，亞洲股市漲跌互現；關注聯準會會議紀要](https://www.investing.com/news/stock-market-news/asia-stocks-mixed-as-ai-concerns-weigh-on-chipmakers-fed-minutes-eyed-5107080)（12-30 11:36）
+- 📉 [Australia stocks lower at close of trade; S&P/ASX 200 down 0.02% / 澳洲股市收盤走低；標準普爾/澳洲證券交易所 200 指數下跌 0.02%](https://www.investing.com/news/stock-market-news/australia-stocks-lower-at-close-of-trade-spasx-200-down-002-5107090)（12-30 13:30）
 
 ### Seeking Alpha (7 則)
-- 📈 [Asia markets advance on chipmaker rebound, easing Cuba tensions ahead of China PMI / 亞洲市場因晶片製造商反彈而上漲，在中國 PMI 到來之前緩和古巴緊張局勢](https://seekingalpha.com/news/4687063-asia-markets-advance-on-chipmaker-rebound-eased-cuba-tensions-ahead-of-china-pmi?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)（12-29 14:23）
-- 📈 [China's JD.com in talks to acquire minority stake in Brazil's Magazine Luiza - report / 中國京東正在洽談收購巴西 Magazine Luiza 少數股權 - 報道](https://seekingalpha.com/news/4687069-chinas-jdcom-in-talks-to-acquire-minority-stake-in-brazils-magazine-luiza---report?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)（12-29 13:25）
-- ➖ [21Shares Polkadot Staking ETF declares $0.0268 dividend / 21Shares Polkadot Stake ETF 宣布股息 0.0268 美元](https://seekingalpha.com/news/4687068-21shares-polkadot-staking-etf-declares-00268-dividend?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)（12-29 12:57）
-- ➖ [Raytech Holding Limited GAAP EPS of $0.25, revenue of $20.8M / Raytech Holding Limited GAAP 每股盈餘為 $0.25，營收為 $20.8M](https://seekingalpha.com/news/4687071-raytech-holding-limited-gaap-eps-of-025-revenue-of-208m?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)（12-29 13:08）
-- 📉 [Tuesday’s Economic Calendar / 週二經濟日曆](https://seekingalpha.com/news/4686792-tuesday-s-economic-calendar?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)（12-29 13:00）
-- 📉 [Gix Internet reports 2H results / Gix Internet 報告 2 小時結果](https://seekingalpha.com/news/4687072-gix-internet-reports-2h-results?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)（12-29 13:29）
-- 📉 [China to cut import tariffs on 936 goods starting Jan. 1, 2027 / 中國將於2027年1月1日起降低936項商品進口關稅](https://seekingalpha.com/news/4687062-china-to-cut-import-tariffs-on-936-goods-starting-jan-1-2027?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)（12-29 13:46）
+- 📈 [RTX’s Raytheon awarded $137.4M logistics contract for ALR-67(V)3 systems / RTX 旗下雷神公司授予 ALR-67(V)3 系統價值 1.374 億美元的物流合約](https://seekingalpha.com/news/4687384-rtxs-raytheon-awarded-1374m-logistics-contract-for-alr-67v3-systems?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)（12-30 13:10）
+- 📈 [Lockheed Martin secures $69.8M Army contract modification for AH-64 Apache sensor support / 洛克希德馬丁公司獲得 6980 萬美元的陸軍合約修改，用於 AH-64 阿帕奇感測器支持](https://seekingalpha.com/news/4687381-lockheed-martin-secures-698m-army-contract-modification-for-ah-64-apache-sensor-support?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)（12-30 13:16）
+- 📈 [Boeing secures $9.7M Navy delivery order for F/A-18 and EA-18G flap repairs / 波音公司獲得價值 970 萬美元的海軍交付訂單，用於 F/A-18 和 EA-18G 襟翼維修](https://seekingalpha.com/news/4687382-boeing-secures-97m-navy-delivery-order-for-fa-18-and-ea-18g-flap-repairs?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)（12-30 13:13）
+- 📈 [Bell Boeing secures $18M Navy delivery order for V-22 Osprey fleet readiness / 貝爾波音公司獲得價值 1800 萬美元的海軍交付訂單，為 V-22 魚鷹機隊做好準備](https://seekingalpha.com/news/4687383-bell-boeing-secures-18m-navy-delivery-order-for-v-22-osprey-fleet-readiness?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)（12-30 13:20）
+- 📈 [Valion Bio files Form S-1 for resale of up to 25M shares by Tumim Stone Capital / Valion Bio 提交表格 S-1，要求 Tumim Stone Capital 轉售最多 2,500 萬股股票](https://seekingalpha.com/news/4687385-valion-bio-files-form-s-1-for-resale-of-up-to-25m-shares-by-tumim-stone-capital?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)（12-30 13:32）
+- 📉 [Wednesday's Economic Calendar / 星期三的經濟日曆](https://seekingalpha.com/news/4687126-wednesdays-economic-calendar?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)（12-30 13:00）
+- 📉 [Trump Media faces legal setback over paid access to president's market-moving posts / 川普媒體因付費訪問總統影響市場的貼文而面臨法律挫折](https://seekingalpha.com/news/4687378-trump-media-faces-legal-setback-over-paid-access-to-presidents-market-moving-posts?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news)（12-30 13:18）
 
 ---
 *由 ETF 風險監測系統自動彙整，僅供參考。先看來源，再看結論。*
 
 ---
 
-## 🇹🇼 台股市場討論（125 則，情緒引擎：LLM）
+## 🇹🇼 台股市場討論（121 則，情緒引擎：中文詞典）
 
 | 主題 | 則數 | 情緒 |
 |------|:----:|:----:|
-| 📊 大盤 / 指數 | 71 | 😊 偏多 |
-| 🤖 半導體 / AI | 39 | 😊 偏多 |
-| 💰 法人 / 資金 | 15 | 😊 偏多 |
-| 🏦 營收 / 財報 | 5 | 😊 偏多 |
+| 📊 大盤 / 指數 | 57 | 😊 偏多 |
+| 🤖 半導體 / AI | 40 | 😊 偏多 |
+| 💰 法人 / 資金 | 19 | 😊 偏多 |
+| 🏦 營收 / 財報 | 9 | 😊 偏多 |
 | 🌍 地緣 / 政策 | 5 | 😊 偏多 |
-| 📈 利率 / 匯率 | 3 | 😊 偏多 |
-| ⚡ 能源 / 原物料 | 3 | 😊 偏多 |
+| 📈 利率 / 匯率 | 3 | 😟 偏空 |
 | 🚢 航運 / 傳產 | 1 | 😐 中性 |
 | 🏠 房地產 / 金融 | 1 | 😊 偏多 |
 
-最常被提到：台積電(2330) 15、川湖(2059) 10、欣興(3037) 6、台達電(2308) 5、創意(3443) 4、聯發科(2454) 4、景碩(3189) 3、金像電(2368) 2
+最常被提到：台積電(2330) 27、聯發科(2454) 5、日月光(3711) 4、上詮(3363) 3、華星光(4979) 3、波若威(3163) 3、奇鋐(3017) 3、前鼎(4908) 2
 
 # 今日台股簡報
 
 ## 今日台股主軸
-1. 台股大反彈，收盤上漲904點，回穩至38,774點，並收復月線。
-2. 台積電帶動權值股上漲，成交額達167億元，市場情緒偏多。
+1. 台股因地緣政治及AI資安危機影響，開盤下跌逾400點，失守月線。
+2. 台積電大漲35元，助力台股收復3萬9千點關卡。
 
 ## AI 供應鏈：龍頭與瓶頸
 ### 瓶頸環節公司
-- **台積電**（晶圓代工・CoWoS）：被產業定義為供應鏈瓶頸，今日股價回升至2,140元，帶動整體市場情緒。
-- **欣興**（ABF載板）：產能需求吃緊，光復二廠產能已獲預訂，今日股價表現強勁。
-- **台達電**（電源）：作為供應鏈瓶頸，今日股價上漲逾5%。
-- **景碩**、**南電**、**台光電**、**華星光**、**聯鈞**、**旺矽**等公司同樣被視為供應鏈瓶頸，今日表現偏多。
+- **台積電**（晶圓代工・CoWoS）：作為產業公認的供應鏈瓶頸，台積電在AI晶片生產中扮演關鍵角色，近期股價表現強勁，助力大盤反彈。
+- **南電**（ABF載板）：被視為供應鏈瓶頸，近期股價一度跌逾5%，市場對其未來表現持謹慎態度。
+- **欣興**（ABF載板）：同樣為供應鏈瓶頸，近期股價表現偏多，受到市場關注。
 
 ### 其他龍頭公司
-- **聯發科**（ASIC・IC設計）：今日股價上漲，顯示市場對其前景看好。
-- **川湖**（滑軌）：今日新聞熱度偏多，顯示其在供應鏈中的重要性。
+- **上詮**（光通訊・CPO）：因輝達CPO產品量產消息，股價亮燈漲停，顯示市場對其未來成長的信心。
+- **日月光投控**（封測）：近期公告取得多項廠務工程，顯示其在封測環節的穩定需求。
 
 ## 風險
-- 台積電遭遇駭客攻擊，可能影響產線運作，需持續關注後續影響。
+- 地緣政治及AI資安危機可能持續影響市場情緒，需密切關注相關消息對股市的影響。
 
 ## 觀察重點
-持續關注台積電及欣興的產能擴張進度與市場需求變化。
+- 觀察台積電的12月營收及市場對其未來擴產計畫的反應。
 
 ### 情緒最強的標題
 
-- +1.00 [美國突襲古巴！台股為何狂漲900點？關鍵在這幾個數字！](https://news.cnyes.com/news/id/6707739)（鉅亨網・台股 12-29 14:09）
-- +1.00 [〈台股盤後〉台股封關倒數3天走勢回穩 大漲904點站回3萬8關卡同步收復月線](https://news.cnyes.com/news/id/6707702)（鉅亨網・台股 12-29 13:53）
-- +1.00 [盤中速報 - 集中市場加權指數上漲779.41點至38649.75點，漲幅2.06%](https://news.cnyes.com/news/id/6707444)（鉅亨網・台股 12-29 09:51）
-- +1.00 [櫃買壓軸3喜臨門！科明儀器去年賺半個股本 吉晟生技前3季EPS超越去年全年](https://news.cnyes.com/news/id/6707439)（鉅亨網・台股 12-29 09:49）
-- +1.00 [盤中速報 - 櫃買市場加權指數上漲8.69點至297.56點，漲幅3.01%](https://news.cnyes.com/news/id/6707430)（鉅亨網・台股 12-29 09:31）
-- +1.00 [〈台股開盤〉台積電率被動元件、PCB及權值股走高 大盤站回38K](https://news.cnyes.com/news/id/6707411)（鉅亨網・台股 12-29 09:25）
-- +1.00 [【台股盤後】台股反彈904點收38774點　PCB與CPO多檔漲停](https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E7%9B%A4%E5%BE%8C-%E5%8F%B0%E8%82%A1%E5%8F%8D%E5%BD%88904%E9%BB%9E%E6%94%B638774%E9%BB%9E-pcb%E8%88%87cpo%E5%A4%9A%E6%AA%94%E6%BC%B2%E5%81%9C-062452825.html)（Yahoo奇摩股市 12-29 14:24）
-- +1.00 [【台股期指】1月台股期指漲1079點](https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E6%9C%9F%E6%8C%87-1%E6%9C%88%E5%8F%B0%E8%82%A1%E6%9C%9F%E6%8C%87%E6%BC%B21079%E9%BB%9E-062146138.html)（Yahoo奇摩股市 12-29 14:21）
-- +1.00 [1月台股期指漲1079點](https://tw.news.yahoo.com/1%E6%9C%88%E5%8F%B0%E8%82%A1%E6%9C%9F%E6%8C%87%E6%BC%B21079%E9%BB%9E-062055071.html)（Yahoo奇摩股市 12-29 14:20）
-- +1.00 [台股強彈904點！收復3萬8大關](https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E5%BC%B7%E5%BD%88904%E9%BB%9E-%E6%94%B6%E5%BE%A93%E8%90%AC8%E5%A4%A7%E9%97%9C-061729051.html)（Yahoo奇摩股市 12-29 14:17）
-- +1.00 [台股漲904.1點](https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E6%BC%B2904-1%E9%BB%9E-061544329.html)（Yahoo奇摩股市 12-29 14:15）
-- +1.00 [多頭氣勢如虹！ 台股大漲904點 重返38000點大關](https://tw.stock.yahoo.com/news/%E5%A4%9A%E9%A0%AD%E6%B0%A3%E5%8B%A2%E5%A6%82%E8%99%B9-%E5%8F%B0%E8%82%A1%E5%A4%A7%E6%BC%B2904%E9%BB%9E-%E9%87%8D%E8%BF%9438000%E9%BB%9E%E5%A4%A7%E9%97%9C-061400207.html)（Yahoo奇摩股市 12-29 14:14）
-- +1.00 [台股反彈904點收38774點　PCB與CPO多檔漲停](https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E5%8F%8D%E5%BD%88904%E9%BB%9E%E6%94%B638774%E9%BB%9E-pcb%E8%88%87cpo%E5%A4%9A%E6%AA%94%E6%BC%B2%E5%81%9C-061036482.html)（Yahoo奇摩股市 12-29 14:10）
-- +1.00 [台股年底封關前強彈！盤中飆漲千點 終場收漲904點、收復38K](https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E5%B9%B4%E5%BA%95%E5%B0%81%E9%97%9C%E5%89%8D%E5%BC%B7%E5%BD%88-%E7%9B%A4%E4%B8%AD%E9%A3%86%E6%BC%B2%E5%8D%83%E9%BB%9E-%E7%B5%82%E5%A0%B4%E6%94%B6%E6%BC%B2904%E9%BB%9E-%E6%94%B6%E5%BE%A938k-060452933.html)（Yahoo奇摩股市 12-29 14:04）
-- +1.00 [甩開美股陰霾！台股盤中狂飆破千點、終場大漲904點](https://tw.stock.yahoo.com/news/%E7%94%A9%E9%96%8B%E7%BE%8E%E8%82%A1%E9%99%B0%E9%9C%BE-%E5%8F%B0%E8%82%A1%E7%9B%A4%E4%B8%AD%E7%8B%82%E9%A3%86%E7%A0%B4%E5%8D%83%E9%BB%9E-%E7%B5%82%E5%A0%B4%E5%A4%A7%E6%BC%B2904%E9%BB%9E-055811544.html)（Yahoo奇摩股市 12-29 13:58）
+- +0.96 [台股狂飆904點只是開場！郭哲榮點名「11檔補漲股」喊上6萬點　預言反彈延續到明年](https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E7%8B%82%E9%A3%86904%E9%BB%9E%E5%8F%AA%E6%98%AF%E9%96%8B%E5%A0%B4-%E9%83%AD%E5%93%B2%E6%A6%AE%E9%BB%9E%E5%90%8D-11%E6%AA%94%E8%A3%9C%E6%BC%B2%E8%82%A1-%E5%96%8A%E4%B8%8A6%E8%90%AC%E9%BB%9E-%E9%A0%90%E8%A8%80%E5%8F%8D%E5%BD%88%E5%BB%B6%E7%BA%8C%E5%88%B0%E6%98%8E%E5%B9%B4-041000046.html)（Yahoo奇摩股市 12-30 12:10）
+- +0.92 [資安股狂飆 中華資安飆777元、奧義賽博攻漲停](https://money.udn.com/money/story/5607/9970619)（經濟日報・證券 12-30 12:22）
+- +0.90 [〈焦點股〉富邦媒拓2027物流版圖受矚 一度漲停創近2個月來新高](https://news.cnyes.com/news/id/6708819)（鉅亨網・台股 12-30 10:34）
+- +0.89 [資安族群漲停噴出 三財報指標找出長線贏家](https://money.udn.com/money/story/5607/9970296)（經濟日報・證券 12-30 10:48）
+- -0.83 [Google遭駭拖累科技股？台股急拉平盤　中華資安與安碁資訊吸金](https://tw.news.yahoo.com/google%E9%81%AD%E9%A7%AD%E6%8B%96%E7%B4%AF%E7%A7%91%E6%8A%80%E8%82%A1-%E5%8F%B0%E8%82%A1%E6%80%A5%E6%8B%89%E5%B9%B3%E7%9B%A4-%E4%B8%AD%E8%8F%AF%E8%B3%87%E5%AE%89%E8%88%87%E5%AE%89%E7%A2%81%E8%B3%87%E8%A8%8A%E5%90%B8%E9%87%91-041300560.html)（Yahoo奇摩股市 12-30 12:13）
+- +0.83 [台股低點反彈逾7%　科技高息ETF漲逾1成第一](https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E4%BD%8E%E9%BB%9E%E5%8F%8D%E5%BD%88%E9%80%BE7-%E7%A7%91%E6%8A%80%E9%AB%98%E6%81%AFetf%E6%BC%B2%E9%80%BE1%E6%88%90%E7%AC%AC-025401447.html)（Yahoo奇摩股市 12-30 10:54）
+- +0.83 [中國光通訊模組傳漲價！波若威、上詮強鎖漲停 華星光放量走高](https://www.ctee.com.tw/news/20261230701124-430201)（工商時報・證券 12-30 21:15）
+- +0.80 [〈焦點股〉輝達CPO產品量產大利多 波若威、上詮亮燈衝上漲停板](https://news.cnyes.com/news/id/6708969)（鉅亨網・台股 12-30 13:14）
+- +0.80 [創櫃板年底壓軸秀！威力先進、信得數位、錫盛、原來是洋蔥31日報到](https://news.cnyes.com/news/id/6708818)（鉅亨網・台股 12-30 10:32）
+- -0.76 [封關倒數! 美債殖利率衝破5% 台股回檔小跌3百點 月線附近震盪](https://tw.news.yahoo.com/%E5%B0%81%E9%97%9C%E5%80%92%E6%95%B8-%E7%BE%8E%E5%82%B5%E6%AE%96%E5%88%A9%E7%8E%87%E8%A1%9D%E7%A0%B45-%E5%8F%B0%E8%82%A1%E5%9B%9E%E6%AA%94%E5%B0%8F%E8%B7%8C3%E7%99%BE%E9%BB%9E-%E6%9C%88%E7%B7%9A%E9%99%84%E8%BF%91%E9%9C%87%E7%9B%AA-023100067.html)（Yahoo奇摩股市 12-30 10:31）
+- +0.70 [〈焦點股〉因應北美AI伺服器需求英業達再砸93億元擴大布局 力守紅盤](https://news.cnyes.com/news/id/6708970)（鉅亨網・台股 12-30 13:14）
+- +0.70 [昇達科獲1.06億元研發補助 加速布局新世代LEO通訊商機](https://news.cnyes.com/news/id/6708844)（鉅亨網・台股 12-30 11:03）
+- -0.70 [〈台股開盤〉地緣政治+AI資安危機攪局 台股開盤下跌逾400點失守月線](https://news.cnyes.com/news/id/6708742)（鉅亨網・台股 12-30 10:22）
+- +0.70 [台股23檔逆風漲停！開盤即亮燈「這檔」連2根刷出777元創高　資拓宏宇、安碁資訊強勢鎖死](https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A123%E6%AA%94%E9%80%86%E9%A2%A8%E6%BC%B2%E5%81%9C-%E9%96%8B%E7%9B%A4%E5%8D%B3%E4%BA%AE%E7%87%88-%E9%80%99%E6%AA%94-%E9%80%A32%E6%A0%B9%E5%88%B7%E5%87%BA777%E5%85%83%E5%89%B5%E9%AB%98-%E8%B3%87%E6%8B%93%E5%AE%8F%E5%AE%87-013900486.html)（Yahoo奇摩股市 12-30 09:39）
+- +0.66 [封關倒數！台股上演大反轉、站上3萬9大關　台積電大漲35元](https://tw.news.yahoo.com/%E5%B0%81%E9%97%9C%E5%80%92%E6%95%B8%E7%A7%91%E6%8A%80%E8%82%A1%E5%8F%88%E7%86%84%E7%81%AB-%E5%8F%B0%E8%82%A1%E9%96%8B%E7%9B%A4%E4%B8%8B%E6%8C%AB%E9%80%BE300%E9%BB%9E%E4%BD%8E-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E8%B7%8C10%E5%85%83-011758073.html)（Yahoo奇摩股市 12-30 13:20）
